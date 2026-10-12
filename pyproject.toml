@@ -6,9 +6,11 @@ readme = "README.md"
 requires-python = ">=3.14"
 dependencies = [
     "ipykernel>=7.4.0",
+    "matplotlib>=3.11.2",
     "numpy>=2.5.2",
+    "pyarrow>=26.0.0",
     "torch>=2.14.0",
-    "transformers[torch]>=5.16.1",
+    "transformers[torch]==5.0.*",
 ]
 
 [[tool.uv.index]]
@@ -22,4 +24,9 @@ torch = [
 ]
 torchvision = [
   { index = "pytorch-cu132", marker = "sys_platform == 'linux' or sys_platform == 'win32'" },
+]
+
+[dependency-groups]
+dev = [
+    "py-spy>=0.4.2",
 ]
