@@ -1,0 +1,322 @@
+"""Laya vs Julia plots: flame graphs, confusion matrices, latency CDF, reliability diagrams.
+
+Run from the repo root after eval_typed.py / profile_run.py: uv run python harness/plots.py
+Reads results/<model>.jsonl and profiles/<model>_{cpu,gpu}.folded (skips what's missing).
+Writes PNGs to plots/.
+"""
+
+import json
+import re
+from collections import defaultdict
+from pathlib import Path
+
+import matplotlib.pyplot as plt
+import numpy as np
+from matplotlib.colors import LinearSegmentedColormap
+
+MODELS = {"laya": "#2a78d6", "julia": "#eb6834"}  # validated categorical slots 1-2
+NAMES = {"laya": "Laya (base)", "julia": "Julia-1"}
+SURFACE, INK, INK2, GRID = "#fcfcfb", "#0b0b0b", "#52514e", "#e4e3df"
+BLUES = LinearSegmentedColormap.from_list(
+    "seq", ["#fcfcfb", "#cde2fb", "#6da7ec", "#2a78d6", "#184f95", "#0d366b"]
+)
+
+plt.rcParams.update(
+    {
+        "figure.facecolor": SURFACE,
+        "axes.facecolor": SURFACE,
+        "savefig.facecolor": SURFACE,
+        "text.color": INK,
+        "axes.labelcolor": INK2,
+        "xtick.color": INK2,
+        "ytick.color": INK2,
+        "axes.edgecolor": GRID,
+        "axes.grid": True,
+        "grid.color": GRID,
+        "grid.linewidth": 0.8,
+        "axes.spines.top": False,
+        "axes.spines.right": False,
+        "font.size": 10,
+    }
+)
+OUT = Path("plots")
+
+
+def load(model):
+    path = Path("results") / f"{model}.jsonl"
+    return [json.loads(line) for line in path.open()] if path.exists() else None
+
+
+# ---------- flame graphs ----------
+
+
+def clean(frame):
+    frame = re.sub(
+        r"_?(at|object at) ?_?0x[0-9a-f]+", "", frame
+    )  # addresses split identical frames
+    frame = re.sub(r"\S*/(site-packages|snapshots/[0-9a-f]+)/", "", frame)
+    return frame.replace("_<", "<").strip("_ ")
+
+
+def read_folded(path):
+    """Folded stacks, trimmed to frames below the decide() lambda in eval_typed (drops model loading)."""
+    stacks = defaultdict(int)
+    for line in path.open():
+        stack, _, count = line.rstrip().rpartition(" ")
+        frames = stack.split(";")
+        root = next(
+            (i for i, f in enumerate(frames) if "<lambda>" in f and "eval_typed" in f),
+            None,
+        )
+        if root is not None and frames[root + 1 :]:
+            stacks[tuple(clean(f) for f in frames[root + 1 :])] += int(count)
+    return stacks
+
+
+def draw_flame(ax, stacks, color, xlabel, max_depth=28):
+    tree = {}
+    for frames, count in stacks.items():
+        node = tree
+        for f in frames[:max_depth]:
+            entry = node.setdefault(f, [0, {}])
+            entry[0] += count
+            node = entry[1]
+    total = sum(e[0] for e in tree.values())
+
+    def walk(node, x, depth):
+        for name, (count, kids) in sorted(node.items(), key=lambda kv: -kv[1][0]):
+            w = count / total
+            ax.barh(
+                depth,
+                w,
+                left=x,
+                height=0.9,
+                color=color,
+                alpha=0.9 if depth % 2 else 0.6,
+                edgecolor=SURFACE,
+                linewidth=0.5,
+            )
+            if w > 0.035:
+                label = (
+                    name
+                    if len(name) < w * 160
+                    else name[: max(int(w * 160) - 1, 1)] + "…"
+                )
+                ax.text(
+                    x + 0.003,
+                    depth,
+                    label,
+                    va="center",
+                    fontsize=6.5,
+                    color=INK,
+                    clip_on=True,
+                )
+            walk(kids, x, depth + 1)
+            x += w
+
+    walk(tree, 0.0, 0)
+    ax.set_xlim(0, 1)
+    ax.invert_yaxis()  # icicle: entry point on top
+    ax.set_yticks([])
+    ax.grid(False)
+    ax.set_xlabel(xlabel)
+    return total
+
+
+def flame_graphs():
+    for kind, unit in [
+        ("cpu", "py-spy samples, wall time incl. GPU waits"),
+        ("gpu", "CUDA time per launching Python stack"),
+    ]:
+        found = {m: Path("profiles") / f"{m}_{kind}.folded" for m in MODELS}
+        found = {m: p for m, p in found.items() if p.exists()}
+        if not found:
+            print(f"skip {kind} flame graph: no profiles/*_{kind}.folded")
+            continue
+        fig, axes = plt.subplots(
+            len(found), 1, figsize=(16, 7 * len(found)), squeeze=False
+        )
+        for ax, (m, p) in zip(axes[:, 0], found.items()):
+            draw_flame(ax, read_folded(p), MODELS[m], "share of CPU samples" if kind == "cpu" else "share of CUDA time")
+            ax.set_title(
+                f"{NAMES[m]} · {kind.upper()} flame graph ({unit})", loc="left"
+            )
+        fig.tight_layout()
+        fig.savefig(OUT / f"flame_{kind}.png", dpi=130)
+        plt.close(fig)
+
+
+# ---------- confusion matrices ----------
+
+
+def confusion(rows):
+    by_q = defaultdict(list)
+    for r in rows:
+        by_q[(r["workflow"], r["qid"])].append(r)
+    return by_q
+
+
+def confusion_matrices(data):
+    per_model = {m: confusion(rows) for m, rows in data.items()}
+    workflows = sorted({w for cm in per_model.values() for w, _ in cm})
+    for wf in workflows:
+        qids = sorted({q for cm in per_model.values() for w, q in cm if w == wf})
+        fig, axes = plt.subplots(
+            len(data),
+            len(qids),
+            figsize=(3.3 * len(qids), 3.4 * len(data)),
+            squeeze=False,
+        )
+        for i, (m, cm) in enumerate(per_model.items()):
+            for j, q in enumerate(qids):
+                ax, rows = axes[i, j], cm[(wf, q)]
+                labels = list(rows[0]["gold_probs"])
+                idx = {k: n for n, k in enumerate(labels)}
+                mat = np.zeros((len(labels), len(labels)), int)
+                for r in rows:
+                    mat[idx[r["gold"]], idx[r["pred"]]] += 1
+                norm = mat / np.maximum(mat.sum(1, keepdims=True), 1)
+                ax.imshow(norm, cmap=BLUES, vmin=0, vmax=1)
+                for a in range(len(labels)):
+                    for b in range(len(labels)):
+                        ax.text(
+                            b,
+                            a,
+                            mat[a, b],
+                            ha="center",
+                            va="center",
+                            fontsize=8,
+                            color=SURFACE if norm[a, b] > 0.55 else INK,
+                        )
+                ax.set_xticks(
+                    range(len(labels)), labels, rotation=45, ha="right", fontsize=7
+                )
+                ax.set_yticks(range(len(labels)), labels, fontsize=7)
+                ax.grid(False)
+                acc = np.trace(mat) / mat.sum()
+                ax.set_title(
+                    f"{NAMES[m]} · {q}  (acc {acc:.2f})", fontsize=9, loc="left"
+                )
+                if j == 0:
+                    ax.set_ylabel("gold")
+                if i == len(data) - 1:
+                    ax.set_xlabel("predicted")
+        fig.suptitle(
+            f"{wf} · rows = gold label, cell shade = row share, number = count",
+            x=0.01,
+            ha="left",
+        )
+        fig.tight_layout()
+        fig.savefig(OUT / f"confusion_{wf}.png", dpi=130)
+        plt.close(fig)
+
+
+# ---------- latency CDF ----------
+
+
+def latency_cdf(data):
+    fig, ax = plt.subplots(figsize=(8, 4.5))
+    for m, rows in data.items():
+        ms = np.sort(list({r["id"]: r["case_ms"] for r in rows}.values()))
+        y = np.arange(1, len(ms) + 1) / len(ms)
+        ax.plot(ms, y, color=MODELS[m], linewidth=2, label=NAMES[m])
+        p50, p95 = np.percentile(ms, [50, 95])
+        ax.text(
+            ms[-1] * 1.03,
+            1.0,
+            f"{NAMES[m]}\nP50 {p50:.0f} ms · P95 {p95:.0f} ms",
+            fontsize=8,
+            color=INK,
+            va="top",
+        )
+    ax.set_xscale("log")
+    ax.set_xlabel("latency per case (5 questions, one call), ms · log scale")
+    ax.set_ylabel("share of cases ≤ x")
+    ax.set_ylim(0, 1.02)
+    ax.legend(loc="lower right", frameon=False)
+    ax.set_title(
+        "Latency CDF · typed-decisions test, 400 cases, RTX 4070 Laptop", loc="left"
+    )
+    fig.tight_layout()
+    fig.savefig(OUT / "latency_cdf.png", dpi=130)
+    plt.close(fig)
+
+
+# ---------- reliability ----------
+
+
+def reliability(data, bins=10):
+    # Two stacked panels sharing x, not a dual axis
+    fig, (top, bottom) = plt.subplots(
+        2, 1, figsize=(7, 7), sharex=True, gridspec_kw={"height_ratios": [3, 1]}
+    )
+    top.plot(
+        [0, 1],
+        [0, 1],
+        color=INK2,
+        linewidth=1,
+        linestyle="--",
+        label="perfect calibration",
+    )
+    edges = np.linspace(0, 1, bins + 1)
+    width = 1 / bins / (len(data) + 1)
+    for k, (m, rows) in enumerate(data.items()):
+        conf = np.array([max(r["probs"].values()) for r in rows])
+        ok = np.array([r["correct"] for r in rows], float)
+        which = np.clip(np.digitize(conf, edges) - 1, 0, bins - 1)
+        xs, ys, ns = [], [], []
+        for b in range(bins):
+            sel = which == b
+            if sel.any():
+                xs.append(conf[sel].mean())
+                ys.append(ok[sel].mean())
+            ns.append(sel.sum())
+        ece = sum(
+            abs(ok[which == b].mean() - conf[which == b].mean()) * (which == b).sum()
+            for b in range(bins)
+            if (which == b).any()
+        ) / len(conf)
+        top.plot(
+            xs,
+            ys,
+            color=MODELS[m],
+            linewidth=2,
+            marker="o",
+            markersize=6,
+            markeredgecolor=SURFACE,
+            markeredgewidth=1.5,
+            label=f"{NAMES[m]} · ECE {ece:.3f}",
+        )
+        bottom.bar(
+            edges[:-1] + width * (k + 0.5),
+            ns,
+            width=width,
+            color=MODELS[m],
+            edgecolor=SURFACE,
+            linewidth=1,
+        )
+    top.set_ylabel("accuracy in bin")
+    top.set_ylim(0, 1)
+    top.legend(frameon=False, loc="upper left")
+    top.set_title(
+        "Reliability · confidence = max option probability, 2,000 questions", loc="left"
+    )
+    bottom.set_ylabel("questions")
+    bottom.set_xlabel("predicted confidence")
+    bottom.set_xlim(0, 1)
+    fig.tight_layout()
+    fig.savefig(OUT / "reliability.png", dpi=130)
+    plt.close(fig)
+
+
+if __name__ == "__main__":
+    OUT.mkdir(exist_ok=True)
+    data = {m: rows for m in MODELS if (rows := load(m))}
+    flame_graphs()
+    if data:
+        confusion_matrices(data)
+        latency_cdf(data)
+        reliability(data)
+    else:
+        print("skip result plots: run harness/eval_typed.py first")
+    print("wrote", sorted(p.name for p in OUT.glob("*.png")))
