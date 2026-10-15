@@ -1,21 +1,22 @@
-"""Laya vs Julia plots: flame graphs, confusion matrices, latency CDF, reliability diagrams.
+"""Typed-decisions plots: flame graphs, confusion matrices, latency CDF, reliability diagrams.
 
-Run from the repo root after eval_typed.py / profile_run.py: uv run python harness/plots.py
-Reads results/<model>.jsonl and profiles/<model>_{cpu,gpu}.folded (skips what's missing).
-Writes PNGs to plots/.
+Run from the repo root after eval_typed / profile_run: uv run python -m harness.plots
+Reads runs/<gpu>/eval/<model>.jsonl and runs/<gpu>/profiles/<model>_{cpu,gpu}.folded (skips
+what's missing). Writes PNGs to runs/<gpu>/plots/. MEGALAYA_RUN=runs/<gpu> picks a collected run.
 """
 
 import json
 import re
 from collections import defaultdict
-from pathlib import Path
 
 import matplotlib.pyplot as plt
 import numpy as np
 from matplotlib.colors import LinearSegmentedColormap
 
-MODELS = {"laya": "#2a78d6", "julia": "#eb6834"}  # validated categorical slots 1-2
-NAMES = {"laya": "Laya (base)", "julia": "Julia-1"}
+from megalaya.runs import run_dir
+
+MODELS = {"julia": "#2a78d6", "laya": "#eb6834"}  # validated categorical slots 1-2
+NAMES = {"julia": "Julia-1", "laya": "Laya (base)"}
 SURFACE, INK, INK2, GRID = "#fcfcfb", "#0b0b0b", "#52514e", "#e4e3df"
 BLUES = LinearSegmentedColormap.from_list(
     "seq", ["#fcfcfb", "#cde2fb", "#6da7ec", "#2a78d6", "#184f95", "#0d366b"]
@@ -39,12 +40,17 @@ plt.rcParams.update(
         "font.size": 10,
     }
 )
-OUT = Path("plots")
+OUT = run_dir("plots")
 
 
 def load(model):
-    path = Path("results") / f"{model}.jsonl"
+    path = run_dir("eval") / f"{model}.jsonl"
     return [json.loads(line) for line in path.open()] if path.exists() else None
+
+
+def meta(model):
+    path = run_dir("eval") / f"{model}.meta.json"
+    return json.loads(path.read_text()) if path.exists() else {}
 
 
 # ---------- flame graphs ----------
@@ -128,10 +134,10 @@ def flame_graphs():
         ("cpu", "py-spy samples, wall time incl. GPU waits"),
         ("gpu", "CUDA time per launching Python stack"),
     ]:
-        found = {m: Path("profiles") / f"{m}_{kind}.folded" for m in MODELS}
+        found = {m: run_dir("profiles") / f"{m}_{kind}.folded" for m in MODELS}
         found = {m: p for m, p in found.items() if p.exists()}
         if not found:
-            print(f"skip {kind} flame graph: no profiles/*_{kind}.folded")
+            print(f"skip {kind} flame graph: no profiles/*_{kind}.folded in {run_dir()}")
             continue
         fig, axes = plt.subplots(
             len(found), 1, figsize=(16, 7 * len(found)), squeeze=False
@@ -234,9 +240,9 @@ def latency_cdf(data):
     ax.set_ylabel("share of cases ≤ x")
     ax.set_ylim(0, 1.02)
     ax.legend(loc="lower right", frameon=False)
-    ax.set_title(
-        "Latency CDF · typed-decisions test, 400 cases, RTX 4070 Laptop", loc="left"
-    )
+    cases = max(len({r["id"] for r in rows}) for rows in data.values())
+    gpu = ", ".join(sorted({meta(m).get("gpu", "unknown GPU") for m in data}))
+    ax.set_title(f"Latency CDF · typed-decisions test, {cases} cases, {gpu}", loc="left")
     fig.tight_layout()
     fig.savefig(OUT / "latency_cdf.png", dpi=130)
     plt.close(fig)
@@ -299,7 +305,9 @@ def reliability(data, bins=10):
     top.set_ylim(0, 1)
     top.legend(frameon=False, loc="upper left")
     top.set_title(
-        "Reliability · confidence = max option probability, 2,000 questions", loc="left"
+        f"Reliability · confidence = max option probability, "
+        f"{max(map(len, data.values())):,} questions",
+        loc="left",
     )
     bottom.set_ylabel("questions")
     bottom.set_xlabel("predicted confidence")

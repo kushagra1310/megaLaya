@@ -1,7 +1,9 @@
-"""Zero-shot typed-decisions test split: base Laya vs Julia-1, same inputs, same scoring.
+"""Zero-shot typed-decisions test split, same inputs and scoring for every model.
 
-Run from the repo root: uv run python harness/eval_typed.py
-Writes per-question predictions + per-case latency to results/<model>.jsonl.
+Run from the repo root: uv run python -m harness.eval_typed [julia] [laya]
+Default: Julia-1 only. Laya (the proposal's original model) is kept as a comparison point.
+Writes per-question predictions + per-case latency to runs/<gpu>/eval/<model>.jsonl,
+and the GPU / protocol used to runs/<gpu>/eval/<model>.meta.json.
 """
 
 import json
@@ -9,22 +11,13 @@ import math
 import sys
 import time
 from collections import defaultdict
-from pathlib import Path
 
-import pyarrow.parquet as pq
 import torch
-from huggingface_hub import hf_hub_download, snapshot_download
+from huggingface_hub import snapshot_download
 
-REVISION = (
-    "c76749ec58bd8c3d2ea706b31c333a9059c38f90"  # same pin as Julia's reproduce_typed.py
-)
-data = hf_hub_download(
-    "LocalLLaMA/typed-decisions",
-    "all/test-00000-of-00001.parquet",
-    repo_type="dataset",
-    revision=REVISION,
-)
-cases = pq.read_table(data).to_pylist()
+from megalaya import inputs
+from megalaya import julia as julia_ckpt
+from megalaya.runs import run_dir
 
 
 def load_laya():
@@ -37,14 +30,7 @@ def load_laya():
 
 
 def load_julia():
-    d = snapshot_download("SupersonicLabs/Julia-1")
-    sys.path.append(d)
-    from julia import load_model
-
-    # 1024/512 matches Julia's published typed-decisions protocol
-    engine = load_model(
-        d, device="cuda", strict_encoding=True, max_length=1024, head_length=512
-    )
+    engine = julia_ckpt.load_engine()  # pinned revision, Julia's published 1024/512 protocol
     return lambda state, qs: engine.predict(state=state, questions=qs)
 
 
@@ -57,13 +43,13 @@ def probs(answer):
 
 
 def evaluate(name, decide):
+    cases = inputs.cases()
     for case in cases[:5]:  # warmup
         decide(json.loads(case["state"]), json.loads(case["questions"]))
     torch.cuda.synchronize()
 
     stats = defaultdict(lambda: [0, 0])
-    out = Path("results") / f"{name}.jsonl"
-    out.parent.mkdir(exist_ok=True)
+    out = run_dir("eval") / f"{name}.jsonl"
     with out.open("w") as f:
         for case in cases:
             qs, gold = json.loads(case["questions"]), json.loads(case["gold"])
@@ -105,11 +91,17 @@ def evaluate(name, decide):
                     )
                     + "\n"
                 )
+    meta = dict(gpu=torch.cuda.get_device_name(), cases=len(cases),
+                questions=stats["all"][1], julia_revision=julia_ckpt.REVISION,
+                protocol=julia_ckpt.PROTOCOL, dataset_revision=inputs.REVISION)
+    (out.parent / f"{name}.meta.json").write_text(json.dumps(meta, indent=2))
     print(f"\n== {name} ==")
     for key, (c, n) in stats.items():
         print(f"{key:28s} {c:5d}/{n:<5d} {c / n:.4f}")
 
 
+LOADERS = {"julia": load_julia, "laya": load_laya}
+
 if __name__ == "__main__":
-    evaluate("laya", load_laya())
-    evaluate("julia", load_julia())
+    for model in [a for a in sys.argv[1:] if a in LOADERS] or ["julia"]:
+        evaluate(model, LOADERS[model]())

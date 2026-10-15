@@ -1,0 +1,151 @@
+# MegaLaya plan
+
+**The target model :
+[SupersonicLabs/Julia-1](https://huggingface.co/SupersonicLabs/Julia-1).** Everything else in the proposal still holds: the four-step ladder,
+the hardware matrix, the milestones and the success criteria. The sections below record what
+the new model changes.
+
+Julia-1 is in the same class as Jev and Laya: a non-autoregressive typed-decision model
+(`choice`, ordered `score`, Boolean `noul`). It has open weights (Apache-2.0), runs locally
+and reports 73.15% on the typed-decisions test split (Jev reference: 72.70%). We pin
+revision `a85b1273` (weights sha256 `df853bf7…`) in `megalaya/julia.py`.
+
+## 1. The model, as the kernels see it
+
+| | Julia-1 |
+| --- | --- |
+| Backbone | mmBERT-small (ModernBERT), 22 encoder layers |
+| Width | d = 384, 6 heads × 64, GeGLU MLP ff = 1152 (Wi is 384 → 2304) |
+| Attention | layer i global if i % 3 == 0 (8 layers), else sliding window \|i−j\| ≤ 64 (14 layers) |
+| Position | RoPE, θ = 160000, all layers |
+| Norms | LayerNorm without bias, eps 1e-5; layer 0 has no attn_norm |
+| Biases | none in the encoder |
+| Activation | exact (erf) GELU in the GeGLU |
+| Decision head | `final_norm` + `type_emb[qtype]` → 2 pre-norm `nn.TransformerEncoderLayer` (biases, ReLU, ff = 1536) → gather K option-marker rows → LN → Linear → GELU → Linear → K logits |
+| Parameters | 144.3M total; **98.3M are the 256000 × 384 token embedding**, gathered N rows per call |
+| Weights streamed per forward | 42.2M encoder + 3.5M head = **45.7M ≈ 91.4 MB in BF16** |
+| Runtime numerics (CUDA) | BF16 autocast: GEMMs and SDPA in BF16; LayerNorm, RoPE and the residual stream in FP32 |
+| Input | `[CLS] type question: … [SEP] [MASK] opt1 [MASK] opt2 … [SEP] state … [SEP]`, 2–20 options |
+
+The op-by-op contract lives in [`megalaya/reference.py`](../megalaya/reference.py). Every
+kernel step must match it (and step 1) within BF16 tolerance; `megalaya.check` enforces this.
+
+## 2. What changes from the proposal
+
+1. **Size.** Wherever the proposal says "421M parameter", read 144.3M, and only 45.7M of
+   those are dense weights the kernel streams. The embedding is a gather.
+2. **Roofline. Julia-1 is compute-bound at the proposal's sequence lengths.** One forward
+   at [1, N] does about 2·N FLOPs per weight, so arithmetic intensity is about N FLOP per BF16
+   weight byte. That is ~128 at N = 128 and ~512–1024 beyond, above the ridge of every GPU
+   in Table 2 (RTX 4090: ~165 TFLOP/s ÷ ~1 TB/s ≈ 165). Work per forward:
+
+   | N | useful GFLOP (sliding layers skip masked keys) | dense-mask GFLOP |
+   | ---: | ---: | ---: |
+   | 128 | 12.3 | 12.3 |
+   | 512 | 52.3 | 56.5 |
+   | 1024 | 112.6 | 132.3 |
+
+   So Table 3's "% peak DRAM BW ~99%" target does not fit this model. **We report % of
+   measured tensor-core peak, plus launch gaps (nsys).** DRAM bandwidth is the secondary
+   metric. Cross-layer weight prefetch is still the core idea, but its job changes: keep the
+   tensor cores fed across layer boundaries instead of saturating DRAM. It matters most at
+   N = 128 (near the ridge) and on small-L2 parts. The 91 MB of weights also exceeds the
+   4090's 72 MB L2, so they do not stay cache-resident between calls.
+   `python -m megalaya.roofline` prints the floors for whatever GPU it runs on.
+3. **Sliding-window layers.** 14 of the 22 layers attend ±64 tokens. A kernel that skips
+   masked tiles saves 7–15% of FLOPs at N ≥ 512. At N = 128 the window covers the whole
+   sequence. This is the "alternating attention" in the proposal.
+4. **Decision head.** The proposal's "in-register typed decision head" is concrete here. The
+   last head layer only needs queries at the K ≤ 20 marker rows (Julia's own
+   `_selected_head` does this on CPU). The scorer reduces 384 → 384 → 1 per marker, so the
+   megakernel writes B × K floats and nothing else.
+5. **Tiles.** d = 6 × 64, head_dim = 64, ff = 18 × 64, N ∈ {128, 512, 1024}. Every dimension
+   is a whole number of 64-wide ThunderKittens tiles.
+6. **Hardware features (correction to Table 2).** `cp.async` and `mbarrier` arrive/wait both
+   exist from sm_80 (Ampere and Ada). TMA with `mbarrier` transaction counts arrives with
+   sm_90 (Hopper) and is also on consumer Blackwell (sm_120). Ada has no TMA. Turing (sm_75)
+   has neither feature and no BF16 tensor cores, so run Turing with `--dtype fp16`.
+   `python -m megalaya.env` prints this per machine.
+7. **Predicted numbers.** Table 3 was derived from Laya and is void. We will re-measure step
+   1 on each GPU (`megalaya.bench`) and redo the predictions from measured step 1 plus the
+   roofline floor. Local dev box (RTX A500 Laptop, sm_86): step 1 takes 9.0 / 20.1 / 43.7 ms
+   at N = 128 / 512 / 1024 against floors of 1.1 / 4.6 / 10.0 ms. CUDA graphs save 1.5–3.5 ms.
+
+## 3. Steps (proposal Table 1)
+
+| # | Step | Code | Isolates |
+| --- | --- | --- | --- |
+| 1 | Julia runtime: HF ModernBERT + head, BF16 autocast, eager | `megalaya/backends/hf.py` | baseline |
+| 2 | Step 1's kernels, CUDA-graph captured per shape | `megalaya/backends/graphs.py` | CPU launch overhead |
+| 3 | Layer-fused TK kernels, one persistent launch per layer | `megalaya/backends/fused.py`, `kernels/layer_fused/` | inter-op DRAM round-trips |
+| 4 | Full megakernel, one launch, cross-layer weight prefetch, in-register head | `megalaya/backends/mega.py`, `kernels/megakernel/` | inter-layer barriers, weight-load stalls |
+
+All four share one interface, `backend(batch) -> [B, K] logits`. The same scripts time
+(`megalaya.bench`) and validate (`megalaya.check`) every step. The benchmark unit is one
+forward of shape [B, N]: B = 1 is a single question, B = 5 is one typed-decisions case.
+
+## 4. Milestones
+
+Commands assume the repo root. Tick items as they land.
+
+**Week 1: Baselines and setup**
+- [x] Pin model and data (`megalaya/julia.py`, `megalaya/inputs.py`, sha256-checked)
+- [x] `megalaya.env`: GPU features, toolchain, clocks per machine
+- [x] Step 1 backend; typed-decisions accuracy and latency harness (`harness/eval_typed.py`)
+- [x] Local dev box (RTX A500 Laptop) measured: see README
+- [x] Per-GPU result layout (`runs/<gpu>/`) and one-command protocol (`scripts/run_gpu.sh`)
+- [ ] `scripts/run_gpu.sh` on every cluster GPU; commit `runs/<gpu>/`
+- [x] CUDA ≥ 12.8 toolkit: nvcc 13.2 from pip in the venv (`kernels` group), verified on the local box
+- [ ] ThunderKittens submodule builds with nvcc 13.2; toolkit check on each cluster
+
+**Week 2: Measurement infrastructure**
+- [x] `megalaya.bench`: CUDA-event and wall timing, bootstrap CIs, NVML energy, JSON output
+- [x] `megalaya.check`: logits/probabilities/top-1 against step 1
+- [x] `megalaya.roofline`: FLOPs, bytes and floors from config plus measured peaks
+- [x] Step 2 (CUDA graphs)
+- [ ] `scripts/lock_clocks.sh` on cluster GPUs (needs admin); nsys/ncu via `scripts/profile.sh`
+- [x] Step ladder across GPUs: `megalaya.compare` -> `runs/summary.md`, `runs/ladder.png`
+
+**Week 3: Tile microkernels** (`kernels/layer_fused/`)
+- [ ] LN + QKV GEMM + RoPE epilogue
+- [ ] Attention with a full / sliding-window (±64) tile skip
+- [ ] LN + GeGLU MLP (Wi GEMM → gelu·gate → Wo GEMM, intermediate kept on chip)
+- [ ] Unit-test each against the matching slice of `megalaya/reference.py`
+
+**Week 4: Single-layer persistent fusion**
+- [ ] One encoder layer per persistent launch; step 3 backend runs 22 of them plus the head
+- [ ] ncu: DRAM bytes per layer against step 1 (activation traffic kept in SMEM)
+
+**Week 5: Double buffering**
+- [ ] cp.async + mbarrier weight pipeline (sm_80+); TMA variant for sm_90 / sm_120
+
+**Week 6: End-to-end megakernel**
+- [ ] All 22 layers plus head in one launch; embedding gather at entry; marker-only last head layer
+- [ ] `megalaya.check --backends mega` passes at N = 128 / 512 / 1024
+
+**Week 7: Microarchitecture profiling and tuning.** **Week 8: Demo.** **Week 9: Report.**
+
+## 5. Measurement protocol
+
+`scripts/run_gpu.sh --gpu I --lock --profile` runs steps 1–5 on one GPU into `runs/<gpu>/`:
+
+1. `megalaya.env --save`: GPU, features, toolchain, clocks (and whether they were locked)
+2. Lock clocks (`scripts/lock_clocks.sh`), or record that they were not locked.
+3. `megalaya.roofline --save`: measured peaks and floors
+4. `megalaya.check`: no timing unless this passes (the script stops here on failure)
+5. `megalaya.bench --batch 1,5`, then the accuracy harness
+6. nsys timeline for launch gaps; ncu for DRAM bytes, tensor-pipe utilization and achieved
+   occupancy (`scripts/profile.sh`).
+
+Then commit `runs/<gpu>/`, and `megalaya.compare` builds the cross-GPU table. Run peaks
+and bench in one sitting: a laptop GPU's GEMM peak moved from 11.3 to 7.4 TFLOP/s between
+two days with default clocks.
+
+Report medians with bootstrap 95% CIs. Report results that go against the prediction too.
+
+## 6. Correctness
+
+Each step is compared against step 1 on real typed-decisions questions at each N: maximum
+probability difference ≤ 0.05 and top-1 agreement ≥ 98% (`megalaya/check.py`). End-to-end
+accuracy on the 2,000-question test split comes from `harness/eval_typed.py`. Julia reports
+73.15% (CUDA BF16) and 72.55% (CPU FP32).

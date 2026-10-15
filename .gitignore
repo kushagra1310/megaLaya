@@ -3,6 +3,11 @@
 
 # python
 __pycache__/
-results/
-profiles/
-plots/
+
+# per-GPU results in runs/<gpu>/ are committed; profiler output is large and stays local
+runs/*/profiles/
+runs/*/smoke/
+# old flat layout (before runs/)
+/results/
+/profiles/
+/plots/

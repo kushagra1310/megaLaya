@@ -1,21 +1,16 @@
-import sys
+"""End-to-end latency of one typed request through the full runtime (tokenize, forward, softmax, host).
+
+uv run python -m harness.trial_run [julia] [laya] [--runs 200]
+
+This is the "decisions/second" a caller sees. megalaya.bench times only the device forward.
+"""
+
+import argparse
 import time
 
 import torch
-from huggingface_hub import snapshot_download
 
-# Download repository files to local cache
-model_dir = snapshot_download("convaiinnovations/laya")
-julia_dir = snapshot_download("SupersonicLabs/Julia-1")
-
-sys.path.append(model_dir)
-sys.path.append(julia_dir)
-
-# Import local implementation files from the repo
-from julia import load_model
-from rl_agent_api import RLAgent
-
-print(f"CUDA Device: {torch.cuda.get_device_name(0)}")
+from harness.eval_typed import LOADERS
 
 # Benchmark payload matching real-world decision formats
 state = (
@@ -44,43 +39,35 @@ questions = {
 }
 
 
-def bench(name, decide):
-    # Warmup iterations
-    print("Warming up GPU...")
-    for _ in range(15):
-        _ = decide()
+def bench(name, decide, runs, warmup=15):
+    print(decide(state, questions))
+    for _ in range(warmup):
+        decide(state, questions)
     torch.cuda.synchronize()
 
-    # Accurate measurement loop
-    runs = 1
     timings = []
-    print(f"Executing {runs} benchmark iterations...")
-
     for _ in range(runs):
-        torch.cuda.synchronize()
         t0 = time.perf_counter()
-
-        print(decide())
-
+        decide(state, questions)
         torch.cuda.synchronize()
         timings.append((time.perf_counter() - t0) * 1000.0)
 
     timings.sort()
-    median_lat = timings[len(timings) // 2]
-    mean_lat = sum(timings) / len(timings)
-    p95_lat = timings[int(len(timings) * 0.95)]
-
-    print(f"\n========== Empirical {name} Benchmark ==========")
+    median = timings[len(timings) // 2]
+    print(f"\n========== {name}: end-to-end, {len(questions)} questions per request ==========")
     print(f"Hardware:       {torch.cuda.get_device_name(0)}")
-    print(f"Median (P50):   {median_lat:.2f} ms")
-    print(f"Mean:           {mean_lat:.2f} ms")
-    print(f"P95:            {p95_lat:.2f} ms")
-    print(f"Throughput:     {1000.0 / median_lat:.1f} decisions/sec")
-    print("==============================================")
+    print(f"Median (P50):   {median:.2f} ms")
+    print(f"Mean:           {sum(timings) / len(timings):.2f} ms")
+    print(f"P95:            {timings[int(len(timings) * 0.95)]:.2f} ms")
+    print(f"Throughput:     {1000.0 / median:.1f} requests/sec")
 
 
-agent = RLAgent(model_dir, device="cuda")
-bench("Laya", lambda: agent.system_one(state, questions))
-
-julia = load_model(julia_dir, device="cuda", strict_encoding=True)
-bench("Julia", lambda: julia.predict(state=state, questions=questions))
+if __name__ == "__main__":
+    ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    ap.add_argument("models", nargs="*", help=f"any of {list(LOADERS)}; default julia")
+    ap.add_argument("--runs", type=int, default=200)
+    args = ap.parse_args()
+    if unknown := set(args.models) - set(LOADERS):
+        ap.error(f"unknown model(s) {sorted(unknown)}")
+    for model in args.models or ["julia"]:
+        bench(model, LOADERS[model](), args.runs)

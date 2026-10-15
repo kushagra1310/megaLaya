@@ -1,0 +1,76 @@
+"""Pinned typed-decisions test split, as Julia rows and as fixed-shape [B, N] batches.
+
+The kernel steps are compared at fixed sequence lengths N in (128, 512, 1024): real
+typed-decision questions encoded with Julia's serializer, state truncated to fit N.
+Accuracy at Julia's published protocol (1024/512, strict) lives in harness/eval_typed.py.
+"""
+
+import hashlib
+import json
+from functools import cache
+from pathlib import Path
+
+import pyarrow.parquet as pq
+import torch
+from huggingface_hub import hf_hub_download
+
+DATASET = "LocalLLaMA/typed-decisions"
+REVISION = "c76749ec58bd8c3d2ea706b31c333a9059c38f90"  # same pin as Julia's reproduce_typed.py
+SHA256 = "4f294f218ea1da27f3efef936359389c62ea4d3973a41457732990f1d31b647c"
+MAX_OPTIONS = 20  # Julia's native limit; fixed K keeps shapes static for CUDA graphs
+
+
+@cache
+def cases():
+    path = hf_hub_download(DATASET, "all/test-00000-of-00001.parquet",
+                           repo_type="dataset", revision=REVISION)
+    if hashlib.sha256(Path(path).read_bytes()).hexdigest() != SHA256:
+        raise ValueError(f"{path} does not match the pinned typed-decisions test split")
+    return pq.read_table(path).to_pylist()
+
+
+def julia_rows():
+    """One Julia request per question, encoded exactly like reproduce_typed.py."""
+    rows = []
+    for case in cases():
+        state = json.loads(case["state"])
+        for question in json.loads(case["questions"]).values():
+            kind, criteria = question["type"], question.get("criteria")
+            if kind == "noul":
+                options = ["false", "true"] if criteria is None else [criteria["false"], criteria["true"]]
+            else:
+                options = list(criteria.values()) if isinstance(criteria, dict) else list(criteria)
+            rows.append(dict(state=state, question=question["instructions"], type=kind, options=options))
+    return rows
+
+
+def fixed_batches(tokenizer, n, batch, count, device="cuda"):
+    """`count` batches of shape [batch, n], each row padded to exactly n.
+
+    Rows whose state fills the whole window come first, so most rows have no padding
+    and the timing reflects the full N.
+    """
+    from julia.data import sequence  # Julia's own serializer (needs megalaya.julia.checkpoint())
+
+    encoded = [sequence(tokenizer, r, max_length=n, head_length=min(512, n // 2)) for r in julia_rows()]
+    encoded.sort(key=lambda e: -len(e["ids"]))
+    need = batch * count
+    if len(encoded) < need:
+        raise ValueError(f"only {len(encoded)} rows, asked for {need}")
+    out = []
+    for start in range(0, need, batch):
+        group = encoded[start:start + batch]
+        ids = torch.full((batch, n), tokenizer.pad_token_id, dtype=torch.long)
+        attention = torch.zeros_like(ids)
+        markers = torch.zeros((batch, MAX_OPTIONS), dtype=torch.long)
+        marker_mask = torch.zeros((batch, MAX_OPTIONS), dtype=torch.bool)
+        for i, e in enumerate(group):
+            ids[i, :len(e["ids"])] = torch.tensor(e["ids"])
+            attention[i, :len(e["ids"])] = 1
+            markers[i, :len(e["markers"])] = torch.tensor(e["markers"])
+            marker_mask[i, :len(e["markers"])] = True
+        qtype = torch.tensor([e["qtype"] for e in group])
+        out.append({k: v.to(device) for k, v in dict(
+            input_ids=ids, attention_mask=attention, marker_pos=markers,
+            marker_mask=marker_mask, qtype=qtype).items()})
+    return out

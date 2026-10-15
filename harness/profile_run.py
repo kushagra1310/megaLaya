@@ -1,30 +1,30 @@
-"""Inference loop to run under a profiler: uv run python harness/profile_run.py [laya|julia] [plain|torch] [n_cases]
+"""Inference loop to run under a profiler: uv run python -m harness.profile_run [julia|laya] [plain|torch] [n_cases]
 
-Defaults: both models, torch mode, 50 cases. Arguments can come in any order.
+Defaults: Julia-1, torch mode, 50 cases. Arguments can come in any order.
 Pick one model for py-spy / nsys / ncu, or both models end up in one profile.
 
 plain: NVTX-marked loop, for py-spy / nsys / ncu (ncu: filter on the "infer" range).
-torch: torch.profiler run, writes profiles/<model>_gpu.folded (CUDA time per Python stack).
+torch: torch.profiler run, writes runs/<gpu>/profiles/<model>_gpu.folded (CUDA time per Python stack).
        Use nsys for a timeline; a torch chrome trace with stacks runs to hundreds of MB.
 """
 
 import json
 import sys
-from pathlib import Path
 
 import torch
-from eval_typed import cases, load_julia, load_laya
+from harness.eval_typed import LOADERS
+from megalaya.inputs import cases
+from megalaya.runs import run_dir
 
-LOADERS = {"laya": load_laya, "julia": load_julia}
 args = sys.argv[1:]
-models = [a for a in args if a in LOADERS] or list(LOADERS)
+models = [a for a in args if a in LOADERS] or ["julia"]
 mode = "plain" if "plain" in args else "torch"
 n = next((int(a) for a in args if a.isdigit()), 50)
 
 
 def run(model):
     decide = LOADERS[model]()
-    inputs = [(json.loads(c["state"]), json.loads(c["questions"])) for c in cases[:n]]
+    inputs = [(json.loads(c["state"]), json.loads(c["questions"])) for c in cases()[:n]]
 
     for state, qs in inputs[:5]:  # warmup, outside every profiled range
         decide(state, qs)
@@ -37,8 +37,7 @@ def run(model):
             torch.cuda.synchronize()
             torch.cuda.nvtx.range_pop()
     else:
-        out = Path("profiles")
-        out.mkdir(exist_ok=True)
+        out = run_dir("profiles")
         with torch.profiler.profile(
             activities=[
                 torch.profiler.ProfilerActivity.CPU,
