@@ -1,13 +1,14 @@
 [project]
 name = "MegaLaya"
 version = "0.1.0"
-description = "Add your description here"
+description = "Persistent CUDA megakernel for the Julia-1 typed-decision model"
 readme = "README.md"
 requires-python = ">=3.14"
 dependencies = [
     "ipykernel>=7.4.0",
     "matplotlib>=3.11.2",
     "numpy>=2.5.2",
+    "nvidia-ml-py>=13.580",
     "pyarrow>=26.0.0",
     "torch>=2.14.0",
     "transformers[torch]==5.0.*",
@@ -26,7 +27,19 @@ torchvision = [
   { index = "pytorch-cu132", marker = "sys_platform == 'linux' or sys_platform == 'win32'" },
 ]
 
+[tool.uv]
+default-groups = ["dev", "kernels"]  # kernels: CUDA 13.2 nvcc + headers for kernels/ (~1 GB download)
+
 [dependency-groups]
 dev = [
     "py-spy>=0.4.2",
+    "pytest>=9.0",
 ]
+kernels = [
+    "cuda-toolkit[cccl,crt,cudart,nvcc]==13.2.*",
+    "ninja>=1.11",
+]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]

@@ -1,0 +1,63 @@
+{
+  "dtype": "bf16",
+  "julia_revision": "a85b127321d580d65176c89ced8273f305745d85",
+  "max_prob_diff": 0.05,
+  "min_top1": 0.98,
+  "passed": true,
+  "rows": [
+    {
+      "backend": "reference",
+      "seq": 128,
+      "batch": 5,
+      "max_dlogit": 0.0625,
+      "max_dprob": 0.009137332439422607,
+      "top1": 1.0,
+      "passed": true
+    },
+    {
+      "backend": "reference",
+      "seq": 512,
+      "batch": 5,
+      "max_dlogit": 0.0625,
+      "max_dprob": 0.004515945911407471,
+      "top1": 1.0,
+      "passed": true
+    },
+    {
+      "backend": "reference",
+      "seq": 1024,
+      "batch": 5,
+      "max_dlogit": 0.0625,
+      "max_dprob": 0.004431307315826416,
+      "top1": 1.0,
+      "passed": true
+    },
+    {
+      "backend": "graphs",
+      "seq": 128,
+      "batch": 5,
+      "max_dlogit": 0.0,
+      "max_dprob": 0.0,
+      "top1": 1.0,
+      "passed": true
+    },
+    {
+      "backend": "graphs",
+      "seq": 512,
+      "batch": 5,
+      "max_dlogit": 0.0,
+      "max_dprob": 0.0,
+      "top1": 1.0,
+      "passed": true
+    },
+    {
+      "backend": "graphs",
+      "seq": 1024,
+      "batch": 5,
+      "max_dlogit": 0.0,
+      "max_dprob": 0.0,
+      "top1": 1.0,
+      "passed": true
+    }
+  ]
+}

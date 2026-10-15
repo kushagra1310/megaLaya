@@ -1,0 +1,52 @@
+"""Where each GPU's results go. One directory per GPU, committed so cluster runs can be compared:
+
+runs/<gpu>/
+  env.json            megalaya.env --save
+  roofline.json       megalaya.roofline --save (measured peaks, floors)
+  check.json          megalaya.check
+  bench/<time>.json   megalaya.bench (one file per invocation)
+  eval/               harness.eval_typed (<model>.jsonl, <model>.meta.json)
+  plots/ index.html   harness.plots, harness.report
+  profiles/           nsys / ncu / torch.profiler output (git-ignored, large)
+runs/summary.md, runs/ladder.png   megalaya.compare, across all GPUs
+
+<gpu> is the device name of the first visible CUDA device ("RTX-A500-Laptop-GPU"). Set
+MEGALAYA_RUN=runs/<gpu> to point the harness at a collected run on a machine without that GPU.
+"""
+
+import os
+import re
+from pathlib import Path
+
+ROOT = Path("runs")
+
+
+def slug(name: str) -> str:
+    return re.sub(r"[^A-Za-z0-9]+", "-", name.removeprefix("NVIDIA ")).strip("-")
+
+
+def run_dir(*parts) -> Path:
+    if os.environ.get("MEGALAYA_RUN"):
+        base = Path(os.environ["MEGALAYA_RUN"])
+    else:
+        import torch
+
+        if not torch.cuda.is_available():
+            raise SystemExit(
+                "no CUDA device: set MEGALAYA_RUN=runs/<gpu> to use a collected run"
+            )
+        base = ROOT / slug(torch.cuda.get_device_name(0))
+    path = base.joinpath(*parts)
+    path.mkdir(parents=True, exist_ok=True)
+    return path
+
+
+def nvml_handle():
+    """NVML handle of the GPU torch uses, matched by UUID: NVML ignores CUDA_VISIBLE_DEVICES."""
+    import pynvml
+    import torch
+
+    pynvml.nvmlInit()
+    return pynvml.nvmlDeviceGetHandleByUUID(
+        f"GPU-{torch.cuda.get_device_properties(0).uuid}"
+    )
