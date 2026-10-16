@@ -64,6 +64,13 @@ def summary(data):
 
 def figures():
     out = []
+    for svg in sorted(run_dir("plots").glob("flame_*.svg")):  # <object> keeps zoom and search
+        name = svg.stem.replace("_", " ")
+        out.append(
+            f'<figure><object data="plots/{svg.name}" type="image/svg+xml"></object>'
+            f'<figcaption>{escape(name)} (interactive: click to zoom, Ctrl+F to search, '
+            f'<a href="plots/{svg.name}">open full size</a>)</figcaption></figure>'
+        )
     for png in sorted(run_dir("plots").glob("*.png")):
         name = png.stem.replace("_", " ")
         out.append(
@@ -80,7 +87,8 @@ h1{margin-bottom:.2rem} p.sub{color:#52514e;margin-top:0}
 table{border-collapse:collapse;margin:.5rem 0 1.5rem;font-variant-numeric:tabular-nums}
 th,td{padding:.35rem .8rem;border-bottom:1px solid #e4e3df;text-align:right}
 th:first-child,td:first-child{text-align:left} th{color:#52514e;font-weight:600}
-figure{margin:1.5rem 0} img{max-width:100%;border:1px solid #e4e3df}
+figure{margin:1.5rem 0} img,object{max-width:100%;border:1px solid #e4e3df}
+object{width:100%}
 figcaption{color:#52514e;font-size:13px}
 """
 

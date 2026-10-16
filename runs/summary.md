@@ -4,9 +4,12 @@ GPU time per forward, median ms (95% CI in runs/<gpu>/bench/). Floor: roofline a
 
 | GPU | cc | clocks | check | N | B | step 1 | step 2 | step 3 | step 4 | floor | best / floor |
 | --- | --- | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| RTX-A500-Laptop-GPU | 8.6 | default | pass | 128 | 1 | 8.72 | 7.36 |  |  | 1.65 | 4.4× |
-| RTX-A500-Laptop-GPU | 8.6 | default | pass | 512 | 1 | 20.27 | 18.27 |  |  | 7.02 | 2.6× |
-| RTX-A500-Laptop-GPU | 8.6 | default | pass | 1024 | 1 | 43.84 | 40.32 |  |  | 15.13 | 2.7× |
-| RTX-A500-Laptop-GPU | 8.6 | default | pass | 128 | 5 | 23.88 | 22.39 |  |  |  |  |
-| RTX-A500-Laptop-GPU | 8.6 | default | pass | 512 | 5 | 85.64 | 83.79 |  |  |  |  |
-| RTX-A500-Laptop-GPU | 8.6 | default | pass | 1024 | 5 | 184.61 | 181.91 |  |  |  |  |
+| GeForce-RTX-4070-Laptop-GPU | 8.9 | default | pass | 128 | 1 | 8.67 | 6.76 |  |  |  |  |
+| GeForce-RTX-4070-Laptop-GPU | 8.9 | default | pass | 512 | 1 | 15.34 | 13.33 |  |  |  |  |
+| GeForce-RTX-4070-Laptop-GPU | 8.9 | default | pass | 1024 | 1 | 26.89 | 24.01 |  |  |  |  |
+| RTX-A500-Laptop-GPU | 8.6 | locked | pass | 128 | 1 | 11.52 | 8.50 |  |  | 1.66 | 5.1× |
+| RTX-A500-Laptop-GPU | 8.6 | locked | pass | 512 | 1 | 24.03 | 22.21 |  |  | 7.06 | 3.1× |
+| RTX-A500-Laptop-GPU | 8.6 | locked | pass | 1024 | 1 | 52.04 | 53.04 |  |  | 15.20 | 3.4× |
+| RTX-A500-Laptop-GPU | 8.6 | locked | pass | 128 | 5 | 28.84 | 28.72 |  |  |  |  |
+| RTX-A500-Laptop-GPU | 8.6 | locked | pass | 512 | 5 | 114.41 | 118.04 |  |  |  |  |
+| RTX-A500-Laptop-GPU | 8.6 | locked | pass | 1024 | 5 | 255.63 | 260.44 |  |  |  |  |

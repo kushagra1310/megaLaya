@@ -18,7 +18,7 @@ import os
 import re
 from pathlib import Path
 
-ROOT = Path("runs")
+ROOT = Path(__file__).resolve().parent.parent / "runs"  # works from any directory
 
 
 def slug(name: str) -> str:

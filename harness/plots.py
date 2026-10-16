@@ -2,11 +2,13 @@
 
 Run from the repo root after eval_typed / profile_run: uv run python -m harness.plots
 Reads runs/<gpu>/eval/<model>.jsonl and runs/<gpu>/profiles/<model>_{cpu,gpu}.folded (skips
-what's missing). Writes PNGs to runs/<gpu>/plots/. MEGALAYA_RUN=runs/<gpu> picks a collected run.
+what's missing). Writes PNGs and interactive flame graph SVGs to runs/<gpu>/plots/. MEGALAYA_RUN=runs/<gpu> picks a collected run.
 """
 
 import json
 import re
+import subprocess
+from pathlib import Path
 from collections import defaultdict
 
 import matplotlib.pyplot as plt
@@ -17,6 +19,7 @@ from megalaya.runs import run_dir
 
 MODELS = {"julia": "#2a78d6", "laya": "#eb6834"}  # validated categorical slots 1-2
 NAMES = {"julia": "Julia-1", "laya": "Laya (base)"}
+FLAME_COLORS = {"julia": "blue", "laya": "orange"}  # flamegraph.pl palettes, matching MODELS
 SURFACE, INK, INK2, GRID = "#fcfcfb", "#0b0b0b", "#52514e", "#e4e3df"
 BLUES = LinearSegmentedColormap.from_list(
     "seq", ["#fcfcfb", "#cde2fb", "#6da7ec", "#2a78d6", "#184f95", "#0d366b"]
@@ -79,77 +82,37 @@ def read_folded(path):
     return stacks
 
 
-def draw_flame(ax, stacks, color, xlabel, max_depth=28):
-    tree = {}
-    for frames, count in stacks.items():
-        node = tree
-        for f in frames[:max_depth]:
-            entry = node.setdefault(f, [0, {}])
-            entry[0] += count
-            node = entry[1]
-    total = sum(e[0] for e in tree.values())
-
-    def walk(node, x, depth):
-        for name, (count, kids) in sorted(node.items(), key=lambda kv: -kv[1][0]):
-            w = count / total
-            ax.barh(
-                depth,
-                w,
-                left=x,
-                height=0.9,
-                color=color,
-                alpha=0.9 if depth % 2 else 0.6,
-                edgecolor=SURFACE,
-                linewidth=0.5,
-            )
-            if w > 0.035:
-                label = (
-                    name
-                    if len(name) < w * 160
-                    else name[: max(int(w * 160) - 1, 1)] + "…"
-                )
-                ax.text(
-                    x + 0.003,
-                    depth,
-                    label,
-                    va="center",
-                    fontsize=6.5,
-                    color=INK,
-                    clip_on=True,
-                )
-            walk(kids, x, depth + 1)
-            x += w
-
-    walk(tree, 0.0, 0)
-    ax.set_xlim(0, 1)
-    ax.invert_yaxis()  # icicle: entry point on top
-    ax.set_yticks([])
-    ax.grid(False)
-    ax.set_xlabel(xlabel)
-    return total
-
-
 def flame_graphs():
+    """Interactive SVGs (hover, click-to-zoom, Ctrl+F search) via Brendan Gregg's flamegraph.pl."""
     for kind, unit in [
         ("cpu", "py-spy samples, wall time incl. GPU waits"),
         ("gpu", "CUDA time per launching Python stack"),
     ]:
-        found = {m: run_dir("profiles") / f"{m}_{kind}.folded" for m in MODELS}
-        found = {m: p for m, p in found.items() if p.exists()}
-        if not found:
-            print(f"skip {kind} flame graph: no profiles/*_{kind}.folded in {run_dir()}")
-            continue
-        fig, axes = plt.subplots(
-            len(found), 1, figsize=(16, 7 * len(found)), squeeze=False
-        )
-        for ax, (m, p) in zip(axes[:, 0], found.items()):
-            draw_flame(ax, read_folded(p), MODELS[m], "share of CPU samples" if kind == "cpu" else "share of CUDA time")
-            ax.set_title(
-                f"{NAMES[m]} · {kind.upper()} flame graph ({unit})", loc="left"
-            )
-        fig.tight_layout()
-        fig.savefig(OUT / f"flame_{kind}.png", dpi=130)
-        plt.close(fig)
+        for m in MODELS:
+            p = run_dir("profiles") / f"{m}_{kind}.folded"
+            if not p.exists():
+                print(f"skip {m} {kind} flame graph: no {p}")
+                continue
+            folded = "".join(f"{';'.join(fr)} {c}\n" for fr, c in read_folded(p).items())
+            svg = subprocess.run(
+                [
+                    "perl",
+                    str(Path(__file__).with_name("flamegraph.pl")),
+                    "--colors",
+                    FLAME_COLORS[m],
+                    "--width",
+                    "1600",
+                    "--title",
+                    f"{NAMES[m]} · {kind.upper()} flame graph ({unit})",
+                    "--countname",
+                    "samples" if kind == "cpu" else "us",
+                ],
+                input=folded,
+                capture_output=True,
+                text=True,
+                check=True,
+            ).stdout
+            (OUT / f"flame_{kind}_{m}.svg").write_text(svg)
 
 
 # ---------- confusion matrices ----------
@@ -327,4 +290,4 @@ if __name__ == "__main__":
         reliability(data)
     else:
         print("skip result plots: run harness/eval_typed.py first")
-    print("wrote", sorted(p.name for p in OUT.glob("*.png")))
+    print("wrote", sorted(p.name for p in OUT.glob("*.[ps][nv]g")))
