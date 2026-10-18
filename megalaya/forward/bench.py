@@ -11,6 +11,7 @@ Lock clocks first for publishable numbers (scripts/lock_clocks.sh).
 
 import argparse
 import json
+import threading
 import time
 from datetime import datetime
 from pathlib import Path
@@ -19,10 +20,10 @@ import numpy as np
 import torch
 
 from megalaya.core import inputs, julia
-
-from . import env
 from megalaya.core.backends import BACKENDS, STEPS
 from megalaya.core.runs import nvml_handle, run_dir
+
+from . import env
 
 DTYPES = {"bf16": torch.bfloat16, "fp16": torch.float16}
 
@@ -68,6 +69,57 @@ class Energy:
         )  # mJ
 
 
+class Clocks:
+    """SM and memory clocks sampled via NVML in a background thread while a loop runs, so each
+    result says what clock it actually ran at (a lock is a request; power/thermal caps win)."""
+
+    def __init__(self, every_s=0.01):
+        try:
+            import pynvml
+
+            self.nvml, self.handle = pynvml, nvml_handle()
+        except Exception:
+            self.nvml = None
+        self.every_s, self.samples = every_s, []
+
+    def __enter__(self):
+        if self.nvml:
+            self.stop = threading.Event()
+            self.thread = threading.Thread(target=self.sample, daemon=True)
+            self.thread.start()
+        return self
+
+    def sample(self):
+        n, h = self.nvml, self.handle
+        while not self.stop.is_set():
+            self.samples.append(
+                (
+                    n.nvmlDeviceGetClockInfo(h, n.NVML_CLOCK_SM),
+                    n.nvmlDeviceGetClockInfo(h, n.NVML_CLOCK_MEM),
+                )
+            )
+            self.stop.wait(self.every_s)
+
+    def __exit__(self, *exc):
+        if self.nvml:
+            self.stop.set()
+            self.thread.join()
+
+    def summary(self):
+        if not self.samples:
+            return None
+        sm, mem = np.array(self.samples, dtype=float).T
+        return dict(
+            sm_median=float(np.median(sm)),
+            sm_min=float(sm.min()),
+            sm_max=float(sm.max()),
+            mem_median=float(np.median(mem)),
+            mem_min=float(mem.min()),
+            mem_max=float(mem.max()),
+            samples=len(sm),
+        )
+
+
 def run(backend, batches, iters, warmup, label):
     for b in batches:
         backend.prepare(b)
@@ -79,31 +131,33 @@ def run(backend, batches, iters, warmup, label):
         for _ in range(iters)
     ]
     wall = []
-    for i, (start, stop) in enumerate(events):
-        batch = batches[i % len(batches)]
-        t0 = time.perf_counter()
-        start.record()
-        backend(batch)
-        stop.record()
-        stop.synchronize()
-        wall.append((time.perf_counter() - t0) * 1e3)
-    gpu = [s.elapsed_time(e) for s, e in events]
+    with Clocks() as clocks:  # sampled over both timed loops
+        for i, (start, stop) in enumerate(events):
+            batch = batches[i % len(batches)]
+            t0 = time.perf_counter()
+            start.record()
+            backend(batch)
+            stop.record()
+            stop.synchronize()
+            wall.append((time.perf_counter() - t0) * 1e3)
+        gpu = [s.elapsed_time(e) for s, e in events]
 
-    energy = Energy()  # back-to-back loop, as a throughput-style energy figure
-    e0 = energy.read()
-    torch.cuda.nvtx.range_push(label)  # scripts/profile.sh captures this range
-    t0 = time.perf_counter()
-    for i in range(iters):
-        backend(batches[i % len(batches)])
-    torch.cuda.synchronize()
-    loop_s = time.perf_counter() - t0
-    torch.cuda.nvtx.range_pop()
-    e1 = energy.read()
+        energy = Energy()  # back-to-back loop, as a throughput-style energy figure
+        e0 = energy.read()
+        torch.cuda.nvtx.range_push(label)  # scripts/profile.sh captures this range
+        t0 = time.perf_counter()
+        for i in range(iters):
+            backend(batches[i % len(batches)])
+        torch.cuda.synchronize()
+        loop_s = time.perf_counter() - t0
+        torch.cuda.nvtx.range_pop()
+        e1 = energy.read()
     return dict(
         gpu_ms=gpu,
         wall_ms=wall,
         loop_ms_per_iter=loop_s * 1e3 / iters,
         mj_per_iter=None if e0 is None else (e1 - e0) / iters,
+        clocks=clocks.summary(),
     )
 
 
@@ -137,7 +191,7 @@ def main():
     )
     print(
         f"{'backend':10s} {'step':>4s} {'N':>5s} {'B':>3s} {'gpu ms (95% CI)':>22s} "
-        f"{'p95':>7s} {'wall ms':>8s} {'mJ':>7s}"
+        f"{'p95':>7s} {'wall ms':>8s} {'mJ':>7s} {'SM MHz (min-max)':>17s} {'mem MHz (min-max)':>17s}"
     )
     for name in args.backends.split(","):
         try:
@@ -167,9 +221,15 @@ def main():
                     else "      -"
                 )
                 ci = f"{gpu['median']:.3f} ({gpu['ci95'][0]:.3f}-{gpu['ci95'][1]:.3f})"
+                c = r["clocks"]
+                sm, mem = (
+                    (f"{c[k + '_median']:.0f} ({c[k + '_min']:.0f}-{c[k + '_max']:.0f})" for k in ("sm", "mem"))
+                    if c
+                    else ("-", "-")
+                )
                 print(
                     f"{name:10s} {STEPS.get(name, '-'):>4} {n:5d} {b:3d} {ci:>22s} "
-                    f"{gpu['p95']:7.3f} {wall['median']:8.3f} {mj}"
+                    f"{gpu['p95']:7.3f} {wall['median']:8.3f} {mj} {sm:>17s} {mem:>17s}"
                 )
 
     out.mkdir(parents=True, exist_ok=True)

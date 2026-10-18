@@ -80,8 +80,13 @@ def report():
         wgmma=cc == (9, 0),
     )
     info["uuid"] = f"GPU-{p.uuid}"
-    # scripts/run_gpu.sh sets this after scripts/lock_clocks.sh succeeds
-    info["clocks_locked"] = os.environ.get("MEGALAYA_CLOCKS_LOCKED") == "1"
+    # scripts/lock_clocks.sh leaves the clocks it locked in a state file (cleared on reset)
+    state = Path(os.environ.get("TMPDIR", "/tmp")) / f"megalaya-clocks-{info['uuid']}"
+    sm, mem = state.read_text().split() if state.exists() else (None, None)
+    info["locked_sm_mhz"] = int(sm) if sm else None
+    info["locked_mem_mhz"] = int(mem) if mem and mem != "-" else None
+    # run_gpu.sh also sets MEGALAYA_CLOCKS_LOCKED after a successful lock
+    info["clocks_locked"] = bool(sm) or os.environ.get("MEGALAYA_CLOCKS_LOCKED") == "1"
     smi = run(
         [
             "nvidia-smi",

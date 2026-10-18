@@ -73,7 +73,7 @@ nsys:  ## Nsight Systems timeline per backend x N
 kernel-roofline:  ## capture roofline counters per backend x N, export, plot every GPU
 	$(call each_backend_seq,scripts/profile.sh roofline $$b $$n $(BATCH))
 	$(PY) megalaya.forward.kernel_roofline --export --batch $(BATCH)
-compare:  ## step ladder across all runs/<gpu>/ -> runs/summary.md, ladder.png
+compare:  ## step ladder across all runs/<gpu>/ -> runs/summary.md, roofline.png
 	$(PY) megalaya.forward.compare --batch $(BATCH)
 
 
@@ -84,7 +84,7 @@ all:  ## full protocol on one GPU: scripts/run_gpu.sh $(ARGS)
 # Clock locking
 # -------------------------------
 
-lock:  ## lock GPU clocks (sudo) to SM_CLOCK / MEM_CLOCK MHz, default max
+lock:  ## lock GPU clocks (sudo) to SM_CLOCK / MEM_CLOCK MHz, default both max
 	scripts/lock_clocks.sh $(GPU) "$(SM_CLOCK)" "$(MEM_CLOCK)"
 unlock:  ## reset GPU clocks
 	scripts/lock_clocks.sh reset $(GPU)

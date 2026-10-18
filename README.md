@@ -11,12 +11,12 @@ steps and the weekly milestones.
 
 ## Steps
 
-| # | Step | Status | Code |
-| --- | --- | --- | --- |
-| 1 | Julia runtime (HF ModernBERT, BF16 autocast) | done | `megalaya/core/backends/hf.py` |
-| 2 | CUDA Graphs over step 1 | done | `megalaya/core/backends/graphs.py` |
-| 3 | Layer-fused ThunderKittens kernels | weeks 3–4 | `megalaya/core/backends/fused.py`, `kernels/layer_fused/` |
-| 4 | Full megakernel with weight prefetch | weeks 5–7 | `megalaya/core/backends/mega.py`, `kernels/megakernel/` |
+| #   | Step                                         | Status    | Code                                                      |
+| --- | -------------------------------------------- | --------- | --------------------------------------------------------- |
+| 1   | Julia runtime (HF ModernBERT, BF16 autocast) | done      | `megalaya/core/backends/hf.py`                            |
+| 2   | CUDA Graphs over step 1                      | done      | `megalaya/core/backends/graphs.py`                        |
+| 3   | Layer-fused ThunderKittens kernels           | weeks 3–4 | `megalaya/core/backends/fused.py`, `kernels/layer_fused/` |
+| 4   | Full megakernel with weight prefetch         | weeks 5–7 | `megalaya/core/backends/mega.py`, `kernels/megakernel/`   |
 
 ## Quickstart
 
@@ -48,13 +48,13 @@ srun --gres=gpu:1 make all            # SLURM: uses the allocated GPU
 
 **Single steps**, each overridable (`make bench SEQ=512 BACKENDS=hf BATCH=1,5`):
 
-| Forward pass (fixed [B, N]) | End to end (real requests) |
-| --- | --- |
-| `make env`: GPU features, toolchain, clocks | `make eval`: accuracy + case latency (`MODELS="julia laya"`) |
-| `make roofline`: measured peaks, per-N floors | `make trial`: one request through the full runtime |
-| `make check`: `BACKENDS` against step 1 | `make plots`: confusion, latency CDF, reliability, flame graphs |
-| `make bench`: latency of `BACKENDS` at `SEQ` × `BATCH` | `make report`: `runs/<gpu>/index.html` |
-| `make test`: pytest | `make e2e`: eval, plots, report |
+| Forward pass (fixed [B, N])                            | End to end (real requests)                                      |
+| ------------------------------------------------------ | --------------------------------------------------------------- |
+| `make env`: GPU features, toolchain, clocks            | `make eval`: accuracy + case latency (`MODELS="julia laya"`)    |
+| `make roofline`: measured peaks, per-N floors          | `make trial`: one request through the full runtime              |
+| `make check`: `BACKENDS` against step 1                | `make plots`: confusion, latency CDF, reliability, flame graphs |
+| `make bench`: latency of `BACKENDS` at `SEQ` × `BATCH` | `make report`: `runs/<gpu>/index.html`                          |
+| `make test`: pytest                                    | `make e2e`: eval, plots, report                                 |
 
 **Profiling** (`scripts/profile.sh` for the Nsight tools):
 
@@ -70,23 +70,26 @@ draws each kernel against the hardware peaks at the clocks it actually ran at, a
 large cuBLAS GEMM and copy reach. ncu needs GPU counter access (admin, or
 `NVreg_RestrictProfilingToAdminUsers=0`).
 
-**Clocks.** Laptop GPUs cannot hold their max boost clock under load, so pick one they sustain
-(watch `nvidia-smi --query-gpu=clocks.sm,power.draw --format=csv -l 1` during `make bench`):
+**Clocks.** Without arguments the lock uses each clock's max. Laptop GPUs cannot hold their max
+SM clock under load, so pass one the GPU sustains: watch
+`nvidia-smi --query-gpu=clocks.sm,power.draw --format=csv -l 1` during `make bench`:
 
 ```sh
-make lock SM_CLOCK=1800 [MEM_CLOCK=7001]   # sudo; omitted clocks default to max
+make lock [SM_CLOCK=1800] [MEM_CLOCK=7001]  # sudo; default: both at max
 make unlock
 ```
 
-`make all ARGS=--lock` locks at max and records the lock in `env.json`; a manual `make lock` is
-not recorded there.
+`make all ARGS=--lock` locks at the same default and resets on exit. Either way the locked clock is
+recorded in `env.json` (run `make env` after a manual `make lock`), and bench measures the clock
+each step actually ran at; the plots and `runs/summary.md` show both.
 
 ## Several GPUs
 
 Each GPU writes to its own `runs/<gpu>/` (layout in `megalaya/core/runs.py`), which is committed.
 Run `make all` on each machine, commit `runs/<gpu>/`, pull everything together, then
 `make compare`. That writes `runs/summary.md` (every GPU × step × shape against its roofline
-floor) and `runs/ladder.png`. Profiler output (`runs/<gpu>/profiles/`) stays local because it is
+floor) and `runs/roofline.png` (one roofline per GPU: every step's whole forward at N = 128 /
+512 / 1024, labelled with its GPU time). Profiler output (`runs/<gpu>/profiles/`) stays local because it is
 large; the kernel roofline's per-kernel CSVs (`runs/<gpu>/kernels/`) are small and committed.
 To redo a collected run's plots on another machine, set `MEGALAYA_RUN=runs/<gpu>`.
 
@@ -99,14 +102,14 @@ N = 128/512/1024). Step 2 is bit-identical to step 1.
 
 GPU time per forward, median ms (`megalaya.forward.bench`, 200 iterations, CIs in `runs/RTX-A500-Laptop-GPU/bench/`):
 
-| N | B | step 1 (HF) | step 2 (graphs) | roofline floor |
-| ---: | ---: | ---: | ---: | ---: |
-| 128 | 1 | 8.95 | 7.35 | 1.09 |
-| 512 | 1 | 20.13 | 18.27 | 4.63 |
-| 1024 | 1 | 43.73 | 40.32 | 9.97 |
-| 128 | 5 | 23.88 | 22.39 | |
-| 512 | 5 | 85.64 | 83.79 | |
-| 1024 | 5 | 184.61 | 181.91 | |
+|    N |   B | step 1 (HF) | step 2 (graphs) | roofline floor |
+| ---: | --: | ----------: | --------------: | -------------: |
+|  128 |   1 |        8.95 |            7.35 |           1.09 |
+|  512 |   1 |       20.13 |           18.27 |           4.63 |
+| 1024 |   1 |       43.73 |           40.32 |           9.97 |
+|  128 |   5 |       23.88 |           22.39 |                |
+|  512 |   5 |       85.64 |           83.79 |                |
+| 1024 |   5 |      184.61 |          181.91 |                |
 
 The floor uses this GPU's measured peaks: 11.3 TFLOP/s BF16 GEMM and 88 GB/s copy, so the
 ridge is at 128 FLOP/B. Step 1 runs at 4–8× the floor. Removing launch overhead (step 2)
@@ -133,7 +136,7 @@ megalaya/
     check.py         every step against step 1
   forward/           model forward only, fixed [B, N]
     env.py roofline.py bench.py   machine report, peaks + floors, step latency
-    compare.py       cross-GPU table and ladder chart
+    compare.py       cross-GPU table and forward-pass roofline per GPU
     kernel_roofline.py   per-kernel roofline from Nsight Compute, one plot per GPU
   e2e/               full runtime on real requests
     eval_typed.py trial_run.py   typed-decisions accuracy, request latency
@@ -143,5 +146,5 @@ kernels/             CUDA / ThunderKittens sources for steps 3-4 (see kernels/RE
 scripts/             run_gpu.sh (whole protocol, one GPU), lock_clocks.sh, profile.sh (nsys / ncu / roofline)
 tests/               steps agree with step 1
 docs/PLAN.md         plan and milestones
-runs/<gpu>/          per-GPU results (committed); runs/summary.md, ladder.png from megalaya.forward.compare
+runs/<gpu>/          per-GPU results (committed); runs/summary.md, roofline.png from megalaya.forward.compare
 ```

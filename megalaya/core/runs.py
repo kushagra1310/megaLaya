@@ -8,7 +8,7 @@ runs/<gpu>/
   eval/               megalaya.e2e.eval_typed (<model>.jsonl, <model>.meta.json)
   plots/ index.html   megalaya.e2e.plots, megalaya.e2e.report
   profiles/           nsys / ncu / torch.profiler output (git-ignored, large)
-runs/summary.md, runs/ladder.png   megalaya.forward.compare, across all GPUs
+runs/summary.md, runs/roofline.png megalaya.forward.compare, across all GPUs
 
 <gpu> is the device name of the first visible CUDA device ("RTX-A500-Laptop-GPU"). Set
 MEGALAYA_RUN=runs/<gpu> to point the harness at a collected run on a machine without that GPU.

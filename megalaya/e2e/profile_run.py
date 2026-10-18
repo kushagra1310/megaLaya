@@ -13,7 +13,6 @@ torch: torch.profiler run, writes runs/<gpu>/profiles/<model>_<backend>_gpu.fold
 
 import gc
 import json
-import re
 import sys
 from collections import defaultdict
 
@@ -21,6 +20,7 @@ import torch
 from torch.autograd.profiler_util import Kernel
 from .eval_typed import LOADERS
 from megalaya.core.backends import BACKENDS
+from megalaya.core.kernel_types import kernel_type
 from megalaya.core.inputs import cases
 from megalaya.core.runs import run_dir
 
@@ -29,24 +29,6 @@ models = [a for a in args if a in LOADERS] or list(LOADERS)
 backend = next((a for a in args if a in BACKENDS), "hf")
 mode = "plain" if "plain" in args else "torch"
 n = next((int(a) for a in args if a.isdigit()), 50)
-
-# first match wins: attention before gemm (fmha kernels are cutlass too), norm/softmax before reduce
-KERNEL_TYPES = [
-    ("attention", r"fmha|flash|attention|sdpa"),
-    ("gemm", r"gemm|gemv|cutlass|cublas|xmma|matmul|_mm_|bmm"),
-    ("norm", r"norm"),
-    ("softmax", r"softmax"),
-    ("reduce", r"reduce|reduction|argmax"),
-    ("copy", r"memcpy|memset|copy|gather|scatter|indexSelect"),
-    ("sort", r"sort|topk"),
-    ("triton", r"triton"),
-    ("elementwise", r"elementwise|vectorized"),
-]
-
-
-def kernel_type(name):
-    return next((t for t, pat in KERNEL_TYPES if re.search(pat, name, re.I)), "other")
-
 
 def export_kernel_stacks(prof, path):
     """Like prof.export_stacks(path, "self_cuda_time_total"), plus the kernels each op launched."""

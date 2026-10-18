@@ -104,7 +104,7 @@ Commands assume the repo root. Tick items as they land.
 - [x] `megalaya.forward.roofline`: FLOPs, bytes and floors from config plus measured peaks
 - [x] Step 2 (CUDA graphs)
 - [ ] `scripts/lock_clocks.sh` on cluster GPUs (needs admin); nsys/ncu via `scripts/profile.sh`
-- [x] Step ladder across GPUs: `megalaya.forward.compare` -> `runs/summary.md`, `runs/ladder.png`
+- [x] Step ladder across GPUs: `megalaya.forward.compare` -> `runs/summary.md`, `runs/roofline.png`
 
 **Week 3: Tile microkernels** (`kernels/layer_fused/`)
 - [ ] LN + QKV GEMM + RoPE epilogue
