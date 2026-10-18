@@ -1,6 +1,6 @@
 """Zero-shot typed-decisions test split, same inputs and scoring for every model.
 
-Run from the repo root: uv run python -m harness.eval_typed [julia] [laya]
+Run from the repo root: uv run python -m megalaya.e2e.eval_typed [julia] [laya]
 Default: Julia-1 only. Laya (the proposal's original model) is kept as a comparison point.
 Writes per-question predictions + per-case latency to runs/<gpu>/eval/<model>.jsonl,
 and the GPU / protocol used to runs/<gpu>/eval/<model>.meta.json.
@@ -14,16 +14,16 @@ from collections import defaultdict
 from types import SimpleNamespace
 
 import torch
-from huggingface_hub import snapshot_download
 
-from megalaya import inputs
-from megalaya import julia as julia_ckpt
-from megalaya.backends import BACKENDS
-from megalaya.runs import run_dir
+from megalaya.core import inputs
+from megalaya.core import julia as julia_ckpt
+from megalaya.core import laya as laya_ckpt
+from megalaya.core.backends import BACKENDS
+from megalaya.core.runs import run_dir
 
 
 def backend_forward(model, backend):
-    """model's forward through megalaya.backends, prepared (e.g. graph-captured) once per shape.
+    """model's forward through megalaya.core.backends, prepared (e.g. graph-captured) once per shape.
 
     Both models are HF ModernBERT + a decision head taking the same five tensors.
     """
@@ -37,11 +37,7 @@ def backend_forward(model, backend):
 
 
 def load_laya(backend="hf"):
-    d = snapshot_download("convaiinnovations/laya")
-    sys.path.append(d)
-    from rl_agent_api import RLAgent
-
-    agent = RLAgent(d, device="cuda")
+    agent = laya_ckpt.load_agent()  # pinned revision
     if backend != "hf":  # hf is the agent's own eager forward
         f = backend_forward(agent.model, backend)
         agent.model = lambda input_ids, attention_mask, marker_pos, marker_mask, qtype: (
@@ -127,6 +123,7 @@ def evaluate(name, decide):
         cases=len(cases),
         questions=stats["all"][1],
         julia_revision=julia_ckpt.REVISION,
+        laya_revision=laya_ckpt.REVISION,
         protocol=julia_ckpt.PROTOCOL,
         dataset_revision=inputs.REVISION,
     )

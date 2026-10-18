@@ -1,8 +1,8 @@
-"""The op-by-op spec in megalaya/reference.py, eager. Correctness oracle, not a timed step."""
+"""The op-by-op spec in megalaya/checks/reference.py, eager. Correctness oracle, not a timed step."""
 
 import torch
 
-from ..reference import Reference
+from megalaya.checks.reference import Reference
 
 
 class ReferenceBackend:

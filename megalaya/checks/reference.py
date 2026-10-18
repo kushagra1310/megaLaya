@@ -1,7 +1,7 @@
 """Julia-1 forward written out op by op from the raw weights.
 
 This is the contract for kernels/: every fused or megakernel step must reproduce these
-scores within BF16 tolerance (megalaya.check). It deliberately mirrors what Julia's runtime
+scores within BF16 tolerance (megalaya.checks.check). It deliberately mirrors what Julia's runtime
 computes under CUDA BF16 autocast:
   - GEMMs and attention in `dtype`, FP32 accumulate
   - LayerNorm, RoPE rotation and the residual stream in FP32

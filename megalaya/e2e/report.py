@@ -1,6 +1,6 @@
 """Typed-decisions results page (Julia-1, plus Laya if evaluated): summary tables + plots.
 
-Run from the repo root after eval_typed / plots: uv run python -m harness.report
+Run from the repo root after eval_typed / plots: uv run python -m megalaya.e2e.report
 Writes runs/<gpu>/index.html (plots are linked from plots/, not embedded).
 """
 
@@ -8,8 +8,8 @@ import statistics
 from collections import defaultdict
 from html import escape
 
-from harness.plots import MODELS, NAMES, load, meta
-from megalaya.runs import run_dir
+from .plots import MODELS, NAMES, load, meta
+from megalaya.core.runs import run_dir
 
 
 def latency(rows):
@@ -88,14 +88,14 @@ figcaption{color:#52514e;font-size:13px}
 if __name__ == "__main__":
     data = {m: rows for m in MODELS if (rows := load(m))}
     if not data:
-        raise SystemExit(f"no eval/*.jsonl in {run_dir()}: run python -m harness.eval_typed first")
+        raise SystemExit(f"no eval/*.jsonl in {run_dir()}: run python -m megalaya.e2e.eval_typed first")
     title = " vs ".join(NAMES[m] for m in data)
     gpu = ", ".join(sorted({meta(m).get("gpu", "unknown GPU") for m in data}))
     html = (
         f"<!doctype html><html lang='en'><meta charset='utf-8'>"
         f"<title>{title} · typed decisions</title><style>{CSS}</style>"
         f"<h1>{title} · typed-decisions test split</h1>"
-        f"<p class='sub'>Zero-shot, same inputs and scoring (harness/eval_typed.py) on {escape(gpu)}. "
+        f"<p class='sub'>Zero-shot, same inputs and scoring (megalaya/e2e/eval_typed.py) on {escape(gpu)}. "
         "Latency is per case, GPU-synchronised, after 5 warmup cases. "
         "KL is gold distribution vs predicted, lower is better.</p>"
         + summary(data)

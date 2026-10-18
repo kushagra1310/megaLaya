@@ -1,6 +1,6 @@
 """Correctness of every step against Julia's runtime (step 1) on real questions.
 
-uv run python -m megalaya.check [--backends reference,graphs] [--seq 128,512,1024] [--batch 5]
+uv run python -m megalaya.checks.check [--backends reference,graphs] [--seq 128,512,1024] [--batch 5]
 
 For each backend and N: max |logit diff| over real options, top-1 agreement with step 1,
 and max |probability diff|. Writes runs/<gpu>/check.json and exits non-zero if any
@@ -13,10 +13,10 @@ import sys
 
 import torch
 
-from . import inputs, julia
-from .backends import BACKENDS
-from .bench import DTYPES, dtype_arg
-from .runs import run_dir
+from megalaya.core import inputs, julia
+from megalaya.core.backends import BACKENDS
+from megalaya.forward.bench import DTYPES, dtype_arg
+from megalaya.core.runs import run_dir
 
 # BF16 has 8 mantissa bits; 22 layers of rounding put logit noise around 1e-2..1e-1
 MAX_PROB_DIFF = 0.05

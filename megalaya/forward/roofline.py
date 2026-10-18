@@ -1,10 +1,10 @@
 """Work and traffic of one Julia-1 forward, and the hardware floor it implies.
 
-uv run python -m megalaya.roofline [--batch 1] [--tflops X --gbps Y] [--save]
+uv run python -m megalaya.forward.roofline [--batch 1] [--tflops X --gbps Y] [--save]
 
 FLOPs and weight bytes come from the checkpoint configs. Peaks are measured on the
 local GPU (large BF16 GEMM, FP16 on Turing, large device copy) unless given on the command
-line. --save writes runs/<gpu>/roofline.json, which megalaya.compare uses for the floors.
+line. --save writes runs/<gpu>/roofline.json, which megalaya.forward.compare uses for the floors.
 """
 
 import argparse
@@ -12,7 +12,7 @@ import json
 
 import torch
 
-from .julia import encoder_config, head_config
+from megalaya.core.julia import encoder_config, head_config
 
 SEQ_LENS = (128, 512, 1024)
 
@@ -132,7 +132,7 @@ def main():
         "weight traffic assumes each weight is read from DRAM once (the megakernel ideal)."
     )
     if args.save:
-        from .runs import run_dir
+        from megalaya.core.runs import run_dir
 
         path = run_dir() / "roofline.json"
         path.write_text(

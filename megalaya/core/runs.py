@@ -1,14 +1,14 @@
 """Where each GPU's results go. One directory per GPU, committed so cluster runs can be compared:
 
 runs/<gpu>/
-  env.json            megalaya.env --save
-  roofline.json       megalaya.roofline --save (measured peaks, floors)
-  check.json          megalaya.check
-  bench/<time>.json   megalaya.bench (one file per invocation)
-  eval/               harness.eval_typed (<model>.jsonl, <model>.meta.json)
-  plots/ index.html   harness.plots, harness.report
+  env.json            megalaya.forward.env --save
+  roofline.json       megalaya.forward.roofline --save (measured peaks, floors)
+  check.json          megalaya.checks.check
+  bench/<time>.json   megalaya.forward.bench (one file per invocation)
+  eval/               megalaya.e2e.eval_typed (<model>.jsonl, <model>.meta.json)
+  plots/ index.html   megalaya.e2e.plots, megalaya.e2e.report
   profiles/           nsys / ncu / torch.profiler output (git-ignored, large)
-runs/summary.md, runs/ladder.png   megalaya.compare, across all GPUs
+runs/summary.md, runs/ladder.png   megalaya.forward.compare, across all GPUs
 
 <gpu> is the device name of the first visible CUDA device ("RTX-A500-Laptop-GPU"). Set
 MEGALAYA_RUN=runs/<gpu> to point the harness at a collected run on a machine without that GPU.

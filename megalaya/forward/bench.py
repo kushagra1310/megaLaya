@@ -1,6 +1,6 @@
 """Stepwise latency of the Julia-1 forward at fixed shapes.
 
-uv run python -m megalaya.bench [--backends hf,graphs] [--seq 128,512,1024] [--batch 1]
+uv run python -m megalaya.forward.bench [--backends hf,graphs] [--seq 128,512,1024] [--batch 1]
                                 [--iters 200] [--warmup 20] [--dtype bf16]
 
 Per iteration it records GPU time (CUDA events around the forward) and host wall time
@@ -18,9 +18,11 @@ from pathlib import Path
 import numpy as np
 import torch
 
-from . import env, inputs, julia
-from .backends import BACKENDS, STEPS
-from .runs import nvml_handle, run_dir
+from megalaya.core import inputs, julia
+
+from . import env
+from megalaya.core.backends import BACKENDS, STEPS
+from megalaya.core.runs import nvml_handle, run_dir
 
 DTYPES = {"bf16": torch.bfloat16, "fp16": torch.float16}
 

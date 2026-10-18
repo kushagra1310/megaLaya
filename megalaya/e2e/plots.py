@@ -1,6 +1,6 @@
 """Typed-decisions plots: flame graphs, confusion matrices, latency CDF, reliability diagrams.
 
-Run from the repo root after eval_typed.py / profile_run.py: uv run python -m harness.plots
+Run from the repo root after eval_typed.py / profile_run.py: uv run python -m megalaya.e2e.plots
 Reads runs/<gpu>/eval/<model>.jsonl and runs/<gpu>/profiles/<model>_<backend>_{cpu,gpu}.folded (skips what's missing).
 Writes PNGs (and interactive flame graph SVGs) to runs/<gpu>/plots/.
 """
@@ -15,8 +15,8 @@ import matplotlib.pyplot as plt
 import numpy as np
 from matplotlib.colors import LinearSegmentedColormap
 
-from megalaya.backends import STEPS
-from megalaya.runs import run_dir
+from megalaya.core.backends import STEPS
+from megalaya.core.runs import run_dir
 
 MODELS = {"julia": "#2a78d6", "laya": "#eb6834"}  # validated categorical slots 1-2
 NAMES = {"julia": "Julia-1", "laya": "Laya (base)"}
@@ -303,5 +303,5 @@ if __name__ == "__main__":
         latency_cdf(data)
         reliability(data)
     else:
-        print("skip result plots: run harness/eval_typed.py first")
+        print("skip result plots: run megalaya/e2e/eval_typed.py first")
     print("wrote", sorted(p.name for p in OUT.glob("*.[ps][nv]g")))

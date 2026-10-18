@@ -2,7 +2,7 @@
 
 The kernel steps are compared at fixed sequence lengths N in (128, 512, 1024): real
 typed-decision questions encoded with Julia's serializer, state truncated to fit N.
-Accuracy at Julia's published protocol (1024/512, strict) lives in harness/eval_typed.py.
+Accuracy at Julia's published protocol (1024/512, strict) lives in megalaya/e2e/eval_typed.py.
 """
 
 import hashlib
@@ -72,7 +72,7 @@ def fixed_batches(tokenizer, n, batch, count, device="cuda"):
     and the timing reflects the full N.
     """
     from julia.data import (
-        sequence,  # Julia's own serializer (needs megalaya.julia.checkpoint())
+        sequence,  # Julia's own serializer (needs megalaya.core.julia.checkpoint())
     )
 
     encoded = [

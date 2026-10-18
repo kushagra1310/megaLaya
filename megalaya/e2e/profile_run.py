@@ -1,8 +1,8 @@
 """Inference loop to run under a profiler:
-uv run python -m harness.profile_run [julia|laya] [hf|graphs|fused|mega] [plain|torch] [n_cases]
+uv run python -m megalaya.e2e.profile_run [julia|laya] [hf|graphs|fused|mega] [plain|torch] [n_cases]
 
 Defaults: both models (Julia-1 then Laya, each in its own profile), hf, torch mode, 50 cases.
-The backend (megalaya.backends) applies to whichever models run.
+The backend (megalaya.core.backends) applies to whichever models run.
 Arguments can come in any order. Pick one model for py-spy / nsys / ncu, or both end up in one profile.
 
 plain: NVTX-marked loop, for py-spy / nsys / ncu (ncu: filter on the "infer" range).
@@ -19,10 +19,10 @@ from collections import defaultdict
 
 import torch
 from torch.autograd.profiler_util import Kernel
-from harness.eval_typed import LOADERS
-from megalaya.backends import BACKENDS
-from megalaya.inputs import cases
-from megalaya.runs import run_dir
+from .eval_typed import LOADERS
+from megalaya.core.backends import BACKENDS
+from megalaya.core.inputs import cases
+from megalaya.core.runs import run_dir
 
 args = sys.argv[1:]
 models = [a for a in args if a in LOADERS] or list(LOADERS)

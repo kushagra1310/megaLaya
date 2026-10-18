@@ -1,8 +1,8 @@
 """End-to-end latency of one typed request through the full runtime (tokenize, forward, softmax, host).
 
-uv run python -m harness.trial_run [julia] [laya] [--runs 200]
+uv run python -m megalaya.e2e.trial_run [julia] [laya] [--runs 200]
 
-This is the "decisions/second" a caller sees. megalaya.bench times only the device forward.
+This is the "decisions/second" a caller sees. megalaya.forward.bench times only the device forward.
 """
 
 import argparse
@@ -10,7 +10,7 @@ import time
 
 import torch
 
-from harness.eval_typed import LOADERS
+from .eval_typed import LOADERS
 
 # Benchmark payload matching real-world decision formats
 state = (

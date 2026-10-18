@@ -1,4 +1,4 @@
-"""Step 0: what this machine can run. uv run python -m megalaya.env [--json] [--save]
+"""Step 0: what this machine can run. uv run python -m megalaya.forward.env [--json] [--save]
 
 Reports the GPU, the async-copy features each step relies on, toolchain versions and
 whether clocks are locked. --save writes runs/<gpu>/env.json; bench embeds the same report.
@@ -115,7 +115,7 @@ def main():
     args = ap.parse_args()
     info = report()
     if args.save:
-        from .runs import run_dir
+        from megalaya.core.runs import run_dir
 
         path = run_dir() / "env.json"
         path.write_text(json.dumps(info, indent=2))

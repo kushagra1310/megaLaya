@@ -1,7 +1,7 @@
 """Step 4: the full megakernel, all layers and the decision head in one persistent launch
 with cross-layer weight prefetching.
 
-Not implemented yet: see kernels/README.md (weeks 5-7). Must match megalaya.reference.
+Not implemented yet: see kernels/README.md (weeks 5-7). Must match megalaya.checks.reference.
 """
 
 import torch
