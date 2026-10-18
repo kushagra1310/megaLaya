@@ -40,22 +40,22 @@ fi
 
 uv sync
 py=(uv run --no-sync python -m)
-"${py[@]}" megalaya.env --save
-"${py[@]}" megalaya.roofline $([[ $quick == 1 ]] || echo --save)  # quick runs don't replace the peaks
-"${py[@]}" megalaya.check --backends reference,graphs,fused,mega  # no timing unless this passes
+"${py[@]}" megalaya.forward.env --save
+"${py[@]}" megalaya.forward.roofline $([[ $quick == 1 ]] || echo --save)  # quick runs don't replace the peaks
+"${py[@]}" megalaya.checks.check --backends reference,graphs,fused,mega  # no timing unless this passes
 bench=(--backends hf,graphs,fused,mega --batch 1,5)
 if [[ $quick == 1 ]]; then
-  bench+=(--iters 50 --out "$(uv run --no-sync python -c 'from megalaya.runs import run_dir; print(run_dir("smoke"))')")
+  bench+=(--iters 50 --out "$(uv run --no-sync python -c 'from megalaya.core.runs import run_dir; print(run_dir("smoke"))')")
 fi
-"${py[@]}" megalaya.bench "${bench[@]}"
+"${py[@]}" megalaya.forward.bench "${bench[@]}"
 if [[ $eval == 1 ]]; then
-  "${py[@]}" harness.eval_typed
-  "${py[@]}" harness.plots
-  "${py[@]}" harness.report
+  "${py[@]}" megalaya.e2e.eval_typed
+  "${py[@]}" megalaya.e2e.plots
+  "${py[@]}" megalaya.e2e.report
 fi
 if [[ $profile == 1 ]]; then
   for backend in hf graphs; do  # add fused / mega once they exist
     scripts/profile.sh nsys "$backend" 512 1
   done
 fi
-echo "done: $(uv run --no-sync python -c 'from megalaya.runs import run_dir; print(run_dir())')"
+echo "done: $(uv run --no-sync python -c 'from megalaya.core.runs import run_dir; print(run_dir())')"
