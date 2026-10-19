@@ -22,7 +22,9 @@ the flame graphs and the kernel roofline.
 Decides where results go: one `runs/<gpu>/` per GPU, or `MEGALAYA_RUN` to point at another.
 
 ### backends/
-Steps 1-4 (HF runtime, CUDA graphs, layer-fused, megakernel) plus the reference, all behind one
+Steps 1-4 (HF runtime, CUDA graphs, layer-fused, megakernel), the baselines the kernels are
+measured against (`baselines.py`: BF16-stored weights, with and without CUDA graphs, and
+`torch.compile` with and without CUDA graphs) and the reference, all behind one
 `backend(batch) -> logits` interface.
 
 ## checks/
@@ -34,7 +36,9 @@ The op-by-op forward written out from the raw weights: the numerical contract ev
 must match.
 
 ### check.py
-Compares each step against step 1 on real questions and writes `check.json`.
+Compares each step and baseline against the FP32 forward on real questions (pass: no further
+from FP32 than step 1, within a margin), reports the distance to step 1 too, and writes
+`check.json`.
 
 ## forward/
 

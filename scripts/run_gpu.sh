@@ -42,8 +42,9 @@ uv sync
 py=(uv run --no-sync python -m)
 "${py[@]}" megalaya.forward.env --save
 "${py[@]}" megalaya.forward.roofline $([[ $quick == 1 ]] || echo --save)  # quick runs don't replace the peaks
-"${py[@]}" megalaya.checks.check --backends reference,graphs,fused,mega  # no timing unless this passes
-bench=(--backends hf,graphs,fused,mega --batch 1,5)
+backends=hf,graphs,hf-bf16,graphs-bf16,compile,compile-graphs,fused,mega  # steps + baselines
+"${py[@]}" megalaya.checks.check --backends "reference,${backends#hf,}"  # no timing unless this passes
+bench=(--backends "$backends" --batch 1,5)
 if [[ $quick == 1 ]]; then
   bench+=(--iters 50 --out "$(uv run --no-sync python -c 'from megalaya.core.runs import run_dir; print(run_dir("smoke"))')")
 fi

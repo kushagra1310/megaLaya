@@ -33,6 +33,25 @@ def test_matches_step1(engine, batches, name, n):
     assert prob <= MAX_PROB_DIFF and agree >= MIN_TOP1, (logit, prob, agree)
 
 
+@pytest.mark.parametrize("name", ["hf-bf16", "graphs-bf16"])
+def test_bf16_weight_baselines_match_step1_exactly(engine, batches, name):
+    """Storing the weights in BF16 removes autocast's per-call casts without changing a value."""
+    from megalaya.core.backends import BACKENDS
+    from megalaya.checks.check import compare
+
+    logit, _, agree = compare(BACKENDS[name](engine), BACKENDS["hf"](engine), batches[128])
+    assert logit == 0.0 and agree == 1.0
+
+
+def test_bf16_weight_baseline_shares_embedding(engine):
+    from megalaya.core.backends.baselines import bf16_weights
+
+    model = bf16_weights(engine.model)
+    emb = lambda m: m.encoder.embeddings.tok_embeddings.weight  # noqa: E731
+    assert emb(model) is emb(engine.model)  # the 393 MB table is not copied
+    assert all(p.dtype == torch.float32 for p in engine.model.parameters())  # step 1 untouched
+
+
 def test_graph_replay_follows_new_inputs(engine, batches):
     from megalaya.core.backends import BACKENDS
 

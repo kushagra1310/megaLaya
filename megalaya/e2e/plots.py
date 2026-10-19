@@ -27,6 +27,10 @@ BACKEND_NAMES = {
     "fused": "TK layer-fused kernels",
     "mega": "full megakernel",
     "reference": "op-by-op reference",
+    "hf-bf16": "BF16 weights (baseline)",
+    "graphs-bf16": "BF16 weights + CUDA graphs (baseline)",
+    "compile": "torch.compile (baseline)",
+    "compile-graphs": "torch.compile + CUDA graphs (baseline)",
 }
 SURFACE, INK, INK2, GRID = "#fcfcfb", "#0b0b0b", "#52514e", "#e4e3df"
 BLUES = LinearSegmentedColormap.from_list(

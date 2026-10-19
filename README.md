@@ -101,33 +101,43 @@ N = 128 / 512 / 1024 against shared memory, L2 and DRAM, labelled with its GPU t
 large; the kernel roofline's per-kernel CSVs (`runs/<gpu>/kernels/`) are small and committed.
 To redo a collected run's plots on another machine, set `MEGALAYA_RUN=runs/<gpu>`.
 
-## First measurements (RTX A500 Laptop, sm_86, clocks not locked)
+## Measurements so far
 
-Project environment: Python 3.14.7, torch 2.14.1+cu132, transformers 5.0.0, driver 580.
+All GPUs: `runs/summary.md` and `runs/roofline.png` (`make compare`). Check the `W` and
+throttle columns of a run before trusting it: a laptop GPU held well below its rated power
+(the A500 at 20 W on 2026-10-19 morning, the 4070 at ~18 W) understates the hardware.
 
-`megalaya.checks.check`: the reference matches step 1 (max |Δprob| ≤ 0.006, 100% top-1 at
-N = 128/512/1024). Step 2 is bit-identical to step 1.
+RTX A500 Laptop, 2026-10-19 evening, one sitting, default clocks, at its ~30 W ceiling (clock
+1700 → 1150 MHz as it warmed, 72 → 81 °C). GPU ms per forward (median of 200), with the
+baselines from `megalaya/core/backends/baselines.py`:
 
-GPU time per forward, median ms (`megalaya.forward.bench`, 200 iterations, CIs in `runs/RTX-A500-Laptop-GPU/bench/`):
+| N | B | step 1 | step 2 | BF16 weights | + graphs | torch.compile | + graphs | floor |
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 128 | 1 | 8.95 | 7.48 | 7.58 | 4.55 | 3.55 | **3.23** | 1.09 |
+| 512 | 1 | 20.43 | 18.65 | 17.37 | 15.63 | **10.51** | 10.61 | 4.61 |
+| 1024 | 1 | 42.65 | 41.04 | 40.24 | 38.11 | 26.20 | **25.95** | 9.93 |
+| 128 | 5 | 24.25 | 22.63 | 21.13 | 19.57 | 13.21 | **12.95** | |
+| 512 | 5 | 85.80 | 84.35 | 83.40 | 81.74 | 54.50 | **54.07** | |
+| 1024 | 5 | 184.43 | 183.25 | 182.51 | 181.16 | 123.00 | **122.70** | |
 
-|    N |   B | step 1 (HF) | step 2 (graphs) | roofline floor |
-| ---: | --: | ----------: | --------------: | -------------: |
-|  128 |   1 |        8.95 |            7.35 |           1.09 |
-|  512 |   1 |       20.13 |           18.27 |           4.63 |
-| 1024 |   1 |       43.73 |           40.32 |           9.97 |
-|  128 |   5 |       23.88 |           22.39 |                |
-|  512 |   5 |       85.64 |           83.79 |                |
-| 1024 |   5 |      184.61 |          181.91 |                |
-
-The floor uses this GPU's measured peaks: 11.3 TFLOP/s BF16 GEMM and 88 GB/s copy, so the
-ridge is at 128 FLOP/B. Step 1 runs at 4–8× the floor. Removing launch overhead (step 2)
-recovers only 1.5–3.5 ms, which leaves most of the gap to fusion and to the kernels themselves.
+- Step 1 runs ~800 kernels per forward. At N = 128, 462 of them are autocast re-casting the
+  FP32 weights to BF16 (47% of GPU time). Storing the weights in BF16 removes them with
+  identical outputs; with CUDA graphs on top that halves step 1 at N = 128.
+- `torch.compile` (with graphs) is the bar for steps 3–4: 2.8× faster than step 1 at N = 128,
+  1.6× at N = 1024, and still 2.3–3.0× above the roofline floor. That gap is what steps 3–4
+  can win against a fair baseline.
+- Step 2 only helps at small N and B = 1; at B = 5 or N ≥ 512 the GPU is the bottleneck.
+- `megalaya.checks.check` passes for all of them against FP32 (docs/PLAN.md section 6).
+- Backends run in a fixed order while the GPU warms, so later ones (the baselines) run at lower
+  clocks. Lock a clock the GPU sustains (`make lock SM_CLOCK=1150`) before comparing steps 3–4.
 
 Typed-decisions accuracy (`megalaya.e2e.eval_typed`, Julia protocol 1024/512 strict) is
 1457/2000 = 72.85%: choice 71.0%, score 68.3%, noul 80.8%. Julia reports 73.15% on CUDA BF16
-and 72.55% on CPU FP32. End-to-end median is 57 ms per 5-question case, well above the
-device forward, so the runtime's host path (tokenization, pinned copies, syncs) dominates
-on this machine. A 3-question request (`megalaya.e2e.trial_run`) takes 11.3 ms median.
+and 72.55% on CPU FP32. End-to-end median is 57 ms per 5-question case. Real questions are
+short (median 308 tokens, p90 396, max 607 under Julia's encoding), so a case is about
+[5, 330]. Interpolating the B = 5 forward between N = 128 and 512 gives roughly 55 ms: on
+this GPU the forward is most of a real request, and host work (encoding, copies, decoding)
+is the remainder. Laya scores 35.9% at 331 ms per case. A 3-question request (`megalaya.e2e.trial_run`) takes 11.3 ms median.
 
 ## Layout
 
@@ -138,10 +148,10 @@ megalaya/
     laya.py          pinned Laya checkpoint (comparison model), loads its own runtime
     inputs.py        pinned typed-decisions data, fixed [B, N] batches
     runs.py          per-GPU result directories
-    backends/        steps 1-4 (+ reference) behind one interface
+    backends/        steps 1-4, baselines (baselines.py) and reference behind one interface
   checks/            correctness
     reference.py     op-by-op forward: the numerical contract for kernels/
-    check.py         every step against step 1
+    check.py         every step and baseline against FP32, relative to step 1
   forward/           model forward only, fixed [B, N]
     env.py roofline.py bench.py   machine report, peaks + floors, step latency
     compare.py       cross-GPU table and forward-pass roofline per GPU
