@@ -10,6 +10,7 @@ Lock clocks first for publishable numbers (scripts/lock_clocks.sh).
 """
 
 import argparse
+import gc
 import json
 import threading
 import time
@@ -49,8 +50,14 @@ def summarize(ms, rng=np.random.default_rng(0)):
     )
 
 
+# NVML clock-event reasons worth flagging (nvmlClocksEventReason*); idle and app clocks omitted
+THROTTLE = {0x4: "sw_power_cap", 0x8: "hw_slowdown", 0x20: "sw_thermal", 0x40: "hw_thermal",
+            0x80: "hw_power_brake"}
+
+
 class Energy:
-    """Board energy over a loop via NVML (Volta+), or None where unsupported."""
+    """Board energy over a loop via NVML (Volta+), or None where unsupported. state() adds
+    temperature and throttle reasons, so a slow run can be told apart from a slow backend."""
 
     def __init__(self):
         try:
@@ -67,6 +74,17 @@ class Energy:
             if self.nvml
             else None
         )  # mJ
+
+    def state(self):
+        if not self.nvml:
+            return {}
+        n, h = self.nvml, self.handle
+        try:
+            reasons = n.nvmlDeviceGetCurrentClocksEventReasons(h)
+        except Exception:
+            reasons = 0
+        return dict(temp_c=n.nvmlDeviceGetTemperature(h, n.NVML_TEMPERATURE_GPU),
+                    throttle=[name for bit, name in THROTTLE.items() if reasons & bit])
 
 
 class Clocks:
@@ -150,16 +168,20 @@ def run(backend, batches, iters, warmup, label):
             torch.cuda.nvtx.range_push("forward")  # counted by compare.export_timeline
             backend(batches[i % len(batches)])
             torch.cuda.nvtx.range_pop()
+        state = energy.state()  # sampled while queued work still runs
         torch.cuda.synchronize()
         loop_s = time.perf_counter() - t0
+        e1 = energy.read()  # before the range closes: nsys writes its report at range_pop
         torch.cuda.nvtx.range_pop()
-        e1 = energy.read()
+    mj = None if e0 is None else (e1 - e0) / iters
     return dict(
         gpu_ms=gpu,
         wall_ms=wall,
         loop_ms_per_iter=loop_s * 1e3 / iters,
-        mj_per_iter=None if e0 is None else (e1 - e0) / iters,
+        mj_per_iter=mj,
+        watts=None if mj is None else mj / (loop_s * 1e3 / iters),
         clocks=clocks.summary(),
+        **state,
     )
 
 
@@ -190,21 +212,33 @@ def main():
         args={k: str(v) for k, v in vars(args).items()},
         julia_revision=julia.REVISION,
         runs=[],
+        failed=[],
     )
+    out.mkdir(parents=True, exist_ok=True)
+    path = out / f"{datetime.now():%Y%m%d-%H%M%S}.json"
     print(
-        f"{'backend':10s} {'step':>4s} {'N':>5s} {'B':>3s} {'gpu ms (95% CI)':>22s} "
-        f"{'p95':>7s} {'wall ms':>8s} {'mJ':>7s} {'SM MHz (min-max)':>17s} {'mem MHz (min-max)':>17s}"
+        f"{'backend':15s} {'step':>4s} {'N':>5s} {'B':>3s} {'gpu ms (95% CI)':>22s} "
+        f"{'p95':>7s} {'wall ms':>8s} {'mJ':>7s} {'W':>5s} {'SM MHz (min-max)':>17s} "
+        f"{'mem MHz (min-max)':>17s}  throttle",
+        flush=True,
     )
     for name in args.backends.split(","):
         try:
             backend = BACKENDS[name](engine, dtype)
         except NotImplementedError as e:
-            print(f"{name:10s} skipped: {e}")
+            print(f"{name:15s} skipped: {e}", flush=True)
             continue
         for b in map(int, args.batch.split(",")):
             for n in map(int, args.seq.split(",")):
                 batches = inputs.fixed_batches(engine.tokenizer, n, b, args.inputs)
-                r = run(backend, batches, args.iters, args.warmup, f"{name}:N{n}:B{b}")
+                try:
+                    r = run(backend, batches, args.iters, args.warmup, f"{name}:N{n}:B{b}")
+                except (RuntimeError, torch.AcceleratorError) as e:  # e.g. OOM during graph capture
+                    record["failed"].append(dict(backend=name, seq=n, batch=b, error=str(e)[:500]))
+                    print(f"{name:15s} {STEPS.get(name, '-'):>4} {n:5d} {b:3d}  FAILED: "
+                          f"{str(e).splitlines()[0][:80]}", flush=True)
+                    torch.cuda.synchronize()
+                    break  # a failed capture can leave this backend unusable; move to the next
                 gpu, wall = summarize(r["gpu_ms"]), summarize(r["wall_ms"])
                 record["runs"].append(
                     dict(
@@ -217,11 +251,13 @@ def main():
                         **r,
                     )
                 )
+                path.write_text(json.dumps(record))  # after every shape: a crash keeps what ran
                 mj = (
                     f"{r['mj_per_iter']:7.1f}"
                     if r["mj_per_iter"] is not None
                     else "      -"
                 )
+                w = f"{r['watts']:5.1f}" if r["watts"] is not None else "    -"
                 ci = f"{gpu['median']:.3f} ({gpu['ci95'][0]:.3f}-{gpu['ci95'][1]:.3f})"
                 c = r["clocks"]
                 sm, mem = (
@@ -230,14 +266,23 @@ def main():
                     else ("-", "-")
                 )
                 print(
-                    f"{name:10s} {STEPS.get(name, '-'):>4} {n:5d} {b:3d} {ci:>22s} "
-                    f"{gpu['p95']:7.3f} {wall['median']:8.3f} {mj} {sm:>17s} {mem:>17s}"
+                    f"{name:15s} {STEPS.get(name, '-'):>4} {n:5d} {b:3d} {ci:>22s} "
+                    f"{gpu['p95']:7.3f} {wall['median']:8.3f} {mj} {w} {sm:>17s} {mem:>17s}  "
+                    f"{','.join(r.get('throttle', [])) or '-'}",
+                    flush=True,
                 )
+            else:
+                continue
+            break
+        del backend  # release this backend's graphs and memory pools before the next one
+        gc.collect()
+        torch._dynamo.reset()
+        torch.cuda.empty_cache()
 
-    out.mkdir(parents=True, exist_ok=True)
-    path = out / f"{datetime.now():%Y%m%d-%H%M%S}.json"
     path.write_text(json.dumps(record))
     print("wrote", path)
+    if record["failed"]:
+        raise SystemExit(f"{len(record['failed'])} measurement(s) failed; see 'failed' in {path}")
 
 
 if __name__ == "__main__":

@@ -84,6 +84,26 @@ All four share one interface, `backend(batch) -> [B, K] logits`. The same script
 (`megalaya.forward.bench`) and validate (`megalaya.checks.check`) every step. The benchmark unit is one
 forward of shape [B, N]: B = 1 is a single question, B = 5 is one typed-decisions case.
 
+### Baselines in the primary eval
+
+Step 1 is Julia's runtime as shipped, and it carries a cost that has nothing to do with kernel
+design: its weights are FP32, so BF16 autocast re-casts every weight matrix on every call.
+On the RTX A500 at N = 128 that is ~460 of ~800 kernels per forward and ~47% of GPU time.
+A speedup measured only against step 1 would partly be this one-line fix. So the table also
+carries the baselines a reviewer will ask for (`megalaya/core/backends/baselines.py`):
+
+| Baseline | What it is | Numerics |
+| --- | --- | --- |
+| `hf-bf16` | step 1 with the linear weights stored in BF16 once | identical to step 1 |
+| `graphs-bf16` | step 2 over the same weights | identical to step 1 |
+| `compile` | `torch.compile`, inductor max-autotune, no CUDA graphs | own rounding (fused elementwise in FP32) |
+| `compile-graphs` | `torch.compile(mode="max-autotune")`: autotuned kernels + CUDA graphs | same as `compile` |
+
+Headline numbers for steps 3–4 are reported against the best baseline, not only step 1.
+Not included yet: TensorRT / ONNX Runtime (vendor inference engines; need an export of the
+custom head) and vLLM (the proposal lists it, but it serves autoregressive LLMs and would need
+Julia's head registered as a custom model). Add one if a reviewer needs it.
+
 ## 4. Milestones
 
 Commands assume the repo root. Tick items as they land.
@@ -145,7 +165,15 @@ Report medians with bootstrap 95% CIs. Report results that go against the predic
 
 ## 6. Correctness
 
-Each step is compared against step 1 on real typed-decisions questions at each N: maximum
-probability difference ≤ 0.05 and top-1 agreement ≥ 98% (`megalaya/checks/check.py`). End-to-end
+Each step and baseline is compared on real typed-decisions questions at each N (100 per N)
+against the same model run in FP32 (`megalaya/checks/check.py`). It passes if it is no further from
+FP32 than step 1 is, by more than 0.05 in max probability and 2 points in top-1 agreement.
+
+Why not "match step 1": step 1 is itself up to ~0.25 in probability from FP32, with 95% top-1
+agreement at N = 128. A backend that repeats eager PyTorch's rounding (the reference, step 2,
+the BF16-weight baselines) matches step 1 almost exactly; one that fuses and rounds
+differently (`torch.compile`, and the megakernel, which keeps GELU·gate in FP32) lands
+about as far from FP32 as step 1, in a different direction, and would fail a
+step-1 tolerance while being no less accurate. Distance to step 1 is still reported. End-to-end
 accuracy on the 2,000-question test split comes from `megalaya/e2e/eval_typed.py`. Julia reports
 73.15% (CUDA BF16) and 72.55% (CPU FP32).

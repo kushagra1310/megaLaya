@@ -25,7 +25,7 @@ from collections import defaultdict
 import matplotlib.pyplot as plt
 import numpy as np
 
-from megalaya.core.backends import STEPS
+from megalaya.core.backends import LADDER
 from megalaya.core.kernel_types import kernel_type
 from megalaya.core.runs import ROOT
 
@@ -198,8 +198,8 @@ def plot(batch):
             continue
         by_n = defaultdict(list)
         for f in sorted((run / "kernels").glob("*.csv")):
-            m = re.fullmatch(r"(\w+?)_N(\d+)_B(\d+)", f.stem)
-            if m and int(m[3]) == batch and m[1] in STEPS:
+            m = re.fullmatch(r"([\w-]+?)_N(\d+)_B(\d+)", f.stem)  # backends like hf-bf16
+            if m and int(m[3]) == batch and m[1] in LADDER:
                 by_n[int(m[2])].append((m[1], f))
         if not by_n:
             print(f"skip {run.name}: no kernels/<backend>_N<N>_B{batch}.csv")
@@ -211,7 +211,8 @@ def plot(batch):
         )  # measured: large cuBLAS GEMM, large copy
         env = read(run / "env.json")
         ns = sorted(by_n)
-        steps = sorted({STEPS[b] for files in by_n.values() for b, _ in files})
+        present = {b for files in by_n.values() for b, _ in files}
+        steps = [b for b in LADDER if b in present]
         # one panel per (N, step): the steps share most kernels, so overlaid points would hide each other
         fig, axes = plt.subplots(
             len(ns),
@@ -237,7 +238,7 @@ def plot(batch):
         xhi = max(1e4, 10 ** np.ceil(np.log10(ai_max * 2)))
         for row, n in enumerate(ns):
             for backend, f in by_n[n]:
-                step, (agg, types, pk) = STEPS[backend], kernels(f)
+                step, (agg, types, pk) = backend, kernels(f)
                 ax = axes[row, steps.index(step)]
                 ax.set_axis_on()
                 x = np.logspace(-1, np.log10(xhi), 300)
@@ -339,7 +340,7 @@ def plot(batch):
                 ax.set_xlabel("arithmetic intensity, FLOP per DRAM byte")
                 ax.set_ylabel("achieved TFLOP/s")
                 ax.set_title(
-                    f"step {NAMES[step]} · N = {n}, B = {batch}\n{clock_label(env)}",
+                    f"{NAMES[step]} · N = {n}, B = {batch}\n{clock_label(env)}",
                     loc="left",
                     fontsize=9,
                 )
