@@ -291,7 +291,7 @@ def plot(batch):
                 ax.set_xlabel("arithmetic intensity, FLOP per DRAM byte")
                 ax.set_ylabel("achieved TFLOP/s")
                 ax.set_title(
-                    f"step {NAMES[step]} · N = {n}, B = {batch}\n{clock_label(env, pk['sm_mhz'], pk['mem_mhz'])}",
+                    f"step {NAMES[step]} · N = {n}, B = {batch}\n{clock_label(env)}",
                     loc="left",
                     fontsize=9,
                 )

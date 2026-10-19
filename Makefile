@@ -20,7 +20,8 @@ export CUDA_VISIBLE_DEVICES ?= $(GPU)
 
 PY    := uv run python -m
 comma := ,
-each_backend_seq = for b in $(subst $(comma), ,$(BACKENDS)); do for n in $(subst $(comma), ,$(SEQ)); do $(1); done; done
+# stops at the first failed shape, so a partial capture is never exported
+each_backend_seq = for b in $(subst $(comma), ,$(BACKENDS)); do for n in $(subst $(comma), ,$(SEQ)); do $(1) || exit 1; done; done
 
 .PHONY: help env roofline check bench test eval trial profile plots report flame ncu nsys \
         kernel-roofline compare forward e2e all lock unlock

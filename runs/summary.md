@@ -4,12 +4,12 @@ GPU time per forward, median ms (95% CI in runs/<gpu>/bench/). Floor: roofline a
 
 | GPU | cc | SM clock | memory clock | check | N | B | step 1 | step 2 | step 3 | step 4 | floor | best / floor |
 | --- | --- | --- | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| GeForce-RTX-4070-Laptop-GPU | 8.9 | SM locked at 1500 MHz, ran at 1500 MHz | mem locked at 5501 MHz, ran at 5501 MHz | pass | 128 | 1 | 10.73 | 6.94 |  |  | 0.88 | 7.9× |
-| GeForce-RTX-4070-Laptop-GPU | 8.9 | SM locked at 1500 MHz, ran at 1500 MHz | mem locked at 5501 MHz, ran at 5501 MHz | pass | 512 | 1 | 15.83 | 13.24 |  |  | 3.74 | 3.5× |
-| GeForce-RTX-4070-Laptop-GPU | 8.9 | SM locked at 1500 MHz, ran at 1500 MHz | mem locked at 5501 MHz, ran at 5501 MHz | pass | 1024 | 1 | 27.32 | 23.89 |  |  | 8.07 | 3.0× |
-| GeForce-RTX-4070-Laptop-GPU | 8.9 | SM locked at 1500 MHz | mem locked at 5501 MHz | pass | 128 | 5 | 16.12 | 14.20 |  |  |  |  |
-| GeForce-RTX-4070-Laptop-GPU | 8.9 | SM locked at 1500 MHz | mem locked at 5501 MHz | pass | 512 | 5 | 53.71 | 51.45 |  |  |  |  |
-| GeForce-RTX-4070-Laptop-GPU | 8.9 | SM locked at 1500 MHz | mem locked at 5501 MHz | pass | 1024 | 5 | 115.52 | 112.88 |  |  |  |  |
+| GeForce-RTX-4070-Laptop-GPU | 8.9 | SM locked at 1500 MHz, ran at 1500 MHz | mem locked at 7100 MHz, ran at 7001 MHz | pass | 128 | 1 | 9.41 | 6.70 |  |  | 0.88 | 7.6× |
+| GeForce-RTX-4070-Laptop-GPU | 8.9 | SM locked at 1500 MHz, ran at 1500 MHz | mem locked at 7100 MHz, ran at 7001 MHz | pass | 512 | 1 | 15.02 | 12.98 |  |  | 3.74 | 3.5× |
+| GeForce-RTX-4070-Laptop-GPU | 8.9 | SM locked at 1500 MHz, ran at 1500 MHz | mem locked at 7100 MHz, ran at 7001 MHz | pass | 1024 | 1 | 26.12 | 23.41 |  |  | 8.06 | 2.9× |
+| GeForce-RTX-4070-Laptop-GPU | 8.9 | SM locked at 1500 MHz, ran at 1500 MHz | mem locked at 7100 MHz, ran at 7001 MHz | pass | 128 | 5 | 16.13 | 14.32 |  |  |  |  |
+| GeForce-RTX-4070-Laptop-GPU | 8.9 | SM locked at 1500 MHz, ran at 1500 MHz | mem locked at 7100 MHz, ran at 7001 MHz | pass | 512 | 5 | 54.32 | 51.93 |  |  |  |  |
+| GeForce-RTX-4070-Laptop-GPU | 8.9 | SM locked at 1500 MHz, ran at 1500 MHz | mem locked at 7100 MHz, ran at 7001 MHz | pass | 1024 | 5 | 116.98 | 114.38 |  |  |  |  |
 | RTX-A500-Laptop-GPU | 8.6 | SM locked | mem not locked | pass | 128 | 1 | 11.52 | 8.50 |  |  | 1.66 | 5.1× |
 | RTX-A500-Laptop-GPU | 8.6 | SM locked | mem not locked | pass | 512 | 1 | 24.03 | 22.21 |  |  | 7.06 | 3.1× |
 | RTX-A500-Laptop-GPU | 8.6 | SM locked | mem not locked | pass | 1024 | 1 | 52.04 | 53.04 |  |  | 15.20 | 3.4× |

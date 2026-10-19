@@ -38,10 +38,9 @@ def one_clock(env, which, measured_mhz=None):
     return lock + (f", ran at {measured_mhz:.0f} MHz" if measured_mhz else "")
 
 
-def clock_label(env, sm_mhz=None, mem_mhz=None):
-    """Both clocks; the memory one only when it was locked or measured."""
-    mem = env.get("locked_mem_mhz") or mem_mhz
-    return one_clock(env, "sm", sm_mhz) + (f" · {one_clock(env, 'mem', mem_mhz)}" if mem else "")
+def clock_label(env):
+    """The locked clocks for plot titles; the memory one only when it was locked."""
+    return one_clock(env, "sm") + (f" · {one_clock(env, 'mem')}" if env.get("locked_mem_mhz") else "")
 
 
 def read(path):
@@ -203,10 +202,8 @@ def roofline(gpus, batch):
         )
         ax.set_ylabel("achieved TFLOP/s (useful FLOPs / GPU time)", color=INK2)
         env = gpus[g]["env"]
-        mhz = {k: [v for (s, n, b), v in gpus[g][k].items() if b == batch and v] for k in ("sm", "mem")}
-        clocks = clock_label(env, *(np.median(v) if v else None for v in mhz.values()))
         ax.set_title(
-            f"{env.get('gpu', g)} · B = {batch}\n{clocks}\n"
+            f"{env.get('gpu', g)} · B = {batch}\n{clock_label(env)}\n"
             f"roof: measured {tflops:.1f} TFLOP/s, {gbps:.0f} GB/s",
             loc="left",
             fontsize=9,

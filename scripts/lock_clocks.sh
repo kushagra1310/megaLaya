@@ -23,16 +23,21 @@ gpu="${1:-0}"
 read -r sm mem < <(nvidia-smi -i "$gpu" --query-gpu=clocks.max.sm,clocks.max.mem \
                     --format=csv,noheader,nounits | tr -d ',')
 sm="${2:-$sm}"; mem="${3:-$mem}"
+# Snap to clocks this GPU supports (the driver would anyway; memory has only a handful), so
+# what gets recorded is what gets applied.
+# Reading clocks back after locking does not work: an idle GPU reports idle clocks.
+# the driver rounds up (memory 1500 -> 5501 on an RTX 4070 Laptop), capped at the max
+snap() { awk -F', ' -v t="$1" -v col="$2" -v m="${3:-}" '(m == "" || $1 == m) {
+  if ($col >= t && (up == "" || $col < up)) up = $col; if (top == "" || $col > top) top = $col }
+  END { print (up != "" ? up : top) }'; }
+supported=$(nvidia-smi -i "$gpu" --query-supported-clocks=mem,gr --format=csv,noheader,nounits)
+want_sm=$sm; want_mem=$mem
+mem=$(snap "$want_mem" 1 <<< "$supported")
+sm=$(snap "$want_sm" 2 "$mem" <<< "$supported")  # graphics clocks offered at that memory clock
+[[ "$sm" != "$want_sm" ]] && echo "note: SM $want_sm MHz is not supported, using $sm MHz" >&2
+[[ "$mem" != "$want_mem" ]] && echo "note: memory $want_mem MHz is not supported, using $mem MHz" >&2
 sudo nvidia-smi -i "$gpu" -pm 1
 sudo nvidia-smi -i "$gpu" -lgc "$sm,$sm"
-locked_mem=1
-sudo nvidia-smi -i "$gpu" -lmc "$mem,$mem" || { echo "memory clock lock unsupported on this GPU"; locked_mem=0; }
-# record what the driver applied, not what was asked: it snaps to supported clocks (memory has
-# only a few, e.g. asking 1500 gives 5501 on an RTX 4070 Laptop)
-read -r got_sm got_mem < <(nvidia-smi -i "$gpu" --query-gpu=clocks.sm,clocks.mem \
-                           --format=csv,noheader,nounits | tr -d ',')
-[[ "$got_sm" != "$sm" ]] && echo "note: asked SM $sm MHz, GPU is at $got_sm MHz" >&2
-[[ $locked_mem == 1 && "$got_mem" != "$mem" ]] && echo "note: asked memory $mem MHz, GPU is at $got_mem MHz" >&2
-[[ $locked_mem == 1 ]] || got_mem=-
-echo "$got_sm $got_mem" > "$(state "$gpu")"
+sudo nvidia-smi -i "$gpu" -lmc "$mem,$mem" || { echo "memory clock lock unsupported on this GPU"; mem=-; }
+echo "$sm $mem" > "$(state "$gpu")"
 nvidia-smi -i "$gpu" --query-gpu=name,clocks.sm,clocks.mem --format=csv
