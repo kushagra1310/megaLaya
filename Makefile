@@ -74,7 +74,7 @@ nsys:  ## Nsight Systems timeline per backend x N
 kernel-roofline:  ## capture roofline counters per backend x N, export, plot every GPU
 	$(call each_backend_seq,scripts/profile.sh roofline $$b $$n $(BATCH))
 	$(PY) megalaya.forward.kernel_roofline --export --batch $(BATCH)
-compare:  ## step ladder across all runs/<gpu>/ -> runs/summary.md, roofline.png
+compare:  ## step ladder across all runs/<gpu>/ -> runs/summary.md, roofline.png, latency_wall.png, latency_diff.png
 	$(PY) megalaya.forward.compare --batch $(BATCH)
 
 

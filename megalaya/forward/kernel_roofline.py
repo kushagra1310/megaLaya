@@ -1,15 +1,19 @@
 """Per-kernel roofline from Nsight Compute, one plot per GPU: uv run python -m megalaya.forward.kernel_roofline [--export] [--batch 1]
 
-Capture first, on the GPU (needs counter access): scripts/profile.sh roofline <backend> <N> [B]
-  -> runs/<gpu>/profiles/<backend>_N<N>_B<B>_roofline.ncu-rep (git-ignored, large)
---export turns each report into runs/<gpu>/kernels/<backend>_N<N>_B<B>.csv (small, committed).
+Capture first, on the GPU (needs counter access):
+    scripts/profile.sh roofline <backend> <N> [B] -> runs/<gpu>/profiles/<backend>_N<N>_B<B>_roofline.ncu-rep (git-ignored, large)
+
+--export turns each report into
+    runs/<gpu>/kernels/<backend>_N<N>_B<B>.csv (small, committed).
+
 Then, on any machine, every runs/<gpu>/ with kernels/*.csv and roofline.json gets
 runs/<gpu>/plots/kernel_roofline.png: one panel per (N, step), each distinct kernel's achieved
 TFLOP/s against its FLOPs per DRAM byte. Solid lines are the hardware peaks (tensor, FP32, DRAM)
 at the clocks the kernels actually ran at, read from ncu in the same capture; the dashed line is
 what a large cuBLAS GEMM and a large copy reach (megalaya.forward.roofline --save).
-DRAM bytes are cold-cache: ncu flushes the caches before every kernel, so L2 reuse between
-kernels does not show and arithmetic intensity reads low.
+The capture replays the whole application (one forward) with warm caches, so each kernel sees the
+cache state the previous kernels left; ncu still runs the kernels one at a time.
+Shared-memory and L2 bytes feed the hierarchical forward roofline in megalaya.forward.compare.
 """
 
 import argparse
@@ -58,10 +62,30 @@ PEAKS = {
         "dram__cycles_elapsed.avg.per_second",
         1e-9,
     ),
+    # shared memory: LDS/LDSM/STS wavefronts, up to 128 B each (32 banks x 4 B)
+    "smem_gbps": (
+        "l1tex__data_pipe_lsu_wavefronts_mem_shared.sum.peak_sustained",
+        "l1tex__cycles_elapsed.avg.per_second",
+        128e-9,
+    ),
+    # L2 -> SM traffic, as ncu's hierarchical roofline section defines it for sm_75-sm_89
+    "l2_gbps": (
+        "lts__lts2xbar_cycles_active.sum.peak_sustained",
+        "lts__cycles_elapsed.avg.per_second",
+        32e-9,
+    ),
+}
+# Bytes per counted unit at each level (same source as the peaks). Shared bytes are an upper bound:
+# a wavefront that touches fewer than 32 banks still counts 128 B.
+# (ncu's L1 roofline counter skips shared memory, where GEMMs and attention do most of their loads.)
+BYTES = {
+    "smem_bytes": ("l1tex__data_pipe_lsu_wavefronts_mem_shared.sum", 128),
+    "l2_bytes": ("lts__lts2xbar_cycles_active.sum", 32),
 }
 METRICS = [
     "gpu__time_duration.sum",
     "dram__bytes.sum",
+    *(m for m, _ in BYTES.values()),
     *FLOPS,
     *sorted({m for per_cycle, clock, _ in PEAKS.values() for m in (per_cycle, clock)}),
 ]  # scripts/profile.sh collects these
@@ -110,7 +134,17 @@ def export():
         with out.open("w", newline="") as f:
             w = csv.writer(f)
             w.writerow(
-                ["kernel", "type", "ns", "flops", "dram_bytes", "sm_mhz", "mem_mhz", *PEAKS]
+                [
+                    "kernel",
+                    "type",
+                    "ns",
+                    "flops",
+                    "dram_bytes",
+                    "sm_mhz",
+                    "mem_mhz",
+                    *BYTES,
+                    *PEAKS,
+                ]
             )
             for r in rows:
                 w.writerow(
@@ -121,7 +155,9 @@ def export():
                         sum(k * number(r.get(m)) for m, k in FLOPS.items()),
                         number(r.get("dram__bytes.sum")),
                         number(r.get("sm__cycles_elapsed.avg.per_second")) / 1e6,
-                        number(r.get("dram__cycles_elapsed.avg.per_second")) / 1e6,  # = nvidia-smi's memory clock
+                        number(r.get("dram__cycles_elapsed.avg.per_second"))
+                        / 1e6,  # = nvidia-smi's memory clock
+                        *(number(r.get(m)) * k for m, k in BYTES.values()),
                         *(
                             number(r.get(per_cycle)) * number(r.get(clock)) * scale
                             for per_cycle, clock, scale in PEAKS.values()
@@ -132,18 +168,18 @@ def export():
 
 
 def kernels(path):
-    """Launches summed per kernel {name: [ns, flops, dram bytes]} and per kernel type
-    {type: [ns, flops, dram bytes]}, and the hardware peaks (and SM clock) averaged over all
-    launches, weighted by time."""
-    agg = defaultdict(lambda: [0.0, 0.0, 0.0])
-    types = defaultdict(lambda: [0.0, 0.0, 0.0])
+    """Launches summed per kernel {name: [ns, flops, dram bytes, shared bytes, l2 bytes]} and per
+    kernel type (same lists), and the hardware peaks (and clocks) averaged over all launches,
+    weighted by time. Columns missing from older CSVs read as 0."""
+    agg = defaultdict(lambda: [0.0] * 5)
+    types = defaultdict(lambda: [0.0] * 5)
     peaks = dict.fromkeys(["sm_mhz", "mem_mhz", *PEAKS], 0.0)
     for r in csv.DictReader(path.open()):
-        t, fl, by = float(r["ns"]), float(r["flops"]), float(r["dram_bytes"])
+        t = float(r["ns"])
+        vals = [t, *(float(r.get(k) or 0) for k in ("flops", "dram_bytes", *BYTES))]
         for a in (agg[r["kernel"]], types[r.get("type") or kernel_type(r["kernel"])]):
-            a[0] += t
-            a[1] += fl
-            a[2] += by
+            for i, v in enumerate(vals):
+                a[i] += v
         for k in peaks:
             peaks[k] += t * float(
                 r.get(k) or 0
@@ -189,12 +225,22 @@ def plot(batch):
         for ax in axes.flat:
             ax.set_facecolor(SURFACE)
             ax.set_axis_off()  # switched back on for panels that have data
+        # x reaches the highest-intensity kernel of any panel: with warm caches GEMMs read almost
+        # nothing from DRAM and land beyond 1e4 FLOP/B
+        ai_max = max(
+            fl / by
+            for files in by_n.values()
+            for _, f in files
+            for _, fl, by, *_ in kernels(f)[0].values()
+            if fl > 0 and by > 0
+        )
+        xhi = max(1e4, 10 ** np.ceil(np.log10(ai_max * 2)))
         for row, n in enumerate(ns):
             for backend, f in by_n[n]:
                 step, (agg, types, pk) = STEPS[backend], kernels(f)
                 ax = axes[row, steps.index(step)]
                 ax.set_axis_on()
-                x = np.logspace(-1, 4, 300)
+                x = np.logspace(-1, np.log10(xhi), 300)
                 top = max(tflops, pk["tensor_tflops"])
                 ax.plot(
                     x,
@@ -237,7 +283,7 @@ def plot(batch):
                 pts = np.array(
                     [
                         (fl / by, fl / t / 1e3)
-                        for t, fl, by in agg.values()
+                        for t, fl, by, *_ in agg.values()
                         if fl > 0 and by > 0
                     ]
                 )
@@ -250,7 +296,7 @@ def plot(batch):
                     linewidth=0,
                     zorder=2,
                 )
-                for name, (t, fl, by) in sorted(
+                for name, (t, fl, by, *_) in sorted(
                     types.items(), key=lambda kv: -kv[1][0]
                 ):
                     if fl == 0 or by == 0:
@@ -273,11 +319,13 @@ def plot(batch):
                         fontsize=8,
                         color=INK,
                     )
-                idle = sum(a[0] for a in agg.values() if a[1] == 0 or a[2] == 0) / total
+                idle = sum(a[0] for a in agg.values() if a[1] == 0) / total
+                cached = sum(a[0] for a in agg.values() if a[1] > 0 and a[2] == 0) / total
                 ax.text(
                     0.01,
                     0.98,
-                    f"{idle:.0%} of kernel time has no FLOPs (copies, memsets), not shown",
+                    f"not shown: {idle:.0%} of kernel time has no FLOPs (copies, memsets)"
+                    + (f", {cached:.0%} has no DRAM traffic (all from cache)" if cached >= 0.005 else ""),
                     transform=ax.transAxes,
                     fontsize=7,
                     color=INK2,
@@ -285,7 +333,7 @@ def plot(batch):
                 )
                 ax.set_xscale("log")
                 ax.set_yscale("log")
-                ax.set_xlim(1e-1, 1e4)
+                ax.set_xlim(1e-1, xhi)
                 ax.set_ylim(1e-3, top * 2.5)
                 ax.grid(True, which="major", color=GRID, linewidth=0.6)
                 ax.set_xlabel("arithmetic intensity, FLOP per DRAM byte")
@@ -297,7 +345,7 @@ def plot(batch):
                 )
         fig.suptitle(
             f"{roof.get('gpu', run.name)} · per-kernel roofline · labelled points: kernel types, size = share of GPU time; faint dots: individual kernels\n"
-            "DRAM bytes are cold-cache (ncu flushes caches per kernel), so intensity reads low",
+            "whole-application capture, warm caches (kernels still run one at a time under ncu)",
             x=0.01,
             ha="left",
             fontsize=10,

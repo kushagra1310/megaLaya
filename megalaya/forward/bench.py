@@ -147,7 +147,9 @@ def run(backend, batches, iters, warmup, label):
         torch.cuda.nvtx.range_push(label)  # scripts/profile.sh captures this range
         t0 = time.perf_counter()
         for i in range(iters):
+            torch.cuda.nvtx.range_push("forward")  # counted by compare.export_timeline
             backend(batches[i % len(batches)])
+            torch.cuda.nvtx.range_pop()
         torch.cuda.synchronize()
         loop_s = time.perf_counter() - t0
         torch.cuda.nvtx.range_pop()

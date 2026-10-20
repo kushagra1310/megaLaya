@@ -4,6 +4,7 @@ runs/<gpu>/
   env.json            megalaya.forward.env --save
   roofline.json       megalaya.forward.roofline --save (measured peaks, floors)
   check.json          megalaya.checks.check
+  timeline.json       scripts/profile.sh nsys (launches, busy / idle GPU time per forward)
   bench/<time>.json   megalaya.forward.bench (one file per invocation)
   eval/               megalaya.e2e.eval_typed (<model>.jsonl, <model>.meta.json)
   plots/ index.html   megalaya.e2e.plots, megalaya.e2e.report
@@ -18,7 +19,7 @@ import os
 import re
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent.parent / "runs"  # works from any directory
+ROOT = Path(__file__).resolve().parents[2] / "runs"  # works from any directory
 
 
 def slug(name: str) -> str:

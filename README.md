@@ -66,8 +66,9 @@ make ncu SEQ=512                    # full Nsight Compute report per backend x N
 ```
 
 The flame graphs open in a browser (hover, click to zoom, Ctrl+F to search). The kernel roofline
+replays the whole application once per counter pass with warm caches (one forward per shape), and
 draws each kernel against the hardware peaks at the clocks it actually ran at, and against what a
-large cuBLAS GEMM and copy reach. ncu needs GPU counter access (admin, or
+large cuBLAS GEMM and copy reach. Its shared-memory / L2 / DRAM bytes also feed `runs/roofline.png`. ncu needs GPU counter access (admin, or
 `NVreg_RestrictProfilingToAdminUsers=0`).
 
 **Clocks.** Without arguments the lock uses each clock's max. Laptop GPUs cannot hold their max
@@ -88,8 +89,9 @@ each step actually ran at; the plots and `runs/summary.md` show both.
 Each GPU writes to its own `runs/<gpu>/` (layout in `megalaya/core/runs.py`), which is committed.
 Run `make all` on each machine, commit `runs/<gpu>/`, pull everything together, then
 `make compare`. That writes `runs/summary.md` (every GPU × step × shape against its roofline
-floor) and `runs/roofline.png` (one roofline per GPU: every step's whole forward at N = 128 /
-512 / 1024, labelled with its GPU time). Profiler output (`runs/<gpu>/profiles/`) stays local because it is
+floor) and `runs/roofline.png` (one hierarchical roofline per GPU: every step's whole forward at
+N = 128 / 512 / 1024 against shared memory, L2 and DRAM, labelled with its GPU time; a GPU without a
+`make kernel-roofline` capture shows only the analytic DRAM point). Profiler output (`runs/<gpu>/profiles/`) stays local because it is
 large; the kernel roofline's per-kernel CSVs (`runs/<gpu>/kernels/`) are small and committed.
 To redo a collected run's plots on another machine, set `MEGALAYA_RUN=runs/<gpu>`.
 

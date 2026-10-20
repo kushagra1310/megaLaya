@@ -1,0 +1,134 @@
+{
+ "graphs_N1024_B1": {
+  "busy_ms": 23.60236485,
+  "copies": 32.0,
+  "copy_ms": 3.2944455,
+  "elementwise_ms": 4.6176108,
+  "forwards": 20,
+  "gpu_ms": 23.500160217285156,
+  "kernels": 801.0,
+  "math_ms": 15.690308550000001,
+  "span_ms": 23.8833878
+ },
+ "graphs_N1024_B5": {
+  "busy_ms": 115.3586552,
+  "copies": 32.0,
+  "copy_ms": 11.920412800000001,
+  "elementwise_ms": 21.57127445,
+  "forwards": 20,
+  "gpu_ms": 114.84472274780273,
+  "kernels": 807.0,
+  "math_ms": 81.89452159999999,
+  "span_ms": 115.6169402
+ },
+ "graphs_N128_B1": {
+  "busy_ms": 6.86820505,
+  "copies": 8.0,
+  "copy_ms": 1.82743605,
+  "elementwise_ms": 1.8993137,
+  "forwards": 20,
+  "gpu_ms": 7.0349280834198,
+  "kernels": 825.0,
+  "math_ms": 3.1414552999999996,
+  "span_ms": 7.065295099999999
+ },
+ "graphs_N128_B5": {
+  "busy_ms": 14.562755300000001,
+  "copies": 8.0,
+  "copy_ms": 2.4288645,
+  "elementwise_ms": 3.5714251,
+  "forwards": 20,
+  "gpu_ms": 14.708400249481201,
+  "kernels": 807.0,
+  "math_ms": 8.562465699999999,
+  "span_ms": 14.77773805
+ },
+ "graphs_N512_B1": {
+  "busy_ms": 13.20726475,
+  "copies": 8.0,
+  "copy_ms": 2.31384265,
+  "elementwise_ms": 2.7850023,
+  "forwards": 20,
+  "gpu_ms": 13.395135879516602,
+  "kernels": 801.0,
+  "math_ms": 8.1084198,
+  "span_ms": 13.41101405
+ },
+ "graphs_N512_B5": {
+  "busy_ms": 52.3075842,
+  "copies": 30.0,
+  "copy_ms": 5.133932049999999,
+  "elementwise_ms": 10.8787472,
+  "forwards": 20,
+  "gpu_ms": 51.98307228088379,
+  "kernels": 807.0,
+  "math_ms": 36.29490495,
+  "span_ms": 52.570714100000004
+ },
+ "hf_N1024_B1": {
+  "busy_ms": 24.09323095,
+  "copies": 28.0,
+  "copy_ms": 3.52559035,
+  "elementwise_ms": 4.7407001,
+  "forwards": 20,
+  "gpu_ms": 25.872976303100586,
+  "kernels": 797.0,
+  "math_ms": 15.8269405,
+  "span_ms": 25.9535582
+ },
+ "hf_N1024_B5": {
+  "busy_ms": 116.02881365,
+  "copies": 28.0,
+  "copy_ms": 12.2280187,
+  "elementwise_ms": 21.690520550000002,
+  "forwards": 20,
+  "gpu_ms": 117.3149299621582,
+  "kernels": 803.0,
+  "math_ms": 82.11027440000001,
+  "span_ms": 118.1330575
+ },
+ "hf_N128_B1": {
+  "busy_ms": 7.2820246,
+  "copies": 4.0,
+  "copy_ms": 1.9283233,
+  "elementwise_ms": 2.09162155,
+  "forwards": 20,
+  "gpu_ms": 8.674224376678467,
+  "kernels": 821.0,
+  "math_ms": 3.26207975,
+  "span_ms": 12.5886399
+ },
+ "hf_N128_B5": {
+  "busy_ms": 15.0021676,
+  "copies": 4.0,
+  "copy_ms": 2.5238313,
+  "elementwise_ms": 3.7914342999999997,
+  "forwards": 20,
+  "gpu_ms": 16.306320190429688,
+  "kernels": 803.0,
+  "math_ms": 8.686902,
+  "span_ms": 16.6044725
+ },
+ "hf_N512_B1": {
+  "busy_ms": 13.8799203,
+  "copies": 4.0,
+  "copy_ms": 2.68044915,
+  "elementwise_ms": 2.9703431499999997,
+  "forwards": 20,
+  "gpu_ms": 14.982527732849121,
+  "kernels": 797.0,
+  "math_ms": 8.229128,
+  "span_ms": 15.45349015
+ },
+ "hf_N512_B5": {
+  "busy_ms": 53.72775895,
+  "copies": 26.0,
+  "copy_ms": 5.76967775,
+  "elementwise_ms": 11.48627735,
+  "forwards": 20,
+  "gpu_ms": 54.32705497741699,
+  "kernels": 803.0,
+  "math_ms": 36.47180385,
+  "span_ms": 55.511909
+ }
+}
