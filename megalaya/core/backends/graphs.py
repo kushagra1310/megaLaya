@@ -27,6 +27,10 @@ class Graphs(HF):
     def __init__(self, engine, dtype=torch.bfloat16):
         super().__init__(engine, dtype)
         self.graphs = {}
+        # one memory pool for every shape's graph: replays never overlap, so they can share
+        # intermediates (only each graph's static inputs and outputs stay live); a private pool
+        # per shape ran a 4 GB GPU out of memory over the eval's ~50 shapes
+        self.pool = torch.cuda.graph_pool_handle()
 
     @staticmethod
     def key(batch):
@@ -47,7 +51,7 @@ class Graphs(HF):
                     HF.__call__(self, static)
             torch.cuda.current_stream().wait_stream(stream)
             graph = torch.cuda.CUDAGraph()
-            with torch.cuda.graph(graph):
+            with torch.cuda.graph(graph, pool=self.pool):
                 out = HF.__call__(self, static)
         finally:
             del encoder._update_attention_mask  # back to the class method for step 1
