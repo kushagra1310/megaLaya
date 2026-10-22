@@ -1,46 +1,54 @@
 # kernels/
 
-CUDA / ThunderKittens sources for steps 3 and 4. Nothing here is built yet.
+Two inference engines for Julia-1, each its own repository, added here as git submodules
+(`git submodule update --init` after cloning, or clone with `--recursive`):
 
 ```
-common/        weight packing, tile helpers, cp.async / mbarrier / TMA wrappers per arch
-layer_fused/   step 3: one persistent launch per encoder layer (weeks 3-4)
-megakernel/    step 4: all layers + head in one persistent launch (weeks 5-7)
+julia-cuda/   GPU engine: CUDA kernels in Rust (cuda-oxide), host on cudarc (steps 3 and 4)
+julia-rs/     CPU engine: Rust, AVX2 / AVX-VNNI; the f32 reference julia-cuda is checked against
 ```
 
-## Contract
+## julia-cuda
 
-Each step is a PyTorch C++/CUDA extension behind the backend interface in
-`megalaya/core/backends/` (`fused.py`, `mega.py`):
+[github.com/arnu515/julia-cuda](https://github.com/arnu515/julia-cuda). Two encoder paths:
 
-```
-scores = backend({input_ids [B,N] i64, attention_mask [B,N] i64, marker_pos [B,K] i64,
-                  marker_mask [B,K] bool, qtype [B] i64})      # -> [B,K] f32, K = 20
-```
+- **per-step kernels** (default): every step of the forward pass is its own launch (embed, then
+  qkv + RoPE, attention, wo, wi + GeGLU, wo_mlp per layer, then the head; 124 launches), with
+  LayerNorms folded into the GEMMs and the residual / statistics / activations in their
+  epilogues. Tag `unfused-reference`.
+- **layer kernel** (`--layer-fused`, step 3): each encoder layer as one persistent cooperative
+  launch, its five steps as phases with grid barriers in between. Tag `layer-kernel`.
 
-- Numerics: the target is `megalaya/checks/reference.py` (BF16 GEMM operands, FP32 accumulate,
-  FP32 LayerNorm / RoPE / residual). `python -m megalaya.checks.check --backends <step>` must pass
-  before any timing.
-- Weights: pack once at backend construction from `engine.model.state_dict()`, using the
-  key names in `Reference.__init__`. Layout is the kernel's choice: pre-tiled, layer-contiguous
-  so step 4 can prefetch layer L+1 as one stream.
-- Shapes: N in {128, 512, 1024}, d = 384, head_dim = 64, ff = 1152. Everything is a
-  multiple of 64.
-- Arch: sm_80 / sm_86 / sm_89 use cp.async + mbarrier; sm_90 / sm_120 add TMA; sm_75
-  (Turing) is FP16 with plain loads.
+Step 4 (one persistent kernel for all layers and the head) is next, in the same repository.
 
-## Build
+Numerics: f16 storage and GEMM operands, f32 accumulation, LayerNorm and softmax in f32 (Turing
+has no BF16). Tensor-core `mma.sync` GEMMs and FlashAttention-2-style attention for sm_75
+(Turing), sm_80, sm_89 (Ada) and sm_120 (Blackwell): one binary per tier.
 
-The toolkit is in the venv: the `kernels` dependency group (installed by plain `uv sync`)
-pulls NVIDIA's CUDA 13.2 pip wheels (nvcc, cccl, crt, cudart) and ninja.
-`megalaya.forward.env.cuda_home()` points at it, so set `CUDA_HOME` from it before
-`torch.utils.cpp_extension.load` (JIT, `TORCH_CUDA_ARCH_LIST` set to the local arch).
-The system nvcc (Ubuntu's 12.0) is too old, and torch extensions need nvcc's major
-version to match torch's CUDA (13).
+On the 2000 typed-decisions questions, one request at a time, RTX 2080 Ti: 1.92 ms per request
+on the GPU (per-step kernels) and 1.83 ms (layer kernel), against 23.2 ms for Julia's own
+PyTorch runtime in fp16 and 6.28 ms with CUDA graphs on the same GPU; 1451 / 1450 correct, the
+same answers as julia-rs f32 on 2000 / 1997 questions. Details in its README.
 
-Compile to SASS for the target arch (`TORCH_CUDA_ARCH_LIST="8.6"`, not `8.6+PTX`). The
-binaries then run on drivers back to CUDA 13.0 (the dev box runs driver 580 / 13.0). PTX
-would need a driver that knows 13.2. A cp.async test kernel built this way runs on the
-RTX A500.
+Interface: a binary, `julia-cuda MODEL_DIR --max-length 1024 --head-length 512 [--layer-fused]`,
+reading julia-rs-format JSONL requests on stdin and writing results on stdout. `--check`
+compares every step with julia-rs; `--time` times every kernel. Not yet wired into the
+`megalaya/` harness (`backends/fused.py`, `backends/mega.py`).
 
-ThunderKittens goes in as a git submodule under `kernels/third_party/` (week 3).
+Build: inside its nix shell (`nix develop`), `make dist ARCH=75|80|89|120`
+-> `dist/julia-cuda-sm_<arch>`. See its README.
+
+## julia-rs
+
+[github.com/arnu515/julia-rs](https://github.com/arnu515/julia-rs). Julia-1 on the CPU in fp32,
+int16 or int8 (`--precision`), same JSONL interface. julia-cuda uses its checkpoint loader,
+tokenizer and sequence builder, and its f32 outputs as the reference.
+
+Build: `cargo build --release` (the nightly in its `rust-toolchain.toml`); needs AVX2, FMA,
+F16C and BMI2 (and AVX-VNNI for `i16` / `i8`).
+
+## CI
+
+`.github/workflows/kernels.yml` builds `julia-cuda-sm_75`, `-sm_89`, `-sm_120` and `julia-rs`
+on every push that changes `kernels/` and keeps each binary as an artifact of the run
+(`chmod +x` after downloading).

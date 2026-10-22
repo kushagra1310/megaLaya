@@ -15,12 +15,18 @@ steps and the weekly milestones.
 | --- | -------------------------------------------- | --------- | --------------------------------------------------------- |
 | 1   | Julia runtime (HF ModernBERT, BF16 autocast) | done      | `megalaya/core/backends/hf.py`                            |
 | 2   | CUDA Graphs over step 1                      | done      | `megalaya/core/backends/graphs.py`                        |
-| 3   | Layer-fused ThunderKittens kernels           | weeks 3–4 | `megalaya/core/backends/fused.py`, `kernels/layer_fused/` |
-| 4   | Full megakernel with weight prefetch         | weeks 5–7 | `megalaya/core/backends/mega.py`, `kernels/megakernel/`   |
+| 3   | Layer-fused kernels (one launch per layer)   | done      | `kernels/julia-cuda/` (`--layer-fused`)                   |
+| 4   | Full megakernel with weight prefetch         | weeks 5–7 | `kernels/julia-cuda/`                                     |
+
+Steps 3 and 4 live in [julia-cuda](https://github.com/arnu515/julia-cuda), a Rust (cuda-oxide)
+engine added as a submodule with the CPU engine [julia-rs](https://github.com/arnu515/julia-rs);
+see [kernels/README.md](kernels/README.md). They are not wired into the harness yet
+(`megalaya/core/backends/fused.py` and `mega.py` are still stubs).
 
 ## Quickstart
 
 ```sh
+git submodule update --init   # kernels/julia-cuda, kernels/julia-rs
 uv sync          # Python 3.14, torch cu132, nvcc 13.2 (kernels group)
 make help        # every target, grouped as below
 make all         # the full protocol on GPU 0 -> runs/<gpu>/
@@ -144,7 +150,7 @@ megalaya/
     eval_typed.py trial_run.py   typed-decisions accuracy, request latency
     profile_run.py plots.py report.py   profiling, plots + flame graphs, HTML report
 Makefile             `make help`: every step as a target; protocol, profiling and clocks via scripts/
-kernels/             CUDA / ThunderKittens sources for steps 3-4 (see kernels/README.md)
+kernels/             julia-cuda (GPU, steps 3-4) and julia-rs (CPU) as submodules (see kernels/README.md)
 scripts/             run_gpu.sh (whole protocol, one GPU), lock_clocks.sh, profile.sh (nsys / ncu / roofline)
 tests/               steps agree with step 1
 docs/PLAN.md         plan and milestones
