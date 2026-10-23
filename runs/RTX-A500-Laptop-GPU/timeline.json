@@ -1,0 +1,35 @@
+{
+ "hf_N1024_B1": {
+  "busy_ms": 42.42674035,
+  "copies": 50.0,
+  "copy_ms": 9.07948425,
+  "elementwise_ms": 11.948243300000001,
+  "forwards": 20,
+  "gpu_ms": 43.75200080871582,
+  "kernels": 797.0,
+  "math_ms": 21.3990128,
+  "span_ms": 43.989847850000004
+ },
+ "hf_N128_B1": {
+  "busy_ms": 8.8651879,
+  "copies": 4.0,
+  "copy_ms": 4.0159589,
+  "elementwise_ms": 1.8642996,
+  "forwards": 20,
+  "gpu_ms": 9.9966402053833,
+  "kernels": 797.0,
+  "math_ms": 2.9849294,
+  "span_ms": 11.3610564
+ },
+ "hf_N512_B1": {
+  "busy_ms": 20.4237325,
+  "copies": 4.0,
+  "copy_ms": 5.86427285,
+  "elementwise_ms": 5.9411036,
+  "forwards": 20,
+  "gpu_ms": 21.35262393951416,
+  "kernels": 797.0,
+  "math_ms": 8.618356050000001,
+  "span_ms": 21.8030106
+ }
+}
