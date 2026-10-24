@@ -1,4 +1,37 @@
 {
+ "graphs_N1024_B1": {
+  "busy_ms": 41.775616649999996,
+  "copies": 54.0,
+  "copy_ms": 8.6823633,
+  "elementwise_ms": 11.9370864,
+  "forwards": 20,
+  "gpu_ms": 41.75164794921875,
+  "kernels": 801.0,
+  "math_ms": 21.3281856,
+  "span_ms": 41.9827714
+ },
+ "graphs_N128_B1": {
+  "busy_ms": 8.39299925,
+  "copies": 8.0,
+  "copy_ms": 3.91368365,
+  "elementwise_ms": 1.6794409,
+  "forwards": 20,
+  "gpu_ms": 8.483215808868408,
+  "kernels": 801.0,
+  "math_ms": 2.8901051,
+  "span_ms": 8.52376085
+ },
+ "graphs_N512_B1": {
+  "busy_ms": 19.720580899999998,
+  "copies": 8.0,
+  "copy_ms": 5.6698930999999995,
+  "elementwise_ms": 5.72129975,
+  "forwards": 20,
+  "gpu_ms": 19.756671905517578,
+  "kernels": 801.0,
+  "math_ms": 8.516866550000001,
+  "span_ms": 19.7880675
+ },
  "hf_N1024_B1": {
   "busy_ms": 42.42674035,
   "copies": 50.0,

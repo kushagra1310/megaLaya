@@ -10,9 +10,9 @@ GPU time per forward, median ms (95% CI in runs/<gpu>/bench/). Floor: roofline a
 | GeForce-RTX-4070-Laptop-GPU | 8.9 | SM locked at 1500 MHz, ran at 1500 MHz | mem locked at 7001 MHz, ran at 7001 MHz | pass | 128 | 5 | 21 | 16.13 | 14.32 |  |  |  |  |  |  |  |  |  |
 | GeForce-RTX-4070-Laptop-GPU | 8.9 | SM locked at 1500 MHz, ran at 1500 MHz | mem locked at 7001 MHz, ran at 7001 MHz | pass | 512 | 5 | 25 | 54.32 | 51.93 |  |  |  |  |  |  |  |  |  |
 | GeForce-RTX-4070-Laptop-GPU | 8.9 | SM locked at 1500 MHz, ran at 1500 MHz | mem locked at 7001 MHz, ran at 7001 MHz | pass | 1024 | 5 | 26 | 116.98 | 114.38 |  |  |  |  |  |  |  |  |  |
-| RTX-A500-Laptop-GPU | 8.6 | SM locked at 1155 MHz, ran at 1155 MHz | mem locked at 6001 MHz, ran at 6001 MHz | pass | 128 | 1 | 19 | 9.93 | 8.28 | 7.29 | 5.17 | 3.88 | 3.56 |  |  | 1.08 | 3.3× | 3.3× |
-| RTX-A500-Laptop-GPU | 8.6 | SM locked at 1155 MHz, ran at 1155 MHz | mem locked at 6001 MHz, ran at 6001 MHz | pass | 512 | 1 | 24 | 21.55 | 19.59 | 18.39 | 16.22 | 11.37 | 10.54 |  |  | 4.59 | 2.3× | 2.3× |
-| RTX-A500-Laptop-GPU | 8.6 | SM locked at 1155 MHz, ran at 1155 MHz | mem locked at 6001 MHz, ran at 6001 MHz | pass | 1024 | 1 | 26 | 44.04 | 41.81 | 41.23 | 38.80 | 26.30 | 26.34 |  |  | 9.90 | 2.7× | 2.7× |
-| RTX-A500-Laptop-GPU | 8.6 | SM locked at 1155 MHz, ran at 1155 MHz | mem locked at 6001 MHz, ran at 6001 MHz | pass | 128 | 5 | 26 | 24.80 | 23.10 | 21.66 | 19.79 | 13.38 | 13.05 |  |  |  |  |  |
-| RTX-A500-Laptop-GPU | 8.6 | SM locked at 1155 MHz, ran at 1155 MHz | mem locked at 6001 MHz, ran at 6001 MHz | pass | 512 | 5 | 28 | 86.62 | 84.83 | 83.66 | 81.77 | 53.99 | 53.19 |  |  |  |  |  |
-| RTX-A500-Laptop-GPU | 8.6 | SM locked at 1155 MHz, ran at 1155 MHz | mem locked at 6001 MHz, ran at 6001 MHz | pass | 1024 | 5 | 29 | 185.92 | 183.90 | 182.85 | 180.81 | 121.91 | 121.58 |  |  |  |  |  |
+| RTX-A500-Laptop-GPU | 8.6 | SM locked at 1155 MHz, ran at 1155 MHz | mem locked at 6001 MHz, ran at 6001 MHz | pass | 128 | 1 | 20 | 9.83 | 8.30 | 6.68 | 5.17 | 3.91 | 3.60 |  |  | 1.08 | 3.3× | 3.3× |
+| RTX-A500-Laptop-GPU | 8.6 | SM locked at 1155 MHz, ran at 1155 MHz | mem locked at 6001 MHz, ran at 6001 MHz | pass | 512 | 1 | 24 | 21.55 | 19.60 | 18.08 | 16.22 | 10.96 | 10.61 |  |  | 4.60 | 2.3× | 2.3× |
+| RTX-A500-Laptop-GPU | 8.6 | SM locked at 1155 MHz, ran at 1155 MHz | mem locked at 6001 MHz, ran at 6001 MHz | pass | 1024 | 1 | 27 | 43.82 | 41.78 | 41.06 | 38.79 | 26.41 | 26.38 |  |  | 9.90 | 2.7× | 2.7× |
+| RTX-A500-Laptop-GPU | 8.6 | SM locked at 1155 MHz, ran at 1155 MHz | mem locked at 6001 MHz, ran at 6001 MHz | pass | 128 | 5 | 27 | 24.83 | 23.10 | 21.48 | 19.79 | 13.38 | 13.21 |  |  |  |  |  |
+| RTX-A500-Laptop-GPU | 8.6 | SM locked at 1155 MHz, ran at 1128 MHz | mem locked at 6001 MHz, ran at 6001 MHz | pass | 512 | 5 | 29 | 86.67 | 85.20 | 84.15 | 82.53 | 54.32 | 54.19 |  |  |  |  |  |
+| RTX-A500-Laptop-GPU | 8.6 | SM locked at 1155 MHz, ran at 1128 MHz | mem locked at 6001 MHz, ran at 6001 MHz | pass | 1024 | 5 | 30 | 185.89 | 185.13 | 184.59 | 182.22 | 123.84 | 123.83 |  |  |  |  |  |
