@@ -12,7 +12,9 @@ set -euo pipefail
 tool="$1"; backend="$2"; n="$3"; b="${4:-1}"
 dir=$(uv run python -c "from megalaya.core.runs import run_dir; print(run_dir('profiles'))")
 out="$dir/${backend}_N${n}_B${b}"
-bench=(uv run python -m megalaya.forward.bench --backends "$backend" --seq "$n" --batch "$b"
+# the venv's interpreter, not uv run: under ncu application replay a (snap) uv parent hangs the capture
+py=$(uv run python -c "import sys; print(sys.executable)")
+bench=("$py" -m megalaya.forward.bench --backends "$backend" --seq "$n" --batch "$b"
        --iters 20 --warmup 5 --out "$dir/bench")
 case "$tool" in
   nsys) # node: trace each kernel inside a CUDA graph, not the graph as one block. REGISTER_ONLY=0:
