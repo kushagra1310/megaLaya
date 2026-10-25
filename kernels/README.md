@@ -32,8 +32,9 @@ same answers as julia-rs f32 on 2000 / 1997 questions. Details in its README.
 
 Interface: a binary, `julia-cuda MODEL_DIR --max-length 1024 --head-length 512 [--layer-fused]`,
 reading julia-rs-format JSONL requests on stdin and writing results on stdout. `--check`
-compares every step with julia-rs; `--time` times every kernel. Not yet wired into the
-`megalaya/` harness (`backends/fused.py`, `backends/mega.py`).
+compares every step with julia-rs; `--time` times every kernel. Also a Rust library:
+`julia_cuda::Engine` loads a checkpoint onto the GPU and runs requests (a batch queued back to
+back). Not yet wired into the `megalaya/` harness (`backends/fused.py`, `backends/mega.py`).
 
 Build: inside its nix shell (`nix develop`), `make dist ARCH=75|80|89|120`
 -> `dist/julia-cuda-sm_<arch>`. See its README.
