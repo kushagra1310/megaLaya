@@ -152,195 +152,99 @@
       }
     },
     {
-      "backend": "hf-bf16",
+      "backend": "unfused",
       "seq": 128,
       "batch": 5,
       "passed": true,
       "vs_step1": {
-        "max_dlogit": 0.0,
-        "max_dprob": 0.0,
-        "top1": 1.0
-      },
-      "vs_fp32": {
-        "max_dlogit": 1.0178927183151245,
-        "max_dprob": 0.22178147733211517,
+        "max_dlogit": 0.9842061996459961,
+        "max_dprob": 0.20186954736709595,
         "top1": 0.97
+      },
+      "vs_fp32": {
+        "max_dlogit": 0.16807103157043457,
+        "max_dprob": 0.025162816047668457,
+        "top1": 1.0
       }
     },
     {
-      "backend": "hf-bf16",
+      "backend": "unfused",
       "seq": 512,
       "batch": 5,
       "passed": true,
       "vs_step1": {
-        "max_dlogit": 0.0,
-        "max_dprob": 0.0,
-        "top1": 1.0
+        "max_dlogit": 1.5602047443389893,
+        "max_dprob": 0.3562822937965393,
+        "top1": 0.98
       },
       "vs_fp32": {
-        "max_dlogit": 1.566227912902832,
-        "max_dprob": 0.312355637550354,
-        "top1": 0.98
+        "max_dlogit": 0.2430402636528015,
+        "max_dprob": 0.0439266562461853,
+        "top1": 1.0
       }
     },
     {
-      "backend": "hf-bf16",
+      "backend": "unfused",
       "seq": 1024,
       "batch": 5,
       "passed": true,
       "vs_step1": {
-        "max_dlogit": 0.0,
-        "max_dprob": 0.0,
-        "top1": 1.0
+        "max_dlogit": 1.402827501296997,
+        "max_dprob": 0.18073534965515137,
+        "top1": 0.99
       },
       "vs_fp32": {
-        "max_dlogit": 1.5686733722686768,
-        "max_dprob": 0.2572935223579407,
-        "top1": 0.99
+        "max_dlogit": 0.34289032220840454,
+        "max_dprob": 0.09080025553703308,
+        "top1": 1.0
       }
     },
     {
-      "backend": "graphs-bf16",
+      "backend": "fused",
       "seq": 128,
       "batch": 5,
       "passed": true,
       "vs_step1": {
-        "max_dlogit": 0.0,
-        "max_dprob": 0.0,
-        "top1": 1.0
-      },
-      "vs_fp32": {
-        "max_dlogit": 1.0178927183151245,
-        "max_dprob": 0.22178147733211517,
+        "max_dlogit": 1.0162982940673828,
+        "max_dprob": 0.20984482765197754,
         "top1": 0.97
+      },
+      "vs_fp32": {
+        "max_dlogit": 0.15773922204971313,
+        "max_dprob": 0.02494114637374878,
+        "top1": 1.0
       }
     },
     {
-      "backend": "graphs-bf16",
+      "backend": "fused",
       "seq": 512,
       "batch": 5,
       "passed": true,
       "vs_step1": {
-        "max_dlogit": 0.0,
-        "max_dprob": 0.0,
-        "top1": 1.0
+        "max_dlogit": 1.604393720626831,
+        "max_dprob": 0.34424909949302673,
+        "top1": 0.98
       },
       "vs_fp32": {
-        "max_dlogit": 1.566227912902832,
-        "max_dprob": 0.312355637550354,
-        "top1": 0.98
+        "max_dlogit": 0.14178895950317383,
+        "max_dprob": 0.03189346194267273,
+        "top1": 1.0
       }
     },
     {
-      "backend": "graphs-bf16",
+      "backend": "fused",
       "seq": 1024,
       "batch": 5,
       "passed": true,
       "vs_step1": {
-        "max_dlogit": 0.0,
-        "max_dprob": 0.0,
+        "max_dlogit": 1.4915623664855957,
+        "max_dprob": 0.2378915548324585,
+        "top1": 0.99
+      },
+      "vs_fp32": {
+        "max_dlogit": 0.18613147735595703,
+        "max_dprob": 0.04140925407409668,
         "top1": 1.0
-      },
-      "vs_fp32": {
-        "max_dlogit": 1.5686733722686768,
-        "max_dprob": 0.2572935223579407,
-        "top1": 0.99
-      }
-    },
-    {
-      "backend": "compile",
-      "seq": 128,
-      "batch": 5,
-      "passed": true,
-      "vs_step1": {
-        "max_dlogit": 1.2265625,
-        "max_dprob": 0.11264055967330933,
-        "top1": 0.99
-      },
-      "vs_fp32": {
-        "max_dlogit": 1.150853157043457,
-        "max_dprob": 0.22178147733211517,
-        "top1": 0.96
-      }
-    },
-    {
-      "backend": "compile",
-      "seq": 512,
-      "batch": 5,
-      "passed": true,
-      "vs_step1": {
-        "max_dlogit": 1.6953125,
-        "max_dprob": 0.23815736174583435,
-        "top1": 1.0
-      },
-      "vs_fp32": {
-        "max_dlogit": 1.3339612483978271,
-        "max_dprob": 0.29691648483276367,
-        "top1": 0.98
-      }
-    },
-    {
-      "backend": "compile",
-      "seq": 1024,
-      "batch": 5,
-      "passed": true,
-      "vs_step1": {
-        "max_dlogit": 1.6640625,
-        "max_dprob": 0.1932803988456726,
-        "top1": 1.0
-      },
-      "vs_fp32": {
-        "max_dlogit": 1.6531656980514526,
-        "max_dprob": 0.1887120008468628,
-        "top1": 0.99
-      }
-    },
-    {
-      "backend": "compile-graphs",
-      "seq": 128,
-      "batch": 5,
-      "passed": true,
-      "vs_step1": {
-        "max_dlogit": 1.2265625,
-        "max_dprob": 0.11264055967330933,
-        "top1": 0.99
-      },
-      "vs_fp32": {
-        "max_dlogit": 1.150853157043457,
-        "max_dprob": 0.22178147733211517,
-        "top1": 0.96
-      }
-    },
-    {
-      "backend": "compile-graphs",
-      "seq": 512,
-      "batch": 5,
-      "passed": true,
-      "vs_step1": {
-        "max_dlogit": 1.7587890625,
-        "max_dprob": 0.2536659240722656,
-        "top1": 0.98
-      },
-      "vs_fp32": {
-        "max_dlogit": 1.460759162902832,
-        "max_dprob": 0.10721778869628906,
-        "top1": 1.0
-      }
-    },
-    {
-      "backend": "compile-graphs",
-      "seq": 1024,
-      "batch": 5,
-      "passed": true,
-      "vs_step1": {
-        "max_dlogit": 1.75,
-        "max_dprob": 0.2826465666294098,
-        "top1": 0.98
-      },
-      "vs_fp32": {
-        "max_dlogit": 2.014815330505371,
-        "max_dprob": 0.20363640785217285,
-        "top1": 0.99
       }
     }
   ]

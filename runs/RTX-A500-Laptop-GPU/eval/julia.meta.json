@@ -9,5 +9,6 @@
     "head_length": 512,
     "strict_encoding": true
   },
+  "backend": "hf",
   "dataset_revision": "c76749ec58bd8c3d2ea706b31c333a9059c38f90"
 }
