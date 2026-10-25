@@ -1,0 +1,46 @@
+{
+ "fused_N512_B1": {
+  "busy_ms": 3.6267841499999998,
+  "copies": 19.0,
+  "copy_ms": 0.0255483,
+  "elementwise_ms": 0.0,
+  "forwards": 20,
+  "gpu_ms": 4.151279926300049,
+  "kernels": 36.0,
+  "math_ms": 3.60123585,
+  "span_ms": 5.15729595
+ },
+ "graphs_N512_B1": {
+  "busy_ms": 5.83081875,
+  "copies": 10.0,
+  "copy_ms": 1.21177425,
+  "elementwise_ms": 1.5687357,
+  "forwards": 20,
+  "gpu_ms": 7.985584020614624,
+  "kernels": 801.0,
+  "math_ms": 3.0503088,
+  "span_ms": 6.1252652
+ },
+ "hf_N512_B1": {
+  "busy_ms": 7.645925849999999,
+  "copies": 6.0,
+  "copy_ms": 1.3606475500000001,
+  "elementwise_ms": 1.89520405,
+  "forwards": 20,
+  "gpu_ms": 22.024335861206055,
+  "kernels": 797.0,
+  "math_ms": 4.39007425,
+  "span_ms": 29.790091399999998
+ },
+ "unfused_N512_B1": {
+  "busy_ms": 3.59730925,
+  "copies": 19.0,
+  "copy_ms": 0.02384935,
+  "elementwise_ms": 0.0,
+  "forwards": 20,
+  "gpu_ms": 4.417232036590576,
+  "kernels": 124.0,
+  "math_ms": 3.5734599,
+  "span_ms": 5.1613842000000005
+ }
+}
