@@ -149,6 +149,9 @@ def run(backend, batches, iters, warmup, label):
         for _ in range(iters)
     ]
     wall = []
+    own = getattr(backend, "gpu_ms", None)  # a backend's own GPU timing per call (julia-cuda's)
+    if own is not None:
+        own.clear()
     with Clocks() as clocks:  # sampled over both timed loops
         for i, (start, stop) in enumerate(events):
             batch = batches[i % len(batches)]
@@ -159,6 +162,7 @@ def run(backend, batches, iters, warmup, label):
             stop.synchronize()
             wall.append((time.perf_counter() - t0) * 1e3)
         gpu = [s.elapsed_time(e) for s, e in events]
+        own_ms = list(own) if own is not None else None
 
         energy = Energy()  # back-to-back loop, as a throughput-style energy figure
         e0 = energy.read()
@@ -176,6 +180,7 @@ def run(backend, batches, iters, warmup, label):
     mj = None if e0 is None else (e1 - e0) / iters
     return dict(
         gpu_ms=gpu,
+        own_gpu_ms=own_ms,
         wall_ms=wall,
         loop_ms_per_iter=loop_s * 1e3 / iters,
         mj_per_iter=mj,
@@ -228,6 +233,8 @@ def main():
         except NotImplementedError as e:
             print(f"{name:15s} skipped: {e}", flush=True)
             continue
+        if hasattr(backend, "pad_to_shape"):  # julia-cuda: compute all N positions, as the others do
+            backend.pad_to_shape = True
         for b in map(int, args.batch.split(",")):
             for n in map(int, args.seq.split(",")):
                 batches = inputs.fixed_batches(engine.tokenizer, n, b, args.inputs)

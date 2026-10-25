@@ -6,15 +6,18 @@ scores = backend(batch)  # [B, K] FP32 option logits, asynchronous on the curren
 """
 
 from .baselines import Compiled, CompiledGraphs, GraphsBF16, HFBF16
-from .fused import Fused
+from .fused import Fused, Unfused
 from .graphs import Graphs
 from .hf import HF
 from .mega import Mega
 from .reference import ReferenceBackend
 
 BACKENDS = {"hf": HF, "graphs": Graphs, "fused": Fused, "mega": Mega, "reference": ReferenceBackend,
+            "unfused": Unfused,
             "hf-bf16": HFBF16, "graphs-bf16": GraphsBF16, "compile": Compiled,
             "compile-graphs": CompiledGraphs}
 STEPS = {"hf": 1, "graphs": 2, "fused": 3, "mega": 4}  # proposal Table 1
 BASELINES = ["hf-bf16", "graphs-bf16", "compile", "compile-graphs"]  # backends/baselines.py
-LADDER = ["hf", "graphs", *BASELINES, "fused", "mega"]  # column order in tables and plots
+# julia-cuda's per-step kernels: step 3's own reference point (same kernels, one launch per step)
+UNFUSED = ["unfused"]
+LADDER = ["hf", "graphs", *BASELINES, *UNFUSED, "fused", "mega"]  # column order in tables and plots

@@ -1,0 +1,105 @@
+"""julia-cuda (kernels/julia-cuda) from Python: its C interface, libjulia_cuda-sm_<tier>.so, via ctypes.
+
+The library holds its own copy of the weights (f16) on GPU 0, in the same CUDA context as
+PyTorch (the device's primary context) and on the legacy default stream, so CUDA events that
+PyTorch records around a call time its kernels. A call returns once the logits are back on the
+host.
+
+Where the library comes from (first found): $JULIA_CUDA_LIB, else
+kernels/julia-cuda/dist/libjulia_cuda-sm_<tier>.so for this GPU's tier, which
+`scripts/julia_cuda.py fetch` downloads from julia-cuda's CI or `scripts/julia_cuda.py build`
+builds.
+"""
+
+import ctypes
+import os
+from functools import cache
+from pathlib import Path
+
+import numpy as np
+
+DIST = Path(__file__).resolve().parents[2] / "kernels" / "julia-cuda" / "dist"
+MAX_LENGTH = 1024  # the longest sequence any step runs (the typed-decisions protocol)
+
+
+def tier(capability):
+    """julia-cuda's PTX tier for a compute capability: the newest it can run."""
+    major, minor = capability
+    if major >= 12:
+        return "sm_120"
+    if (major, minor) >= (8, 9):
+        return "sm_89"
+    if major >= 8:
+        return "sm_80"
+    if (major, minor) >= (7, 5):
+        return "sm_75"
+    raise RuntimeError(f"julia-cuda needs sm_75 or newer, this GPU is sm_{major}{minor}")
+
+
+def library_path():
+    if os.environ.get("JULIA_CUDA_LIB"):
+        return Path(os.environ["JULIA_CUDA_LIB"])
+    import torch
+
+    return DIST / f"libjulia_cuda-{tier(torch.cuda.get_device_capability(0))}.so"
+
+
+class Engine:
+    """The model loaded by julia-cuda (julia_cuda::Engine)."""
+
+    def __init__(self, checkpoint, max_length=MAX_LENGTH, lib=None):
+        path = Path(lib or library_path())
+        if not path.exists():
+            raise NotImplementedError(
+                f"no julia-cuda library at {path}: run scripts/julia_cuda.py fetch (CI artifact) "
+                "or scripts/julia_cuda.py build (nix)"
+            )
+        self.lib = lib = ctypes.CDLL(str(path))
+        c = ctypes
+        lib.julia_cuda_tier.restype = c.c_char_p
+        lib.julia_cuda_load.argtypes = [c.c_char_p, c.c_size_t, c.c_char_p, c.c_size_t]
+        lib.julia_cuda_load.restype = c.c_void_p
+        lib.julia_cuda_free.argtypes = [c.c_void_p]
+        lib.julia_cuda_device.argtypes = [c.c_void_p, c.c_char_p, c.c_size_t]
+        ptr = np.ctypeslib.ndpointer
+        lib.julia_cuda_run.argtypes = [
+            c.c_void_p, c.c_size_t,
+            ptr(np.uint32, flags="C"), ptr(np.uintp, flags="C"),
+            ptr(np.uint32, flags="C"), ptr(np.uintp, flags="C"), ptr(np.uint32, flags="C"),
+            c.c_int, ptr(np.float32, flags="C,W"), ptr(np.float32, flags="C,W"),
+            c.c_char_p, c.c_size_t,
+        ]
+        lib.julia_cuda_run.restype = c.c_int
+        self.err = ctypes.create_string_buffer(4096)
+        self.handle = lib.julia_cuda_load(str(checkpoint).encode(), max_length, self.err, len(self.err))
+        if not self.handle:
+            raise RuntimeError(f"julia-cuda: {self.err.value.decode()}")
+        self.max_length = max_length
+        self.path = path
+        self.tier = lib.julia_cuda_tier().decode()
+        name = ctypes.create_string_buffer(256)
+        lib.julia_cuda_device(self.handle, name, len(name))
+        self.device = name.value.decode()
+
+    def run(self, ids, lens, markers, n_markers, qtypes, layer_fused):
+        """Logits (concatenated, one per marker) and per-sequence GPU ms, for host arrays."""
+        b = len(lens)
+        logits = np.empty(int(n_markers.sum()), dtype=np.float32)
+        gpu_ms = np.empty(b, dtype=np.float32)
+        if self.lib.julia_cuda_run(self.handle, b, ids, lens, markers, n_markers, qtypes,
+                                   int(layer_fused), logits, gpu_ms, self.err, len(self.err)):
+            raise RuntimeError(f"julia-cuda: {self.err.value.decode()}")
+        return logits, gpu_ms
+
+    def __del__(self):
+        if getattr(self, "handle", None):
+            self.lib.julia_cuda_free(self.handle)
+            self.handle = None
+
+
+@cache
+def engine():
+    """One Engine per process, on the pinned Julia-1 checkpoint (shared by both backends)."""
+    from megalaya.core import julia
+
+    return Engine(julia.checkpoint())
