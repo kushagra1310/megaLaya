@@ -18,13 +18,18 @@ from matplotlib.colors import LinearSegmentedColormap
 from megalaya.core.backends import STEPS
 from megalaya.core.runs import run_dir
 
-MODELS = {"julia": "#2a78d6", "laya": "#eb6834"}  # validated categorical slots 1-2
-NAMES = {"julia": "Julia-1", "laya": "Laya (base)"}
+# validated categorical slots 1-5: the two models on their own runtimes, then Julia-1 on other
+# backends (eval_typed --backend)
+MODELS = {"julia": "#2a78d6", "laya": "#eb6834", "julia-graphs": "#1baf7a",
+          "julia-unfused": "#eda100", "julia-fused": "#e87ba4"}
+NAMES = {"julia": "Julia-1", "laya": "Laya (base)", "julia-graphs": "Julia-1 · CUDA graphs",
+         "julia-unfused": "Julia-1 · julia-cuda per-step", "julia-fused": "Julia-1 · julia-cuda layer kernel"}
 FLAME_COLORS = {"julia": "blue", "laya": "orange"}  # flamegraph.pl palettes, matching MODELS
 BACKEND_NAMES = {
     "hf": "HF eager",
     "graphs": "CUDA graphs",
-    "fused": "TK layer-fused kernels",
+    "fused": "julia-cuda layer kernel",
+    "unfused": "julia-cuda per-step kernels",
     "mega": "full megakernel",
     "reference": "op-by-op reference",
     "hf-bf16": "BF16 weights (baseline)",

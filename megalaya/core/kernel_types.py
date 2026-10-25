@@ -4,6 +4,7 @@ import re
 
 # first match wins: attention before gemm (fmha kernels are cutlass too), norm/softmax before reduce
 KERNEL_TYPES = [
+    ("layer", r"^layer$"),  # julia-cuda's persistent layer kernel: a whole encoder layer
     ("attention", r"fmha|flash|attention|sdpa"),
     ("gemm", r"gemm|gemv|cutlass|cublas|xmma|matmul|_mm_|bmm"),
     ("norm", r"norm"),

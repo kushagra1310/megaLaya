@@ -26,19 +26,23 @@ import numpy as np
 from matplotlib.lines import Line2D
 from matplotlib.patches import Patch
 
-from megalaya.core.backends import LADDER, STEPS
+from megalaya.core.backends import BASELINES, LADDER, STEPS
 from megalaya.core.kernel_types import kernel_type
 from megalaya.core.runs import ROOT
 
-# categorical slots 1-8 in validated order (same palette as megalaya/e2e/plots.py), LADDER order
-COLORS = dict(zip(LADDER, ["#2a78d6", "#eb6834", "#1baf7a", "#eda100",
-                           "#e87ba4", "#008300", "#6250d6", "#e34948"]))
+# categorical slots 1-8 in validated order (same palette as megalaya/e2e/plots.py); the per-step
+# kernels, a reference point for step 3, in a neutral grey
+COLORS = dict(zip(["hf", "graphs", *BASELINES, "fused", "mega"],
+                  ["#2a78d6", "#eb6834", "#1baf7a", "#eda100", "#e87ba4", "#008300", "#6250d6",
+                   "#e34948"])) | {"unfused": "#8a8984"}
 NAMES = {"hf": "1 HF runtime", "graphs": "2 CUDA graphs", "hf-bf16": "BF16 weights",
          "graphs-bf16": "BF16 weights + graphs", "compile": "torch.compile",
-         "compile-graphs": "torch.compile + graphs", "fused": "3 layer-fused",
+         "compile-graphs": "torch.compile + graphs", "unfused": "julia-cuda per-step kernels",
+         "fused": "3 layer-fused",
          "mega": "4 megakernel"}
 SHORT = {"hf": "step 1", "graphs": "step 2", "hf-bf16": "bf16", "graphs-bf16": "bf16+graphs",
-         "compile": "compile", "compile-graphs": "compile+graphs", "fused": "step 3",
+         "compile": "compile", "compile-graphs": "compile+graphs", "unfused": "per-step kernels",
+         "fused": "step 3",
          "mega": "step 4"}
 GRAPHED = {"graphs", "graphs-bf16", "compile-graphs", "mega"}  # one host call per forward
 SURFACE, INK, INK2, GRID = "#fcfcfb", "#0b0b0b", "#52514e", "#e4e3df"
@@ -234,7 +238,7 @@ def table(gpus):
             watts = g["watts"].get(("hf", n, b))
             floor = g["floor"].get(n) if b == 1 else None
             best = min(v for v in ms.values() if v is not None)
-            base = min((ms[s] for s in LADDER if s not in STEPS and ms[s] is not None), default=None)
+            base = min((ms[s] for s in BASELINES if ms[s] is not None), default=None)
             ratio = lambda v: f"{v / floor:.1f}×" if floor and v else ""  # noqa: E731
             cells = [f"{ms[s]:.2f}" if ms[s] is not None else "" for s in LADDER]
             mhz = {

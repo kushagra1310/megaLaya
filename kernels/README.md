@@ -34,7 +34,13 @@ Interface: a binary, `julia-cuda MODEL_DIR --max-length 1024 --head-length 512 [
 reading julia-rs-format JSONL requests on stdin and writing results on stdout. `--check`
 compares every step with julia-rs; `--time` times every kernel. Also a Rust library:
 `julia_cuda::Engine` loads a checkpoint onto the GPU and runs requests (a batch queued back to
-back). Not yet wired into the `megalaya/` harness (`backends/fused.py`, `backends/mega.py`).
+back), with a C interface (`libjulia_cuda-sm_<tier>.so`) that the harness loads with ctypes
+(`megalaya/core/julia_cuda.py`; backends `fused` and `unfused`).
+
+`scripts/julia_cuda.py fetch` puts the CLI and the library for this GPU's tier in
+`kernels/julia-cuda/dist/`, from the CI run of the submodule's commit (needs a token that can read
+Actions: `GITHUB_TOKEN` or `GITHUB_TOKEN_FILE`); `scripts/julia_cuda.py build` builds them in
+julia-cuda's nix shell instead.
 
 Build: inside its nix shell (`nix develop`), `make dist ARCH=75|80|89|120`
 -> `dist/julia-cuda-sm_<arch>`. See its README.
@@ -50,6 +56,6 @@ F16C and BMI2 (and AVX-VNNI for `i16` / `i8`).
 
 ## CI
 
-`.github/workflows/kernels.yml` builds `julia-cuda-sm_75`, `-sm_89`, `-sm_120` and `julia-rs`
+`.github/workflows/kernels.yml` builds `julia-cuda-sm_{75,80,89,120}`, `libjulia_cuda-sm_*.so` and `julia-rs`
 on every push that changes `kernels/` and keeps each binary as an artifact of the run
 (`chmod +x` after downloading).

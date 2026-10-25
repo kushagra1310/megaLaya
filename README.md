@@ -15,13 +15,15 @@ steps and the weekly milestones.
 | --- | -------------------------------------------- | --------- | --------------------------------------------------------- |
 | 1   | Julia runtime (HF ModernBERT, BF16 autocast) | done      | `megalaya/core/backends/hf.py`                            |
 | 2   | CUDA Graphs over step 1                      | done      | `megalaya/core/backends/graphs.py`                        |
-| 3   | Layer-fused kernels (one launch per layer)   | done      | `kernels/julia-cuda/` (`--layer-fused`)                   |
+| 3   | Layer-fused kernels (one launch per layer)   | done      | `kernels/julia-cuda/`, backend `fused`                    |
 | 4   | Full megakernel with weight prefetch         | weeks 5–7 | `kernels/julia-cuda/`                                     |
 
 Steps 3 and 4 live in [julia-cuda](https://github.com/arnu515/julia-cuda), a Rust (cuda-oxide)
 engine added as a submodule with the CPU engine [julia-rs](https://github.com/arnu515/julia-rs);
-see [kernels/README.md](kernels/README.md). They are not wired into the harness yet
-(`megalaya/core/backends/fused.py` and `mega.py` are still stubs).
+see [kernels/README.md](kernels/README.md). The harness runs step 3 through julia-cuda's C library
+(`megalaya/core/julia_cuda.py`): backend `fused` is its layer kernel, and `unfused` its per-step
+kernels (the same kernels, one launch per step) as step 3's reference point. `mega.py` is still a
+stub.
 
 ## Quickstart
 
@@ -41,6 +43,20 @@ Laya `convaiinnovations/laya@7b928d82` only when it is evaluated) and the pinned
 Everything runs from the repo root through `make`. Single steps call the Python modules
 directly; the full protocol, profiling and clock locking call the scripts in `scripts/`.
 Targets never trigger each other, so re-running `make report` does not redo the eval.
+
+**Steps 1-3 with julia-cuda** (`scripts/measure.sh`, one GPU): julia-cuda's library and CLI
+for this GPU's tier (`scripts/julia_cuda.py fetch` from its CI with `GITHUB_TOKEN` or
+`GITHUB_TOKEN_FILE`, or `build` in its nix shell), then env, roofline, check, bench of
+`hf,graphs,unfused,fused` at B = 1 and 5, the 2,000 questions through each backend (eval, plots,
+report), nsys timelines and the ncu kernel roofline, julia-cuda's own measurements
+(`megalaya.e2e.julia_cuda_cli`: its CLI on the 2,000 questions, alternating per-step and layer
+kernel, plus `--check` and `--time`), and compare.
+
+```sh
+scripts/measure.sh --lock --sm 1500          # everything on GPU 0, SM clock locked
+scripts/measure.sh --lib fetch --quick       # smoke test: CI library, short bench only
+scripts/measure.sh --baselines --no-profile  # with the PyTorch baselines (sm_80+), without nsys / ncu
+```
 
 **Full protocol** (`scripts/run_gpu.sh`, one GPU): env, roofline, check, bench (steps 1-4 at
 B = 1 and 5), then eval, plots and report. `check` must pass before anything is timed.
@@ -161,7 +177,9 @@ megalaya/
     profile_run.py plots.py report.py   profiling, plots + flame graphs, HTML report
 Makefile             `make help`: every step as a target; protocol, profiling and clocks via scripts/
 kernels/             julia-cuda (GPU, steps 3-4) and julia-rs (CPU) as submodules (see kernels/README.md)
-scripts/             run_gpu.sh (whole protocol, one GPU), lock_clocks.sh, profile.sh (nsys / ncu / roofline)
+scripts/             run_gpu.sh (whole protocol, one GPU), measure.sh (steps 1-3 with julia-cuda),
+                     julia_cuda.py (its library: CI artifacts or a build), lock_clocks.sh,
+                     profile.sh (nsys / ncu / roofline)
 tests/               steps agree with step 1
 docs/PLAN.md         plan and milestones
 runs/<gpu>/          per-GPU results (committed); runs/summary.md, roofline.png from megalaya.forward.compare

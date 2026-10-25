@@ -10,12 +10,19 @@
 # Some laptop / consumer parts reject -lmc; the SM lock alone still removes most jitter.
 # The locked clocks go to ${TMPDIR:-/tmp}/megalaya-clocks-<gpu uuid> ("<sm> <mem or ->"), which
 # megalaya.forward.env records in env.json; reset (or a reboot, which also drops the lock) clears it.
+# Where /usr/local/bin/gpu-lockclk exists (a sudo-allowed wrapper around nvidia-smi -lgc / -rgc, for
+# every GPU), it is used instead: it locks the SM clock only, so memory is recorded as unlocked.
 set -euo pipefail
+lockclk=$(command -v gpu-lockclk || true)
 state() { echo "${TMPDIR:-/tmp}/megalaya-clocks-$(nvidia-smi -i "$1" --query-gpu=uuid --format=csv,noheader)"; }
 if [[ "${1:-}" == "reset" ]]; then
   gpu="${2:-0}"
-  sudo nvidia-smi -i "$gpu" -rgc
-  sudo nvidia-smi -i "$gpu" -rmc || true
+  if [[ -n "$lockclk" ]]; then
+    sudo -n "$lockclk" reset
+  else
+    sudo nvidia-smi -i "$gpu" -rgc
+    sudo nvidia-smi -i "$gpu" -rmc || true
+  fi
   rm -f "$(state "$gpu")"
   exit 0
 fi
@@ -36,8 +43,13 @@ mem=$(snap "$want_mem" 1 <<< "$supported")
 sm=$(snap "$want_sm" 2 "$mem" <<< "$supported")  # graphics clocks offered at that memory clock
 [[ "$sm" != "$want_sm" ]] && echo "note: SM $want_sm MHz is not supported, using $sm MHz" >&2
 [[ "$mem" != "$want_mem" ]] && echo "note: memory $want_mem MHz is not supported, using $mem MHz" >&2
-sudo nvidia-smi -i "$gpu" -pm 1
-sudo nvidia-smi -i "$gpu" -lgc "$sm,$sm"
-sudo nvidia-smi -i "$gpu" -lmc "$mem,$mem" || { echo "memory clock lock unsupported on this GPU"; mem=-; }
+if [[ -n "$lockclk" ]]; then
+  sudo -n "$lockclk" "$sm" "$sm"
+  mem=-
+else
+  sudo nvidia-smi -i "$gpu" -pm 1
+  sudo nvidia-smi -i "$gpu" -lgc "$sm,$sm"
+  sudo nvidia-smi -i "$gpu" -lmc "$mem,$mem" || { echo "memory clock lock unsupported on this GPU"; mem=-; }
+fi
 echo "$sm $mem" > "$(state "$gpu")"
 nvidia-smi -i "$gpu" --query-gpu=name,clocks.sm,clocks.mem --format=csv

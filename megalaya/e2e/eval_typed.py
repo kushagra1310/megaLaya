@@ -1,9 +1,11 @@
 """Zero-shot typed-decisions test split, same inputs and scoring for every model.
 
-Run from the repo root: uv run python -m megalaya.e2e.eval_typed [julia] [laya]
-Default: Julia-1 only. Laya (the proposal's original model) is kept as a comparison point.
-Writes per-question predictions + per-case latency to runs/<gpu>/eval/<model>.jsonl,
-and the GPU / protocol used to runs/<gpu>/eval/<model>.meta.json.
+Run from the repo root: uv run python -m megalaya.e2e.eval_typed [julia] [laya] [--backend hf,fused]
+Default: Julia-1 only, on its own runtime (hf). Laya (the proposal's original model) is kept as
+a comparison point. --backend runs the model's forward through megalaya.core.backends instead
+(e.g. fused: step 3); the results are named <model>-<backend> unless the backend is hf.
+Writes per-question predictions + per-case latency to runs/<gpu>/eval/<name>.jsonl,
+and the GPU / protocol used to runs/<gpu>/eval/<name>.meta.json.
 """
 
 import json
@@ -69,7 +71,7 @@ def probs(answer):
     return answer["probabilities"]
 
 
-def evaluate(name, decide):
+def evaluate(name, decide, backend="hf"):
     cases = inputs.cases()
     for case in cases[:5]:  # warmup
         decide(json.loads(case["state"]), json.loads(case["questions"]))
@@ -125,6 +127,7 @@ def evaluate(name, decide):
         julia_revision=julia_ckpt.REVISION,
         laya_revision=laya_ckpt.REVISION,
         protocol=julia_ckpt.PROTOCOL,
+        backend=backend,
         dataset_revision=inputs.REVISION,
     )
     (out.parent / f"{name}.meta.json").write_text(json.dumps(meta, indent=2))
@@ -136,5 +139,15 @@ def evaluate(name, decide):
 LOADERS = {"julia": load_julia, "laya": load_laya}
 
 if __name__ == "__main__":
-    for model in [a for a in sys.argv[1:] if a in LOADERS] or ["julia"]:
-        evaluate(model, LOADERS[model]())
+    import argparse
+
+    ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    ap.add_argument("models", nargs="*", default=["julia"], choices=list(LOADERS))
+    ap.add_argument("--backend", default="hf", help="comma list of megalaya.core.backends names")
+    args = ap.parse_args()
+    for model in args.models:
+        for backend in args.backend.split(","):
+            if backend not in BACKENDS:
+                raise SystemExit(f"unknown backend {backend!r}")
+            name = model if backend == "hf" else f"{model}-{backend}"
+            evaluate(name, LOADERS[model](backend), backend)
