@@ -8,6 +8,7 @@ Writes per-question predictions + per-case latency to runs/<gpu>/eval/<name>.jso
 and the GPU / protocol used to runs/<gpu>/eval/<name>.meta.json.
 """
 
+import gc
 import json
 import math
 import sys
@@ -151,3 +152,7 @@ if __name__ == "__main__":
                 raise SystemExit(f"unknown backend {backend!r}")
             name = model if backend == "hf" else f"{model}-{backend}"
             evaluate(name, LOADERS[model](backend), backend)
+            # each loader holds its own model copy in a reference cycle (engine.forward -> backend ->
+            # engine.model): free it before the next, or a 4 GB GPU runs out by the last backend
+            gc.collect()
+            torch.cuda.empty_cache()
