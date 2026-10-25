@@ -16,7 +16,8 @@
 #   --no-cli       skip julia-cuda's own measurements (megalaya.e2e.julia_cuda_cli)
 #
 # Low level (fixed shapes N = 128, 512, 1024 x B = 1, 5): check, bench, roofline, nsys, ncu.
-# High level (the 2,000 questions): eval_typed per backend, plots, report; julia-cuda's CLI.
+# High level (the 2,000 questions): eval_typed per backend, torch.profiler flame graphs, plots,
+# report; julia-cuda's CLI.
 # Then compare across every runs/<gpu>/.
 set -euo pipefail
 cd "$(dirname "$0")/.."
@@ -90,6 +91,11 @@ fi
 if [[ $eval == 1 ]]; then
   step "the 2,000 questions through each backend"
   "${py[@]}" megalaya.e2e.eval_typed julia --backend hf,graphs,unfused,fused
+  # torch.profiler over 50 cases per backend: the GPU flame graphs (julia-cuda's kernels are
+  # charged to the ctypes call in megalaya/core/julia_cuda.py)
+  for b in hf graphs unfused fused; do
+    "${py[@]}" megalaya.e2e.profile_run julia "$b"
+  done
   "${py[@]}" megalaya.e2e.plots
   "${py[@]}" megalaya.e2e.report
 fi
