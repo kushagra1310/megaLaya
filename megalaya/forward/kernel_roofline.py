@@ -106,7 +106,8 @@ def number(text):
 
 
 def export():
-    reports = sorted(ROOT.glob("*/profiles/*_roofline.ncu-rep"))
+    # ncu 2026.x writes compressed .ncu-repz; older versions .ncu-rep
+    reports = sorted(p for p in ROOT.glob("*/profiles/*_roofline.ncu-rep*") if p.suffix in (".ncu-rep", ".ncu-repz"))
     if not reports:
         print(
             "no runs/<gpu>/profiles/*_roofline.ncu-rep: run scripts/profile.sh roofline <backend> <N> first"
@@ -135,7 +136,7 @@ def export():
         out = (
             rep.parent.parent
             / "kernels"
-            / (rep.name.removesuffix("_roofline.ncu-rep") + ".csv")
+            / (rep.name.removesuffix(rep.suffix).removesuffix("_roofline") + ".csv")
         )
         out.parent.mkdir(exist_ok=True)
         with out.open("w", newline="") as f:
