@@ -1,0 +1,204 @@
+{
+  "binary": "julia-cuda-sm_75",
+  "gpu": "NVIDIA GeForce RTX 2080 Ti",
+  "questions": 2000,
+  "runs": [
+    {
+      "mode": "per-step",
+      "run": 1,
+      "correct": 1452,
+      "same_as_first_per_step": 2000,
+      "wall": {
+        "mean": 2.142,
+        "p50": 2.107,
+        "p90": 2.38,
+        "p99": 3.241,
+        "max": 4.681
+      },
+      "gpu": {
+        "mean": 1.905,
+        "p50": 1.858,
+        "p90": 2.147,
+        "p99": 2.898,
+        "max": 2.945
+      },
+      "seconds": 6.137241683900356,
+      "clocks": {
+        "sm_median": 1965.0,
+        "sm_min": 435.0,
+        "sm_max": 1995.0,
+        "mem_median": 6800.0,
+        "mem_min": 405.0,
+        "mem_max": 7000.0,
+        "samples": 435
+      },
+      "temp_c": 43,
+      "throttle": []
+    },
+    {
+      "mode": "layer",
+      "run": 1,
+      "correct": 1451,
+      "same_as_first_per_step": 1998,
+      "wall": {
+        "mean": 2.027,
+        "p50": 2.082,
+        "p90": 2.328,
+        "p99": 3.026,
+        "max": 5.83
+      },
+      "gpu": {
+        "mean": 1.787,
+        "p50": 1.834,
+        "p90": 2.068,
+        "p99": 2.675,
+        "max": 2.764
+      },
+      "seconds": 5.613635836169124,
+      "clocks": {
+        "sm_median": 1965.0,
+        "sm_min": 1950.0,
+        "sm_max": 1980.0,
+        "mem_median": 6800.0,
+        "mem_min": 6800.0,
+        "mem_max": 7000.0,
+        "samples": 394
+      },
+      "temp_c": 46,
+      "throttle": []
+    },
+    {
+      "mode": "per-step",
+      "run": 2,
+      "correct": 1451,
+      "same_as_first_per_step": 1998,
+      "wall": {
+        "mean": 2.121,
+        "p50": 2.102,
+        "p90": 2.388,
+        "p99": 3.255,
+        "max": 3.367
+      },
+      "gpu": {
+        "mean": 1.886,
+        "p50": 1.855,
+        "p90": 2.129,
+        "p99": 2.92,
+        "max": 2.97
+      },
+      "seconds": 5.932878663297743,
+      "clocks": {
+        "sm_median": 1950.0,
+        "sm_min": 1950.0,
+        "sm_max": 1965.0,
+        "mem_median": 6800.0,
+        "mem_min": 6800.0,
+        "mem_max": 7000.0,
+        "samples": 444
+      },
+      "temp_c": 48,
+      "throttle": []
+    },
+    {
+      "mode": "layer",
+      "run": 2,
+      "correct": 1451,
+      "same_as_first_per_step": 1999,
+      "wall": {
+        "mean": 2.037,
+        "p50": 2.089,
+        "p90": 2.346,
+        "p99": 3.035,
+        "max": 4.22
+      },
+      "gpu": {
+        "mean": 1.802,
+        "p50": 1.844,
+        "p90": 2.09,
+        "p99": 2.694,
+        "max": 2.816
+      },
+      "seconds": 5.639876507222652,
+      "clocks": {
+        "sm_median": 1950.0,
+        "sm_min": 1935.0,
+        "sm_max": 1950.0,
+        "mem_median": 6800.0,
+        "mem_min": 6800.0,
+        "mem_max": 7000.0,
+        "samples": 401
+      },
+      "temp_c": 51,
+      "throttle": []
+    },
+    {
+      "mode": "per-step",
+      "run": 3,
+      "correct": 1451,
+      "same_as_first_per_step": 1999,
+      "wall": {
+        "mean": 2.141,
+        "p50": 2.12,
+        "p90": 2.411,
+        "p99": 3.276,
+        "max": 5.079
+      },
+      "gpu": {
+        "mean": 1.902,
+        "p50": 1.873,
+        "p90": 2.15,
+        "p99": 2.937,
+        "max": 2.994
+      },
+      "seconds": 5.842157124076039,
+      "clocks": {
+        "sm_median": 1935.0,
+        "sm_min": 1935.0,
+        "sm_max": 1950.0,
+        "mem_median": 6800.0,
+        "mem_min": 6800.0,
+        "mem_max": 7000.0,
+        "samples": 438
+      },
+      "temp_c": 52,
+      "throttle": []
+    },
+    {
+      "mode": "layer",
+      "run": 3,
+      "correct": 1451,
+      "same_as_first_per_step": 1999,
+      "wall": {
+        "mean": 2.045,
+        "p50": 2.096,
+        "p90": 2.347,
+        "p99": 3.055,
+        "max": 5.716
+      },
+      "gpu": {
+        "mean": 1.806,
+        "p50": 1.846,
+        "p90": 2.088,
+        "p99": 2.718,
+        "max": 2.804
+      },
+      "seconds": 5.715950166806579,
+      "clocks": {
+        "sm_median": 1935.0,
+        "sm_min": 1935.0,
+        "sm_max": 1950.0,
+        "mem_median": 6800.0,
+        "mem_min": 6800.0,
+        "mem_max": 7000.0,
+        "samples": 422
+      },
+      "temp_c": 54,
+      "throttle": []
+    }
+  ],
+  "per-step_gpu_mean_ms": 1.8976666666666666,
+  "layer_gpu_mean_ms": 1.7983333333333331,
+  "layer_speedup": 1.0552363299351253,
+  "check": "ok",
+  "time": "ok"
+}
