@@ -1,0 +1,1011 @@
+<?xml version="1.0" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg version="1.1" width="1600" height="430" onload="init(evt)" viewBox="0 0 1600 430" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<!-- Flame graph stack visualization. See https://github.com/brendangregg/FlameGraph for latest version, and http://www.brendangregg.com/flamegraphs.html for examples. -->
+<!-- NOTES:  -->
+<defs>
+	<linearGradient id="background" y1="0" y2="1" x1="0" x2="0" >
+		<stop stop-color="#f8f8f8" offset="5%" />
+		<stop stop-color="#e8e8e8" offset="95%" />
+	</linearGradient>
+</defs>
+<style type="text/css">
+	text { font-family:Verdana; font-size:12px; fill:rgb(0,0,0); }
+	#search, #ignorecase { opacity:0.1; cursor:pointer; }
+	#search:hover, #search.show, #ignorecase:hover, #ignorecase.show { opacity:1; }
+	#subtitle { text-anchor:middle; font-color:rgb(160,160,160); }
+	#title { text-anchor:middle; font-size:17px}
+	#unzoom { cursor:pointer; }
+	#frames > *:hover { stroke:black; stroke-width:0.5; cursor:pointer; }
+	.hide { display:none; }
+	.parent { opacity:0.5; }
+</style>
+<script type="text/ecmascript">
+<![CDATA[
+	"use strict";
+	var details, searchbtn, unzoombtn, matchedtxt, svg, searching, currentSearchTerm, ignorecase, ignorecaseBtn;
+	function init(evt) {
+		details = document.getElementById("details").firstChild;
+		searchbtn = document.getElementById("search");
+		ignorecaseBtn = document.getElementById("ignorecase");
+		unzoombtn = document.getElementById("unzoom");
+		matchedtxt = document.getElementById("matched");
+		svg = document.getElementsByTagName("svg")[0];
+		searching = 0;
+		currentSearchTerm = null;
+
+		// use GET parameters to restore a flamegraphs state.
+		var params = get_params();
+		if (params.x && params.y)
+			zoom(find_group(document.querySelector('[x="' + params.x + '"][y="' + params.y + '"]')));
+                if (params.s) search(params.s);
+	}
+
+	// event listeners
+	window.addEventListener("click", function(e) {
+		var target = find_group(e.target);
+		if (target) {
+			if (target.nodeName == "a") {
+				if (e.ctrlKey === false) return;
+				e.preventDefault();
+			}
+			if (target.classList.contains("parent")) unzoom(true);
+			zoom(target);
+			if (!document.querySelector('.parent')) {
+				// we have basically done a clearzoom so clear the url
+				var params = get_params();
+				if (params.x) delete params.x;
+				if (params.y) delete params.y;
+				history.replaceState(null, null, parse_params(params));
+				unzoombtn.classList.add("hide");
+				return;
+			}
+
+			// set parameters for zoom state
+			var el = target.querySelector("rect");
+			if (el && el.attributes && el.attributes.y && el.attributes._orig_x) {
+				var params = get_params()
+				params.x = el.attributes._orig_x.value;
+				params.y = el.attributes.y.value;
+				history.replaceState(null, null, parse_params(params));
+			}
+		}
+		else if (e.target.id == "unzoom") clearzoom();
+		else if (e.target.id == "search") search_prompt();
+		else if (e.target.id == "ignorecase") toggle_ignorecase();
+	}, false)
+
+	// mouse-over for info
+	// show
+	window.addEventListener("mouseover", function(e) {
+		var target = find_group(e.target);
+		if (target) details.nodeValue = "Function: " + g_to_text(target);
+	}, false)
+
+	// clear
+	window.addEventListener("mouseout", function(e) {
+		var target = find_group(e.target);
+		if (target) details.nodeValue = ' ';
+	}, false)
+
+	// ctrl-F for search
+	// ctrl-I to toggle case-sensitive search
+	window.addEventListener("keydown",function (e) {
+		if (e.keyCode === 114 || (e.ctrlKey && e.keyCode === 70)) {
+			e.preventDefault();
+			search_prompt();
+		}
+		else if (e.ctrlKey && e.keyCode === 73) {
+			e.preventDefault();
+			toggle_ignorecase();
+		}
+	}, false)
+
+	// functions
+	function get_params() {
+		var params = {};
+		var paramsarr = window.location.search.substr(1).split('&');
+		for (var i = 0; i < paramsarr.length; ++i) {
+			var tmp = paramsarr[i].split("=");
+			if (!tmp[0] || !tmp[1]) continue;
+			params[tmp[0]]  = decodeURIComponent(tmp[1]);
+		}
+		return params;
+	}
+	function parse_params(params) {
+		var uri = "?";
+		for (var key in params) {
+			uri += key + '=' + encodeURIComponent(params[key]) + '&';
+		}
+		if (uri.slice(-1) == "&")
+			uri = uri.substring(0, uri.length - 1);
+		if (uri == '?')
+			uri = window.location.href.split('?')[0];
+		return uri;
+	}
+	function find_child(node, selector) {
+		var children = node.querySelectorAll(selector);
+		if (children.length) return children[0];
+	}
+	function find_group(node) {
+		var parent = node.parentElement;
+		if (!parent) return;
+		if (parent.id == "frames") return node;
+		return find_group(parent);
+	}
+	function orig_save(e, attr, val) {
+		if (e.attributes["_orig_" + attr] != undefined) return;
+		if (e.attributes[attr] == undefined) return;
+		if (val == undefined) val = e.attributes[attr].value;
+		e.setAttribute("_orig_" + attr, val);
+	}
+	function orig_load(e, attr) {
+		if (e.attributes["_orig_"+attr] == undefined) return;
+		e.attributes[attr].value = e.attributes["_orig_" + attr].value;
+		e.removeAttribute("_orig_"+attr);
+	}
+	function g_to_text(e) {
+		var text = find_child(e, "title").firstChild.nodeValue;
+		return (text)
+	}
+	function g_to_func(e) {
+		var func = g_to_text(e);
+		// if there's any manipulation we want to do to the function
+		// name before it's searched, do it here before returning.
+		return (func);
+	}
+	function update_text(e) {
+		var r = find_child(e, "rect");
+		var t = find_child(e, "text");
+		var w = parseFloat(r.attributes.width.value) -3;
+		var txt = find_child(e, "title").textContent.replace(/\([^(]*\)$/,"");
+		t.attributes.x.value = parseFloat(r.attributes.x.value) + 3;
+
+		// Smaller than this size won't fit anything
+		if (w < 2 * 12 * 0.59) {
+			t.textContent = "";
+			return;
+		}
+
+		t.textContent = txt;
+		var sl = t.getSubStringLength(0, txt.length);
+		// check if only whitespace or if we can fit the entire string into width w
+		if (/^ *$/.test(txt) || sl < w)
+			return;
+
+		// this isn't perfect, but gives a good starting point
+		// and avoids calling getSubStringLength too often
+		var start = Math.floor((w/sl) * txt.length);
+		for (var x = start; x > 0; x = x-2) {
+			if (t.getSubStringLength(0, x + 2) <= w) {
+				t.textContent = txt.substring(0, x) + "..";
+				return;
+			}
+		}
+		t.textContent = "";
+	}
+
+	// zoom
+	function zoom_reset(e) {
+		if (e.attributes != undefined) {
+			orig_load(e, "x");
+			orig_load(e, "width");
+		}
+		if (e.childNodes == undefined) return;
+		for (var i = 0, c = e.childNodes; i < c.length; i++) {
+			zoom_reset(c[i]);
+		}
+	}
+	function zoom_child(e, x, ratio) {
+		if (e.attributes != undefined) {
+			if (e.attributes.x != undefined) {
+				orig_save(e, "x");
+				e.attributes.x.value = (parseFloat(e.attributes.x.value) - x - 10) * ratio + 10;
+				if (e.tagName == "text")
+					e.attributes.x.value = find_child(e.parentNode, "rect[x]").attributes.x.value + 3;
+			}
+			if (e.attributes.width != undefined) {
+				orig_save(e, "width");
+				e.attributes.width.value = parseFloat(e.attributes.width.value) * ratio;
+			}
+		}
+
+		if (e.childNodes == undefined) return;
+		for (var i = 0, c = e.childNodes; i < c.length; i++) {
+			zoom_child(c[i], x - 10, ratio);
+		}
+	}
+	function zoom_parent(e) {
+		if (e.attributes) {
+			if (e.attributes.x != undefined) {
+				orig_save(e, "x");
+				e.attributes.x.value = 10;
+			}
+			if (e.attributes.width != undefined) {
+				orig_save(e, "width");
+				e.attributes.width.value = parseInt(svg.width.baseVal.value) - (10 * 2);
+			}
+		}
+		if (e.childNodes == undefined) return;
+		for (var i = 0, c = e.childNodes; i < c.length; i++) {
+			zoom_parent(c[i]);
+		}
+	}
+	function zoom(node) {
+		var attr = find_child(node, "rect").attributes;
+		var width = parseFloat(attr.width.value);
+		var xmin = parseFloat(attr.x.value);
+		var xmax = parseFloat(xmin + width);
+		var ymin = parseFloat(attr.y.value);
+		var ratio = (svg.width.baseVal.value - 2 * 10) / width;
+
+		// XXX: Workaround for JavaScript float issues (fix me)
+		var fudge = 0.0001;
+
+		unzoombtn.classList.remove("hide");
+
+		var el = document.getElementById("frames").children;
+		for (var i = 0; i < el.length; i++) {
+			var e = el[i];
+			var a = find_child(e, "rect").attributes;
+			var ex = parseFloat(a.x.value);
+			var ew = parseFloat(a.width.value);
+			var upstack;
+			// Is it an ancestor
+			if (0 == 0) {
+				upstack = parseFloat(a.y.value) > ymin;
+			} else {
+				upstack = parseFloat(a.y.value) < ymin;
+			}
+			if (upstack) {
+				// Direct ancestor
+				if (ex <= xmin && (ex+ew+fudge) >= xmax) {
+					e.classList.add("parent");
+					zoom_parent(e);
+					update_text(e);
+				}
+				// not in current path
+				else
+					e.classList.add("hide");
+			}
+			// Children maybe
+			else {
+				// no common path
+				if (ex < xmin || ex + fudge >= xmax) {
+					e.classList.add("hide");
+				}
+				else {
+					zoom_child(e, xmin, ratio);
+					update_text(e);
+				}
+			}
+		}
+		search();
+	}
+	function unzoom(dont_update_text) {
+		unzoombtn.classList.add("hide");
+		var el = document.getElementById("frames").children;
+		for(var i = 0; i < el.length; i++) {
+			el[i].classList.remove("parent");
+			el[i].classList.remove("hide");
+			zoom_reset(el[i]);
+			if(!dont_update_text) update_text(el[i]);
+		}
+		search();
+	}
+	function clearzoom() {
+		unzoom();
+
+		// remove zoom state
+		var params = get_params();
+		if (params.x) delete params.x;
+		if (params.y) delete params.y;
+		history.replaceState(null, null, parse_params(params));
+	}
+
+	// search
+	function toggle_ignorecase() {
+		ignorecase = !ignorecase;
+		if (ignorecase) {
+			ignorecaseBtn.classList.add("show");
+		} else {
+			ignorecaseBtn.classList.remove("show");
+		}
+		reset_search();
+		search();
+	}
+	function reset_search() {
+		var el = document.querySelectorAll("#frames rect");
+		for (var i = 0; i < el.length; i++) {
+			orig_load(el[i], "fill")
+		}
+		var params = get_params();
+		delete params.s;
+		history.replaceState(null, null, parse_params(params));
+	}
+	function search_prompt() {
+		if (!searching) {
+			var term = prompt("Enter a search term (regexp " +
+			    "allowed, eg: ^ext4_)"
+			    + (ignorecase ? ", ignoring case" : "")
+			    + "\nPress Ctrl-i to toggle case sensitivity", "");
+			if (term != null) search(term);
+		} else {
+			reset_search();
+			searching = 0;
+			currentSearchTerm = null;
+			searchbtn.classList.remove("show");
+			searchbtn.firstChild.nodeValue = "Search"
+			matchedtxt.classList.add("hide");
+			matchedtxt.firstChild.nodeValue = ""
+		}
+	}
+	function search(term) {
+		if (term) currentSearchTerm = term;
+		if (currentSearchTerm === null) return;
+
+		var re = new RegExp(currentSearchTerm, ignorecase ? 'i' : '');
+		var el = document.getElementById("frames").children;
+		var matches = new Object();
+		var maxwidth = 0;
+		for (var i = 0; i < el.length; i++) {
+			var e = el[i];
+			var func = g_to_func(e);
+			var rect = find_child(e, "rect");
+			if (func == null || rect == null)
+				continue;
+
+			// Save max width. Only works as we have a root frame
+			var w = parseFloat(rect.attributes.width.value);
+			if (w > maxwidth)
+				maxwidth = w;
+
+			if (func.match(re)) {
+				// highlight
+				var x = parseFloat(rect.attributes.x.value);
+				orig_save(rect, "fill");
+				rect.attributes.fill.value = "rgb(230,0,230)";
+
+				// remember matches
+				if (matches[x] == undefined) {
+					matches[x] = w;
+				} else {
+					if (w > matches[x]) {
+						// overwrite with parent
+						matches[x] = w;
+					}
+				}
+				searching = 1;
+			}
+		}
+		if (!searching)
+			return;
+		var params = get_params();
+		params.s = currentSearchTerm;
+		history.replaceState(null, null, parse_params(params));
+
+		searchbtn.classList.add("show");
+		searchbtn.firstChild.nodeValue = "Reset Search";
+
+		// calculate percent matched, excluding vertical overlap
+		var count = 0;
+		var lastx = -1;
+		var lastw = 0;
+		var keys = Array();
+		for (k in matches) {
+			if (matches.hasOwnProperty(k))
+				keys.push(k);
+		}
+		// sort the matched frames by their x location
+		// ascending, then width descending
+		keys.sort(function(a, b){
+			return a - b;
+		});
+		// Step through frames saving only the biggest bottom-up frames
+		// thanks to the sort order. This relies on the tree property
+		// where children are always smaller than their parents.
+		var fudge = 0.0001;	// JavaScript floating point
+		for (var k in keys) {
+			var x = parseFloat(keys[k]);
+			var w = matches[keys[k]];
+			if (x >= lastx + lastw - fudge) {
+				count += w;
+				lastx = x;
+				lastw = w;
+			}
+		}
+		// display matched percent
+		matchedtxt.classList.remove("hide");
+		var pct = 100 * count / maxwidth;
+		if (pct != 100) pct = pct.toFixed(1)
+		matchedtxt.firstChild.nodeValue = "Matched: " + pct + "%";
+	}
+]]>
+</script>
+<rect x="0.0" y="0" width="1600.0" height="430.0" fill="url(#background)"  />
+<text id="title" x="800.00" y="24" >julia-cuda · layer kernel (step 3) · host CPU flame graph</text>
+<text id="subtitle" x="800.00" y="48" >CPU samples at 997 Hz (pprof), 1000 requests</text>
+<text id="details" x="10.00" y="413" > </text>
+<text id="unzoom" x="10.00" y="24" class="hide">Reset Zoom</text>
+<text id="search" x="1490.00" y="24" >Search</text>
+<text id="ignorecase" x="1574.00" y="24" >ic</text>
+<text id="matched" x="1490.00" y="413" > </text>
+<g id="frames">
+<g >
+<title>julia_cuda::gemm::launch (via) (1 samples, 2.04%)</title><rect x="622.7" y="205" width="32.2" height="15.0" fill="rgb(61,210,61)" rx="2" ry="2" />
+<text  x="625.65" y="215.5" >ju..</text>
+</g>
+<g >
+<title>cudarc::driver::safe::launch::LaunchArgs_as_cudarc::driver::safe::launch::PushKernelArg::arg (1 samples, 2.04%)</title><rect x="74.5" y="253" width="32.2" height="15.0" fill="rgb(60,209,60)" rx="2" ry="2" />
+<text  x="77.49" y="263.5" >cu..</text>
+</g>
+<g >
+<title>u64::wrapping_add (2 samples, 4.08%)</title><rect x="1138.6" y="109" width="64.5" height="15.0" fill="rgb(54,203,54)" rx="2" ry="2" />
+<text  x="1141.57" y="119.5" >u64::wr..</text>
+</g>
+<g >
+<title>backtrace::backtrace::trace_unsynchronized (1 samples, 2.04%)</title><rect x="106.7" y="221" width="32.3" height="15.0" fill="rgb(62,211,62)" rx="2" ry="2" />
+<text  x="109.73" y="231.5" >ba..</text>
+</g>
+<g >
+<title>julia_cuda::forward::gemm_plan::{closure#0} (8 samples, 16.33%)</title><rect x="300.2" y="141" width="258.0" height="15.0" fill="rgb(70,219,70)" rx="2" ry="2" />
+<text  x="303.20" y="151.5" >julia_cuda::forward::gemm_plan::{c..</text>
+</g>
+<g >
+<title>julia_cuda::forward::gemm_plan::{closure#3}_as_core::ops::function::FnOnce (via) (8 samples, 16.33%)</title><rect x="300.2" y="173" width="258.0" height="15.0" fill="rgb(87,234,87)" rx="2" ry="2" />
+<text  x="303.20" y="183.5" >julia_cuda::forward::gemm_plan::{c..</text>
+</g>
+<g >
+<title>alloc::vec::Vec::push_mut (1 samples, 2.04%)</title><rect x="74.5" y="221" width="32.2" height="15.0" fill="rgb(65,214,65)" rx="2" ry="2" />
+<text  x="77.49" y="231.5" >al..</text>
+</g>
+<g >
+<title>std::hash::random::RandomState_as_core::hash::BuildHasher::hash_one (2 samples, 4.08%)</title><rect x="1138.6" y="189" width="64.5" height="15.0" fill="rgb(62,211,62)" rx="2" ry="2" />
+<text  x="1141.57" y="199.5" >std::ha..</text>
+</g>
+<g >
+<title>julia_rs::sequence::sequence::{closure#1} (8 samples, 16.33%)</title><rect x="719.4" y="285" width="257.9" height="15.0" fill="rgb(68,217,68)" rx="2" ry="2" />
+<text  x="722.39" y="295.5" >julia_rs::sequence::sequence::{clo..</text>
+</g>
+<g >
+<title>hashbrown::raw::RawTable::find (1 samples, 2.04%)</title><rect x="945.1" y="173" width="32.2" height="15.0" fill="rgb(84,231,84)" rx="2" ry="2" />
+<text  x="948.10" y="183.5" >ha..</text>
+</g>
+<g >
+<title>core::cmp::Ordering::is_le (3 samples, 6.12%)</title><rect x="203.5" y="173" width="96.7" height="15.0" fill="rgb(82,229,82)" rx="2" ry="2" />
+<text  x="206.47" y="183.5" >core::cmp::..</text>
+</g>
+<g >
+<title>julia_cuda::forward::gemm_plan (11 samples, 22.45%)</title><rect x="203.5" y="205" width="354.7" height="15.0" fill="rgb(106,251,106)" rx="2" ry="2" />
+<text  x="206.47" y="215.5" >julia_cuda::forward::gemm_plan</text>
+</g>
+<g >
+<title>std::hash::random::DefaultHasher_as_core::hash::Hasher::write_u32 (3 samples, 6.12%)</title><rect x="1493.3" y="157" width="96.7" height="15.0" fill="rgb(94,240,94)" rx="2" ry="2" />
+<text  x="1496.27" y="167.5" >std::hash::..</text>
+</g>
+<g >
+<title>julia_rs::tokenizer::Tokenizer::rank (6 samples, 12.24%)</title><rect x="751.6" y="221" width="193.5" height="15.0" fill="rgb(67,215,67)" rx="2" ry="2" />
+<text  x="754.63" y="231.5" >julia_rs::tokenizer::Toke..</text>
+</g>
+<g >
+<title>julia_cuda::forward::phase_cost (8 samples, 16.33%)</title><rect x="300.2" y="125" width="258.0" height="15.0" fill="rgb(68,216,68)" rx="2" ry="2" />
+<text  x="303.20" y="135.5" >julia_cuda::forward::phase_cost</text>
+</g>
+<g >
+<title>julia_rs::tokenizer::Tokenizer::bpe (16 samples, 32.65%)</title><rect x="977.3" y="269" width="516.0" height="15.0" fill="rgb(74,222,74)" rx="2" ry="2" />
+<text  x="980.35" y="279.5" >julia_rs::tokenizer::Tokenizer::bpe</text>
+</g>
+<g >
+<title>hashbrown::map::HashMap::get (11 samples, 22.45%)</title><rect x="1138.6" y="221" width="354.7" height="15.0" fill="rgb(57,206,57)" rx="2" ry="2" />
+<text  x="1141.57" y="231.5" >hashbrown::map::HashMap::get</text>
+</g>
+<g >
+<title>hashbrown::control::group::sse2::Group::load (6 samples, 12.24%)</title><rect x="751.6" y="125" width="193.5" height="15.0" fill="rgb(82,229,82)" rx="2" ry="2" />
+<text  x="754.63" y="135.5" >hashbrown::control::group..</text>
+</g>
+<g >
+<title>julia_rs::tokenizer::Tokenizer::encode (8 samples, 16.33%)</title><rect x="719.4" y="269" width="257.9" height="15.0" fill="rgb(63,212,63)" rx="2" ry="2" />
+<text  x="722.39" y="279.5" >julia_rs::tokenizer::Tokenizer::en..</text>
+</g>
+<g >
+<title>serde::private::de::borrow_cow_str (1 samples, 2.04%)</title><rect x="687.1" y="205" width="32.3" height="15.0" fill="rgb(65,214,65)" rx="2" ry="2" />
+<text  x="690.14" y="215.5" >se..</text>
+</g>
+<g >
+<title>core::option::Option::map_or_else (1 samples, 2.04%)</title><rect x="590.4" y="141" width="32.3" height="15.0" fill="rgb(109,254,109)" rx="2" ry="2" />
+<text  x="593.41" y="151.5" >co..</text>
+</g>
+<g >
+<title>core::option::Option::copied (1 samples, 2.04%)</title><rect x="719.4" y="189" width="32.2" height="15.0" fill="rgb(77,225,77)" rx="2" ry="2" />
+<text  x="722.39" y="199.5" >co..</text>
+</g>
+<g >
+<title>julia_cuda::forward::GpuHead::launch_layer::{closure#0} (3 samples, 6.12%)</title><rect x="558.2" y="237" width="96.7" height="15.0" fill="rgb(83,230,83)" rx="2" ry="2" />
+<text  x="561.16" y="247.5" >julia_cuda:..</text>
+</g>
+<g >
+<title>core::fmt::write (1 samples, 2.04%)</title><rect x="590.4" y="61" width="32.3" height="15.0" fill="rgb(70,218,70)" rx="2" ry="2" />
+<text  x="593.41" y="71.5" >co..</text>
+</g>
+<g >
+<title>std::collections::hash::map::HashMap::get (11 samples, 22.45%)</title><rect x="1138.6" y="237" width="354.7" height="15.0" fill="rgb(101,247,101)" rx="2" ry="2" />
+<text  x="1141.57" y="247.5" >std::collections::hash::map::HashMap::get</text>
+</g>
+<g >
+<title>std::hash::random::RandomState_as_core::hash::BuildHasher::hash_one (1 samples, 2.04%)</title><rect x="1106.3" y="173" width="32.3" height="15.0" fill="rgb(62,211,62)" rx="2" ry="2" />
+<text  x="1109.33" y="183.5" >st..</text>
+</g>
+<g >
+<title>core::hash::sip::u8to64_le (1 samples, 2.04%)</title><rect x="1106.3" y="61" width="32.3" height="15.0" fill="rgb(79,227,79)" rx="2" ry="2" />
+<text  x="1109.33" y="71.5" >co..</text>
+</g>
+<g >
+<title>alloc::vec::Vec::push (1 samples, 2.04%)</title><rect x="74.5" y="237" width="32.2" height="15.0" fill="rgb(93,239,93)" rx="2" ry="2" />
+<text  x="77.49" y="247.5" >al..</text>
+</g>
+<g >
+<title>julia_cuda::engine::Engine::run (20 samples, 40.82%)</title><rect x="42.2" y="317" width="644.9" height="15.0" fill="rgb(50,200,50)" rx="2" ry="2" />
+<text  x="45.24" y="327.5" >julia_cuda::engine::Engine::run</text>
+</g>
+<g >
+<title>julia_cuda::flame::around (1 samples, 2.04%)</title><rect x="106.7" y="253" width="32.3" height="15.0" fill="rgb(53,203,53)" rx="2" ry="2" />
+<text  x="109.73" y="263.5" >ju..</text>
+</g>
+<g >
+<title>julia_cuda::gemm::launch (1 samples, 2.04%)</title><rect x="654.9" y="253" width="32.2" height="15.0" fill="rgb(58,207,58)" rx="2" ry="2" />
+<text  x="657.90" y="263.5" >ju..</text>
+</g>
+<g >
+<title>julia_cuda::forward::GpuHead::launch_score (1 samples, 2.04%)</title><rect x="654.9" y="269" width="32.2" height="15.0" fill="rgb(66,214,66)" rx="2" ry="2" />
+<text  x="657.90" y="279.5" >ju..</text>
+</g>
+<g >
+<title>_Unwind_Find_FDE (1 samples, 2.04%)</title><rect x="106.7" y="173" width="32.3" height="15.0" fill="rgb(85,232,85)" rx="2" ry="2" />
+<text  x="109.73" y="183.5" >_U..</text>
+</g>
+<g >
+<title>core::ptr::drop_glue (1 samples, 2.04%)</title><rect x="10.0" y="301" width="32.2" height="15.0" fill="rgb(106,251,106)" rx="2" ry="2" />
+<text  x="13.00" y="311.5" >co..</text>
+</g>
+<g >
+<title>hashbrown::raw::RawTable::get (6 samples, 12.24%)</title><rect x="751.6" y="173" width="193.5" height="15.0" fill="rgb(56,205,56)" rx="2" ry="2" />
+<text  x="754.63" y="183.5" >hashbrown::raw::RawTable:..</text>
+</g>
+<g >
+<title>engine_flame::julia_cuda (49 samples, 100.00%)</title><rect x="10.0" y="333" width="1580.0" height="15.0" fill="rgb(63,212,63)" rx="2" ry="2" />
+<text  x="13.00" y="343.5" >engine_flame::julia_cuda</text>
+</g>
+<g >
+<title>julia_rs::tokenizer::Tokenizer::encode_segment (19 samples, 38.78%)</title><rect x="977.3" y="285" width="612.7" height="15.0" fill="rgb(74,222,74)" rx="2" ry="2" />
+<text  x="980.35" y="295.5" >julia_rs::tokenizer::Tokenizer::encode_segment</text>
+</g>
+<g >
+<title>julia_cuda::gemm::launch::{closure#4} (1 samples, 2.04%)</title><rect x="590.4" y="173" width="32.3" height="15.0" fill="rgb(52,201,52)" rx="2" ry="2" />
+<text  x="593.41" y="183.5" >ju..</text>
+</g>
+<g >
+<title>hashbrown::raw::RawTable::get (9 samples, 18.37%)</title><rect x="1203.1" y="205" width="290.2" height="15.0" fill="rgb(56,205,56)" rx="2" ry="2" />
+<text  x="1206.06" y="215.5" >hashbrown::raw::RawTable::get</text>
+</g>
+<g >
+<title>core::marker::PhantomData_as_serde_core::de::DeserializeSeed::deserialize (1 samples, 2.04%)</title><rect x="687.1" y="237" width="32.3" height="15.0" fill="rgb(65,214,65)" rx="2" ry="2" />
+<text  x="690.14" y="247.5" >co..</text>
+</g>
+<g >
+<title>core::core_arch::x86::sse2::_mm_loadu_si128 (6 samples, 12.24%)</title><rect x="751.6" y="109" width="193.5" height="15.0" fill="rgb(74,222,74)" rx="2" ry="2" />
+<text  x="754.63" y="119.5" >core::core_arch::x86::sse..</text>
+</g>
+<g >
+<title>hashbrown::raw::RawTableInner::find_inner (9 samples, 18.37%)</title><rect x="1203.1" y="173" width="290.2" height="15.0" fill="rgb(103,249,103)" rx="2" ry="2" />
+<text  x="1206.06" y="183.5" >hashbrown::raw::RawTableInner::find_in..</text>
+</g>
+<g >
+<title>julia_rs::tokenizer::Tokenizer::bpe::{closure#0} (5 samples, 10.20%)</title><rect x="977.3" y="253" width="161.3" height="15.0" fill="rgb(99,244,99)" rx="2" ry="2" />
+<text  x="980.35" y="263.5" >julia_rs::tokenizer:..</text>
+</g>
+<g >
+<title>std::hash::random::DefaultHasher_as_core::hash::Hasher::write (3 samples, 6.12%)</title><rect x="1493.3" y="141" width="96.7" height="15.0" fill="rgb(60,209,60)" rx="2" ry="2" />
+<text  x="1496.27" y="151.5" >std::hash::..</text>
+</g>
+<g >
+<title>alloc::raw_vec::RawVecInner::grow_amortized (1 samples, 2.04%)</title><rect x="74.5" y="173" width="32.2" height="15.0" fill="rgb(84,231,84)" rx="2" ry="2" />
+<text  x="77.49" y="183.5" >al..</text>
+</g>
+<g >
+<title>alloc::fmt::format (1 samples, 2.04%)</title><rect x="590.4" y="157" width="32.3" height="15.0" fill="rgb(81,229,81)" rx="2" ry="2" />
+<text  x="593.41" y="167.5" >al..</text>
+</g>
+<g >
+<title>julia_rs::tokenizer::Tokenizer::rank (11 samples, 22.45%)</title><rect x="1138.6" y="253" width="354.7" height="15.0" fill="rgb(67,215,67)" rx="2" ry="2" />
+<text  x="1141.57" y="263.5" >julia_rs::tokenizer::Tokenizer::rank</text>
+</g>
+<g >
+<title>std::collections::hash::map::HashMap::get (6 samples, 12.24%)</title><rect x="751.6" y="205" width="193.5" height="15.0" fill="rgb(101,247,101)" rx="2" ry="2" />
+<text  x="754.63" y="215.5" >std::collections::hash::m..</text>
+</g>
+<g >
+<title>alloc::raw_vec::RawVec::grow_one (1 samples, 2.04%)</title><rect x="74.5" y="205" width="32.2" height="15.0" fill="rgb(84,231,84)" rx="2" ry="2" />
+<text  x="77.49" y="215.5" >al..</text>
+</g>
+<g >
+<title>std::collections::hash::map::HashMap::get (3 samples, 6.12%)</title><rect x="1493.3" y="253" width="96.7" height="15.0" fill="rgb(101,247,101)" rx="2" ry="2" />
+<text  x="1496.27" y="263.5" >std::collec..</text>
+</g>
+<g >
+<title>engine_flame::main (49 samples, 100.00%)</title><rect x="10.0" y="349" width="1580.0" height="15.0" fill="rgb(69,218,69)" rx="2" ry="2" />
+<text  x="13.00" y="359.5" >engine_flame::main</text>
+</g>
+<g >
+<title>std::hash::random::DefaultHasher_as_core::hash::Hasher::write_u64 (1 samples, 2.04%)</title><rect x="1106.3" y="125" width="32.3" height="15.0" fill="rgb(55,205,55)" rx="2" ry="2" />
+<text  x="1109.33" y="135.5" >st..</text>
+</g>
+<g >
+<title>julia_cuda::forward::GpuEncoder::launch_layer_fused (15 samples, 30.61%)</title><rect x="74.5" y="269" width="483.7" height="15.0" fill="rgb(85,232,85)" rx="2" ry="2" />
+<text  x="77.49" y="279.5" >julia_cuda::forward::GpuEncoder::launch_layer_fused</text>
+</g>
+<g >
+<title>hashbrown::raw::RawTableInner::find_inner (1 samples, 2.04%)</title><rect x="945.1" y="157" width="32.2" height="15.0" fill="rgb(103,249,103)" rx="2" ry="2" />
+<text  x="948.10" y="167.5" >ha..</text>
+</g>
+<g >
+<title>alloc::fmt::format::{closure#0} (1 samples, 2.04%)</title><rect x="590.4" y="125" width="32.3" height="15.0" fill="rgb(106,251,106)" rx="2" ry="2" />
+<text  x="593.41" y="135.5" >al..</text>
+</g>
+<g >
+<title>core::hash::sip::Hasher_as_core::hash::Hasher::write (1 samples, 2.04%)</title><rect x="1106.3" y="77" width="32.3" height="15.0" fill="rgb(83,230,83)" rx="2" ry="2" />
+<text  x="1109.33" y="87.5" >co..</text>
+</g>
+<g >
+<title>all (49 samples, 100%)</title><rect x="10.0" y="381" width="1580.0" height="15.0" fill="rgb(60,209,60)" rx="2" ry="2" />
+<text  x="13.00" y="391.5" ></text>
+</g>
+<g >
+<title>core::ptr::write (1 samples, 2.04%)</title><rect x="558.2" y="157" width="32.2" height="15.0" fill="rgb(73,221,73)" rx="2" ry="2" />
+<text  x="561.16" y="167.5" >co..</text>
+</g>
+<g >
+<title>cudarc::driver::result::launch_kernel (1 samples, 2.04%)</title><rect x="654.9" y="189" width="32.2" height="15.0" fill="rgb(66,215,66)" rx="2" ry="2" />
+<text  x="657.90" y="199.5" >cu..</text>
+</g>
+<g >
+<title>julia_rs::tokenizer::Tokenizer::push_char (3 samples, 6.12%)</title><rect x="1493.3" y="269" width="96.7" height="15.0" fill="rgb(106,251,106)" rx="2" ry="2" />
+<text  x="1496.27" y="279.5" >julia_rs::t..</text>
+</g>
+<g >
+<title>core::ptr::copy_nonoverlapping (9 samples, 18.37%)</title><rect x="1203.1" y="125" width="290.2" height="15.0" fill="rgb(107,252,107)" rx="2" ry="2" />
+<text  x="1206.06" y="135.5" >core::ptr::copy_nonoverlapping</text>
+</g>
+<g >
+<title>hashbrown::map::HashMap::get (1 samples, 2.04%)</title><rect x="945.1" y="205" width="32.2" height="15.0" fill="rgb(57,206,57)" rx="2" ry="2" />
+<text  x="948.10" y="215.5" >ha..</text>
+</g>
+<g >
+<title>core::core_arch::x86::sse2::_mm_loadu_si128 (9 samples, 18.37%)</title><rect x="1203.1" y="141" width="290.2" height="15.0" fill="rgb(74,222,74)" rx="2" ry="2" />
+<text  x="1206.06" y="151.5" >core::core_arch::x86::sse2::_mm_loadu_..</text>
+</g>
+<g >
+<title>backtrace::backtrace::libunwind::trace (1 samples, 2.04%)</title><rect x="42.2" y="221" width="32.3" height="15.0" fill="rgb(95,241,95)" rx="2" ry="2" />
+<text  x="45.24" y="231.5" >ba..</text>
+</g>
+<g >
+<title>serde_json::de::MapAccess_as_serde_core::de::MapAccess::next_value (1 samples, 2.04%)</title><rect x="687.1" y="269" width="32.3" height="15.0" fill="rgb(66,215,66)" rx="2" ry="2" />
+<text  x="690.14" y="279.5" >se..</text>
+</g>
+<g >
+<title>julia_rs::tokenizer::Tokenizer::encode_segment (8 samples, 16.33%)</title><rect x="719.4" y="253" width="257.9" height="15.0" fill="rgb(74,222,74)" rx="2" ry="2" />
+<text  x="722.39" y="263.5" >julia_rs::tokenizer::Tokenizer::en..</text>
+</g>
+<g >
+<title>std::hash::random::RandomState_as_core::hash::BuildHasher::hash_one (3 samples, 6.12%)</title><rect x="1493.3" y="205" width="96.7" height="15.0" fill="rgb(62,211,62)" rx="2" ry="2" />
+<text  x="1496.27" y="215.5" >std::hash::..</text>
+</g>
+<g >
+<title>julia_cuda::embed_into::{closure#1} (1 samples, 2.04%)</title><rect x="654.9" y="221" width="32.2" height="15.0" fill="rgb(99,245,99)" rx="2" ry="2" />
+<text  x="657.90" y="231.5" >ju..</text>
+</g>
+<g >
+<title>core::hash::sip::SipHasher13_as_core::hash::Hasher::write (3 samples, 6.12%)</title><rect x="1493.3" y="125" width="96.7" height="15.0" fill="rgb(102,248,102)" rx="2" ry="2" />
+<text  x="1496.27" y="135.5" >core::hash:..</text>
+</g>
+<g >
+<title>serde_json::de::MapAccess_as_serde_core::de::MapAccess::next_value_seed (1 samples, 2.04%)</title><rect x="687.1" y="253" width="32.3" height="15.0" fill="rgb(57,207,57)" rx="2" ry="2" />
+<text  x="690.14" y="263.5" >se..</text>
+</g>
+<g >
+<title>core::hash::sip::SipHasher13_as_core::hash::Hasher::write (1 samples, 2.04%)</title><rect x="1106.3" y="93" width="32.3" height="15.0" fill="rgb(102,248,102)" rx="2" ry="2" />
+<text  x="1109.33" y="103.5" >co..</text>
+</g>
+<g >
+<title>&amp;mut_serde_json::de::Deserializer_as_serde_core::de::Deserializer::deserialize_struct (1 samples, 2.04%)</title><rect x="687.1" y="301" width="32.3" height="15.0" fill="rgb(61,210,61)" rx="2" ry="2" />
+<text  x="690.14" y="311.5" >&amp;m..</text>
+</g>
+<g >
+<title>cudarc::driver::safe::core::SyncOnDrop::record_event (1 samples, 2.04%)</title><rect x="622.7" y="141" width="32.2" height="15.0" fill="rgb(57,206,57)" rx="2" ry="2" />
+<text  x="625.65" y="151.5" >cu..</text>
+</g>
+<g >
+<title>&lt;julia_rs::sequence::Request_as_serde_core::de::Deserialize::deserialize::__Visitor_as_serde_core::de::Visitor&gt;::visit_map (1 samples, 2.04%)</title><rect x="687.1" y="285" width="32.3" height="15.0" fill="rgb(54,203,54)" rx="2" ry="2" />
+<text  x="690.14" y="295.5" >&lt;j..</text>
+</g>
+<g >
+<title>hashbrown::map::HashMap::get (3 samples, 6.12%)</title><rect x="1493.3" y="237" width="96.7" height="15.0" fill="rgb(57,206,57)" rx="2" ry="2" />
+<text  x="1496.27" y="247.5" >hashbrown::..</text>
+</g>
+<g >
+<title>julia_rs::sequence::sequence (27 samples, 55.10%)</title><rect x="719.4" y="317" width="870.6" height="15.0" fill="rgb(51,201,51)" rx="2" ry="2" />
+<text  x="722.39" y="327.5" >julia_rs::sequence::sequence</text>
+</g>
+<g >
+<title>julia_cuda::forward::GpuEncoder::plan (12 samples, 24.49%)</title><rect x="171.2" y="253" width="387.0" height="15.0" fill="rgb(51,201,51)" rx="2" ry="2" />
+<text  x="174.22" y="263.5" >julia_cuda::forward::GpuEncoder::plan</text>
+</g>
+<g >
+<title>julia_rs::tokenizer::Tokenizer::encode (19 samples, 38.78%)</title><rect x="977.3" y="301" width="612.7" height="15.0" fill="rgb(63,212,63)" rx="2" ry="2" />
+<text  x="980.35" y="311.5" >julia_rs::tokenizer::Tokenizer::encode</text>
+</g>
+<g >
+<title>hashbrown::raw::RawTable::find (6 samples, 12.24%)</title><rect x="751.6" y="157" width="193.5" height="15.0" fill="rgb(84,231,84)" rx="2" ry="2" />
+<text  x="754.63" y="167.5" >hashbrown::raw::RawTable:..</text>
+</g>
+<g >
+<title>_Unwind_Backtrace (1 samples, 2.04%)</title><rect x="106.7" y="189" width="32.3" height="15.0" fill="rgb(85,232,85)" rx="2" ry="2" />
+<text  x="109.73" y="199.5" >_U..</text>
+</g>
+<g >
+<title>julia_rs::tokenizer::Tokenizer::bpe::{closure#0} (1 samples, 2.04%)</title><rect x="719.4" y="221" width="32.2" height="15.0" fill="rgb(99,244,99)" rx="2" ry="2" />
+<text  x="722.39" y="231.5" >ju..</text>
+</g>
+<g >
+<title>backtrace::backtrace::libunwind::trace (1 samples, 2.04%)</title><rect x="106.7" y="205" width="32.3" height="15.0" fill="rgb(95,241,95)" rx="2" ry="2" />
+<text  x="109.73" y="215.5" >ba..</text>
+</g>
+<g >
+<title>core::ptr::copy_nonoverlapping (6 samples, 12.24%)</title><rect x="751.6" y="93" width="193.5" height="15.0" fill="rgb(107,252,107)" rx="2" ry="2" />
+<text  x="754.63" y="103.5" >core::ptr::copy_nonoverla..</text>
+</g>
+<g >
+<title>hashbrown::map::make_hash (2 samples, 4.08%)</title><rect x="1138.6" y="205" width="64.5" height="15.0" fill="rgb(80,227,80)" rx="2" ry="2" />
+<text  x="1141.57" y="215.5" >hashbro..</text>
+</g>
+<g >
+<title>julia_cuda::engine::Engine::run::{closure#0} (20 samples, 40.82%)</title><rect x="42.2" y="301" width="644.9" height="15.0" fill="rgb(74,222,74)" rx="2" ry="2" />
+<text  x="45.24" y="311.5" >julia_cuda::engine::Engine::run::{closure#0}</text>
+</g>
+<g >
+<title>alloc::raw_vec::RawVecInner::grow_one (1 samples, 2.04%)</title><rect x="74.5" y="189" width="32.2" height="15.0" fill="rgb(106,251,106)" rx="2" ry="2" />
+<text  x="77.49" y="199.5" >al..</text>
+</g>
+<g >
+<title>hashbrown::control::group::sse2::Group::load (9 samples, 18.37%)</title><rect x="1203.1" y="157" width="290.2" height="15.0" fill="rgb(82,229,82)" rx="2" ry="2" />
+<text  x="1206.06" y="167.5" >hashbrown::control::group::sse2::Group..</text>
+</g>
+<g >
+<title>hashbrown::raw::RawTable::get (1 samples, 2.04%)</title><rect x="945.1" y="189" width="32.2" height="15.0" fill="rgb(56,205,56)" rx="2" ry="2" />
+<text  x="948.10" y="199.5" >ha..</text>
+</g>
+<g >
+<title>hashbrown::raw::RawTableInner::find_inner (6 samples, 12.24%)</title><rect x="751.6" y="141" width="193.5" height="15.0" fill="rgb(103,249,103)" rx="2" ry="2" />
+<text  x="754.63" y="151.5" >hashbrown::raw::RawTableI..</text>
+</g>
+<g >
+<title>alloc::vec::Vec::push (1 samples, 2.04%)</title><rect x="558.2" y="189" width="32.2" height="15.0" fill="rgb(93,239,93)" rx="2" ry="2" />
+<text  x="561.16" y="199.5" >al..</text>
+</g>
+<g >
+<title>julia_rs::tokenizer::Tokenizer::rank (5 samples, 10.20%)</title><rect x="977.3" y="237" width="161.3" height="15.0" fill="rgb(67,215,67)" rx="2" ry="2" />
+<text  x="980.35" y="247.5" >julia_rs::tokenizer:..</text>
+</g>
+<g >
+<title>std::hash::random::DefaultHasher_as_core::hash::Hasher::finish (2 samples, 4.08%)</title><rect x="1138.6" y="173" width="64.5" height="15.0" fill="rgb(54,203,54)" rx="2" ry="2" />
+<text  x="1141.57" y="183.5" >std::ha..</text>
+</g>
+<g >
+<title>julia_cuda::embed_into (via) (1 samples, 2.04%)</title><rect x="42.2" y="237" width="32.3" height="15.0" fill="rgb(86,233,86)" rx="2" ry="2" />
+<text  x="45.24" y="247.5" >ju..</text>
+</g>
+<g >
+<title>julia_rs::tokenizer::Tokenizer::rank (1 samples, 2.04%)</title><rect x="719.4" y="205" width="32.2" height="15.0" fill="rgb(67,215,67)" rx="2" ry="2" />
+<text  x="722.39" y="215.5" >ju..</text>
+</g>
+<g >
+<title>alloc::string::String_as_core::fmt::Write::write_fmt (1 samples, 2.04%)</title><rect x="590.4" y="93" width="32.3" height="15.0" fill="rgb(85,232,85)" rx="2" ry="2" />
+<text  x="593.41" y="103.5" >al..</text>
+</g>
+<g >
+<title>&amp;mut_alloc::string::String_as_core::fmt::Write::write_fmt::SpecWriteFmt::spec_write_fmt (1 samples, 2.04%)</title><rect x="590.4" y="77" width="32.3" height="15.0" fill="rgb(101,247,101)" rx="2" ry="2" />
+<text  x="593.41" y="87.5" >&amp;m..</text>
+</g>
+<g >
+<title>julia_rs::tokenizer::Tokenizer::bpe (7 samples, 14.29%)</title><rect x="719.4" y="237" width="225.7" height="15.0" fill="rgb(74,222,74)" rx="2" ry="2" />
+<text  x="722.39" y="247.5" >julia_rs::tokenizer::Tokenize..</text>
+</g>
+<g >
+<title>julia_cuda::flame::around (2 samples, 4.08%)</title><rect x="558.2" y="205" width="64.5" height="15.0" fill="rgb(53,203,53)" rx="2" ry="2" />
+<text  x="561.16" y="215.5" >julia_c..</text>
+</g>
+<g >
+<title>julia_cuda::flame::around (1 samples, 2.04%)</title><rect x="42.2" y="253" width="32.3" height="15.0" fill="rgb(53,203,53)" rx="2" ry="2" />
+<text  x="45.24" y="263.5" >ju..</text>
+</g>
+<g >
+<title>core::ptr::drop_glue (1 samples, 2.04%)</title><rect x="10.0" y="317" width="32.2" height="15.0" fill="rgb(106,251,106)" rx="2" ry="2" />
+<text  x="13.00" y="327.5" >co..</text>
+</g>
+<g >
+<title>&amp;u64_as_core::hash::Hash::hash (1 samples, 2.04%)</title><rect x="1106.3" y="157" width="32.3" height="15.0" fill="rgb(109,254,109)" rx="2" ry="2" />
+<text  x="1109.33" y="167.5" >&amp;u..</text>
+</g>
+<g >
+<title>alloc::fmt::format::format_inner (1 samples, 2.04%)</title><rect x="590.4" y="109" width="32.3" height="15.0" fill="rgb(89,235,89)" rx="2" ry="2" />
+<text  x="593.41" y="119.5" >al..</text>
+</g>
+<g >
+<title>&lt;&lt;julia_rs::sequence::Request_as_serde_core::de::Deserialize::deserialize::__Visitor_as_serde_core::de::Visitor&gt;::visit_map::__DeserializeWith_as_serde_core::de::Deserialize&gt;::deserialize (1 samples, 2.04%)</title><rect x="687.1" y="221" width="32.3" height="15.0" fill="rgb(53,203,53)" rx="2" ry="2" />
+<text  x="690.14" y="231.5" >&lt;&lt;..</text>
+</g>
+<g >
+<title>core::hash::sip::Sip13Rounds_as_core::hash::sip::Sip::c_rounds (2 samples, 4.08%)</title><rect x="1138.6" y="125" width="64.5" height="15.0" fill="rgb(78,226,78)" rx="2" ry="2" />
+<text  x="1141.57" y="135.5" >core::h..</text>
+</g>
+<g >
+<title>_Unwind_Backtrace (1 samples, 2.04%)</title><rect x="42.2" y="205" width="32.3" height="15.0" fill="rgb(85,232,85)" rx="2" ry="2" />
+<text  x="45.24" y="215.5" >_U..</text>
+</g>
+<g >
+<title>julia_cuda::forward::gemm_plan (via) (11 samples, 22.45%)</title><rect x="203.5" y="189" width="354.7" height="15.0" fill="rgb(109,254,109)" rx="2" ry="2" />
+<text  x="206.47" y="199.5" >julia_cuda::forward::gemm_plan (via)</text>
+</g>
+<g >
+<title>julia_cuda::gemm::launch (3 samples, 6.12%)</title><rect x="558.2" y="221" width="96.7" height="15.0" fill="rgb(58,207,58)" rx="2" ry="2" />
+<text  x="561.16" y="231.5" >julia_cuda:..</text>
+</g>
+<g >
+<title>julia_cuda::embed_into (1 samples, 2.04%)</title><rect x="42.2" y="269" width="32.3" height="15.0" fill="rgb(82,230,82)" rx="2" ry="2" />
+<text  x="45.24" y="279.5" >ju..</text>
+</g>
+<g >
+<title>_Unwind_Find_FDE (1 samples, 2.04%)</title><rect x="42.2" y="189" width="32.3" height="15.0" fill="rgb(85,232,85)" rx="2" ry="2" />
+<text  x="45.24" y="199.5" >_U..</text>
+</g>
+<g >
+<title>julia_cuda::engine::launch (20 samples, 40.82%)</title><rect x="42.2" y="285" width="644.9" height="15.0" fill="rgb(66,214,66)" rx="2" ry="2" />
+<text  x="45.24" y="295.5" >julia_cuda::engine::launch</text>
+</g>
+<g >
+<title>julia_cuda::flame::around (1 samples, 2.04%)</title><rect x="654.9" y="237" width="32.2" height="15.0" fill="rgb(53,203,53)" rx="2" ry="2" />
+<text  x="657.90" y="247.5" >ju..</text>
+</g>
+<g >
+<title>cudarc::driver::safe::core::CudaView_as_cudarc::driver::safe::core::DevicePtr::device_ptr (1 samples, 2.04%)</title><rect x="622.7" y="157" width="32.2" height="15.0" fill="rgb(57,207,57)" rx="2" ry="2" />
+<text  x="625.65" y="167.5" >cu..</text>
+</g>
+<g >
+<title>julia_cuda::forward::GpuEncoder::plan::{closure#0} (12 samples, 24.49%)</title><rect x="171.2" y="237" width="387.0" height="15.0" fill="rgb(76,224,76)" rx="2" ry="2" />
+<text  x="174.22" y="247.5" >julia_cuda::forward::GpuEncoder::plan::{closure#0}</text>
+</g>
+<g >
+<title>julia_cuda::forward::gemm_plan::{closure#3} (8 samples, 16.33%)</title><rect x="300.2" y="157" width="258.0" height="15.0" fill="rgb(107,252,107)" rx="2" ry="2" />
+<text  x="303.20" y="167.5" >julia_cuda::forward::gemm_plan::{c..</text>
+</g>
+<g >
+<title>std::collections::hash::map::HashMap::get (1 samples, 2.04%)</title><rect x="1106.3" y="221" width="32.3" height="15.0" fill="rgb(101,247,101)" rx="2" ry="2" />
+<text  x="1109.33" y="231.5" >st..</text>
+</g>
+<g >
+<title>julia_rs::sequence::sequence (via) (8 samples, 16.33%)</title><rect x="719.4" y="301" width="257.9" height="15.0" fill="rgb(55,204,55)" rx="2" ry="2" />
+<text  x="722.39" y="311.5" >julia_rs::sequence::sequence (via)</text>
+</g>
+<g >
+<title>julia_rs::tokenizer::Tokenizer::push_char (1 samples, 2.04%)</title><rect x="945.1" y="237" width="32.2" height="15.0" fill="rgb(106,251,106)" rx="2" ry="2" />
+<text  x="948.10" y="247.5" >ju..</text>
+</g>
+<g >
+<title>hashbrown::map::make_hash (1 samples, 2.04%)</title><rect x="1106.3" y="189" width="32.3" height="15.0" fill="rgb(80,227,80)" rx="2" ry="2" />
+<text  x="1109.33" y="199.5" >ha..</text>
+</g>
+<g >
+<title>julia_cuda::forward::GpuHead::launch_all (3 samples, 6.12%)</title><rect x="558.2" y="269" width="96.7" height="15.0" fill="rgb(85,232,85)" rx="2" ry="2" />
+<text  x="561.16" y="279.5" >julia_cuda:..</text>
+</g>
+<g >
+<title>julia_cuda::gemm::ptr (1 samples, 2.04%)</title><rect x="622.7" y="173" width="32.2" height="15.0" fill="rgb(109,254,109)" rx="2" ry="2" />
+<text  x="625.65" y="183.5" >ju..</text>
+</g>
+<g >
+<title>backtrace::backtrace::trace (1 samples, 2.04%)</title><rect x="106.7" y="237" width="32.3" height="15.0" fill="rgb(69,217,69)" rx="2" ry="2" />
+<text  x="109.73" y="247.5" >ba..</text>
+</g>
+<g >
+<title>&amp;char_as_core::hash::Hash::hash (3 samples, 6.12%)</title><rect x="1493.3" y="189" width="96.7" height="15.0" fill="rgb(68,217,68)" rx="2" ry="2" />
+<text  x="1496.27" y="199.5" >&amp;char_as_co..</text>
+</g>
+<g >
+<title>cudarc::driver::safe::launch::LaunchArgs::launch (1 samples, 2.04%)</title><rect x="654.9" y="205" width="32.2" height="15.0" fill="rgb(63,212,63)" rx="2" ry="2" />
+<text  x="657.90" y="215.5" >cu..</text>
+</g>
+<g >
+<title>julia_cuda::gemm::launch::{closure#2} (1 samples, 2.04%)</title><rect x="622.7" y="189" width="32.2" height="15.0" fill="rgb(67,216,67)" rx="2" ry="2" />
+<text  x="625.65" y="199.5" >ju..</text>
+</g>
+<g >
+<title>hashbrown::map::HashMap::get (1 samples, 2.04%)</title><rect x="1106.3" y="205" width="32.3" height="15.0" fill="rgb(57,206,57)" rx="2" ry="2" />
+<text  x="1109.33" y="215.5" >ha..</text>
+</g>
+<g >
+<title>julia_cuda::forward::GpuEncoder::default_plan (12 samples, 24.49%)</title><rect x="171.2" y="221" width="387.0" height="15.0" fill="rgb(51,201,51)" rx="2" ry="2" />
+<text  x="174.22" y="231.5" >julia_cuda::forward::GpuEncoder::default_plan</text>
+</g>
+<g >
+<title>julia_cuda::forward::GpuEncoder::layer_grid (1 samples, 2.04%)</title><rect x="139.0" y="253" width="32.2" height="15.0" fill="rgb(80,227,80)" rx="2" ry="2" />
+<text  x="141.98" y="263.5" >ju..</text>
+</g>
+<g >
+<title>u64_as_core::hash::Hash::hash (1 samples, 2.04%)</title><rect x="1106.3" y="141" width="32.3" height="15.0" fill="rgb(103,249,103)" rx="2" ry="2" />
+<text  x="1109.33" y="151.5" >u6..</text>
+</g>
+<g >
+<title>char_as_core::hash::Hash::hash (3 samples, 6.12%)</title><rect x="1493.3" y="173" width="96.7" height="15.0" fill="rgb(63,212,63)" rx="2" ry="2" />
+<text  x="1496.27" y="183.5" >char_as_cor..</text>
+</g>
+<g >
+<title>hashbrown::map::HashMap::get (6 samples, 12.24%)</title><rect x="751.6" y="189" width="193.5" height="15.0" fill="rgb(57,206,57)" rx="2" ry="2" />
+<text  x="754.63" y="199.5" >hashbrown::map::HashMap::..</text>
+</g>
+<g >
+<title>std::collections::hash::map::HashMap::get (1 samples, 2.04%)</title><rect x="945.1" y="221" width="32.2" height="15.0" fill="rgb(101,247,101)" rx="2" ry="2" />
+<text  x="948.10" y="231.5" >st..</text>
+</g>
+<g >
+<title>hashbrown::raw::RawTable::find (9 samples, 18.37%)</title><rect x="1203.1" y="189" width="290.2" height="15.0" fill="rgb(84,231,84)" rx="2" ry="2" />
+<text  x="1206.06" y="199.5" >hashbrown::raw::RawTable::find</text>
+</g>
+<g >
+<title>julia_cuda::gemm::launch::{closure#4}_as_core::ops::function::FnOnce::call_once (1 samples, 2.04%)</title><rect x="590.4" y="189" width="32.3" height="15.0" fill="rgb(95,241,95)" rx="2" ry="2" />
+<text  x="593.41" y="199.5" >ju..</text>
+</g>
+<g >
+<title>main (49 samples, 100.00%)</title><rect x="10.0" y="365" width="1580.0" height="15.0" fill="rgb(96,242,96)" rx="2" ry="2" />
+<text  x="13.00" y="375.5" >main</text>
+</g>
+<g >
+<title>julia_rs::sequence::Request_as_serde_core::de::Deserialize::deserialize (1 samples, 2.04%)</title><rect x="687.1" y="317" width="32.3" height="15.0" fill="rgb(104,250,104)" rx="2" ry="2" />
+<text  x="690.14" y="327.5" >ju..</text>
+</g>
+<g >
+<title>std::hash::random::DefaultHasher_as_core::hash::Hasher::write (1 samples, 2.04%)</title><rect x="1106.3" y="109" width="32.3" height="15.0" fill="rgb(60,209,60)" rx="2" ry="2" />
+<text  x="1109.33" y="119.5" >st..</text>
+</g>
+<g >
+<title>core::hash::sip::Hasher_as_core::hash::Hasher::finish (2 samples, 4.08%)</title><rect x="1138.6" y="141" width="64.5" height="15.0" fill="rgb(76,224,76)" rx="2" ry="2" />
+<text  x="1141.57" y="151.5" >core::h..</text>
+</g>
+<g >
+<title>core::hash::sip::SipHasher13_as_core::hash::Hasher::finish (2 samples, 4.08%)</title><rect x="1138.6" y="157" width="64.5" height="15.0" fill="rgb(96,242,96)" rx="2" ry="2" />
+<text  x="1141.57" y="167.5" >core::h..</text>
+</g>
+<g >
+<title>julia_cuda::forward::GpuHead::launch_layer (3 samples, 6.12%)</title><rect x="558.2" y="253" width="96.7" height="15.0" fill="rgb(58,207,58)" rx="2" ry="2" />
+<text  x="561.16" y="263.5" >julia_cuda:..</text>
+</g>
+<g >
+<title>alloc::vec::Vec::push_mut (1 samples, 2.04%)</title><rect x="558.2" y="173" width="32.2" height="15.0" fill="rgb(65,214,65)" rx="2" ry="2" />
+<text  x="561.16" y="183.5" >al..</text>
+</g>
+<g >
+<title>alloc::raw_vec::RawVecInner::finish_grow (1 samples, 2.04%)</title><rect x="74.5" y="157" width="32.2" height="15.0" fill="rgb(93,239,93)" rx="2" ry="2" />
+<text  x="77.49" y="167.5" >al..</text>
+</g>
+<g >
+<title>core::option::Option::as_ref (1 samples, 2.04%)</title><rect x="622.7" y="125" width="32.2" height="15.0" fill="rgb(108,254,108)" rx="2" ry="2" />
+<text  x="625.65" y="135.5" >co..</text>
+</g>
+<g >
+<title>core::option::Option::copied (4 samples, 8.16%)</title><rect x="977.3" y="221" width="129.0" height="15.0" fill="rgb(77,225,77)" rx="2" ry="2" />
+<text  x="980.35" y="231.5" >core::option::Op..</text>
+</g>
+<g >
+<title>hashbrown::map::make_hash (3 samples, 6.12%)</title><rect x="1493.3" y="221" width="96.7" height="15.0" fill="rgb(80,227,80)" rx="2" ry="2" />
+<text  x="1496.27" y="231.5" >hashbrown::..</text>
+</g>
+</g>
+</svg>

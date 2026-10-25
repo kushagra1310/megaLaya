@@ -178,7 +178,8 @@ megalaya/
 Makefile             `make help`: every step as a target; protocol, profiling and clocks via scripts/
 kernels/             julia-cuda (GPU, steps 3-4) and julia-rs (CPU) as submodules (see kernels/README.md)
 scripts/             run_gpu.sh (whole protocol, one GPU), measure.sh (steps 1-3 with julia-cuda),
-                     julia_cuda.py (its library: CI artifacts or a build), lock_clocks.sh,
+                     julia_cuda.py (its library: CI artifacts or a build), engine_flame.py
+                     (flame graphs of julia-cuda and julia-rs, kernels/flame), lock_clocks.sh,
                      profile.sh (nsys / ncu / roofline)
 tests/               steps agree with step 1
 docs/PLAN.md         plan and milestones

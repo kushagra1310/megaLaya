@@ -54,6 +54,24 @@ tokenizer and sequence builder, and its f32 outputs as the reference.
 Build: `cargo build --release` (the nightly in its `rust-toolchain.toml`); needs AVX2, FMA,
 F16C and BMI2 (and AVX-VNNI for `i16` / `i8`).
 
+## Flame graphs of the Rust engines
+
+`flame/` (`engine-flame`) runs either engine on typed-decisions requests and writes folded stacks:
+for julia-cuda, the GPU time of every kernel per Rust call stack that launched it (julia-cuda's
+`flame` hook: CUDA events around each launch), the counterpart of the torch.profiler GPU flame
+graphs; for julia-rs, CPU samples of every thread (pprof's timer signal: no perf access needed).
+`scripts/engine_flame.py` runs it and draws the SVGs with the same flamegraph.pl:
+
+```sh
+make -C kernels/flame ARCH=75                 # dist/engine-flame-sm_75 (nix; julia-cuda + julia-rs)
+make -C kernels/flame cpu                     # dist/engine-flame (julia-rs only)
+scripts/engine_flame.py julia-cuda --cpu      # runs/<gpu>/plots/flame_{gpu,cpu}_julia-cuda_{per-step,layer}.svg
+scripts/engine_flame.py julia-rs --threads 6  # runs/<cpu>/plots/flame_cpu_julia-rs.svg
+```
+
+The drawn stacks fold rayon's and the iterators' plumbing into the engines' own frames (the
+folded files in `runs/*/profiles/rust/` keep everything).
+
 ## CI
 
 `.github/workflows/kernels.yml` builds `julia-cuda-sm_{75,80,89,120}`, `libjulia_cuda-sm_*.so` and `julia-rs`
