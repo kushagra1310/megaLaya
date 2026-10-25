@@ -1,0 +1,28 @@
+[package]
+name = "engine-flame"
+version = "0.1.0"
+edition = "2024"
+license = "AGPL-3.0-or-later"
+description = "Flame graphs of the Rust engines: GPU time per launching stack (julia-cuda), CPU samples (julia-rs)"
+
+# Without `cuda`: julia-rs only (plain cargo). With it: julia-cuda too, built in its nix shell
+# (Makefile); `sm_*` picks its PTX tier, as julia-cuda's features do (sm_75 without any).
+[features]
+cuda = ["dep:julia-cuda"]
+sm_80 = ["cuda", "julia-cuda/sm_80"]
+sm_89 = ["cuda", "julia-cuda/sm_89"]
+sm_120 = ["cuda", "julia-cuda/sm_120"]
+
+[dependencies]
+# The same source as julia-cuda's, so both use one julia-rs.
+julia-rs = { git = "https://github.com/arnu515/julia-rs", default-features = false }
+julia-cuda = { path = "../julia-cuda", optional = true }
+pprof = "0.15"
+eyre = "0.6.12"
+serde_json = "1"
+rayon = "1.11"
+
+[profile.release]
+# Full names (linkage names) of inlined frames in both kinds of stacks; line-tables-only gives
+# inlined frames their short names only.
+debug = "limited"
