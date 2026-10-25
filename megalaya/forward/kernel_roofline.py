@@ -32,8 +32,7 @@ from megalaya.core.runs import ROOT
 from .compare import COLORS, GRID, INK, INK2, NAMES, SURFACE, clock_label, read
 
 # FLOPs per counted unit. Tensor-path ops already count an FMA as 2; FMA instructions count 2.
-# ponytail: the tensor counters exist on Ampere and newer only (Turing would need hmma inst counts),
-# and packed half2 instructions are counted once, not twice
+# ponytail: packed half2 instructions are counted once, not twice
 FLOPS = {
     "sm__ops_path_tensor_src_bf16_dst_fp32.sum": 1,
     "sm__ops_path_tensor_src_fp16_dst_fp32.sum": 1,
@@ -45,6 +44,12 @@ FLOPS = {
     "smsp__sass_thread_inst_executed_op_hadd_pred_on.sum": 1,
     "smsp__sass_thread_inst_executed_op_hmul_pred_on.sum": 1,
 }
+# Some chips (GA107, the RTX A500) have no sm__ops_path_tensor_* counters: those read 0. There,
+# tensor FLOPs come from tensor-pipe busy cycles, which scale with FLOPs whatever the MMA shape
+# (an m16n8k16 holds the pipe 16 cycles, an m16n8k8 8): 4096 FLOP / 16 cycles for 16-bit inputs.
+# Checked on the A500: QKV / out / MLP-up GEMMs at N = 128 give exactly 2 x 128 x 384 x {1152, 384, 2304}.
+TENSOR_CYCLES = "sm__pipe_tensor_op_hmma_cycles_active.sum"
+HMMA_FLOPS_PER_CYCLE = 256
 # Hardware peaks per kernel launch: per-cycle peak x the clock that launch ran at
 PEAKS = {
     "tensor_tflops": (
@@ -87,6 +92,8 @@ METRICS = [
     "dram__bytes.sum",
     *(m for m, _ in BYTES.values()),
     *FLOPS,
+    TENSOR_CYCLES,
+    f"{TENSOR_CYCLES}.peak_sustained",
     *sorted({m for per_cycle, clock, _ in PEAKS.values() for m in (per_cycle, clock)}),
 ]  # scripts/profile.sh collects these
 
@@ -147,21 +154,29 @@ def export():
                 ]
             )
             for r in rows:
+                flops = sum(k * number(r.get(m)) for m, k in FLOPS.items())
+                peaks = {
+                    name: number(r.get(per_cycle)) * number(r.get(clock)) * scale
+                    for name, (per_cycle, clock, scale) in PEAKS.items()
+                }
+                sm_hz = number(r.get("sm__cycles_elapsed.avg.per_second"))
+                if not peaks["tensor_tflops"]:  # no tensor-path counters on this chip
+                    flops += HMMA_FLOPS_PER_CYCLE * number(r.get(TENSOR_CYCLES))
+                    peaks["tensor_tflops"] = (
+                        number(r.get(f"{TENSOR_CYCLES}.peak_sustained")) * sm_hz * HMMA_FLOPS_PER_CYCLE * 1e-12
+                    )
                 w.writerow(
                     [
                         r["Kernel Name"],
                         kernel_type(r["Kernel Name"]),
                         number(r.get("gpu__time_duration.sum")),
-                        sum(k * number(r.get(m)) for m, k in FLOPS.items()),
+                        flops,
                         number(r.get("dram__bytes.sum")),
-                        number(r.get("sm__cycles_elapsed.avg.per_second")) / 1e6,
+                        sm_hz / 1e6,
                         number(r.get("dram__cycles_elapsed.avg.per_second"))
                         / 1e6,  # = nvidia-smi's memory clock
                         *(number(r.get(m)) * k for m, k in BYTES.values()),
-                        *(
-                            number(r.get(per_cycle)) * number(r.get(clock)) * scale
-                            for per_cycle, clock, scale in PEAKS.values()
-                        ),
+                        *peaks.values(),
                     ]
                 )
         print("wrote", out, f"({len(rows)} kernel launches)")
