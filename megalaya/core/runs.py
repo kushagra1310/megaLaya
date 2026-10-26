@@ -4,7 +4,7 @@ runs/<gpu>/
   env.json            megalaya.forward.env --save
   roofline.json       megalaya.forward.roofline --save (measured peaks, floors)
   check.json          megalaya.checks.check
-  timeline.json       scripts/profile.sh nsys (launches, busy / idle GPU time per forward)
+  timeline.json       scripts/profile.sh nsys (launches, GPU time by kernel type per forward)
   bench/<time>.json   megalaya.forward.bench (one file per invocation)
   eval/               megalaya.e2e.eval_typed (<model>.jsonl, <model>.meta.json)
   plots/ index.html   megalaya.e2e.plots, megalaya.e2e.report

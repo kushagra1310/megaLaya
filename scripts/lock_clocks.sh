@@ -11,7 +11,8 @@
 # The locked clocks go to ${TMPDIR:-/tmp}/megalaya-clocks-<gpu uuid> ("<sm> <mem or ->"), which
 # megalaya.forward.env records in env.json; reset (or a reboot, which also drops the lock) clears it.
 # Where /usr/local/bin/gpu-lockclk exists (a sudo-allowed wrapper around nvidia-smi -lgc / -rgc, for
-# every GPU), it is used instead: it locks the SM clock only, so memory is recorded as unlocked.
+# every GPU), it is used instead: it locks the SM clock only. Memory is then locked (through
+# nvidia-smi, so sudo may ask for a password) only when mem_mhz is given, else recorded as unlocked.
 set -euo pipefail
 lockclk=$(command -v gpu-lockclk || true)
 state() { echo "${TMPDIR:-/tmp}/megalaya-clocks-$(nvidia-smi -i "$1" --query-gpu=uuid --format=csv,noheader)"; }
@@ -19,6 +20,10 @@ if [[ "${1:-}" == "reset" ]]; then
   gpu="${2:-0}"
   if [[ -n "$lockclk" ]]; then
     sudo -n "$lockclk" reset
+    # memory was locked too only if the record says so (lock with mem_mhz)
+    if [[ -f "$(state "$gpu")" && "$(cut -d' ' -f2 "$(state "$gpu")")" != - ]]; then
+      sudo nvidia-smi -i "$gpu" -rmc || true
+    fi
   else
     sudo nvidia-smi -i "$gpu" -rgc
     sudo nvidia-smi -i "$gpu" -rmc || true
@@ -45,7 +50,11 @@ sm=$(snap "$want_sm" 2 "$mem" <<< "$supported")  # graphics clocks offered at th
 [[ "$mem" != "$want_mem" ]] && echo "note: memory $want_mem MHz is not supported, using $mem MHz" >&2
 if [[ -n "$lockclk" ]]; then
   sudo -n "$lockclk" "$sm" "$sm"
-  mem=-
+  if [[ -z "${3:-}" ]]; then
+    mem=-
+  else
+    sudo nvidia-smi -i "$gpu" -lmc "$mem,$mem" || { echo "memory clock lock unsupported on this GPU"; mem=-; }
+  fi
 else
   sudo nvidia-smi -i "$gpu" -pm 1
   sudo nvidia-smi -i "$gpu" -lgc "$sm,$sm"
