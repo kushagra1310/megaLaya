@@ -4,7 +4,7 @@
 # forward and all call it, with ARGS passed through (e.g. ARGS="--lock --quick --profile").
 
 GPU      ?= 0
-BACKENDS ?= hf,graphs
+BACKENDS ?= hf,graphs,hf-bf16,graphs-bf16,compile,compile-graphs,unfused,fused
 SEQ      ?= 128,512,1024
 BATCH    ?= 1
 MODELS   ?=
@@ -13,18 +13,21 @@ CASES    ?= 50
 SM_CLOCK  ?=
 MEM_CLOCK ?=
 ARGS     ?=
+# what sweep runs: every backend at the fixed shapes, the steps through the 2,000 questions
+E2E_BACKENDS ?= hf,graphs,unfused,fused
 
 # PCI order makes CUDA's device numbers match nvidia-smi's, as in scripts/run_gpu.sh
 export CUDA_DEVICE_ORDER := PCI_BUS_ID
 export CUDA_VISIBLE_DEVICES ?= $(GPU)
 
 PY    := uv run python -m
+PY_C  := uv run python -c
 comma := ,
 # stops at the first failed shape, so a partial capture is never exported
 each_backend_seq = for b in $(subst $(comma), ,$(BACKENDS)); do for n in $(subst $(comma), ,$(SEQ)); do $(1) || exit 1; done; done
 
 .PHONY: help env roofline check bench test eval trial profile plots report flame ncu nsys \
-        kernel-roofline compare forward e2e all lock unlock
+        kernel-roofline compare forward e2e all lock unlock julia-cuda cli sweep
 
 # LIST ALL TARGETS.
 help:
@@ -42,6 +45,8 @@ check:  ## BACKENDS (+ reference) against step 1 -> check.json
 	$(PY) megalaya.checks.check --backends reference,$(BACKENDS)
 bench:  ## forward latency of BACKENDS at SEQ x BATCH -> bench/*.json
 	$(PY) megalaya.forward.bench --backends $(BACKENDS) --seq $(SEQ) --batch $(BATCH)
+julia-cuda:  ## julia-cuda's library + CLI for this GPU from its CI -> kernels/julia-cuda/dist/ (scripts/julia_cuda.py)
+	GITHUB_TOKEN=$${GITHUB_TOKEN:-$$(gh auth token 2>/dev/null)} scripts/julia_cuda.py fetch
 test:  ## pytest
 	uv run pytest -q
 forward:  ## protocol without the eval: scripts/run_gpu.sh --no-eval $(ARGS)
@@ -51,18 +56,20 @@ forward:  ## protocol without the eval: scripts/run_gpu.sh --no-eval $(ARGS)
 # E2E (end-to-end) pass commands
 # -------------------------------
 
-eval:  ## typed-decisions accuracy + case latency for MODELS -> eval/
-	$(PY) megalaya.e2e.eval_typed $(MODELS)
+eval:  ## typed-decisions accuracy + case latency for MODELS on BACKEND (comma list) -> eval/
+	$(PY) megalaya.e2e.eval_typed $(MODELS) --backend $(BACKEND)
 trial:  ## end-to-end request latency for MODELS
 	$(PY) megalaya.e2e.trial_run $(MODELS)
-profile:  ## torch.profiler of MODELS on BACKEND, CASES cases -> profiles/*.folded
-	$(PY) megalaya.e2e.profile_run $(MODELS) $(BACKEND) $(CASES)
+profile:  ## torch.profiler of MODELS on each BACKEND (comma list), CASES cases -> profiles/*.folded
+	for b in $(subst $(comma), ,$(BACKEND)); do $(PY) megalaya.e2e.profile_run $(MODELS) $$b $(CASES) || exit 1; done
 plots:  ## confusion, latency CDF, reliability, flame graph SVGs -> plots/
 	$(PY) megalaya.e2e.plots
 report:  ## results page -> index.html
 	$(PY) megalaya.e2e.report
 flame: profile plots  ## profile, then render the flame graphs
 e2e: eval plots report  ## the end-to-end protocol
+cli:  ## julia-cuda's own measurements through its CLI (accuracy, latency, --check, --time) -> julia-cuda/
+	$(PY) megalaya.e2e.julia_cuda_cli
 
 # -------------------------------
 # Profiling
@@ -80,12 +87,27 @@ compare:  ## step ladder across all runs/<gpu>/ -> runs/summary.md, roofline.png
 
 all:  ## full protocol on one GPU: scripts/run_gpu.sh $(ARGS)
 	scripts/run_gpu.sh --gpu $(GPU) $(ARGS)
+# Lock first (make lock), unlock after; stops at the first step that fails, so check gates the timing
+sweep:  ## everything on one GPU: forward, the 2,000 questions (Julia + Laya), profiles (nsys every N x B), then plots
+	$(MAKE) env roofline
+	$(MAKE) check bench BACKENDS=$(BACKENDS) BATCH=1,5
+	$(MAKE) eval MODELS=julia BACKEND=$(E2E_BACKENDS)
+	$(MAKE) eval MODELS=laya BACKEND=hf
+	run=$$($(PY_C) 'from megalaya.core.runs import run_dir; print(run_dir())') && \
+	  $(MAKE) -s trial MODELS="julia laya" > "$$run/trial.txt" && cat "$$run/trial.txt"
+	$(MAKE) cli
+	$(MAKE) profile MODELS=julia BACKEND=$(E2E_BACKENDS)
+	$(MAKE) profile MODELS=laya BACKEND=hf,graphs
+	$(MAKE) nsys BATCH=1
+	$(MAKE) nsys BATCH=5
+	$(MAKE) kernel-roofline BACKENDS=$(BACKENDS)
+	$(MAKE) compare plots report
 
 # -------------------------------
 # Clock locking
 # -------------------------------
 
-lock:  ## lock GPU clocks (sudo) to SM_CLOCK / MEM_CLOCK MHz, default both max
+lock:  ## lock GPU clocks (sudo) to SM_CLOCK / MEM_CLOCK MHz, default both max (gpu-lockclk: memory only if MEM_CLOCK)
 	scripts/lock_clocks.sh $(GPU) "$(SM_CLOCK)" "$(MEM_CLOCK)"
 unlock:  ## reset GPU clocks
 	scripts/lock_clocks.sh reset $(GPU)
