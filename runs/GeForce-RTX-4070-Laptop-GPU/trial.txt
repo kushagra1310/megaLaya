@@ -1,0 +1,16 @@
+{'answers': {'department': {'type': 'choice', 'probabilities': {'billing': 0.330241165250446, 'technical': 0.142034955292946, 'other': 0.5277238794566079}, 'choice': 'other', 'max_probability': 0.5277238794566079}, 'urgency': {'type': 'score', 'probabilities': {'0': 0.011993514947600209, '1': 0.9830068441882988, '2': 0.004999640864101002}, 'score': 0.9930061259165007, 'max_probability': 0.9830068441882988}, 'refund_intent': {'type': 'noul', 'probabilities': {'false': 0.7371581626286834, 'true': 0.26284183737131667}, 'noul': 0.26284183737131667}}}
+
+========== julia: end-to-end, 3 questions per request ==========
+Hardware:       NVIDIA GeForce RTX 4070 Laptop GPU
+Median (P50):   9.86 ms
+Mean:           9.86 ms
+P95:            10.23 ms
+Throughput:     101.5 requests/sec
+{'model': 'rl-agent', 'answers': {'department': {'type': 'choice', 'choice': 'billing', 'probabilities': {'billing': 0.9705, 'technical': 0.0148, 'other': 0.0147}, 'confidence': 0.8602, 'rl_agent': {'act_probability': 1.0}}, 'urgency': {'type': 'score', 'score': 1.4418, 'legend': {'0': 'not urgent', '1': 'soon', '2': 'blocking'}, 'probabilities': {'0': 0.0733, '1': 0.4115, '2': 0.5152}, 'confidence': 0.182, 'rl_agent': {'act_probability': 1.0}}, 'refund_intent': {'type': 'noul', 'noul': 0.9495, 'rl_agent': {'act_probability': 1.0}}}, 'usage': {'input_tokens': 187, 'output_tokens': 0}}
+
+========== laya: end-to-end, 3 questions per request ==========
+Hardware:       NVIDIA GeForce RTX 4070 Laptop GPU
+Median (P50):   56.65 ms
+Mean:           57.04 ms
+P95:            59.26 ms
+Throughput:     17.7 requests/sec
