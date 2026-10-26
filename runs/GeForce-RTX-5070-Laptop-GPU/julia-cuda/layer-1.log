@@ -1,0 +1,7 @@
+gpu: NVIDIA GeForce RTX 5070 Laptop GPU (sm_120), sm_120 kernels
+model: 22 layers, hidden 384, intermediate 1152 (220 ms to open)
+weights: 288.3 MB f16, 4553.7 KB f32 (84 ms to prepare)
+uploaded in 19 ms
+2000 requests, 293 tokens on average (123–607); the first took 2.7 ms (wall, loading the kernels)
+  per request, wall (parse, tokenize, upload, run, download): mean 3.080, p50 3.197, p90 3.957, p99 4.956, max 5.144 ms
+  per request, GPU (embed to logits):                         mean 2.961, p50 3.075, p90 3.829, p99 4.779, max 4.934 ms
