@@ -8,9 +8,8 @@ forward at N = 128 / 512 / 1024. y is useful FLOPs (megalaya.forward.roofline) /
 time, labelled with that time. x is useful FLOPs per byte moved in shared memory, L2 and DRAM, the bytes
 summed over the kernels of one forward from the ncu capture (runs/<gpu>/kernels/, make
 kernel-roofline); a shape without one falls back to a single DRAM point with each weight read once.
-Roofs: measured GEMM and copy, and the hardware shared-memory / L2 bandwidth from the same capture. Also writes runs/latency_wall.png: GPU time per forward of every step for every (N, B),
-split into math / elementwise / overhead from runs/<gpu>/timeline.json (scripts/profile.sh nsys),
-runs/latency_diff.png: CUDA graphs minus HF for the same shapes, and runs/energy.png: board energy
+Roofs: measured GEMM and copy, and the hardware shared-memory / L2 bandwidth from the same capture. Also writes runs/latency_wall.png: bench's median wall time per forward of every step for every (N, B),
+runs/latency_diff.png: CUDA graphs and step 3 minus HF for the same shapes, and runs/energy.png: board energy
 per forward from bench.
 """
 
@@ -44,7 +43,6 @@ SHORT = {"hf": "step 1", "graphs": "step 2", "hf-bf16": "bf16", "graphs-bf16": "
          "compile": "compile", "compile-graphs": "compile+graphs", "unfused": "per-step kernels",
          "fused": "step 3",
          "mega": "step 4"}
-GRAPHED = {"graphs", "graphs-bf16", "compile-graphs", "mega"}  # one host call per forward
 SURFACE, INK, INK2, GRID = "#fcfcfb", "#0b0b0b", "#52514e", "#e4e3df"
 
 
@@ -83,24 +81,10 @@ GPU_OPS = ("CUPTI_ACTIVITY_KIND_KERNEL", "CUPTI_ACTIVITY_KIND_MEMCPY", "CUPTI_AC
 def export_timeline(rep):
     """One scripts/profile.sh nsys capture (<backend>_N<N>_B<B>.nsys-rep, the back-to-back bench loop
     at the clocks you locked) -> its entry in runs/<gpu>/timeline.json, per forward: kernel launches,
-    memcpy / memset count, busy ms (union of every GPU operation's interval) and span ms (first start
-    to last end). nsys's API tracing slows the host, so span overstates idle time on launch-bound
-    shapes; gpu_ms is the event-timed median of the same profile.sh run (profiles/bench/, timed
-    before the capture range opens, so untraced). idle_ms picks which of the two the plots use.
-    Busy time also split by kernel type: math (gemm, attention, norm, and anything not below, so a
-    fused kernel counts as math), elementwise, and copy (copy kernels plus memcpy / memset)."""
+    memcpy / memset count, and GPU time by kernel type: math (gemm, attention, norm, and anything
+    not below, so a fused kernel counts as math), elementwise, and copy (copy kernels plus
+    memcpy / memset)."""
     rep = Path(rep)
-    backend, rest = rep.stem.split("_N")
-    n, b = (int(v) for v in rest.split("_B"))
-    gpu_ms = next(  # newest bench run of this shape: the one profile.sh just wrote
-        (
-            r["gpu"]["median"] if "gpu" in r else float(np.median(r["gpu_ms"]))
-            for f in sorted((rep.parent / "bench").glob("*.json"), reverse=True)
-            for r in json.loads(f.read_text())["runs"]
-            if (r["backend"], r["seq"], r["batch"]) == (backend, n, b)
-        ),
-        None,
-    )
     db = rep.with_suffix(".sqlite")
     subprocess.run(
         ["nsys", "export", "--type", "sqlite", "--force-overwrite", "true", "-o", str(db), str(rep)],
@@ -110,9 +94,6 @@ def export_timeline(rep):
     con = sqlite3.connect(db)
     tables = {t for (t,) in con.execute("SELECT name FROM sqlite_master WHERE type = 'table'")}
     count = {t: con.execute(f"SELECT COUNT(*) FROM {t}").fetchone()[0] for t in GPU_OPS if t in tables}
-    ops = sorted(
-        op for t in count for op in con.execute(f"SELECT start, end FROM {t}")
-    )
     kind = defaultdict(float)
     for name, ns in con.execute(
         "SELECT s.value, k.end - k.start FROM CUPTI_ACTIVITY_KIND_KERNEL k"
@@ -129,21 +110,14 @@ def export_timeline(rep):
     ).fetchone()[0]
     con.close()
     db.unlink()
-    if not forwards or not ops:
-        raise SystemExit(f"{rep}: no 'forward' NVTX ranges or no GPU work in the capture")
-    busy, reach = 0, ops[0][0]
-    for start, end in ops:  # sorted by start: count only the part past what is already covered
-        busy += max(0, end - max(start, reach))
-        reach = max(reach, end)
+    if not forwards or not count.get("CUPTI_ACTIVITY_KIND_KERNEL"):
+        raise SystemExit(f"{rep}: no 'forward' NVTX ranges or no kernels in the capture")
     out = rep.parents[1] / "timeline.json"
     timeline = read(out)
     timeline[rep.stem] = dict(
         forwards=forwards,
         kernels=count["CUPTI_ACTIVITY_KIND_KERNEL"] / forwards,
         copies=sum(v for t, v in count.items() if t != "CUPTI_ACTIVITY_KIND_KERNEL") / forwards,
-        busy_ms=busy / forwards / 1e6,
-        span_ms=(reach - ops[0][0]) / forwards / 1e6,
-        gpu_ms=gpu_ms,
         **{f"{k}_ms": kind[k] / forwards / 1e6 for k in ("math", "elementwise", "copy")},
     )
     out.write_text(json.dumps(timeline, indent=1, sort_keys=True) + "\n")
@@ -195,12 +169,6 @@ def collect():
                 (b, n, bb): r.get("watts") or r["mj_per_iter"] / r["loop_ms_per_iter"]
                 for (b, n, bb), r in latest.items()
                 if b in LADDER and r.get("mj_per_iter")
-            },
-            # (backend, N, B) -> export_timeline's entry, from scripts/profile.sh nsys
-            timeline={
-                (k.split("_N")[0], *(int(v) for v in k.split("_N")[1].split("_B"))): v
-                for k, v in read(run / "timeline.json").items()
-                if k.split("_N")[0] in LADDER
             },
             # median SM / memory clock each run measured (bench records them; older runs did not)
             **{
@@ -421,8 +389,14 @@ def grouped(gpus, name, parts, ylabel, label, layers=((None, 1, None),), log=Tru
         grid = [[(g, b) for b in batches] for g in names]
     else:
         grid = [[(g, None) for g in names]]
+    # wide enough that each bar fits a 7 pt label rotated along it
+    bars = max(
+        len({(n, b) for _, n, b in d}) * len({s for s, _, _ in d})
+        for d in ({k: v for k, v in data[g].items() if batch in (None, k[2])} for row in grid for g, batch in row)
+    )
+    panel = max(6, 0.15 * bars)
     fig, axes = plt.subplots(
-        len(grid), len(grid[0]), figsize=(6 * len(grid[0]), 4.8 * len(grid)), squeeze=False,
+        len(grid), len(grid[0]), figsize=(panel * len(grid[0]), 4.8 * len(grid)), squeeze=False,
         sharey=log and not by_batch, facecolor=SURFACE,
     )
     for ax, (g, batch) in zip(axes.flat, (p for row in grid for p in row)):
@@ -448,6 +422,8 @@ def grouped(gpus, name, parts, ylabel, label, layers=((None, 1, None),), log=Tru
                             ha="center", va="bottom", rotation=90 if vertical else 0, fontsize=7, color=INK)
         if log:
             ax.set_yscale("log")
+            # shared y: the floor must sit under every panel's smallest bar, not just this one's
+            ax.set_ylim(bottom=0.5 * min(sum(v) for n in names for v in data[n].values()))
         hi = max(sum(v) for v in d.values())  # headroom for the labels above the tallest bar
         ax.set_ylim(top=hi * (3 if log else 1.5 if vertical else 1.15))
         ticks = [f"N={n}" if batch else f"N={n}\nB={b}" for n, b in cfgs]
@@ -472,47 +448,15 @@ def grouped(gpus, name, parts, ylabel, label, layers=((None, 1, None),), log=Tru
     return path
 
 
-def idle_ms(step, t):
-    """GPU idle ms per forward of one timeline.json entry. CUDA graphs launches the whole forward with
-    one host call, so nsys tracing cannot stretch it and the capture's own gaps (span - busy) are
-    exact. HF makes one call per kernel, which tracing slows, so its idle is the untraced event time
-    minus busy, clipped at 0 (those come from two loops whose clocks drift by about 1%)."""
-    if step in GRAPHED:  # one host call per forward (graph replay, or the megakernel's one launch)
-        return t["span_ms"] - t["busy_ms"]
-    return max(0.0, t["gpu_ms"] - t["busy_ms"]) if t.get("gpu_ms") else None
-
-
 def latency_wall(gpus):
-    """runs/latency_wall.png: GPU time per forward of every step for every (N, B), split by what a
-    later step can remove, from the nsys capture (runs/<gpu>/timeline.json): math (gemm, attention,
-    norm, fused kernels), elementwise kernels (fusion folds them into the gemm before them), and
-    overhead: copy kernels, memcpy / memset and the GPU idle between kernels (idle_ms). The bar is
-    their sum, from the profile.sh session, so it can differ from bench by the run-to-run clock
-    drift. Shapes without a capture fall back to bench's median GPU time, unsplit. One row per GPU,
-    one panel per B, linear y so the parts are to scale."""
-    def split(g, k):
-        t = gpus[g]["timeline"].get(k)
-        if t and "math_ms" in t and idle_ms(k[0], t) is not None:
-            return t["math_ms"], t["elementwise_ms"], t["copy_ms"] + idle_ms(k[0], t)
-        return (gpus[g]["ms"][k]["median"],)
-
-    def label(*parts):
-        total = sum(parts)
-        if len(parts) == 1:
-            return f"{total:.1f} ms"
-        return f"{total:.1f} ms ({parts[2] / total:.0%} + {parts[1] / total:.0%})"
-
+    """runs/latency_wall.png: bench's median wall time per forward (call + synchronize) of every
+    step for every (N, B). One row per GPU, one panel per B, linear y."""
     return grouped(
         gpus,
         "latency_wall",
-        lambda g: {k: split(g, k) for k in gpus[g]["ms"]},
-        "GPU time per forward, ms",
-        label,
-        layers=(
-            ("math: gemm, attention, norm", 1, None),
-            ("elementwise: fusion folds into the gemm (2nd %)", 0.55, None),
-            ("overhead: launch gaps + copies (1st %)", 0.25, "////"),
-        ),
+        lambda g: {k: (w["median"],) for k, w in gpus[g]["wall"].items()},
+        "wall time per forward, ms",
+        lambda ms: f"{ms:.1f} ms",
         log=False,
         vertical=True,
         by_batch=True,
@@ -527,13 +471,16 @@ def energy(gpus):
         lambda g: {k: (mj,) for k, mj in gpus[g]["mj"].items()},
         "board energy per forward, mJ (log)",
         lambda mj: f"{mj:.0f}",
+        vertical=True,
     )
 
 
 def latency_diff(gpus):
-    """runs/latency_diff.png: step 2 minus step 1 (CUDA graphs minus HF), median wall ms per forward,
-    for every (N, B) on every GPU. Below zero: graphs is faster. Medians of the latest
-    run, no error bars (see bench/*.json for CIs)."""
+    """runs/latency_diff.png: step 2 (CUDA graphs) and step 3 (julia-cuda's layer kernel) minus step 1
+    (HF), median wall ms per forward, for every (N, B) on every GPU. Below zero: faster than HF.
+    Medians of the latest run, no error bars (see bench/*.json for CIs). Step 3's wall includes its
+    host copies (inputs up, logits down; megalaya/core/backends/fused.py)."""
+    diffs = ("graphs", "fused")
     names = [g for g in gpus if any(s == "hf" for s, _, _ in gpus[g]["wall"])]
     if not names:
         print("skip latency_diff.png: no bench data")
@@ -548,28 +495,30 @@ def latency_diff(gpus):
     )
     for ax, g in zip(axes[0], names):
         wall = gpus[g]["wall"]
-        have = {s: {(n, b) for t, n, b in wall if t == s} for s in ("hf", "graphs")}
-        cfgs = sorted(have["hf"] & have["graphs"], key=lambda k: (k[1], k[0]))
+        have = {s: {(n, b) for t, n, b in wall if t == s} for s in ("hf", *diffs)}
+        cfgs = sorted(have["hf"] & (have["graphs"] | have["fused"]), key=lambda k: (k[1], k[0]))
         ax.set_facecolor(SURFACE)
         for j, (n, b) in enumerate(cfgs):
-            diff = wall["graphs", n, b]["median"] - wall["hf", n, b]["median"]
-            ax.bar(
-                j,
-                diff,
-                0.6,
-                color=COLORS["graphs"],
-                label="CUDA graphs" if j == 0 else None,
-                zorder=2,
-            )
-            ax.annotate(
-                f"{diff:+.1f}",
-                (j, diff),
-                xytext=(0, 3 if diff >= 0 else -10),
-                textcoords="offset points",
-                ha="center",
-                fontsize=8,
-                color=INK,
-            )
+            for step, offset in zip(diffs, (-0.2, 0.2)):
+                if (n, b) not in have[step]:
+                    continue
+                diff = wall[step, n, b]["median"] - wall["hf", n, b]["median"]
+                ax.bar(
+                    j + offset,
+                    diff,
+                    0.38,
+                    color=COLORS[step],
+                    zorder=2,
+                )
+                ax.annotate(
+                    f"{diff:+.1f}",
+                    (j + offset, diff),
+                    xytext=(0, 3 if diff >= 0 else -10),
+                    textcoords="offset points",
+                    ha="center",
+                    fontsize=8,
+                    color=INK,
+                )
         ax.axhline(0, color=INK, linewidth=0.8)
         ax.set_xticks(
             range(len(cfgs)), [f"N={n}\nB={b}" for n, b in cfgs], fontsize=8, color=INK2
@@ -579,7 +528,7 @@ def latency_diff(gpus):
             ax.spines[side].set_visible(False)
         ax.tick_params(colors=INK2)
         ax.set_ylabel(
-            "CUDA graphs − HF, wall ms per forward (below 0: graphs faster)", color=INK2
+            "backend − HF, wall ms per forward (below 0: faster)", color=INK2
         )
         env = gpus[g]["env"]
         ax.set_title(
@@ -588,7 +537,9 @@ def latency_diff(gpus):
             fontsize=9,
             color=INK,
         )
+    present = {s for g in names for s, _, _ in gpus[g]["wall"]}
     axes[0][-1].legend(
+        handles=[Patch(color=COLORS[s], label=NAMES[s]) for s in diffs if s in present],
         frameon=False,
         loc="upper left",
         bbox_to_anchor=(1, 1),
