@@ -4,7 +4,7 @@
 # forward and all call it, with ARGS passed through (e.g. ARGS="--lock --quick --profile").
 
 GPU      ?= 0
-BACKENDS ?= hf,graphs,hf-bf16,graphs-bf16,compile,compile-graphs,unfused,fused
+BACKENDS ?= hf,graphs,hf-bf16,graphs-bf16,compile,compile-graphs,unfused,fused,mega
 SEQ      ?= 128,512,1024
 BATCH    ?= 1
 MODELS   ?=
@@ -14,7 +14,7 @@ SM_CLOCK  ?=
 MEM_CLOCK ?=
 ARGS     ?=
 # what sweep runs: every backend at the fixed shapes, the steps through the 2,000 questions
-E2E_BACKENDS ?= hf,graphs,unfused,fused
+E2E_BACKENDS ?= hf,graphs,unfused,fused,mega
 
 # PCI order makes CUDA's device numbers match nvidia-smi's, as in scripts/run_gpu.sh
 export CUDA_DEVICE_ORDER := PCI_BUS_ID

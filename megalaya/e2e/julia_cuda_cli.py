@@ -28,7 +28,14 @@ from megalaya.core.julia_cuda import DIST, tier
 from megalaya.core.runs import run_dir
 from megalaya.forward.bench import Clocks, Energy
 
-MODES = {"per-step": [], "layer": ["--layer-fused"]}
+MODES = {
+    "per-step": [],
+    "layer": ["--layer-fused"],
+    "mega": ["--mega"],
+    "mega-preload": ["--mega", "--mega-preload"],
+    "mega-head": ["--mega-head"],
+    "mega-head-preload": ["--mega-head", "--mega-preload"],
+}
 PROTOCOL = ["--max-length", "1024", "--head-length", "512"]
 
 
@@ -109,10 +116,12 @@ def main():
     for mode in MODES:
         means = [r["gpu"]["mean"] for r in summary["runs"] if r["mode"] == mode and r["gpu"]]
         summary[f"{mode}_gpu_mean_ms"] = sum(means) / len(means) if means else None
-    a, b = summary["per-step_gpu_mean_ms"], summary["layer_gpu_mean_ms"]
-    if a and b:
-        summary["layer_speedup"] = a / b
-        print(f"GPU mean: per-step {a:.3f} ms, layer {b:.3f} ms ({(a / b - 1) * 100:.1f}% faster)")
+    a = summary["per-step_gpu_mean_ms"]
+    for mode in list(MODES)[1:]:
+        b = summary[f"{mode}_gpu_mean_ms"]
+        if a and b:
+            summary[f"{mode}_speedup"] = a / b
+            print(f"GPU mean: per-step {a:.3f} ms, {mode} {b:.3f} ms ({(a / b - 1) * 100:+.1f}%)")
 
     for flag, skip in (("--check", args.skip_check), ("--time", args.skip_time)):
         if skip:

@@ -67,8 +67,8 @@ fi
 
 uv sync
 py=(uv run --no-sync python -m)
-backends=hf,graphs,unfused,fused
-[[ $baselines == 1 ]] && backends=hf,graphs,hf-bf16,graphs-bf16,compile,compile-graphs,unfused,fused
+backends=hf,graphs,unfused,fused,mega,mega-head
+[[ $baselines == 1 ]] && backends=hf,graphs,hf-bf16,graphs-bf16,compile,compile-graphs,unfused,fused,mega,mega-head
 
 step "environment"
 "${py[@]}" megalaya.forward.env --save
@@ -78,7 +78,11 @@ if [[ $quick == 0 ]]; then
 fi
 
 step "correctness (nothing is timed unless this passes)"
-"${py[@]}" megalaya.checks.check --backends "reference,${backends#hf,}"
+# A failing PyTorch baseline (bf16 weights, torch.compile) is recorded in check.json and reported,
+# but does not stop the run: only steps 1-3 and julia-cuda's backends gate the timing.
+if ! "${py[@]}" megalaya.checks.check --backends "reference,${backends#hf,}"; then
+  "${py[@]}" megalaya.checks.gate
+fi
 
 step "forward latency"
 bench=(--backends "$backends" --batch 1,5)
@@ -90,10 +94,10 @@ fi
 
 if [[ $eval == 1 ]]; then
   step "the 2,000 questions through each backend"
-  "${py[@]}" megalaya.e2e.eval_typed julia --backend hf,graphs,unfused,fused
+  "${py[@]}" megalaya.e2e.eval_typed julia --backend hf,graphs,unfused,fused,mega,mega-head
   # torch.profiler over 50 cases per backend: the GPU flame graphs (julia-cuda's kernels are
   # charged to the ctypes call in megalaya/core/julia_cuda.py)
-  for b in hf graphs unfused fused; do
+  for b in hf graphs unfused fused mega mega-head; do
     "${py[@]}" megalaya.e2e.profile_run julia "$b"
   done
   "${py[@]}" megalaya.e2e.plots
@@ -104,12 +108,12 @@ if [[ $profile == 1 ]]; then
   # ncu needs the GPU's performance counters (admin, or NVreg_RestrictProfilingToAdminUsers=0);
   # a failed capture is reported and skipped, not fatal.
   step "nsys timelines (N = 512, B = 1)"
-  for b in hf graphs unfused fused; do
+  for b in hf graphs unfused fused mega mega-head; do
     scripts/profile.sh nsys "$b" 512 1 || echo "nsys $b failed" >&2
   done
   step "kernel roofline counters (ncu)"
   ok=1
-  for b in hf graphs unfused fused; do
+  for b in hf graphs unfused fused mega mega-head; do
     for n in 128 512 1024; do
       scripts/profile.sh roofline "$b" "$n" 1 || { echo "ncu $b N=$n failed" >&2; ok=0; }
     done

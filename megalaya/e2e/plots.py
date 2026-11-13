@@ -21,9 +21,12 @@ from megalaya.core.runs import run_dir
 # validated categorical slots 1-5: the two models on their own runtimes, then Julia-1 on other
 # backends (eval_typed --backend)
 MODELS = {"julia": "#2a78d6", "laya": "#eb6834", "julia-graphs": "#1baf7a",
-          "julia-unfused": "#eda100", "julia-fused": "#e87ba4"}
+          "julia-unfused": "#eda100", "julia-fused": "#e87ba4",
+          "julia-mega": "#e34948", "julia-mega-head": "#9c2a24"}
 NAMES = {"julia": "Julia-1", "laya": "Laya (base)", "julia-graphs": "Julia-1 · CUDA graphs",
-         "julia-unfused": "Julia-1 · julia-cuda per-step", "julia-fused": "Julia-1 · julia-cuda layer kernel"}
+         "julia-unfused": "Julia-1 · julia-cuda per-step", "julia-fused": "Julia-1 · julia-cuda layer kernel",
+         "julia-mega": "Julia-1 · julia-cuda megakernel",
+         "julia-mega-head": "Julia-1 · julia-cuda megakernel incl. head"}
 FLAME_COLORS = {"julia": "blue", "laya": "orange"}  # flamegraph.pl palettes, matching MODELS
 BACKEND_NAMES = {
     "hf": "HF eager",
@@ -31,6 +34,7 @@ BACKEND_NAMES = {
     "fused": "julia-cuda layer kernel",
     "unfused": "julia-cuda per-step kernels",
     "mega": "full megakernel",
+    "mega-head": "full megakernel incl. head",
     "reference": "op-by-op reference",
     "hf-bf16": "BF16 weights (baseline)",
     "graphs-bf16": "BF16 weights + CUDA graphs (baseline)",
