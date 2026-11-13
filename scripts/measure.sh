@@ -78,7 +78,11 @@ if [[ $quick == 0 ]]; then
 fi
 
 step "correctness (nothing is timed unless this passes)"
-"${py[@]}" megalaya.checks.check --backends "reference,${backends#hf,}"
+# A failing PyTorch baseline (bf16 weights, torch.compile) is recorded in check.json and reported,
+# but does not stop the run: only steps 1-3 and julia-cuda's backends gate the timing.
+if ! "${py[@]}" megalaya.checks.check --backends "reference,${backends#hf,}"; then
+  "${py[@]}" megalaya.checks.gate
+fi
 
 step "forward latency"
 bench=(--backends "$backends" --batch 1,5)
