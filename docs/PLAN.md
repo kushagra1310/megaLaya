@@ -140,8 +140,9 @@ Commands assume the repo root. Tick items as they land.
 - [ ] cp.async + mbarrier weight pipeline (sm_80+); TMA variant for sm_90 / sm_120
 
 **Week 6: End-to-end megakernel**
-- [ ] All 22 layers plus head in one launch; embedding gather at entry; marker-only last head layer
-- [ ] `megalaya.checks.check --backends mega` passes at N = 128 / 512 / 1024
+- [x] All 22 layers plus head in one launch; embedding gather at entry; marker-only last head layer: built in julia-cuda (`model`, `model_head`), wired as backends `mega` (PATH 2) and `mega-head` (PATH 3); `MEGALAYA_MEGA_PRELOAD=1` enables L2 preload via `julia_cuda_configure`. Not yet run on a GPU; no measurements (TBD)
+- [ ] `megalaya.checks.check --backends mega,mega-head` passes at N = 128 / 512 / 1024 (TBD, not yet run on a GPU)
+- [ ] Megakernel latency vs step 3, preload on/off (TBD, not yet run on a GPU); dependency counters not implemented
 
 **Week 7: Microarchitecture profiling and tuning.** **Week 8: Demo.** **Week 9: Report.**
 
