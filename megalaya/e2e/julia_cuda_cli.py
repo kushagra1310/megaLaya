@@ -28,7 +28,7 @@ from megalaya.core.julia_cuda import DIST, tier
 from megalaya.core.runs import run_dir
 from megalaya.forward.bench import Clocks, Energy
 
-MODES = {"per-step": [], "layer": ["--layer-fused"]}
+MODES = {"per-step": [], "layer": ["--layer-fused"], "mega": ["--mega"]}
 PROTOCOL = ["--max-length", "1024", "--head-length", "512"]
 
 

@@ -81,13 +81,17 @@ class Engine:
         lib.julia_cuda_device(self.handle, name, len(name))
         self.device = name.value.decode()
 
-    def run(self, ids, lens, markers, n_markers, qtypes, layer_fused):
-        """Logits (concatenated, one per marker) and per-sequence GPU ms, for host arrays."""
+    def run(self, ids, lens, markers, n_markers, qtypes, path):
+        """Logits (concatenated, one per marker) and per-sequence GPU ms, for host arrays.
+
+        `path`: 0 per-step kernels, 1 layer kernel, 2 megakernel (needs a library from
+        opt/capi-mega or later; older ones run any nonzero path as the layer kernel).
+        """
         b = len(lens)
         logits = np.empty(int(n_markers.sum()), dtype=np.float32)
         gpu_ms = np.empty(b, dtype=np.float32)
         if self.lib.julia_cuda_run(self.handle, b, ids, lens, markers, n_markers, qtypes,
-                                   int(layer_fused), logits, gpu_ms, self.err, len(self.err)):
+                                   int(path), logits, gpu_ms, self.err, len(self.err)):
             raise RuntimeError(f"julia-cuda: {self.err.value.decode()}")
         return logits, gpu_ms
 
