@@ -20,4 +20,4 @@ STEPS = {"hf": 1, "graphs": 2, "fused": 3, "mega": 4}  # proposal Table 1
 BASELINES = ["hf-bf16", "graphs-bf16", "compile", "compile-graphs"]  # backends/baselines.py
 # julia-cuda's per-step kernels: step 3's own reference point (same kernels, one launch per step)
 UNFUSED = ["unfused"]
-LADDER = ["hf", "graphs", *BASELINES, *UNFUSED, "fused", "mega"]  # column order in tables and plots
+LADDER = ["hf", "graphs", *BASELINES, *UNFUSED, "fused", "mega", "mega-head"]  # column order in tables and plots
