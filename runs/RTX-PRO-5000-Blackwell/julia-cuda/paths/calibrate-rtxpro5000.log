@@ -1,0 +1,21 @@
+gpu: NVIDIA RTX PRO 5000 Blackwell (sm_120), sm_120 kernels
+model: 22 layers, hidden 384, intermediate 1152 (241 ms to open)
+weights: 288.3 MB f16, 4553.7 KB f32 (204 ms to prepare)
+uploaded in 21 ms
+calibrate:   64 tokens: per-step 0.628 ms, layer kernel 0.689 ms, mega 0.655 ms, mega + head 0.680 ms
+calibrate:  128 tokens: per-step 0.680 ms, layer kernel 0.775 ms, mega 0.737 ms, mega + head 0.768 ms
+calibrate:  256 tokens: per-step 0.880 ms, layer kernel 0.921 ms, mega 0.880 ms, mega + head 0.917 ms
+calibrate:  384 tokens: per-step 0.971 ms, layer kernel 0.997 ms, mega 0.949 ms, mega + head 0.987 ms
+calibrate:  512 tokens: per-step 1.155 ms, layer kernel 1.303 ms, mega 1.263 ms, mega + head 1.286 ms
+calibrate:  768 tokens: per-step 1.347 ms, layer kernel 1.403 ms, mega 1.365 ms, mega + head 1.396 ms
+calibrate: 1024 tokens: per-step 1.571 ms, layer kernel 1.935 ms, mega 1.891 ms, mega + head 1.931 ms
+calibrate: up to 64 tokens: PerStep
+calibrate: up to 128 tokens: PerStep
+calibrate: up to 256 tokens: PerStep
+calibrate: up to 384 tokens: Mega
+calibrate: up to 512 tokens: PerStep
+calibrate: up to 768 tokens: PerStep
+calibrate: up to 1024 tokens: PerStep
+2000 requests, 293 tokens on average (123–607); the first took 1.1 ms (wall, loading the kernels)
+  per request, wall (parse, tokenize, upload, run, download): mean 0.975, p50 1.010, p90 1.079, p99 1.419, max 1.484 ms
+  per request, GPU (embed to logits):                         mean 0.904, p50 0.938, p90 0.996, p99 1.294, max 1.320 ms
