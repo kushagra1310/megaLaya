@@ -1,0 +1,54 @@
+== 
+exit 0
+2000 requests, 293 tokens on average (123–607); the first took 1.2 ms (wall, loading the kernels)
+  per request, wall (parse, tokenize, upload, run, download): mean 0.987, p50 1.028, p90 1.090, p99 1.421, max 2.335 ms
+  per request, GPU (embed to logits):                         mean 0.913, p50 0.953, p90 0.993, p99 1.293, max 1.315 ms
+data/rtxpro5000/res.jsonl: 1452/2000 correct | same answer as baseline 1997/2000 | mean |Δlogit| 0.0220 max 0.342
+== --layer-fused
+exit 0
+2000 requests, 293 tokens on average (123–607); the first took 1.5 ms (wall, loading the kernels)
+  per request, wall (parse, tokenize, upload, run, download): mean 1.064, p50 1.054, p90 1.307, p99 1.461, max 1.508 ms
+  per request, GPU (embed to logits):                         mean 0.991, p50 0.978, p90 1.226, p99 1.334, max 1.350 ms
+data/rtxpro5000/res--layer-fused.jsonl: 1451/2000 correct | same answer as baseline 1999/2000 | mean |Δlogit| 0.0224 max 0.494
+== --mega
+exit 0
+2000 requests, 293 tokens on average (123–607); the first took 1.5 ms (wall, loading the kernels)
+  per request, wall (parse, tokenize, upload, run, download): mean 1.019, p50 1.009, p90 1.266, p99 1.419, max 1.475 ms
+  per request, GPU (embed to logits):                         mean 0.947, p50 0.936, p90 1.183, p99 1.290, max 1.301 ms
+data/rtxpro5000/res--mega.jsonl: 1451/2000 correct | same answer as baseline 1998/2000 | mean |Δlogit| 0.0222 max 0.493
+== --mega-head
+exit 0
+2000 requests, 293 tokens on average (123–607); the first took 1.4 ms (wall, loading the kernels)
+  per request, wall (parse, tokenize, upload, run, download): mean 1.050, p50 1.039, p90 1.298, p99 1.432, max 2.693 ms
+  per request, GPU (embed to logits):                         mean 0.976, p50 0.965, p90 1.214, p99 1.305, max 1.331 ms
+data/rtxpro5000/res--mega-head.jsonl: 1452/2000 correct | same answer as baseline 1999/2000 | mean |Δlogit| 0.0219 max 0.430
+== --mega-head --mega-preload
+exit 0
+2000 requests, 293 tokens on average (123–607); the first took 1.3 ms (wall, loading the kernels)
+  per request, wall (parse, tokenize, upload, run, download): mean 1.036, p50 1.036, p90 1.255, p99 1.398, max 1.481 ms
+  per request, GPU (embed to logits):                         mean 0.965, p50 0.962, p90 1.176, p99 1.272, max 1.320 ms
+data/rtxpro5000/res--mega-head--mega-preload.jsonl: 1451/2000 correct | same answer as baseline 1999/2000 | mean |Δlogit| 0.0221 max 0.368
+== --mega --mega-preload
+exit 0
+2000 requests, 293 tokens on average (123–607); the first took 1.3 ms (wall, loading the kernels)
+  per request, wall (parse, tokenize, upload, run, download): mean 1.033, p50 1.031, p90 1.248, p99 1.417, max 2.100 ms
+  per request, GPU (embed to logits):                         mean 0.956, p50 0.953, p90 1.167, p99 1.274, max 1.307 ms
+data/rtxpro5000/res--mega--mega-preload.jsonl: 1451/2000 correct | same answer as baseline 2000/2000 | mean |Δlogit| 0.0224 max 0.476
+== --head-full
+exit 0
+2000 requests, 293 tokens on average (123–607); the first took 1.1 ms (wall, loading the kernels)
+  per request, wall (parse, tokenize, upload, run, download): mean 0.997, p50 1.041, p90 1.099, p99 1.444, max 1.762 ms
+  per request, GPU (embed to logits):                         mean 0.925, p50 0.967, p90 1.006, p99 1.316, max 1.340 ms
+data/rtxpro5000/res--head-full.jsonl: 1451/2000 correct | same answer as baseline 1999/2000 | mean |Δlogit| 0.0225 max 0.405
+== --batch-concat
+exit 0
+2000 requests, 293 tokens on average (123–607); the first took 0.3 ms (wall, loading the kernels)
+  per request, wall (parse, tokenize, upload, run, download): mean 0.529, p50 0.527, p90 0.747, p99 1.303, max 2.864 ms
+  per request, GPU (embed to logits):                         mean 0.517, p50 0.519, p90 0.729, p99 1.288, max 1.325 ms
+data/rtxpro5000/res--batch-concat.jsonl: 1451/2000 correct | same answer as baseline 1999/2000 | mean |Δlogit| 0.0222 max 0.405
+== --batch-concat --layer-fused
+exit 0
+2000 requests, 293 tokens on average (123–607); the first took 0.3 ms (wall, loading the kernels)
+  per request, wall (parse, tokenize, upload, run, download): mean 0.604, p50 0.636, p90 0.902, p99 1.342, max 1.380 ms
+  per request, GPU (embed to logits):                         mean 0.595, p50 0.626, p90 0.892, p99 1.332, max 1.369 ms
+data/rtxpro5000/res--batch-concat--layer-fused.jsonl: 1451/2000 correct | same answer as baseline 1999/2000 | mean |Δlogit| 0.0223 max 0.353
