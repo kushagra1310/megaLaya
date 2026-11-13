@@ -46,7 +46,7 @@ class _Host:
 
 
 class Fused:
-    LAYER_FUSED = True
+    PATH = 1  # julia_cuda_run's `path`: 0 per-step, 1 layer kernel, 2 megakernel
 
     def __init__(self, engine, dtype=torch.bfloat16):
         self.jc = julia_cuda.engine()
@@ -68,7 +68,7 @@ class Fused:
 
     def __call__(self, batch):
         h = self.host(batch)
-        logits, ms = self.jc.run(h.ids, h.lens, h.markers, h.n_markers, h.qtypes, self.LAYER_FUSED)
+        logits, ms = self.jc.run(h.ids, h.lens, h.markers, h.n_markers, h.qtypes, self.PATH)
         self.gpu_ms.append(float(ms.sum()))
         out = np.full(h.shape, -1e4, dtype=np.float32)  # the model's fill for padding markers
         out[h.rows, h.cols] = logits
@@ -78,4 +78,4 @@ class Fused:
 class Unfused(Fused):
     """julia-cuda's per-step kernels: every step its own launch (124 per forward at B = 1)."""
 
-    LAYER_FUSED = False
+    PATH = 0
