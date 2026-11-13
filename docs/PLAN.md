@@ -140,9 +140,9 @@ Commands assume the repo root. Tick items as they land.
 - [ ] cp.async + mbarrier weight pipeline (sm_80+); TMA variant for sm_90 / sm_120
 
 **Week 6: End-to-end megakernel**
-- [x] All 22 layers plus head in one launch; embedding gather at entry; marker-only last head layer: built in julia-cuda (`model`, `model_head`), wired as backends `mega` (PATH 2) and `mega-head` (PATH 3); `MEGALAYA_MEGA_PRELOAD=1` enables L2 preload via `julia_cuda_configure`. Not yet run on a GPU; no measurements (TBD)
-- [ ] `megalaya.checks.check --backends mega,mega-head` passes at N = 128 / 512 / 1024 (TBD, not yet run on a GPU)
-- [ ] Megakernel latency vs step 3, preload on/off (TBD, not yet run on a GPU); dependency counters not implemented
+- [x] All 22 layers plus head in one launch; embedding gather at entry; marker-only last head layer: built in julia-cuda (`model`, `model_head`), wired as backends `mega` (PATH 2) and `mega-head` (PATH 3); `MEGALAYA_MEGA_PRELOAD=1` enables L2 preload via `julia_cuda_configure`. Measured on the RTX PRO 5000 Blackwell (`runs/RTX-PRO-5000-Blackwell/`, 2026-11-14); not yet on the 2080 Ti
+- [x] `megalaya.checks.check --backends mega,mega-head` passes at N = 128 / 512 / 1024 on the RTX PRO 5000 (max |Δp| vs FP32 0.031–0.059, top-1 99–100%; step 1 is 0.23–0.32 away). The torch.compile baselines failed the N = 1024 margin in two of three runs (0.325 vs a limit of 0.302) and passed in the third (0.216): a failing PyTorch baseline is now recorded, not fatal (`megalaya.checks.gate`)
+- [x] Megakernel latency vs step 3, preload on/off, RTX PRO 5000, B = 1, median GPU ms per forward (N = 128 / 512 / 1024): per-step kernels 0.77 / 1.08 / 1.62, step 3 0.83 / 1.35 / 2.23, step 4 0.79 / 1.31 / 1.96, step 4 + head 0.81 / 1.35 / 1.99. The megakernel beats step 3 at 512 and 1024 but not the per-step kernels: on this GPU a launch costs ~0.2 µs, a grid barrier ~0.7 µs plus imbalance, and the 84 MB of encoder weights fit in its 100 MB L2. Over the 2,000 questions (julia-cuda's CLI, 3 rounds): per-step 0.853 ms, layer 1.011, mega 0.960, mega + preload 0.958, mega-head 0.988, mega-head + preload 0.972; preload is within noise for `model` and ~1.6% for `model_head`. Dependency counters not implemented
 
 **Week 7: Microarchitecture profiling and tuning.** **Week 8: Demo.** **Week 9: Report.**
 
