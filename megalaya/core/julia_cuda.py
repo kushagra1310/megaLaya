@@ -88,11 +88,30 @@ class Engine:
         lib.julia_cuda_device(self.handle, name, len(name))
         self.device = name.value.decode()
 
+    def configure(self, preload=False, head_full=False, batch_concat=False):
+        """Engine options (julia_cuda_configure; flags 1 mega_preload, 2 head_full, 4 batch_concat).
+
+        Needs a library that has the function; without it, asking for any option raises (asking
+        for none is a no-op).
+        """
+        flags = int(preload) | int(head_full) << 1 | int(batch_concat) << 2
+        if not hasattr(self.lib, "julia_cuda_configure"):
+            if flags:
+                raise RuntimeError(
+                    "julia-cuda: this library has no julia_cuda_configure, so no preload / head_full "
+                    "/ batch_concat (needs a library from opt/capi-more or later)")
+            return
+        f = self.lib.julia_cuda_configure
+        f.argtypes = [ctypes.c_void_p, ctypes.c_uint32, ctypes.c_char_p, ctypes.c_size_t]
+        f.restype = ctypes.c_int
+        if f(self.handle, flags, self.err, len(self.err)):
+            raise RuntimeError(f"julia-cuda: {self.err.value.decode()}")
+
     def run(self, ids, lens, markers, n_markers, qtypes, path):
         """Logits (concatenated, one per marker) and per-sequence GPU ms, for host arrays.
 
-        `path`: 0 per-step kernels, 1 layer kernel, 2 megakernel (needs a library from
-        opt/capi-mega or later; with an older one this raises instead of running the layer
+        `path`: 0 per-step kernels, 1 layer kernel, 2 megakernel, 3 megakernel with the head
+        in-kernel (mega-head; needs a library from opt/capi-more) (2 needs opt/capi-mega or later; with an older one this raises instead of running the layer
         kernel).
         """
         if path >= self.paths:

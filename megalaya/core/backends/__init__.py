@@ -9,10 +9,10 @@ from .baselines import Compiled, CompiledGraphs, GraphsBF16, HFBF16
 from .fused import Fused, Unfused
 from .graphs import Graphs
 from .hf import HF
-from .mega import Mega
+from .mega import Mega, MegaHead
 from .reference import ReferenceBackend
 
-BACKENDS = {"hf": HF, "graphs": Graphs, "fused": Fused, "mega": Mega, "reference": ReferenceBackend,
+BACKENDS = {"hf": HF, "graphs": Graphs, "fused": Fused, "mega": Mega, "mega-head": MegaHead, "reference": ReferenceBackend,
             "unfused": Unfused,
             "hf-bf16": HFBF16, "graphs-bf16": GraphsBF16, "compile": Compiled,
             "compile-graphs": CompiledGraphs}
