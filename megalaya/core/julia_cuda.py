@@ -77,6 +77,13 @@ class Engine:
         self.max_length = max_length
         self.path = path
         self.tier = lib.julia_cuda_tier().decode()
+        # Encoder paths julia_cuda_run takes; older libraries lack the function and take 2
+        # (running any nonzero path as the layer kernel), so a mega request is refused there.
+        if hasattr(lib, "julia_cuda_paths"):
+            lib.julia_cuda_paths.restype = c.c_int
+            self.paths = lib.julia_cuda_paths()
+        else:
+            self.paths = 2
         name = ctypes.create_string_buffer(256)
         lib.julia_cuda_device(self.handle, name, len(name))
         self.device = name.value.decode()
@@ -85,8 +92,13 @@ class Engine:
         """Logits (concatenated, one per marker) and per-sequence GPU ms, for host arrays.
 
         `path`: 0 per-step kernels, 1 layer kernel, 2 megakernel (needs a library from
-        opt/capi-mega or later; older ones run any nonzero path as the layer kernel).
+        opt/capi-mega or later; with an older one this raises instead of running the layer
+        kernel).
         """
+        if path >= self.paths:
+            raise RuntimeError(
+                f"julia-cuda: this library takes paths 0..{self.paths - 1}, not {path} "
+                "(the megakernel needs a library from opt/capi-mega or later)")
         b = len(lens)
         logits = np.empty(int(n_markers.sum()), dtype=np.float32)
         gpu_ms = np.empty(b, dtype=np.float32)
