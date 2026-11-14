@@ -1,0 +1,126 @@
+name, driver_version, temperature.gpu, clocks.current.sm [MHz], clocks.max.sm [MHz], power.limit [W]
+NVIDIA GeForce RTX 2080 Ti, 595.91.07, 26, 300 MHz, 2100 MHz, 250.00 W
+== check Sat Nov 14 10:32:14 AM IST 2026
+check exit 0
+  plan qkv 32/1 wo 64/2 wi 32/2 wo_mlp 64/1 kv 4/2, 136 blocks: the encoder's output 6.22e-3 vs julia-rs
+  plan qkv 32/1 wo 32/3 wi 32/1 wo_mlp 32/3 kv 6/1, 108 blocks: the encoder's output 1.48e-3 vs julia-rs
+with the megakernel: forward pass, 72 tokens: logits [-9.522, -9.507, -10.179, -3.253] vs julia-rs [-9.526, -9.507, -10.177, -3.259], max |Δ| 6.0e-3; answer Choice(3) vs Choice(3) (probabilities [0.002, 0.002, 0.001, 0.995] vs [0.002, 0.002, 0.001, 0.995])
+the megakernel with the head inside, 72 tokens: logits [-9.522, -9.505, -10.178, -3.223], max |Δ| 0.0e0 from the launched head on the same run (4 of 4 bit-identical), 3.0e-2 from an earlier run's
+the megakernel with the head inside (preload), 72 tokens: logits [-9.523, -9.503, -10.180, -3.237], max |Δ| 1.9e-5 from the launched head on the same run (3 of 4 bit-identical), 1.6e-2 from an earlier run's
+with the head inside the megakernel: forward pass, 72 tokens: logits [-9.522, -9.505, -10.178, -3.223] vs julia-rs [-9.526, -9.507, -10.177, -3.259], max |Δ| 3.6e-2; answer Choice(3) vs Choice(3) (probabilities [0.002, 0.002, 0.001, 0.995] vs [0.002, 0.002, 0.001, 0.995])
+the megakernel (embed and the layers in one launch), 363 tokens: qkv 64/1 wo 32/1 wi 64/1 wo_mlp 64/3 kv 3/1, 136 blocks
+  plan qkv 64/2 wo 32/3 wi 64/1 wo_mlp 32/4 kv 2/3, 136 blocks: the encoder's output 4.69e-3 vs julia-rs
+  plan qkv 32/1 wo 64/2 wi 32/2 wo_mlp 64/1 kv 4/2, 136 blocks: the encoder's output 5.93e-3 vs julia-rs
+  plan qkv 64/1 wo 32/1 wi 64/1 wo_mlp 64/3 kv 6/1, 136 blocks: the encoder's output 4.86e-3 vs julia-rs
+with the megakernel: forward pass, 363 tokens: logits [-9.622, -10.441, -10.478, -3.723] vs julia-rs [-9.627, -10.445, -10.476, -3.725], max |Δ| 5.8e-3; answer Choice(3) vs Choice(3) (probabilities [0.003, 0.001, 0.001, 0.995] vs [0.003, 0.001, 0.001, 0.995])
+the megakernel with the head inside, 363 tokens: logits [-9.624, -10.443, -10.478, -3.718], max |Δ| 1.9e-6 from the launched head on the same run (2 of 4 bit-identical), 5.4e-3 from an earlier run's
+the megakernel with the head inside (preload), 363 tokens: logits [-9.621, -10.446, -10.477, -3.721], max |Δ| 1.1e-4 from the launched head on the same run (1 of 4 bit-identical), 5.5e-3 from an earlier run's
+with the head inside the megakernel: forward pass, 363 tokens: logits [-9.624, -10.443, -10.478, -3.718] vs julia-rs [-9.627, -10.445, -10.476, -3.725], max |Δ| 6.6e-3; answer Choice(3) vs Choice(3) (probabilities [0.003, 0.001, 0.001, 0.995] vs [0.003, 0.001, 0.001, 0.995])
+batch (PerStep) of 2 requests, 435 rows: max |Δ logit| vs alone: 72 tokens 2.4e-2, 363 tokens 5.6e-3
+batch (PerStep) of 3 requests, 507 rows: max |Δ logit| vs alone: 363 tokens 1.2e-2, 72 tokens 1.6e-3, 72 tokens 3.8e-2
+batch (PerStep) of one, 72 tokens: max |Δ logit| vs launch 2.2e-2
+batch (PerStep) of one, 363 tokens: max |Δ logit| vs launch 5.3e-3
+batch (PerStep, full head) of 2 requests, 435 rows: max |Δ logit| vs alone: 72 tokens 2.2e-2, 363 tokens 6.9e-3
+batch (PerStep, full head) of 3 requests, 507 rows: max |Δ logit| vs alone: 363 tokens 3.0e-3, 72 tokens 1.3e-2, 72 tokens 1.2e-2
+batch (PerStep, full head) of one, 72 tokens: max |Δ logit| vs launch 1.8e-2
+batch (PerStep, full head) of one, 363 tokens: max |Δ logit| vs launch 1.1e-2
+batch (LayerKernel) of 2 requests, 435 rows: max |Δ logit| vs alone: 72 tokens 1.3e-2, 363 tokens 6.6e-3
+batch (LayerKernel) of 3 requests, 507 rows: max |Δ logit| vs alone: 363 tokens 2.8e-3, 72 tokens 1.5e-2, 72 tokens 2.4e-3
+batch (LayerKernel) of one, 72 tokens: max |Δ logit| vs launch 3.6e-3
+batch (LayerKernel) of one, 363 tokens: max |Δ logit| vs launch 7.1e-3
+batch (LayerKernel, full head) of 2 requests, 435 rows: max |Δ logit| vs alone: 72 tokens 1.2e-2, 363 tokens 1.1e-2
+batch (LayerKernel, full head) of 3 requests, 507 rows: max |Δ logit| vs alone: 363 tokens 9.4e-3, 72 tokens 3.9e-3, 72 tokens 9.4e-3
+batch (LayerKernel, full head) of one, 72 tokens: max |Δ logit| vs launch 8.7e-3
+batch (LayerKernel, full head) of one, 363 tokens: max |Δ logit| vs launch 5.3e-3
+== res exit 0 Sat Nov 14 10:32:41 AM IST 2026
+uploaded in 42 ms
+2000 requests, 293 tokens on average (123–607); the first took 2.9 ms (wall, loading the kernels)
+  per request, wall (parse, tokenize, upload, run, download): mean 1.993, p50 1.985, p90 2.241, p99 2.964, max 4.529 ms
+  per request, GPU (embed to logits):                         mean 1.834, p50 1.800, p90 2.045, p99 2.712, max 2.769 ms
+/home2/aarnavpai/paa/claude/r2080/res.jsonl: 1451/2000 correct | same answer as baseline 1998/2000 | mean |Δlogit| 0.0225 max 0.344
+== res--layer-fused exit 0 Sat Nov 14 10:32:47 AM IST 2026
+uploaded in 39 ms
+2000 requests, 293 tokens on average (123–607); the first took 2.4 ms (wall, loading the kernels)
+  per request, wall (parse, tokenize, upload, run, download): mean 1.989, p50 2.047, p90 2.286, p99 2.993, max 4.835 ms
+  per request, GPU (embed to logits):                         mean 1.831, p50 1.881, p90 2.107, p99 2.728, max 2.814 ms
+/home2/aarnavpai/paa/claude/r2080/res--layer-fused.jsonl: 1452/2000 correct | same answer as baseline 1999/2000 | mean |Δlogit| 0.0222 max 0.474
+== res--mega exit 0 Sat Nov 14 10:32:52 AM IST 2026
+uploaded in 44 ms
+2000 requests, 293 tokens on average (123–607); the first took 2.4 ms (wall, loading the kernels)
+  per request, wall (parse, tokenize, upload, run, download): mean 1.958, p50 2.013, p90 2.256, p99 2.928, max 4.895 ms
+  per request, GPU (embed to logits):                         mean 1.799, p50 1.846, p90 2.078, p99 2.665, max 2.740 ms
+/home2/aarnavpai/paa/claude/r2080/res--mega.jsonl: 1451/2000 correct | same answer as baseline 1999/2000 | mean |Δlogit| 0.0223 max 0.504
+== res--mega--mega-preload exit 0 Sat Nov 14 10:32:58 AM IST 2026
+uploaded in 40 ms
+2000 requests, 293 tokens on average (123–607); the first took 2.5 ms (wall, loading the kernels)
+  per request, wall (parse, tokenize, upload, run, download): mean 2.093, p50 2.153, p90 2.402, p99 3.166, max 4.447 ms
+  per request, GPU (embed to logits):                         mean 1.934, p50 1.985, p90 2.218, p99 2.912, max 2.994 ms
+/home2/aarnavpai/paa/claude/r2080/res--mega--mega-preload.jsonl: 1451/2000 correct | same answer as baseline 2000/2000 | mean |Δlogit| 0.0222 max 0.518
+== res--mega-head exit 0 Sat Nov 14 10:33:04 AM IST 2026
+uploaded in 43 ms
+2000 requests, 293 tokens on average (123–607); the first took 2.4 ms (wall, loading the kernels)
+  per request, wall (parse, tokenize, upload, run, download): mean 1.997, p50 2.051, p90 2.307, p99 2.982, max 4.339 ms
+  per request, GPU (embed to logits):                         mean 1.840, p50 1.885, p90 2.130, p99 2.732, max 2.838 ms
+/home2/aarnavpai/paa/claude/r2080/res--mega-head.jsonl: 1451/2000 correct | same answer as baseline 1998/2000 | mean |Δlogit| 0.0223 max 0.372
+== res--mega-head--mega-preload exit 0 Sat Nov 14 10:33:10 AM IST 2026
+uploaded in 39 ms
+2000 requests, 293 tokens on average (123–607); the first took 2.5 ms (wall, loading the kernels)
+  per request, wall (parse, tokenize, upload, run, download): mean 2.124, p50 2.184, p90 2.451, p99 3.258, max 5.454 ms
+  per request, GPU (embed to logits):                         mean 1.966, p50 2.017, p90 2.277, p99 2.990, max 3.095 ms
+/home2/aarnavpai/paa/claude/r2080/res--mega-head--mega-preload.jsonl: 1450/2000 correct | same answer as baseline 1999/2000 | mean |Δlogit| 0.0220 max 0.447
+== res--head-full exit 0 Sat Nov 14 10:33:15 AM IST 2026
+uploaded in 41 ms
+2000 requests, 293 tokens on average (123–607); the first took 2.4 ms (wall, loading the kernels)
+  per request, wall (parse, tokenize, upload, run, download): mean 2.027, p50 2.016, p90 2.309, p99 3.077, max 4.781 ms
+  per request, GPU (embed to logits):                         mean 1.869, p50 1.850, p90 2.126, p99 2.822, max 2.858 ms
+/home2/aarnavpai/paa/claude/r2080/res--head-full.jsonl: 1451/2000 correct | same answer as baseline 1997/2000 | mean |Δlogit| 0.0220 max 0.265
+== res--batch-concat exit 0 Sat Nov 14 10:33:20 AM IST 2026
+uploaded in 44 ms
+2000 requests, 293 tokens on average (123–607); the first took 0.6 ms (wall, loading the kernels)
+  per request, wall (parse, tokenize, upload, run, download): mean 1.307, p50 1.347, p90 1.821, p99 2.867, max 2.923 ms
+  per request, GPU (embed to logits):                         mean 1.289, p50 1.328, p90 1.798, p99 2.850, max 2.903 ms
+/home2/aarnavpai/paa/claude/r2080/res--batch-concat.jsonl: 1451/2000 correct | same answer as baseline 1999/2000 | mean |Δlogit| 0.0220 max 0.393
+== res--batch-concat--layer-fused exit 0 Sat Nov 14 10:33:24 AM IST 2026
+uploaded in 39 ms
+2000 requests, 293 tokens on average (123–607); the first took 0.9 ms (wall, loading the kernels)
+  per request, wall (parse, tokenize, upload, run, download): mean 1.307, p50 1.254, p90 1.796, p99 2.930, max 3.026 ms
+  per request, GPU (embed to logits):                         mean 1.288, p50 1.237, p90 1.771, p99 2.912, max 3.006 ms
+/home2/aarnavpai/paa/claude/r2080/res--batch-concat--layer-fused.jsonl: 1451/2000 correct | same answer as baseline 2000/2000 | mean |Δlogit| 0.0219 max 0.410
+== time Sat Nov 14 10:33:24 AM IST 2026
+time exit 0
+== calibrate Sat Nov 14 10:34:09 AM IST 2026
+calibrate exit 0
+model: 22 layers, hidden 384, intermediate 1152 (476 ms to open)
+weights: 288.3 MB f16, 4553.7 KB f32 (394 ms to prepare)
+uploaded in 39 ms
+calibrate:   64 tokens: per-step 0.953 ms, layer kernel 0.995 ms, mega 0.972 ms, mega + head 0.965 ms
+calibrate:  128 tokens: per-step 1.211 ms, layer kernel 1.211 ms, mega 1.192 ms, mega + head 1.204 ms
+calibrate:  256 tokens: per-step 1.663 ms, layer kernel 1.843 ms, mega 1.782 ms, mega + head 1.814 ms
+calibrate:  384 tokens: per-step 2.118 ms, layer kernel 2.151 ms, mega 2.134 ms, mega + head 2.116 ms
+calibrate:  512 tokens: per-step 2.654 ms, layer kernel 2.781 ms, mega 2.696 ms, mega + head 2.726 ms
+calibrate:  768 tokens: per-step 3.684 ms, layer kernel 3.642 ms, mega 3.594 ms, mega + head 3.641 ms
+calibrate: 1024 tokens: per-step 4.486 ms, layer kernel 4.531 ms, mega 4.388 ms, mega + head 4.490 ms
+calibrate: up to 64 tokens: PerStep
+calibrate: up to 128 tokens: Mega
+calibrate: up to 256 tokens: PerStep
+calibrate: up to 384 tokens: MegaHead
+calibrate: up to 512 tokens: PerStep
+calibrate: up to 768 tokens: Mega
+calibrate: up to 1024 tokens: Mega
+2000 requests, 293 tokens on average (123–607); the first took 2.4 ms (wall, loading the kernels)
+  per request, wall (parse, tokenize, upload, run, download): mean 2.082, p50 2.116, p90 2.361, p99 3.019, max 3.166 ms
+  per request, GPU (embed to logits):                         mean 1.929, p50 1.948, p90 2.191, p99 2.767, max 2.877 ms
+== A/B Sat Nov 14 10:34:27 AM IST 2026
+base-1:   per request, wall (parse, tokenize, upload, run, download): mean 2.229, p50 2.209, p90 2.534, p99 3.415, max 4.585 ms   per request, GPU (embed to logits):                         mean 1.983, p50 1.956, p90 2.269, p99 3.068, max 3.128 ms 
+base--layer-fused-1:   per request, wall (parse, tokenize, upload, run, download): mean 2.141, p50 2.200, p90 2.485, p99 3.258, max 5.569 ms   per request, GPU (embed to logits):                         mean 1.899, p50 1.952, p90 2.226, p99 2.902, max 3.019 ms 
+new-1:   per request, wall (parse, tokenize, upload, run, download): mean 2.053, p50 2.042, p90 2.344, p99 3.085, max 5.628 ms   per request, GPU (embed to logits):                         mean 1.893, p50 1.873, p90 2.171, p99 2.835, max 2.887 ms 
+new--layer-fused-1:   per request, wall (parse, tokenize, upload, run, download): mean 2.064, p50 2.125, p90 2.383, p99 3.111, max 5.635 ms   per request, GPU (embed to logits):                         mean 1.904, p50 1.960, p90 2.199, p99 2.862, max 2.953 ms 
+base-2:   per request, wall (parse, tokenize, upload, run, download): mean 2.226, p50 2.207, p90 2.543, p99 3.393, max 4.657 ms   per request, GPU (embed to logits):                         mean 1.984, p50 1.956, p90 2.271, p99 3.056, max 3.102 ms 
+base--layer-fused-2:   per request, wall (parse, tokenize, upload, run, download): mean 2.141, p50 2.204, p90 2.486, p99 3.247, max 4.927 ms   per request, GPU (embed to logits):                         mean 1.898, p50 1.950, p90 2.224, p99 2.892, max 4.641 ms 
+new-2:   per request, wall (parse, tokenize, upload, run, download): mean 2.060, p50 2.045, p90 2.356, p99 3.109, max 5.266 ms   per request, GPU (embed to logits):                         mean 1.897, p50 1.876, p90 2.160, p99 2.830, max 2.971 ms 
+new--layer-fused-2:   per request, wall (parse, tokenize, upload, run, download): mean 2.065, p50 2.128, p90 2.382, p99 3.140, max 5.153 ms   per request, GPU (embed to logits):                         mean 1.905, p50 1.959, p90 2.198, p99 2.865, max 2.956 ms 
+base-3:   per request, wall (parse, tokenize, upload, run, download): mean 2.225, p50 2.199, p90 2.535, p99 3.405, max 5.160 ms   per request, GPU (embed to logits):                         mean 1.983, p50 1.954, p90 2.271, p99 3.066, max 3.142 ms 
+base--layer-fused-3:   per request, wall (parse, tokenize, upload, run, download): mean 2.139, p50 2.200, p90 2.484, p99 3.239, max 4.396 ms   per request, GPU (embed to logits):                         mean 1.898, p50 1.949, p90 2.222, p99 2.904, max 2.985 ms 
+new-3:   per request, wall (parse, tokenize, upload, run, download): mean 2.056, p50 2.042, p90 2.343, p99 3.088, max 4.811 ms   per request, GPU (embed to logits):                         mean 1.896, p50 1.875, p90 2.155, p99 2.832, max 2.883 ms 
+new--layer-fused-3:   per request, wall (parse, tokenize, upload, run, download): mean 2.066, p50 2.127, p90 2.382, p99 3.128, max 5.193 ms   per request, GPU (embed to logits):                         mean 1.906, p50 1.959, p90 2.206, p99 2.867, max 2.955 ms 
+gates done Sat Nov 14 10:35:36 AM IST 2026

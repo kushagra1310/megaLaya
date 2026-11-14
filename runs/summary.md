@@ -4,12 +4,12 @@ GPU time per forward, median ms (95% CI in runs/<gpu>/bench/). Floor: roofline a
 
 | GPU | cc | SM clock | memory clock | check | N | B | W | step 1 | step 2 | bf16 | bf16+graphs | compile | compile+graphs | per-step kernels | step 3 | step 4 | step 4 + head | floor | best / floor | best baseline / floor |
 | --- | --- | --- | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| GeForce-RTX-2080-Ti | 7.5 | SM not locked, ran at 1920 MHz | mem not locked, ran at 6800 MHz | pass | 128 | 1 | 72 | 20.80 | 3.73 |  |  |  |  | 1.90 | 1.73 |  |  | 0.24 | 7.2× |  |
-| GeForce-RTX-2080-Ti | 7.5 | SM not locked, ran at 1912 MHz | mem not locked, ran at 6800 MHz | pass | 512 | 1 | 76 | 21.16 | 6.00 |  |  |  |  | 3.27 | 3.12 |  |  | 1.01 | 3.1× |  |
-| GeForce-RTX-2080-Ti | 7.5 | SM not locked, ran at 1912 MHz | mem not locked, ran at 6800 MHz | pass | 1024 | 1 | 136 | 22.70 | 10.12 |  |  |  |  | 4.84 | 4.82 |  |  | 2.19 | 2.2× |  |
-| GeForce-RTX-2080-Ti | 7.5 | SM not locked, ran at 1920 MHz | mem not locked, ran at 6800 MHz | pass | 128 | 5 | 79 | 20.75 | 6.08 |  |  |  |  | 6.81 | 6.70 |  |  |  |  |  |
-| GeForce-RTX-2080-Ti | 7.5 | SM not locked, ran at 1912 MHz | mem not locked, ran at 6800 MHz | pass | 512 | 5 | 223 | 22.40 | 18.90 |  |  |  |  | 15.39 | 14.57 |  |  |  |  |  |
-| GeForce-RTX-2080-Ti | 7.5 | SM not locked, ran at 1905 MHz | mem not locked, ran at 6800 MHz | pass | 1024 | 5 | 257 | 42.55 | 40.52 |  |  |  |  | 24.60 | 25.21 |  |  |  |  |  |
+| GeForce-RTX-2080-Ti | 7.5 | SM not locked, ran at 1875 MHz | mem not locked, ran at 6800 MHz | pass | 128 | 1 | 73 | 20.19 | 3.77 |  |  |  |  | 1.38 | 1.40 | 1.37 | 1.33 | 0.27 | 5.0× |  |
+| GeForce-RTX-2080-Ti | 7.5 | SM not locked, ran at 1800 MHz | mem not locked, ran at 6800 MHz | pass | 512 | 1 | 81 | 20.75 | 6.08 |  |  |  |  | 2.81 | 2.91 | 2.85 | 2.89 | 1.14 | 2.5× |  |
+| GeForce-RTX-2080-Ti | 7.5 | SM not locked, ran at 1755 MHz | mem not locked, ran at 6800 MHz | pass | 1024 | 1 | 163 | 22.07 | 10.26 |  |  |  |  | 4.56 | 4.62 | 4.53 | 4.62 | 2.45 | 1.8× |  |
+| GeForce-RTX-2080-Ti | 7.5 | SM not locked, ran at 1875 MHz | mem not locked, ran at 6800 MHz | pass | 128 | 5 | 87 | 20.08 | 6.13 |  |  |  |  | 6.25 | 6.35 | 6.23 | 6.13 |  |  |  |
+| GeForce-RTX-2080-Ti | 7.5 | SM not locked, ran at 1792 MHz | mem not locked, ran at 6800 MHz | pass | 512 | 5 | 246 | 21.94 | 19.66 |  |  |  |  | 13.55 | 14.05 | 13.74 | 13.94 |  |  |  |
+| GeForce-RTX-2080-Ti | 7.5 | SM not locked, ran at 1740 MHz | mem not locked, ran at 6800 MHz | pass | 1024 | 5 | 245 | 44.04 | 42.20 |  |  |  |  | 22.46 | 22.71 | 22.22 | 22.68 |  |  |  |
 | GeForce-RTX-4070-Laptop-GPU | 8.9 | SM locked at 1500 MHz, ran at 1500 MHz | mem locked at 7001 MHz, ran at 7001 MHz | pass | 128 | 1 | 15 | 8.47 | 6.67 | 7.63 | 5.61 | 3.97 | 3.54 | 4.47 | 3.96 |  |  | 0.88 | 4.0× | 4.0× |
 | GeForce-RTX-4070-Laptop-GPU | 8.9 | SM locked at 1500 MHz, ran at 1500 MHz | mem locked at 7001 MHz, ran at 7001 MHz | pass | 512 | 1 | 18 | 14.95 | 12.91 | 13.72 | 11.81 | 8.95 | 8.64 | 8.88 | 8.31 |  |  | 3.74 | 2.2× | 2.3× |
 | GeForce-RTX-4070-Laptop-GPU | 8.9 | SM locked at 1500 MHz, ran at 1485 MHz | mem locked at 7001 MHz, ran at 7001 MHz | pass | 1024 | 1 | 21 | 25.98 | 23.23 | 24.40 | 21.94 | 16.90 | 16.69 | 14.79 | 14.77 |  |  | 8.06 | 1.8× | 2.1× |
