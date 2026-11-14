@@ -1,12 +1,14 @@
 """julia-cuda's own measurements, through its CLI (kernels/julia-cuda/dist/julia-cuda-<tier>).
 
 uv run python -m megalaya.e2e.julia_cuda_cli [--repeat 3] [--skip-check] [--skip-time]
-    [--modes per-step,mega,per-step-batch] [--batch-rows 4096]
+    [--modes per-step,mega,per-step-batch] [--batch-rows 4096 | --batch-rows 1024,4096,8192]
+    [--out julia-cuda-batch]
 
 - The 2000 typed-decisions questions (the pinned test split, encoded as megalaya.core.inputs
   does) through each of MODES (the per-step kernels, the layer kernel, the megakernels one
   request at a time; the -batch modes concatenating consecutive requests into batches of up to
-  --batch-rows rows), alternated --repeat times so clock drift hits all alike. Per run: accuracy against the labels, the
+  --batch-rows rows; with several row counts, each -batch mode once per count, named e.g.
+  per-step-batch-2048), alternated --repeat times so clock drift hits all alike. Per run: accuracy against the labels, the
   latency percentiles julia-cuda reports (wall: parse to result; GPU: embed to logits), and
   agreement with the first per-step run, and the clocks and throttling NVML saw during it (a
   laptop GPU can slow down mid-run even with its SM clock locked).
@@ -14,7 +16,7 @@ uv run python -m megalaya.e2e.julia_cuda_cli [--repeat 3] [--skip-check] [--skip
 - `--time`: every kernel's GPU time, the GEMM configuration sweep, and the layer kernel's
   per-phase profile (its own timestamps), on a 72- and a 363-token request.
 
-Writes runs/<gpu>/julia-cuda/: requests.jsonl, labels.jsonl, <mode>-<i>.jsonl and .log,
+Writes runs/<gpu>/julia-cuda/ (or runs/<gpu>/<--out>/): requests.jsonl, labels.jsonl, <mode>-<i>.jsonl and .log,
 check.log, time.log, and summary.json.
 """
 
@@ -97,8 +99,12 @@ def main():
     ap.add_argument("--repeat", type=int, default=3, help="alternated runs of each mode")
     ap.add_argument("--skip-check", action="store_true")
     ap.add_argument("--skip-time", action="store_true")
-    ap.add_argument("--batch-rows", type=int, default=BATCH_ROWS,
-                    help="rows per batch for the -batch modes (julia-cuda --batch-rows)")
+    ap.add_argument("--batch-rows", default=str(BATCH_ROWS),
+                    help="rows per batch for the -batch modes (julia-cuda --batch-rows); a comma "
+                         "list runs each -batch mode once per row count")
+    ap.add_argument("--out", default="julia-cuda", help="directory under runs/<gpu>/")
+    ap.add_argument("--keep-results", action="store_true",
+                    help="keep every run's <mode>-<i>.jsonl (default: only round 1's)")
     ap.add_argument("--modes", help="comma list of modes to run (default: all)")
     args = ap.parse_args()
 
@@ -108,17 +114,27 @@ def main():
     if not binary.exists():
         sys.exit(f"no {binary}: scripts/julia_cuda.py fetch (or build)")
     model = julia.checkpoint()
-    out = run_dir("julia-cuda")
+    out = run_dir(args.out)
     out.mkdir(parents=True, exist_ok=True)
     rows, labels = requests_and_labels()
     req = out / "requests.jsonl"
     req.write_text("".join(json.dumps(r) + "\n" for r in rows))
     (out / "labels.jsonl").write_text("".join(json.dumps(l) + "\n" for l in labels))
 
-    modes = {m: [f.format(rows=args.batch_rows) for f in fl] for m, fl in MODES.items()
-             if not args.modes or m in args.modes.split(",")}
+    rows_list = [int(r) for r in args.batch_rows.split(",")]
+    modes = {}
+    for m, fl in MODES.items():
+        if args.modes and m not in args.modes.split(","):
+            continue
+        if "{rows}" not in " ".join(fl):
+            modes[m] = fl
+        elif len(rows_list) == 1:
+            modes[m] = [f.format(rows=rows_list[0]) for f in fl]
+        else:
+            for r in rows_list:
+                modes[f"{m}-{r}"] = [f.format(rows=r) for f in fl]
     summary = dict(binary=binary.name, gpu=torch.cuda.get_device_name(0), questions=len(rows),
-                   batch_rows=args.batch_rows, runs=[])
+                   batch_rows=rows_list, runs=[])
     first = None
     for i in range(args.repeat):
         for mode, flags in modes.items():
@@ -136,6 +152,8 @@ def main():
             pred = [argmax(r["probabilities"]) for r in results]
             correct = sum(l["keys"][k] == l["gold"] for l, k in zip(labels, pred))
             first = first or pred
+            if i and not args.keep_results:
+                (out / f"{name}.jsonl").unlink()  # round 1's are kept, for scoring
             run = dict(mode=mode, run=i + 1, correct=correct, same_as_first_per_step=sum(a == b for a, b in zip(pred, first)),
                        wall=latency(log, "wall"), gpu=latency(log, "GPU"), seconds=time.perf_counter() - t,
                        clocks=clocks.summary(), **batch_stats(log), **state)
