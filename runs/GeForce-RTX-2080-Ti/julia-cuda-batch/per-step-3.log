@@ -1,0 +1,7 @@
+gpu: NVIDIA GeForce RTX 2080 Ti (sm_75), sm_75 kernels
+model: 22 layers, hidden 384, intermediate 1152 (498 ms to open)
+weights: 288.3 MB f16, 4553.7 KB f32 (362 ms to prepare)
+uploaded in 97 ms
+2000 requests, 293 tokens on average (123–607); the first took 1.7 ms (wall, loading the kernels)
+  per request, wall (parse, tokenize, upload, run, download): mean 2.027, p50 2.031, p90 2.254, p99 3.064, max 4.284 ms
+  per request, GPU (embed to logits):                         mean 1.870, p50 1.865, p90 2.059, p99 2.794, max 2.826 ms
