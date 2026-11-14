@@ -144,6 +144,27 @@ Commands assume the repo root. Tick items as they land.
 - [x] `megalaya.checks.check --backends mega,mega-head` passes at N = 128 / 512 / 1024 on the RTX PRO 5000 (max |Δp| vs FP32 0.031–0.059, top-1 99–100%; step 1 is 0.23–0.32 away). The torch.compile baselines failed the N = 1024 margin in two of three runs (0.325 vs a limit of 0.302) and passed in the third (0.216): a failing PyTorch baseline is now recorded, not fatal (`megalaya.checks.gate`)
 - [x] Megakernel latency vs step 3, preload on/off, RTX PRO 5000, B = 1, median GPU ms per forward (N = 128 / 512 / 1024): per-step kernels 0.77 / 1.08 / 1.62, step 3 0.83 / 1.35 / 2.23, step 4 0.79 / 1.31 / 1.96, step 4 + head 0.81 / 1.35 / 1.99. The megakernel beats step 3 at 512 and 1024 but not the per-step kernels: on this GPU a launch costs ~0.2 µs, a grid barrier ~0.7 µs plus imbalance, and the 84 MB of encoder weights fit in its 100 MB L2. Over the 2,000 questions (julia-cuda's CLI, 3 rounds): per-step 0.853 ms, layer 1.011, mega 0.960, mega + preload 0.958, mega-head 0.988, mega-head + preload 0.972; preload is within noise for `model` and ~1.6% for `model_head`. 2080 Ti (68 SMs, 5.5 MB L2; check passes at every N), same table: per-step kernels 1.38 / 2.81 / 4.56, step 3 1.40 / 2.91 / 4.62, step 4 1.37 / 2.85 / 4.53, step 4 + head 1.33 / 2.89 / 4.62 (the earlier row, 2026-10-25, julia-cuda 62d9108: per-step 1.90 / 3.27 / 4.84, step 3 1.73 / 3.12 / 4.82); over the 2,000 questions, 3 alternated rounds: per-step 1.854 ms, layer 1.864, mega 1.831, mega + preload 1.970, mega-head 1.868, mega-head + preload 1.990. On the 2080 Ti the megakernel is the fastest single-request path, by ~1%; preload costs 6-7%. ncu counters are admin-only on the cluster, so its kernel roofline is not captured. Dependency counters not implemented
 
+- [x] Batches as one forward pass. julia-cuda's batch_concat concatenates a batch's requests
+  into one stream, now past `max_length` (`--batch-rows`, up to 16384 rows and 32 requests).
+  - Backends `unfused-batch` and `fused-batch` run a [B, N] batch as one pass. The plain backends
+    queue B passes.
+  - `scripts/batch_sweep.sh` runs julia_cuda_cli alone and in batches of 1024–16384 rows, the
+    check and the bench. The L40S run is still to come.
+  - 2080 Ti (`runs/GeForce-RTX-2080-Ti/julia-cuda-batch/`, 2026-11-14), the 2000 questions, 3
+    alternated rounds, mean GPU ms per request:
+    - per-step one at a time 1.858; megakernel one at a time 1.816;
+    - per-step in batches of 1024 / 2048 / 4096 / 8192 / 16384 rows: 1.256 / 1.017 / 0.907 /
+      0.869 / 0.858;
+    - the layer kernel in the same batches: 1.249 / 1.096 / 1.010 / 0.964 / 0.956.
+  - A 4096-row batch takes 12.2 ms of GPU time (p99 12.7). 1998–2000 / 2000 same answers.
+  - Bench at B = 5, median GPU ms per call, at N = 128 / 512 / 1024:
+    - `unfused-batch` 3.02 / 8.48 / 17.04;
+    - `unfused` (five passes) 6.40 / 13.29 / 21.62;
+    - step 2 (CUDA graphs) 6.22 / 19.43 / 41.73.
+  - `checks.check` passes for both batch backends.
+  - With batches the layer kernel loses to the per-step kernels, so batching inside the
+    megakernel isn't pursued.
+
 **Week 7: Microarchitecture profiling and tuning.** **Week 8: Demo.** **Week 9: Report.**
 
 ## 5. Measurement protocol
