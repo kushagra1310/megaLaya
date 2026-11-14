@@ -67,8 +67,9 @@ fi
 
 uv sync
 py=(uv run --no-sync python -m)
-backends=hf,graphs,unfused,fused,mega,mega-head
-[[ $baselines == 1 ]] && backends=hf,graphs,hf-bf16,graphs-bf16,compile,compile-graphs,unfused,fused,mega,mega-head
+# the -batch backends run a batch's rows as one forward pass (the same as unfused / fused at B = 1)
+backends=hf,graphs,unfused,fused,mega,mega-head,unfused-batch,fused-batch
+[[ $baselines == 1 ]] && backends=hf,graphs,hf-bf16,graphs-bf16,compile,compile-graphs,unfused,fused,mega,mega-head,unfused-batch,fused-batch
 
 step "environment"
 "${py[@]}" megalaya.forward.env --save
