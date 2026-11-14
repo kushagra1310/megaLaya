@@ -46,8 +46,9 @@ if [[ -z "$lib" ]]; then
 fi
 [[ "$lib" == keep ]] || scripts/julia_cuda.py "$lib" --tier "$tier"
 ls -l "$so" "$bin"
-# An unknown flag makes julia-cuda print its usage (before opening any checkpoint).
-if ! "$bin" /nonexistent --no-such-flag 2>&1 | grep -q -- --batch-rows; then
+# An unknown flag makes julia-cuda print its usage (before opening any checkpoint) and fail.
+usage=$("$bin" /nonexistent --no-such-flag 2>&1 || true)
+if ! grep -q -- --batch-rows <<<"$usage"; then
   echo "$bin has no --batch-rows: it's older than julia-cuda opt/batch-rows; replace it" >&2
   exit 1
 fi
