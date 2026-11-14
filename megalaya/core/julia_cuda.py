@@ -75,6 +75,8 @@ class Engine:
         if not self.handle:
             raise RuntimeError(f"julia-cuda: {self.err.value.decode()}")
         self.max_length = max_length
+        # The options last set with `configure` (shared by every backend on this engine).
+        self.options = dict(preload=False, head_full=False, batch_concat=False)
         self.path = path
         self.tier = lib.julia_cuda_tier().decode()
         # Encoder paths julia_cuda_run takes; older libraries lack the function and take 2
@@ -95,16 +97,35 @@ class Engine:
         for none is a no-op).
         """
         flags = int(preload) | int(head_full) << 1 | int(batch_concat) << 2
+        options = dict(preload=preload, head_full=head_full, batch_concat=batch_concat)
         if not hasattr(self.lib, "julia_cuda_configure"):
             if flags:
                 raise RuntimeError(
                     "julia-cuda: this library has no julia_cuda_configure, so no preload / head_full "
                     "/ batch_concat (needs a library from opt/capi-more or later)")
+            self.options = options
             return
         f = self.lib.julia_cuda_configure
         f.argtypes = [ctypes.c_void_p, ctypes.c_uint32, ctypes.c_char_p, ctypes.c_size_t]
         f.restype = ctypes.c_int
         if f(self.handle, flags, self.err, len(self.err)):
+            raise RuntimeError(f"julia-cuda: {self.err.value.decode()}")
+        self.options = options
+
+    def set_batch_rows(self, rows):
+        """Lets batch_concat's batches grow to `rows` rows (julia_cuda_set_batch_rows: at least
+        max_length, at most 16384; reallocates the engine's buffers). Libraries without the
+        function keep batches at max_length rows; asking for more there raises."""
+        if not hasattr(self.lib, "julia_cuda_set_batch_rows"):
+            if rows > self.max_length:
+                raise RuntimeError(
+                    "julia-cuda: this library has no julia_cuda_set_batch_rows, so batches stop at "
+                    f"{self.max_length} rows (needs a library from opt/batch-rows or later)")
+            return
+        f = self.lib.julia_cuda_set_batch_rows
+        f.argtypes = [ctypes.c_void_p, ctypes.c_size_t, ctypes.c_char_p, ctypes.c_size_t]
+        f.restype = ctypes.c_int
+        if f(self.handle, rows, self.err, len(self.err)):
             raise RuntimeError(f"julia-cuda: {self.err.value.decode()}")
 
     def run(self, ids, lens, markers, n_markers, qtypes, path):

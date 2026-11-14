@@ -8,7 +8,9 @@ fixed shapes the PyTorch steps compute all N positions of a padded row, and the 
 typed-decisions request is ~600 tokens, so at N = 1024 julia-cuda would do about half the work.
 With `pad_to_shape` (bench sets it) julia-cuda runs every row at the batch's full N, pad tokens
 included: the same work, logits not meaningful. The B rows of a batch are queued on the GPU back
-to back and waited for once (julia_cuda::Engine::run).
+to back and waited for once (julia_cuda::Engine::run): B forward passes. The `-batch` backends
+(`FusedBatch`, `UnfusedBatch`) run the B rows as one forward pass instead, concatenated
+(julia-cuda's batch_concat, up to BATCH_ROWS rows), as a padded [B, N] batch runs in PyTorch.
 
 `prepare` copies a batch's inputs to the host once; a call then uploads the token ids, runs the
 forward pass, and copies the logits back (so it returns synchronized). `gpu_ms` collects
@@ -79,3 +81,31 @@ class Unfused(Fused):
     """julia-cuda's per-step kernels: every step its own launch (124 per forward at B = 1)."""
 
     PATH = 0
+
+
+# Rows a concatenated batch may have: B = 5 at N = 1024, padded (bench), is 5120.
+BATCH_ROWS = 8192
+
+
+class _Batched:
+    """A batch's rows concatenated into one forward pass (julia_cuda_configure batch_concat,
+    julia_cuda_set_batch_rows). The engine is shared by every julia-cuda backend in the process
+    (julia_cuda.engine()), so batch_concat is set for each call and the other backends' options
+    put back after it: host-side flags; the batch rows are only reallocated the first time."""
+
+    def __call__(self, batch):
+        self.jc.set_batch_rows(BATCH_ROWS)
+        before = dict(self.jc.options)
+        self.jc.configure(**{**before, "batch_concat": True})
+        try:
+            return super().__call__(batch)
+        finally:
+            self.jc.configure(**before)
+
+
+class FusedBatch(_Batched, Fused):
+    """The layer kernel on a batch's rows concatenated: one forward pass per batch."""
+
+
+class UnfusedBatch(_Batched, Unfused):
+    """The per-step kernels on a batch's rows concatenated: one forward pass per batch."""
