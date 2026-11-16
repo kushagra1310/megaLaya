@@ -1,6 +1,8 @@
 """Typed-decisions plots: flame graphs, confusion matrices, latency CDF, reliability diagrams.
 
 Run from the repo root after eval_typed.py / profile_run.py: uv run python -m megalaya.e2e.plots
+--data jevbench: confusion + reliability of eval_typed --data jevbench (runs/<gpu>/jevbench/)
+into runs/<gpu>/plots/jevbench/; choice panels there are by option position (A = first shown).
 Reads runs/<gpu>/eval/<model>.jsonl and runs/<gpu>/profiles/<model>_<backend>_{cpu,gpu}.folded (skips what's missing).
 Writes PNGs (and interactive flame graph SVGs) to runs/<gpu>/plots/.
 """
@@ -65,15 +67,16 @@ plt.rcParams.update(
     }
 )
 OUT = run_dir("plots")
+SRC, TITLE = "eval", ""  # main() switches these for --data jevbench
 
 
 def load(model):
-    path = run_dir("eval") / f"{model}.jsonl"
+    path = run_dir(SRC) / f"{model}.jsonl"
     return [json.loads(line) for line in path.open()] if path.exists() else None
 
 
 def meta(model):
-    path = run_dir("eval") / f"{model}.meta.json"
+    path = run_dir(SRC) / f"{model}.meta.json"
     return json.loads(path.read_text()) if path.exists() else {}
 
 
@@ -166,7 +169,8 @@ def confusion_matrices(data):
         for i, (m, cm) in enumerate(per_model.items()):
             for j, q in enumerate(qids):
                 ax, rows = axes[i, j], cm[(wf, q)]
-                labels = list(rows[0]["gold_probs"])
+                # union in first-seen order: JevBench panels mix 3-6 options
+                labels = list(dict.fromkeys(k for r in rows for k in r["gold_probs"]))
                 idx = {k: n for n, k in enumerate(labels)}
                 mat = np.zeros((len(labels), len(labels)), int)
                 for r in rows:
@@ -198,7 +202,9 @@ def confusion_matrices(data):
                 if i == len(data) - 1:
                     ax.set_xlabel("predicted")
         fig.suptitle(
-            f"{wf} · rows = gold label, cell shade = row share, number = count",
+            f"{wf} · rows = gold · choice by option position"
+            if SRC == "jevbench"
+            else f"{wf} · rows = gold label, cell shade = row share, number = count",
             x=0.01,
             ha="left",
         )
@@ -295,7 +301,7 @@ def reliability(data, bins=10):
     top.set_ylim(0, 1)
     top.legend(frameon=False, loc="upper left")
     top.set_title(
-        f"Reliability · confidence = max option probability, "
+        f"{TITLE or 'Reliability · '}confidence = max option probability, "
         f"{max(map(len, data.values())):,} questions",
         loc="left",
     )
@@ -308,13 +314,19 @@ def reliability(data, bins=10):
 
 
 if __name__ == "__main__":
+    import sys
+
+    if "--data" in sys.argv and sys.argv[sys.argv.index("--data") + 1] == "jevbench":
+        SRC, TITLE, OUT = "jevbench", "JevBench reliability · ", run_dir("plots", "jevbench")
     OUT.mkdir(exist_ok=True)
     data = {m: rows for m in MODELS if (rows := load(m))}
-    flame_graphs()
+    if SRC == "eval":
+        flame_graphs()
     if data:
         confusion_matrices(data)
-        latency_cdf(data)
         reliability(data)
+        if SRC == "eval":  # JevBench: accuracy only
+            latency_cdf(data)
     else:
-        print("skip result plots: run megalaya/e2e/eval_typed.py first")
+        print(f"skip result plots: run megalaya/e2e/eval_typed.py first (runs/<gpu>/{SRC}/)")
     print("wrote", sorted(p.name for p in OUT.glob("*.[ps][nv]g")))
