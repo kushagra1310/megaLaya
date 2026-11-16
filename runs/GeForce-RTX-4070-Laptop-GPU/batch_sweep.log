@@ -1,0 +1,172 @@
+
+== julia-cuda's library and CLI  (23:12:30)
+-rwxr-xr-x. 1 ritvik ritvik 4722752 Nov 16 22:40 kernels/julia-cuda/dist/julia-cuda-sm_89
+-rwxr-xr-x. 1 ritvik ritvik 3647616 Nov 16 22:40 kernels/julia-cuda/dist/libjulia_cuda-sm_89.so
+name, driver_version, compute_cap, memory.total [MiB], clocks.max.sm [MHz], power.limit [W]
+NVIDIA GeForce RTX 4070 Laptop GPU, 620.70.06, 8.9, 8188 MiB, 3105 MHz, [N/A]
+Resolved 105 packages in 0.96ms
+Checked 99 packages in 0.62ms
+
+== environment  (23:12:30)
+wrote /home/ritvik/Documents/Projects/megaLaya/runs/GeForce-RTX-4070-Laptop-GPU/env.json
+host                               APOLLO
+python                             3.14.10
+torch                              2.14.1+cu132
+torch_cuda                         13.2
+cuda_home                          /home/ritvik/Documents/Projects/megaLaya/.venv/lib64/python3.14/site-packages/nvidia/cu13
+nvcc                               Cuda compilation tools, release 13.2, V13.2.86
+gpu                                NVIDIA GeForce RTX 4070 Laptop GPU
+compute_capability                 8.9
+sms                                36
+vram_gib                           7.67
+l2_mib                             32.0
+smem_per_block_optin_kib           99
+smem_per_sm_kib                    100
+features:
+  bf16 tensor cores                True
+  cp.async (LDGSTS)                True
+  mbarrier (arrive/wait)           True
+  fp8 tensor cores                 True
+  TMA + mbarrier expect_tx         False
+  thread-block clusters / DSMEM    False
+wgmma                              False
+uuid                               GPU-5793057a-0946-a1f5-6457-a9f276aa27db
+locked_sm_mhz                      1500
+locked_mem_mhz                     7001
+clocks_locked                      True
+nvidia_smi:
+  driver                           620.70.06
+  sm_clock                         1500 MHz
+  sm_clock_max                     3105 MHz
+  mem_clock                        7001 MHz
+  mem_clock_max                    8001 MHz
+  power_limit                      [N/A]
+  persistence                      Disabled
+
+== julia-cuda: --check, --time, and the 2,000 questions alone and as batches of 1024,2048,4096,8192,16384 rows  (23:12:32)
+Fetching 46 files:   0%|          | 0/46 [00:00<?, ?it/s]Fetching 46 files: 100%|██████████| 46/46 [00:00<00:00, 3107.64it/s]
+per-step-1   1451/2000 correct; GPU {'mean': 2.629, 'p50': 2.662, 'p90': 3.358, 'p99': 4.103, 'max': 4.18}; wall {'mean': 2.763, 'p50': 2.786, 'p90': 3.503, 'p99': 4.339, 'max': 4.578}; SM 1500.0 MHz (1500.0-1500.0), 56 C, throttle -
+layer-1      1452/2000 correct; GPU {'mean': 2.631, 'p50': 2.751, 'p90': 3.338, 'p99': 4.073, 'max': 4.193}; wall {'mean': 2.766, 'p50': 2.885, 'p90': 3.503, 'p99': 4.308, 'max': 4.856}; SM 1500.0 MHz (1500.0-1500.0), 57 C, throttle -
+mega-1       1451/2000 correct; GPU {'mean': 2.591, 'p50': 2.713, 'p90': 3.281, 'p99': 4.01, 'max': 4.109}; wall {'mean': 2.717, 'p50': 2.841, 'p90': 3.411, 'p99': 4.207, 'max': 5.211}; SM 1500.0 MHz (1500.0-1500.0), 56 C, throttle -
+per-step-batch-1024-1 1451/2000 correct; GPU {'mean': 1.919, 'p50': 2.055, 'p90': 2.867, 'p99': 4.101, 'max': 4.179}; wall {'mean': 1.936, 'p50': 2.07, 'p90': 2.89, 'p99': 4.124, 'max': 4.205}; SM 1500.0 MHz (1500.0-1500.0), 60 C, throttle -
+per-step-batch-2048-1 1451/2000 correct; GPU {'mean': 1.614, 'p50': 1.707, 'p90': 2.142, 'p99': 3.245, 'max': 3.382}; wall {'mean': 1.626, 'p50': 1.719, 'p90': 2.156, 'p99': 3.262, 'max': 3.399}; SM 1500.0 MHz (1500.0-1500.0), 59 C, throttle -
+per-step-batch-4096-1 1451/2000 correct; GPU {'mean': 1.481, 'p50': 1.562, 'p90': 1.881, 'p99': 2.623, 'max': 3.074}; wall {'mean': 1.491, 'p50': 1.571, 'p90': 1.89, 'p99': 2.633, 'max': 3.09}; SM 1500.0 MHz (1500.0-1500.0), 58 C, throttle -
+per-step-batch-8192-1 1452/2000 correct; GPU {'mean': 1.434, 'p50': 1.494, 'p90': 1.859, 'p99': 2.354, 'max': 2.518}; wall {'mean': 1.443, 'p50': 1.502, 'p90': 1.866, 'p99': 2.362, 'max': 2.528}; SM 1500.0 MHz (1440.0-1500.0), 63 C, throttle sw_power_cap
+per-step-batch-16384-1 1451/2000 correct; GPU {'mean': 1.481, 'p50': 1.59, 'p90': 1.952, 'p99': 2.197, 'max': 2.197}; wall {'mean': 1.49, 'p50': 1.597, 'p90': 1.96, 'p99': 2.21, 'max': 2.21}; SM 1440.0 MHz (1365.0-1500.0), 63 C, throttle sw_power_cap
+layer-batch-1024-1 1450/2000 correct; GPU {'mean': 1.925, 'p50': 2.058, 'p90': 2.87, 'p99': 4.066, 'max': 4.19}; wall {'mean': 1.945, 'p50': 2.075, 'p90': 2.896, 'p99': 4.095, 'max': 4.632}; SM 1500.0 MHz (1455.0-1500.0), 62 C, throttle -
+layer-batch-2048-1 1451/2000 correct; GPU {'mean': 1.703, 'p50': 1.776, 'p90': 2.298, 'p99': 3.347, 'max': 3.544}; wall {'mean': 1.715, 'p50': 1.789, 'p90': 2.309, 'p99': 3.367, 'max': 3.561}; SM 1500.0 MHz (1500.0-1500.0), 63 C, throttle -
+layer-batch-4096-1 1451/2000 correct; GPU {'mean': 1.618, 'p50': 1.698, 'p90': 2.096, 'p99': 2.861, 'max': 3.383}; wall {'mean': 1.627, 'p50': 1.706, 'p90': 2.106, 'p99': 2.871, 'max': 3.396}; SM 1500.0 MHz (1500.0-1500.0), 63 C, throttle -
+layer-batch-8192-1 1451/2000 correct; GPU {'mean': 1.594, 'p50': 1.686, 'p90': 2.066, 'p99': 2.589, 'max': 2.926}; wall {'mean': 1.603, 'p50': 1.693, 'p90': 2.076, 'p99': 2.598, 'max': 2.936}; SM 1500.0 MHz (1440.0-1500.0), 64 C, throttle sw_power_cap
+layer-batch-16384-1 1451/2000 correct; GPU {'mean': 1.619, 'p50': 1.722, 'p90': 2.103, 'p99': 2.391, 'max': 2.391}; wall {'mean': 1.627, 'p50': 1.729, 'p90': 2.112, 'p99': 2.401, 'max': 2.401}; SM 1500.0 MHz (1425.0-1500.0), 62 C, throttle sw_power_cap
+per-step-2   1450/2000 correct; GPU {'mean': 2.627, 'p50': 2.66, 'p90': 3.351, 'p99': 4.099, 'max': 4.175}; wall {'mean': 2.765, 'p50': 2.792, 'p90': 3.492, 'p99': 4.303, 'max': 4.867}; SM 1500.0 MHz (1500.0-1500.0), 62 C, throttle -
+layer-2      1450/2000 correct; GPU {'mean': 2.626, 'p50': 2.748, 'p90': 3.331, 'p99': 4.067, 'max': 4.173}; wall {'mean': 2.769, 'p50': 2.898, 'p90': 3.49, 'p99': 4.338, 'max': 10.155}; SM 1500.0 MHz (1500.0-1500.0), 62 C, throttle -
+mega-2       1450/2000 correct; GPU {'mean': 2.586, 'p50': 2.707, 'p90': 3.274, 'p99': 3.999, 'max': 4.099}; wall {'mean': 2.71, 'p50': 2.834, 'p90': 3.414, 'p99': 4.2, 'max': 4.431}; SM 1500.0 MHz (1500.0-1500.0), 63 C, throttle -
+per-step-batch-1024-2 1450/2000 correct; GPU {'mean': 1.914, 'p50': 2.049, 'p90': 2.857, 'p99': 4.091, 'max': 4.188}; wall {'mean': 1.932, 'p50': 2.065, 'p90': 2.884, 'p99': 4.113, 'max': 4.265}; SM 1500.0 MHz (1500.0-1500.0), 63 C, throttle -
+per-step-batch-2048-2 1452/2000 correct; GPU {'mean': 1.611, 'p50': 1.703, 'p90': 2.138, 'p99': 3.236, 'max': 3.384}; wall {'mean': 1.624, 'p50': 1.718, 'p90': 2.151, 'p99': 3.254, 'max': 3.409}; SM 1500.0 MHz (1500.0-1500.0), 64 C, throttle -
+per-step-batch-4096-2 1451/2000 correct; GPU {'mean': 1.478, 'p50': 1.56, 'p90': 1.876, 'p99': 2.617, 'max': 3.064}; wall {'mean': 1.488, 'p50': 1.571, 'p90': 1.885, 'p99': 2.632, 'max': 3.077}; SM 1500.0 MHz (1500.0-1500.0), 65 C, throttle sw_power_cap
+per-step-batch-8192-2 1451/2000 correct; GPU {'mean': 1.434, 'p50': 1.542, 'p90': 1.834, 'p99': 2.322, 'max': 2.502}; wall {'mean': 1.444, 'p50': 1.552, 'p90': 1.846, 'p99': 2.333, 'max': 2.516}; SM 1500.0 MHz (1425.0-1500.0), 65 C, throttle sw_power_cap
+per-step-batch-16384-2 1451/2000 correct; GPU {'mean': 1.487, 'p50': 1.59, 'p90': 1.953, 'p99': 2.186, 'max': 2.186}; wall {'mean': 1.496, 'p50': 1.6, 'p90': 1.967, 'p99': 2.196, 'max': 2.196}; SM 1425.0 MHz (1350.0-1500.0), 65 C, throttle sw_power_cap
+layer-batch-1024-2 1451/2000 correct; GPU {'mean': 1.926, 'p50': 2.059, 'p90': 2.868, 'p99': 4.064, 'max': 4.366}; wall {'mean': 1.945, 'p50': 2.076, 'p90': 2.89, 'p99': 4.085, 'max': 4.417}; SM 1500.0 MHz (1380.0-1500.0), 61 C, throttle -
+layer-batch-2048-2 1451/2000 correct; GPU {'mean': 1.703, 'p50': 1.776, 'p90': 2.297, 'p99': 3.35, 'max': 3.545}; wall {'mean': 1.717, 'p50': 1.793, 'p90': 2.309, 'p99': 3.377, 'max': 3.567}; SM 1500.0 MHz (1500.0-1500.0), 64 C, throttle -
+layer-batch-4096-2 1451/2000 correct; GPU {'mean': 1.618, 'p50': 1.699, 'p90': 2.098, 'p99': 2.863, 'max': 3.384}; wall {'mean': 1.629, 'p50': 1.71, 'p90': 2.108, 'p99': 2.877, 'max': 3.395}; SM 1500.0 MHz (1500.0-1500.0), 65 C, throttle -
+layer-batch-8192-2 1452/2000 correct; GPU {'mean': 1.583, 'p50': 1.67, 'p90': 2.05, 'p99': 2.564, 'max': 2.873}; wall {'mean': 1.592, 'p50': 1.678, 'p90': 2.065, 'p99': 2.574, 'max': 2.885}; SM 1500.0 MHz (1455.0-1500.0), 64 C, throttle -
+layer-batch-16384-2 1452/2000 correct; GPU {'mean': 1.617, 'p50': 1.711, 'p90': 2.097, 'p99': 2.39, 'max': 2.39}; wall {'mean': 1.625, 'p50': 1.719, 'p90': 2.106, 'p99': 2.399, 'max': 2.399}; SM 1500.0 MHz (1425.0-1500.0), 65 C, throttle -
+per-step-3   1450/2000 correct; GPU {'mean': 2.624, 'p50': 2.655, 'p90': 3.348, 'p99': 4.096, 'max': 4.174}; wall {'mean': 2.752, 'p50': 2.77, 'p90': 3.496, 'p99': 4.311, 'max': 9.576}; SM 1500.0 MHz (1500.0-1500.0), 63 C, throttle -
+layer-3      1450/2000 correct; GPU {'mean': 2.626, 'p50': 2.747, 'p90': 3.331, 'p99': 4.064, 'max': 4.169}; wall {'mean': 2.749, 'p50': 2.869, 'p90': 3.469, 'p99': 4.269, 'max': 8.219}; SM 1500.0 MHz (1500.0-1500.0), 64 C, throttle -
+mega-3       1451/2000 correct; GPU {'mean': 2.586, 'p50': 2.707, 'p90': 3.275, 'p99': 4.0, 'max': 4.101}; wall {'mean': 2.711, 'p50': 2.846, 'p90': 3.425, 'p99': 4.198, 'max': 4.409}; SM 1500.0 MHz (1500.0-1500.0), 63 C, throttle -
+per-step-batch-1024-3 1451/2000 correct; GPU {'mean': 1.915, 'p50': 2.05, 'p90': 2.858, 'p99': 4.098, 'max': 4.186}; wall {'mean': 1.933, 'p50': 2.067, 'p90': 2.883, 'p99': 4.123, 'max': 4.444}; SM 1500.0 MHz (1500.0-1500.0), 64 C, throttle -
+per-step-batch-2048-3 1451/2000 correct; GPU {'mean': 1.612, 'p50': 1.705, 'p90': 2.139, 'p99': 3.233, 'max': 3.382}; wall {'mean': 1.624, 'p50': 1.718, 'p90': 2.151, 'p99': 3.25, 'max': 3.4}; SM 1500.0 MHz (1500.0-1500.0), 64 C, throttle -
+per-step-batch-4096-3 1450/2000 correct; GPU {'mean': 1.477, 'p50': 1.559, 'p90': 1.876, 'p99': 2.616, 'max': 3.064}; wall {'mean': 1.487, 'p50': 1.567, 'p90': 1.888, 'p99': 2.63, 'max': 3.077}; SM 1500.0 MHz (1500.0-1500.0), 65 C, throttle -
+per-step-batch-8192-3 1450/2000 correct; GPU {'mean': 1.44, 'p50': 1.519, 'p90': 1.868, 'p99': 2.369, 'max': 2.514}; wall {'mean': 1.449, 'p50': 1.529, 'p90': 1.876, 'p99': 2.379, 'max': 2.525}; SM 1485.0 MHz (1440.0-1500.0), 64 C, throttle sw_power_cap
+per-step-batch-16384-3 1451/2000 correct; GPU {'mean': 1.488, 'p50': 1.581, 'p90': 1.967, 'p99': 2.256, 'max': 2.256}; wall {'mean': 1.496, 'p50': 1.588, 'p90': 1.976, 'p99': 2.264, 'max': 2.264}; SM 1440.0 MHz (1335.0-1500.0), 65 C, throttle sw_power_cap
+layer-batch-1024-3 1450/2000 correct; GPU {'mean': 1.93, 'p50': 2.063, 'p90': 2.879, 'p99': 4.072, 'max': 4.192}; wall {'mean': 1.948, 'p50': 2.082, 'p90': 2.902, 'p99': 4.093, 'max': 4.21}; SM 1500.0 MHz (1365.0-1500.0), 64 C, throttle -
+layer-batch-2048-3 1451/2000 correct; GPU {'mean': 1.705, 'p50': 1.779, 'p90': 2.303, 'p99': 3.356, 'max': 3.549}; wall {'mean': 1.719, 'p50': 1.792, 'p90': 2.317, 'p99': 3.38, 'max': 3.565}; SM 1500.0 MHz (1500.0-1500.0), 62 C, throttle -
+layer-batch-4096-3 1450/2000 correct; GPU {'mean': 1.62, 'p50': 1.701, 'p90': 2.099, 'p99': 2.863, 'max': 3.387}; wall {'mean': 1.63, 'p50': 1.709, 'p90': 2.111, 'p99': 2.873, 'max': 3.4}; SM 1500.0 MHz (1500.0-1500.0), 65 C, throttle -
+layer-batch-8192-3 1450/2000 correct; GPU {'mean': 1.575, 'p50': 1.643, 'p90': 2.052, 'p99': 2.535, 'max': 2.8}; wall {'mean': 1.584, 'p50': 1.653, 'p90': 2.06, 'p99': 2.545, 'max': 2.81}; SM 1500.0 MHz (1500.0-1500.0), 65 C, throttle -
+layer-batch-16384-3 1450/2000 correct; GPU {'mean': 1.628, 'p50': 1.75, 'p90': 2.137, 'p99': 2.395, 'max': 2.395}; wall {'mean': 1.638, 'p50': 1.758, 'p90': 2.146, 'p99': 2.404, 'max': 2.404}; SM 1485.0 MHz (1395.0-1500.0), 65 C, throttle sw_power_cap
+GPU mean: per-step 2.627 ms, layer 2.628 ms (-0.0%)
+GPU mean: per-step 2.627 ms, mega 2.588 ms (+1.5%)
+GPU mean: per-step 2.627 ms, per-step-batch-1024 1.916 ms (+37.1%)
+GPU mean: per-step 2.627 ms, per-step-batch-2048 1.612 ms (+62.9%)
+GPU mean: per-step 2.627 ms, per-step-batch-4096 1.479 ms (+77.6%)
+GPU mean: per-step 2.627 ms, per-step-batch-8192 1.436 ms (+82.9%)
+GPU mean: per-step 2.627 ms, per-step-batch-16384 1.485 ms (+76.8%)
+GPU mean: per-step 2.627 ms, layer-batch-1024 1.927 ms (+36.3%)
+GPU mean: per-step 2.627 ms, layer-batch-2048 1.704 ms (+54.2%)
+GPU mean: per-step 2.627 ms, layer-batch-4096 1.619 ms (+62.3%)
+GPU mean: per-step 2.627 ms, layer-batch-8192 1.584 ms (+65.8%)
+GPU mean: per-step 2.627 ms, layer-batch-16384 1.621 ms (+62.0%)
+julia-cuda --check: ok -> /home/ritvik/Documents/Projects/megaLaya/runs/GeForce-RTX-4070-Laptop-GPU/julia-cuda-batch/check.log
+julia-cuda --time: ok -> /home/ritvik/Documents/Projects/megaLaya/runs/GeForce-RTX-4070-Laptop-GPU/julia-cuda-batch/time.log
+wrote /home/ritvik/Documents/Projects/megaLaya/runs/GeForce-RTX-4070-Laptop-GPU/julia-cuda-batch/summary.json
+
+== correctness of julia-cuda's backends (the batch ones included)  (23:16:46)
+Fetching 46 files:   0%|          | 0/46 [00:00<?, ?it/s]Fetching 46 files: 100%|██████████| 46/46 [00:00<00:00, 2355.23it/s]
+gpu: NVIDIA GeForce RTX 4070 Laptop GPU (sm_89), sm_89 kernels
+                                   vs step 1               vs FP32 (step 1 in brackets)
+backend              N  dlogit  dprob   top-1    dlogit           dprob             top-1
+hf                 128   0.000  0.000  100.0%     1.553  0.315 (0.315)   95.0% ( 95.0%)  ok
+hf                 512   0.000  0.000  100.0%     1.566  0.312 (0.312)   98.0% ( 98.0%)  ok
+hf                1024   0.000  0.000  100.0%     1.477  0.214 (0.214)   97.0% ( 97.0%)  ok
+reference          128   0.062  0.009  100.0%     1.553  0.315 (0.315)   95.0% ( 95.0%)  ok
+reference          512   0.062  0.005  100.0%     1.570  0.311 (0.312)   98.0% ( 98.0%)  ok
+reference         1024   0.062  0.004  100.0%     1.477  0.214 (0.214)   97.0% ( 97.0%)  ok
+unfused            128   1.695  0.336   95.0%     0.153  0.037 (0.315)  100.0% ( 95.0%)  ok
+unfused            512   1.597  0.360   98.0%     0.184  0.048 (0.312)  100.0% ( 98.0%)  ok
+unfused           1024   1.446  0.200   97.0%     0.213  0.052 (0.214)  100.0% ( 97.0%)  ok
+fused              128   1.629  0.326   95.0%     0.159  0.027 (0.315)  100.0% ( 95.0%)  ok
+fused              512   1.498  0.340   98.0%     0.242  0.029 (0.312)  100.0% ( 98.0%)  ok
+fused             1024   1.477  0.194   97.0%     0.316  0.049 (0.214)  100.0% ( 97.0%)  ok
+mega               128   1.510  0.301   96.0%     0.201  0.042 (0.315)   99.0% ( 95.0%)  ok
+mega               512   1.512  0.343   98.0%     0.197  0.030 (0.312)  100.0% ( 98.0%)  ok
+mega              1024   1.457  0.213   97.0%     0.222  0.058 (0.214)  100.0% ( 97.0%)  ok
+unfused-batch      128   1.634  0.324   96.0%     0.276  0.038 (0.315)   99.0% ( 95.0%)  ok
+unfused-batch      512   1.566  0.324   98.0%     0.204  0.021 (0.312)  100.0% ( 98.0%)  ok
+unfused-batch     1024   1.451  0.205   97.0%     0.252  0.047 (0.214)  100.0% ( 97.0%)  ok
+fused-batch        128   1.596  0.314   95.0%     0.216  0.027 (0.315)  100.0% ( 95.0%)  ok
+fused-batch        512   1.526  0.323   98.0%     0.208  0.039 (0.312)  100.0% ( 98.0%)  ok
+fused-batch       1024   1.500  0.212   97.0%     0.259  0.058 (0.214)  100.0% ( 97.0%)  ok
+wrote /home/ritvik/Documents/Projects/megaLaya/runs/GeForce-RTX-4070-Laptop-GPU/check.json
+
+== forward latency, B = 1 and 5  (23:17:11)
+Fetching 46 files:   0%|          | 0/46 [00:00<?, ?it/s]Fetching 46 files: 100%|██████████| 46/46 [00:00<00:00, 3521.09it/s]
+backend         step     N   B        gpu ms (95% CI)     p95  wall ms      mJ     W  SM MHz (min-max) mem MHz (min-max)  throttle
+graphs             2   128   1    4.092 (4.091-4.093)   4.124    4.109   126.7  31.2  1500 (1500-1500)  7001 (7001-7001)  -
+graphs             2   512   1    7.328 (7.328-7.329)   7.340    7.348   247.9  34.0  1500 (1500-1500)  7001 (7001-7001)  -
+graphs             2  1024   1 13.096 (13.095-13.097)  13.120   13.118   493.8  37.8  1500 (1500-1500)  7001 (7001-7001)  -
+graphs             2   128   5    8.047 (8.045-8.049)   8.161    8.073   273.9  34.2  1500 (1500-1500)  7001 (7001-7001)  -
+graphs             2   512   5 29.451 (29.444-29.463)  29.552   29.496  1168.1  39.7  1500 (1500-1500)  7001 (7001-7001)  -
+graphs             2  1024   5 67.176 (67.159-67.184)  67.307   67.254  2816.4  42.0  1500 (1500-1500)  7001 (7001-7001)  -
+gpu: NVIDIA GeForce RTX 4070 Laptop GPU (sm_89), sm_89 kernels
+unfused            -   128   1    2.105 (2.101-2.112)   2.207    2.122    71.7  34.2  1500 (1500-1500)  7001 (7001-7001)  -
+unfused            -   512   1    3.730 (3.725-3.735)   3.793    3.746   167.2  44.8  1500 (1500-1500)  7001 (7001-7001)  -
+unfused            -  1024   1    6.734 (6.726-6.740)   6.876    6.750   266.4  39.8  1500 (1500-1500)  7001 (7001-7001)  -
+unfused            -   128   5    9.980 (9.975-9.986)  10.071    9.997   316.8  31.7  1500 (1500-1500)  7001 (7001-7001)  -
+unfused            -   512   5 18.205 (18.200-18.213)  18.321   18.222   662.7  36.4  1500 (1500-1500)  7001 (7001-7001)  -
+unfused            -  1024   5 33.078 (33.057-33.091)  33.312   33.096  1272.8  38.4  1500 (1500-1500)  7001 (7001-7001)  -
+fused              3   128   1    1.663 (1.661-1.667)   1.764    1.678    77.4  46.4  1500 (1500-1500)  7001 (7001-7001)  -
+fused              3   512   1    3.676 (3.672-3.678)   3.744    3.690   158.0  42.9  1500 (1500-1500)  7001 (7001-7001)  -
+fused              3  1024   1    6.942 (6.938-6.946)   7.004    6.957   274.7  39.6  1500 (1500-1500)  7001 (7001-7001)  -
+fused              3   128   5    7.937 (7.930-7.939)   8.019    7.952   270.9  34.2  1500 (1500-1500)  7001 (7001-7001)  -
+fused              3   512   5 18.053 (18.046-18.061)  18.148   18.072   693.1  38.4  1500 (1500-1500)  7001 (7001-7001)  -
+fused              3  1024   5 34.352 (34.342-34.365)  34.488   34.369  1307.3  38.1  1500 (1500-1500)  7001 (7001-7001)  -
+mega               4   128   1    1.623 (1.620-1.626)   1.714    1.639    72.1  45.1  1500 (1500-1500)  7001 (7001-7001)  -
+mega               4   512   1    3.613 (3.610-3.616)   3.667    3.627   160.5  44.5  1500 (1500-1500)  7001 (7001-7001)  -
+mega               4  1024   1    6.790 (6.786-6.793)   6.860    6.806   258.0  38.0  1500 (1500-1500)  7001 (7001-7001)  -
+mega               4   128   5    7.722 (7.717-7.729)   7.797    7.737   276.8  35.9  1500 (1500-1500)  7001 (7001-7001)  -
+mega               4   512   5 17.775 (17.765-17.781)  17.911   17.792   679.0  38.2  1500 (1500-1500)  7001 (7001-7001)  -
+mega               4  1024   5 33.641 (33.634-33.651)  33.797   33.658  1271.8  37.8  1500 (1500-1500)  7001 (7001-7001)  -
+unfused-batch      -   128   1    2.061 (2.058-2.065)   2.127    2.076    97.2  47.4  1500 (1500-1500)  7001 (7001-7001)  -
+unfused-batch      -   512   1    3.722 (3.720-3.725)   3.788    3.738   133.8  36.0  1500 (1500-1500)  7001 (7001-7001)  -
+unfused-batch      -  1024   1    6.673 (6.670-6.676)   6.740    6.689   252.3  37.8  1500 (1500-1500)  7001 (7001-7001)  -
+unfused-batch      -   128   5    4.087 (4.084-4.094)   4.156    4.102   164.6  40.3  1500 (1500-1500)  7001 (7001-7001)  -
+unfused-batch      -   512   5 13.536 (13.532-13.544)  13.654   13.552   596.8  44.0  1500 (1500-1500)  7001 (7001-7001)  -
+unfused-batch      -  1024   5 27.054 (27.030-27.073)  27.280   27.069  1217.6  44.6  1500 (1395-1500)  7001 (7000-7001)  sw_power_cap
+fused-batch        -   128   1    1.659 (1.657-1.662)   1.749    1.673    93.0  55.7  1500 (1500-1500)  7001 (7001-7001)  -
+fused-batch        -   512   1    3.690 (3.688-3.695)   3.789    3.706   173.6  47.1  1500 (1500-1500)  7001 (7001-7001)  -
+fused-batch        -  1024   1    6.971 (6.969-6.979)   7.123    6.988   281.4  40.4  1500 (1500-1500)  7001 (7001-7001)  -
+fused-batch        -   128   5    4.045 (4.042-4.051)   4.120    4.061   170.1  42.3  1500 (1500-1500)  7001 (7001-7001)  -
+fused-batch        -   512   5 14.564 (14.548-14.583)  14.728   14.581   598.9  41.2  1500 (1500-1500)  7001 (7001-7001)  -
+fused-batch        -  1024   5 30.206 (30.195-30.220)  30.363   30.223  1311.5  43.6  1500 (1500-1500)  7001 (7001-7001)  -
+wrote /home/ritvik/Documents/Projects/megaLaya/runs/GeForce-RTX-4070-Laptop-GPU/bench/20261116-231716.json
+done: /home/ritvik/Documents/Projects/megaLaya/runs/GeForce-RTX-4070-Laptop-GPU

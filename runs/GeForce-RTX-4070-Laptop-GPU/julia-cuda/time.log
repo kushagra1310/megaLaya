@@ -1,188 +1,222 @@
 gpu: NVIDIA GeForce RTX 4070 Laptop GPU (sm_89), sm_89 kernels
-model: 22 layers, hidden 384, intermediate 1152 (295 ms to open)
-weights: 288.3 MB f16, 4553.7 KB f32 (188 ms to prepare)
-uploaded in 49 ms
-embed + qkv (layer 0) for 72 tokens: 0.274 ms, first call (wall clock)
+model: 22 layers, hidden 384, intermediate 1152 (482 ms to open)
+weights: 288.3 MB f16, 4553.7 KB f32 (251 ms to prepare)
+uploaded in 36 ms
+embed + qkv (layer 0) for 72 tokens: 0.105 ms, first call (wall clock)
 gemm configurations for 72 tokens on 36 SMs: qkv 32x64 split 1, wo 32x64 split 4, wi 32x64 split 1, wo_mlp 32x64 split 4
 timing: GPU time per call, fastest / median of 20 batches of 100 calls (after 20); 33.6 MB L2
-  embed                    72 tokens               5.03 /    5.04 µs
-  qkv (layer 0), CUDA-core tiled GEMM: 80.93 / 80.97 µs, 0.79 TFLOP/s (0.88 MB of weights, in L2)
+  embed                    72 tokens               3.19 /    3.19 µs
+  qkv (layer 0), CUDA-core tiled GEMM: 42.90 / 42.91 µs, 1.48 TFLOP/s (0.88 MB of weights, in L2)
   qkv (72 × 1152 × 384), µs per call (median), by tile and split-K:
-       32x64   split 1  19.90   split 2  21.64   split 3  24.17   split 4  26.15
-       64x64   split 1  25.40   split 2  28.23   split 3  28.71   split 4  32.32
-      128x64   split 1  40.62   split 2  37.38   split 3  41.27   split 4  41.10
-    128w8x64   split 1  33.93   split 2  30.41   split 3  33.48   split 4  33.48
-    chosen 32x64 split 1: 19.79 µs rotating through 21 layers' weights, 3.22 TFLOP/s; fastest here 32x64 split 1 (19.90 µs, in L2)
+       32x64   split 1  10.44   split 2  12.15   split 3  14.40   split 4  15.39
+       64x64   split 1  13.31   split 2  15.29   split 3  15.97   split 4  18.47
+      128x64   split 1  20.48   split 2  19.66   split 3  20.86   split 4  21.03
+    128w8x64   split 1  17.24   split 2  16.38   split 3  18.16   split 4  18.16
+    chosen 32x64 split 1: 10.32 µs rotating through 21 layers' weights, 6.17 TFLOP/s; fastest here 32x64 split 1 (10.44 µs, in L2)
   wo (72 × 384 × 384), µs per call (median), by tile and split-K:
-       32x64   split 1  16.49   split 2  15.63   split 3  15.80   split 4  15.46
-       64x64   split 1  24.23   split 2  22.56   split 3  21.03   split 4  22.80
-      128x64   split 1  39.15   split 2  35.23   split 3  32.97   split 4  33.76
-    128w8x64   split 1  32.94   split 2  28.06   split 3  25.70   split 4  26.69
-    chosen 32x64 split 4: 15.40 µs rotating through 21 layers' weights, 1.38 TFLOP/s; fastest here 32x64 split 4 (15.46 µs, in L2)
+       32x64   split 1   8.36   split 2   7.95   split 3   7.99   split 4   7.85
+       64x64   split 1  10.72   split 2   9.76   split 3   9.35   split 4  10.17
+      128x64   split 1  16.21   split 2  14.06   split 3  13.11   split 4  13.41
+    128w8x64   split 1  14.64   split 2  12.56   split 3  11.54   split 4  12.12
+    chosen 32x64 split 4: 7.78 µs rotating through 21 layers' weights, 2.73 TFLOP/s; fastest here 32x64 split 4 (7.85 µs, in L2)
   wi (72 × 2304 × 384), µs per call (median), by tile and split-K:
-       32x64   split 1  24.85   split 2  31.51   split 3  34.75   split 4  39.19
-       64x64   split 1  27.92   split 2  36.66   split 3  39.46   split 4  44.37
-      128x64   split 1  36.90   split 2  45.77   split 3  47.14   split 4  52.12
-    128w8x64   split 1  31.95   split 2  39.53   split 3  42.56   split 4  45.57
-    chosen 32x64 split 1: 25.61 µs rotating through 21 layers' weights, 4.97 TFLOP/s; fastest here 32x64 split 1 (24.85 µs, in L2)
+       32x64   split 1  13.21   split 2  17.03   split 3  19.15   split 4  21.88
+       64x64   split 1  15.77   split 2  19.90   split 3  22.19   split 4  24.88
+      128x64   split 1  19.42   split 2  23.76   split 3  25.53   split 4  31.74
+    128w8x64   split 1  16.73   split 2  21.44   split 3  25.05   split 4  26.93
+    chosen 32x64 split 1: 14.04 µs rotating through 21 layers' weights, 9.07 TFLOP/s; fastest here 32x64 split 1 (13.21 µs, in L2)
   wo_mlp (72 × 384 × 1152), µs per call (median), by tile and split-K:
-       32x64   split 1  41.81   split 2  29.56   split 3  25.77   split 4  23.21
-       64x64   split 1  58.23   split 2  40.35   split 3  33.72   split 4  36.59
-      128x64   split 1  82.36   split 2  57.34   split 3  47.62   split 4  44.78
-    128w8x64   split 1  76.12   split 2  49.94   split 3  40.35   split 4  37.48
-    chosen 32x64 split 4: 20.59 µs rotating through 21 layers' weights, 3.09 TFLOP/s; fastest here 32x64 split 4 (23.21 µs, in L2)
-  one layer's four GEMMs: 81.4 µs; × 22 layers: 1.79 ms
+       32x64   split 1  18.12   split 2  12.83   split 3  12.73   split 4  11.26
+       64x64   split 1  23.93   split 2  16.45   split 3  13.52   split 4  15.70
+      128x64   split 1  38.33   split 2  25.12   split 3  20.48   split 4  18.91
+    128w8x64   split 1  34.95   split 2  22.80   split 3  18.40   split 4  17.20
+    chosen 32x64 split 4: 11.22 µs rotating through 21 layers' weights, 5.68 TFLOP/s; fastest here 32x64 split 4 (11.26 µs, in L2)
+  one layer's four GEMMs: 43.4 µs; × 22 layers: 0.95 ms
   qkv (363 × 1152 × 384), µs per call (median), by tile and split-K:
-       32x64   split 1  50.07   split 2  62.16   split 3  69.39   split 4  77.35
-       64x64   split 1  44.51   split 2  52.91   split 3  58.40   split 4  65.09
-      128x64   split 1  63.83   split 2  62.60   split 3  68.68   split 4  73.39
-    128w8x64   split 1  56.08   split 2  56.12   split 3  62.09   split 4  66.01
-    chosen 64x64 split 1: 44.44 µs rotating through 21 layers' weights, 7.23 TFLOP/s; fastest here 64x64 split 1 (44.51 µs, in L2)
+       32x64   split 1  24.88   split 2  33.55   split 3  39.08   split 4  44.99
+       64x64   split 1  22.70   split 2  27.78   split 3  31.61   split 4  35.53
+      128x64   split 1  31.44   split 2  33.42   split 3  38.57   split 4  42.91
+    128w8x64   split 1  27.17   split 2  30.00   split 3  34.54   split 4  37.55
+    chosen 64x64 split 1: 22.65 µs rotating through 21 layers' weights, 14.18 TFLOP/s; fastest here 64x64 split 1 (22.70 µs, in L2)
   wo (363 × 384 × 384), µs per call (median), by tile and split-K:
-       32x64   split 1  19.97   split 2  28.67   split 3  30.11   split 4  35.77
-       64x64   split 1  25.09   split 2  28.84   split 3  29.39   split 4  34.13
-      128x64   split 1  42.56   split 2  39.32   split 3  43.14   split 4  42.56
-    128w8x64   split 1  37.00   split 2  32.39   split 3  35.40   split 4  35.26
-    chosen 64x64 split 1: 24.89 µs rotating through 21 layers' weights, 4.30 TFLOP/s; fastest here 32x64 split 1 (19.97 µs, in L2)
+       32x64   split 1  10.68   split 2  14.85   split 3  15.05   split 4  18.02
+       64x64   split 1  11.03   split 2  13.14   split 3  14.10   split 4  18.19
+      128x64   split 1  18.16   split 2  16.42   split 3  17.65   split 4  17.72
+    128w8x64   split 1  15.63   split 2  14.85   split 3  16.52   split 4  16.55
+    chosen 64x64 split 1: 10.98 µs rotating through 21 layers' weights, 9.75 TFLOP/s; fastest here 32x64 split 1 (10.68 µs, in L2)
   wi (363 × 2304 × 384), µs per call (median), by tile and split-K:
-       32x64   split 1  87.86   split 2 113.46   split 3 127.80   split 4 144.15
-       64x64   split 1  74.48   split 2  93.42   split 3 103.36   split 4 116.94
-      128x64   split 1  75.64   split 2  93.42   split 3 100.59   split 4 111.62
-    128w8x64   split 1  70.79   split 2  86.46   split 3  92.36   split 4 103.36
-    chosen 64x64 split 1: 74.79 µs rotating through 21 layers' weights, 8.59 TFLOP/s; fastest here 128w8x64 split 1 (70.79 µs, in L2)
+       32x64   split 1  44.61   split 2  59.32   split 3  68.27   split 4  78.68
+       64x64   split 1  37.79   split 2  48.88   split 3  55.50   split 4  63.45
+      128x64   split 1  38.64   split 2  48.06   split 3  54.31   split 4  61.20
+    128w8x64   split 1  37.55   split 2  51.64   split 3  57.75   split 4  65.60
+    chosen 64x64 split 1: 38.33 µs rotating through 21 layers' weights, 16.76 TFLOP/s; fastest here 128w8x64 split 1 (37.55 µs, in L2)
   wo_mlp (363 × 384 × 1152), µs per call (median), by tile and split-K:
-       32x64   split 1  41.95   split 2  54.00   split 3  49.80   split 4  52.02
-       64x64   split 1  52.26   split 2  50.01   split 3  49.36   split 4  52.12
-      128x64   split 1  90.76   split 2  63.11   split 3  72.06   split 4  64.03
-    128w8x64   split 1  83.52   split 2  55.71   split 3  62.50   split 4  55.19
-    chosen 64x64 split 1: 52.18 µs rotating through 21 layers' weights, 6.15 TFLOP/s; fastest here 32x64 split 1 (41.95 µs, in L2)
-  one layer's four GEMMs: 196.3 µs; × 22 layers: 4.32 ms
-  attention, global, 72 tokens: 14.04 / 14.07 µs
-  attention, sliding-window, 72 tokens: 14.07 / 14.10 µs
-  encoder, per-step kernels (110 launches), 72 tokens: 2.194 ms (fastest 2.192)
-  encoder, the layer kernel (22 launches), 72 tokens: 2.339 ms (fastest 2.335)
-  encoder, the layer kernel, a launch per phase (110 launches), 72 tokens: 2.538 ms (fastest 2.535)
-  layer kernel plans, 72 tokens, encoder ms (median); default qkv 32/1 wo 32/2 wi 64/1 wo_mlp 32/4 kv 1/1: 2.337; the per-step rule qkv 32/1 wo 32/4 wi 32/1 wo_mlp 32/4 kv 1/1: 2.467; per GEMM: tile/split ms (estimated phase µs)
-    qkv      32/1 2.337 (11.0)  32/2 2.574 (16.4)  32/3 2.802 (23.0)  32/4 2.915 (23.4)  64/1 2.432 (14.2)  64/2 2.516 (16.1)  64/3 2.764 (27.5)  64/4 2.856 (29.7)
-    wo       32/1 2.367 (9.2)  32/2 2.337 (7.9)  32/3 2.331 (8.9)  32/4 2.366 (8.9)  64/1 2.485 (14.2)  64/2 2.467 (13.7)  64/3 2.453 (13.8)  64/4 2.473 (16.5)
-    wi       32/1 2.437 (20.2)  32/2 2.816 (26.4)  32/3 3.247 (38.3)  32/4 3.645 (45.2)  64/1 2.337 (17.0)  64/2 2.787 (30.6)  64/3 3.182 (43.4)  64/4 3.601 (56.2)
-    wo_mlp   32/1 2.702 (17.6)  32/2 2.412 (12.1)  32/3 2.349 (12.2)  32/4 2.337 (11.4)  64/1 2.886 (22.6)  64/2 2.577 (17.9)  64/3 2.464 (16.6)  64/4 2.488 (19.0)
-    kv global   1 2.337  2 2.353  3 2.335  4 2.360  6 2.395
-    kv sliding  1 2.337  2 2.324  3 2.356
-    each phase's best together: qkv 32/1 wo 32/3 wi 64/1 wo_mlp 32/4 kv 3/2: 2.352 (default 2.337); with the two-fence barrier: 2.396 (default 2.392)
-  layer kernel profile, 72 tokens, default plan (one cooperative launch per layer, 72 blocks; qkv 32/1 wo 32/2 wi 64/1 wo_mlp 32/4 kv 1/1; 10 runs × 22 layers): SM clock 0.76 GHz, globaltimer step 1024 ns
+       32x64   split 1  24.51   split 2  28.71   split 3  26.49   split 4  27.51
+       64x64   split 1  24.27   split 2  24.06   split 3  23.42   split 4  26.62
+      128x64   split 1  43.04   split 2  28.67   split 3  31.78   split 4  27.78
+    128w8x64   split 1  36.18   split 2  25.05   split 3  29.15   split 4  26.08
+    chosen 64x64 split 1: 24.22 µs rotating through 21 layers' weights, 13.26 TFLOP/s; fastest here 64x64 split 3 (23.42 µs, in L2)
+  one layer's four GEMMs: 96.2 µs; × 22 layers: 2.12 ms
+  attention, global, 72 tokens: 7.70 / 7.70 µs
+  attention, sliding-window, 72 tokens: 7.70 / 7.70 µs
+  encoder, per-step kernels (110 launches), 72 tokens: 1.241 ms (fastest 1.239)
+  encoder, the layer kernel (22 launches), 72 tokens: 1.313 ms (fastest 1.311)
+  encoder, the layer kernel, a launch per phase (110 launches), 72 tokens: 1.447 ms (fastest 1.445)
+  embed + encoder, the megakernel (1 launch, 72 blocks), 72 tokens: 1.229 ms (fastest 1.226)
+  layer kernel plans, 72 tokens, encoder ms (median); default qkv 32/1 wo 32/2 wi 64/1 wo_mlp 32/4 kv 1/1: 1.313; the per-step rule qkv 32/1 wo 32/4 wi 32/1 wo_mlp 32/4 kv 1/1: 1.391; per GEMM: tile/split ms (estimated phase µs)
+    qkv      32/1 1.313 (11.0)  32/2 1.444 (16.4)  32/3 1.565 (23.0)  32/4 1.631 (23.4)  64/1 1.358 (14.2)  64/2 1.393 (16.1)  64/3 1.535 (27.5)  64/4 1.589 (29.7)
+    wo       32/1 1.338 (9.2)  32/2 1.313 (7.9)  32/3 1.313 (8.9)  32/4 1.325 (8.9)  64/1 1.366 (14.2)  64/2 1.349 (13.7)  64/3 1.349 (13.8)  64/4 1.363 (16.5)
+    wi       32/1 1.380 (20.2)  32/2 1.606 (26.4)  32/3 1.824 (38.3)  32/4 2.029 (45.2)  64/1 1.313 (17.0)  64/2 1.583 (30.6)  64/3 1.767 (43.4)  64/4 1.980 (56.2)
+    wo_mlp   32/1 1.543 (17.6)  32/2 1.370 (12.1)  32/3 1.333 (12.2)  32/4 1.313 (11.4)  64/1 1.585 (22.6)  64/2 1.414 (17.9)  64/3 1.369 (16.6)  64/4 1.362 (19.0)
+    kv global   1 1.313  2 1.317  3 1.326  4 1.341  6 1.363
+    kv sliding  1 1.313  2 1.321  3 1.337
+    each phase's best together: qkv 32/1 wo 32/2 wi 64/1 wo_mlp 32/4 kv 1/1: 1.314 (default 1.313); with the two-fence barrier: 1.336 (default 1.335)
+  layer kernel profile, 72 tokens, default plan (one cooperative launch per layer, 72 blocks; qkv 32/1 wo 32/2 wi 64/1 wo_mlp 32/4 kv 1/1; 10 runs × 22 layers): SM clock 1.49 GHz, globaltimer step 1024 ns
     phase        tasks  SMs used  most/SM   span µs   busy µs mean / slowest   hand-over µs   barrier wait µs least / mean
-    qkv             54      36.0      2.0     17.24     16.01 /   17.20             1.43           1.61 /    6.68
-    attention       12      12.0      1.0     11.71     11.29 /   11.93             1.49           1.67 /   11.69
-    wo              36      36.0      1.0     14.57     11.16 /   14.71             1.61           1.80 /   10.72
-    wi              72      36.0      2.0     25.56     23.27 /   25.24             1.46           1.56 /    3.75
-    wo_mlp          72      36.0      2.0     22.89     15.37 /   23.07
-    layer 97.94 µs (spans 91.96 + hand-overs 5.99); 2.96 µs from one layer's end to the next's start; attention span global 11.69, sliding-window 11.72 µs
-  layer kernel profile, 72 tokens, best plan (one cooperative launch per layer, 72 blocks; qkv 32/1 wo 32/3 wi 64/1 wo_mlp 32/4 kv 3/2; 10 runs × 22 layers): SM clock 0.76 GHz, globaltimer step 1024 ns
+    qkv             54      36.0      2.0     11.59     10.81 /   11.59             0.81           0.87 /    4.22
+    attention       12      12.0      1.0      7.39      6.99 /    7.33             0.92           0.97 /    7.08
+    wo              36      36.0      1.0      8.64      7.33 /    8.65             0.85           0.87 /    5.60
+    wi              72      36.0      2.0     15.63     14.20 /   15.52             0.77           0.85 /    2.22
+    wo_mlp          72      36.0      2.0     13.22     10.22 /   13.16
+    layer 59.83 µs (spans 56.48 + hand-overs 3.34); 2.12 µs from one layer's end to the next's start; attention span global 7.40, sliding-window 7.39 µs
+    GEMM tasks, µs per task: phase   tasks  prologue    K loop   split-K   epilogue (tasks)   sum   % of busy
+      qkv                      54.0      1.45      7.19      0.22      1.11 ( 54.0)   9.97       92.2
+      wo                       36.0      1.31      3.35      1.43      0.90 ( 18.0)   6.54       89.3
+      wi                       72.0      1.85      9.51      0.22      1.86 ( 72.0)  13.43       94.6
+      wo_mlp                   72.0      1.63      5.89      1.60      1.11 ( 18.0)   9.40       92.0
+  layer kernel profile, 72 tokens, best plan (one cooperative launch per layer, 72 blocks; qkv 32/1 wo 32/2 wi 64/1 wo_mlp 32/4 kv 1/1; 10 runs × 22 layers): SM clock 1.49 GHz, globaltimer step 1024 ns
     phase        tasks  SMs used  most/SM   span µs   busy µs mean / slowest   hand-over µs   barrier wait µs least / mean
-    qkv             54      36.0      2.0     17.28     16.02 /   17.20             1.43           1.61 /    6.69
-    attention    36/24      28.4      1.0     13.87      9.77 /   14.07             1.56           1.72 /   12.00
-    wo              54      36.0      2.0     14.38      9.52 /   14.53             1.58           1.69 /    9.07
-    wi              72      36.0      2.0     25.60     23.29 /   25.24             1.44           1.56 /    3.75
-    wo_mlp          72      36.0      2.0     22.94     15.35 /   23.09
-    layer 100.08 µs (spans 94.07 + hand-overs 6.01); 3.01 µs from one layer's end to the next's start; attention span global 15.23, sliding-window 13.09 µs
-  attention, global, 363 tokens: 32.37 / 32.39 µs
-  attention, sliding-window, 363 tokens: 19.94 / 20.01 µs
-  encoder, per-step kernels (110 launches), 363 tokens: 5.010 ms (fastest 5.007)
-  encoder, the layer kernel (22 launches), 363 tokens: 5.204 ms (fastest 5.126)
-  encoder, the layer kernel, a launch per phase (110 launches), 363 tokens: 5.406 ms (fastest 5.403)
-  layer kernel plans, 363 tokens, encoder ms (median); default qkv 64/1 wo 32/1 wi 64/1 wo_mlp 32/1 kv 2/1: 5.203; the per-step rule qkv 64/1 wo 64/1 wi 64/1 wo_mlp 64/1 kv 1/1: 5.192; per GEMM: tile/split ms (estimated phase µs)
-    qkv      32/1 5.311 (33.1)  32/2 6.135 (51.9)  32/3 6.766 (70.3)  32/4 7.897 (88.7)  64/1 5.203 (31.2)  64/2 5.765 (45.2)  64/3 6.460 (68.5)  64/4 7.046 (82.8)
-    wo       32/1 5.203 (11.0)  32/2 5.501 (17.8)  32/3 5.744 (24.2)  32/4 6.043 (30.6)  64/1 5.252 (14.2)  64/2 5.378 (16.1)  64/3 5.730 (27.5)  64/4 5.821 (29.7)
-    wi       32/1 5.729 (66.2)  32/2 7.612 (103.0)  32/3 9.122 (139.4)  32/4 11.201 (175.8)  64/1 5.203 (51.1)  64/2 6.795 (88.7)  64/3 8.131 (125.5)  64/4 9.656 (162.3)
-    wo_mlp   32/1 5.203 (21.1)  32/2 5.413 (27.9)  32/3 5.681 (34.3)  32/4 5.928 (40.7)  64/1 5.195 (22.6)  64/2 5.126 (21.2)  64/3 5.556 (33.6)  64/4 5.554 (34.8)
-    kv global   1 5.180  2 5.203  3 5.278  4 5.370  6 5.435
-    kv sliding  1 5.203  2 5.327  3 5.423
-    each phase's best together: qkv 64/1 wo 32/1 wi 64/1 wo_mlp 64/2 kv 1/1: 5.097 (default 5.203); with the two-fence barrier: 5.131 (default 5.240)
-  layer kernel profile, 363 tokens, default plan (one cooperative launch per layer, 72 blocks; qkv 64/1 wo 32/1 wi 64/1 wo_mlp 32/1 kv 2/1; 10 runs × 22 layers): SM clock 0.77 GHz, globaltimer step 1024 ns
+    qkv             54      36.0      2.0     11.60     10.79 /   11.56             0.83           0.87 /    4.21
+    attention       12      12.0      1.0      7.37      6.99 /    7.32             0.91           0.97 /    7.07
+    wo              36      36.0      1.0      8.71      7.32 /    8.64             0.79           0.86 /    5.58
+    wi              72      36.0      2.0     15.61     14.20 /   15.53             0.77           0.85 /    2.21
+    wo_mlp          72      36.0      2.0     13.24     10.20 /   13.18
+    layer 59.83 µs (spans 56.53 + hand-overs 3.30); 2.13 µs from one layer's end to the next's start; attention span global 7.36, sliding-window 7.38 µs
+    GEMM tasks, µs per task: phase   tasks  prologue    K loop   split-K   epilogue (tasks)   sum   % of busy
+      qkv                      54.0      1.43      7.19      0.22      1.11 ( 54.0)   9.95       92.2
+      wo                       36.0      1.30      3.35      1.43      0.90 ( 18.0)   6.54       89.3
+      wi                       72.0      1.85      9.51      0.22      1.86 ( 72.0)  13.44       94.6
+      wo_mlp                   72.0      1.61      5.90      1.60      1.14 ( 18.0)   9.39       92.0
+  attention, global, 363 tokens: 17.37 / 17.39 µs
+  attention, sliding-window, 363 tokens: 10.89 / 10.90 µs
+  encoder, per-step kernels (110 launches), 363 tokens: 2.603 ms (fastest 2.601)
+  encoder, the layer kernel (22 launches), 363 tokens: 2.773 ms (fastest 2.771)
+  encoder, the layer kernel, a launch per phase (110 launches), 363 tokens: 2.911 ms (fastest 2.909)
+  embed + encoder, the megakernel (1 launch, 72 blocks), 363 tokens: 2.591 ms (fastest 2.588)
+  layer kernel plans, 363 tokens, encoder ms (median); default qkv 64/1 wo 32/1 wi 64/1 wo_mlp 32/1 kv 2/1: 2.773; the per-step rule qkv 64/1 wo 64/1 wi 64/1 wo_mlp 64/1 kv 1/1: 2.808; per GEMM: tile/split ms (estimated phase µs)
+    qkv      32/1 2.817 (33.1)  32/2 3.273 (51.9)  32/3 3.658 (70.3)  32/4 4.196 (88.7)  64/1 2.773 (31.2)  64/2 3.074 (45.2)  64/3 3.470 (68.5)  64/4 3.755 (82.8)
+    wo       32/1 2.773 (11.0)  32/2 2.899 (17.8)  32/3 3.006 (24.2)  32/4 3.160 (30.6)  64/1 2.792 (14.2)  64/2 2.844 (16.1)  64/3 3.002 (27.5)  64/4 3.045 (29.7)
+    wi       32/1 3.007 (66.2)  32/2 4.066 (103.0)  32/3 4.889 (139.4)  32/4 5.979 (175.8)  64/1 2.773 (51.1)  64/2 3.668 (88.7)  64/3 4.370 (125.5)  64/4 5.174 (162.3)
+    wo_mlp   32/1 2.773 (21.1)  32/2 2.841 (27.9)  32/3 2.946 (34.3)  32/4 3.095 (40.7)  64/1 2.805 (22.6)  64/2 2.684 (21.2)  64/3 2.875 (33.6)  64/4 2.888 (34.8)
+    kv global   1 2.776  2 2.773  3 2.826  4 2.872  6 2.939
+    kv sliding  1 2.773  2 2.822  3 2.903
+    each phase's best together: qkv 64/1 wo 32/1 wi 64/1 wo_mlp 64/2 kv 2/1: 2.685 (default 2.773); with the two-fence barrier: 2.704 (default 2.793)
+  layer kernel profile, 363 tokens, default plan (one cooperative launch per layer, 72 blocks; qkv 64/1 wo 32/1 wi 64/1 wo_mlp 32/1 kv 2/1; 10 runs × 22 layers): SM clock 1.49 GHz, globaltimer step 1024 ns
     phase        tasks  SMs used  most/SM   span µs   busy µs mean / slowest   hand-over µs   barrier wait µs least / mean
-    qkv            108      36.0      2.0     46.26     35.03 /   46.37             1.50           1.61 /   13.08
-    attention    72/36      36.0      1.4     23.15     19.30 /   23.31             1.86           1.99 /   10.92
-    wo              72      36.0      2.0     20.39     18.99 /   20.41             1.48           1.61 /    3.07
-    wi             216      36.0      2.0     74.65     72.82 /   74.05             1.30           1.43 /    3.03
-    wo_mlp          72      36.0      2.0     49.43     47.44 /   49.51
-    layer 220.03 µs (spans 213.89 + hand-overs 6.13); 2.97 µs from one layer's end to the next's start; attention span global 33.52, sliding-window 17.23 µs
-  layer kernel profile, 363 tokens, best plan (one cooperative launch per layer, 72 blocks; qkv 64/1 wo 32/1 wi 64/1 wo_mlp 64/2 kv 1/1; 10 runs × 22 layers): SM clock 0.77 GHz, globaltimer step 1024 ns
+    qkv            108      36.0      2.0     25.74     19.58 /   25.65             0.79           0.85 /    6.96
+    attention    72/36      36.0      1.4     13.61     11.59 /   13.56             1.11           1.16 /    6.10
+    wo              72      36.0      2.0     11.57     11.00 /   11.48             0.81           0.90 /    1.42
+    wi             216      36.0      2.0     41.70     40.39 /   41.58             0.81           0.86 /    2.08
+    wo_mlp          72      36.0      2.0     26.92     26.24 /   26.93
+    layer 123.05 µs (spans 119.54 + hand-overs 3.51); 2.11 µs from one layer's end to the next's start; attention span global 18.69, sliding-window 10.71 µs
+    GEMM tasks, µs per task: phase   tasks  prologue    K loop   split-K   epilogue (tasks)   sum   % of busy
+      qkv                     108.0      1.42      8.32      0.22      2.50 (108.0)  12.46       95.5
+      wo                       72.0      1.48      7.34      0.26      1.19 ( 72.0)  10.27       93.4
+      wi                      216.0      1.12      9.09      0.22      2.79 (216.0)  13.22       98.2
+      wo_mlp                   72.0      1.48     22.63      0.26      1.15 ( 72.0)  25.52       97.3
+  layer kernel profile, 363 tokens, best plan (one cooperative launch per layer, 72 blocks; qkv 64/1 wo 32/1 wi 64/1 wo_mlp 64/2 kv 2/1; 10 runs × 22 layers): SM clock 1.49 GHz, globaltimer step 1024 ns
     phase        tasks  SMs used  most/SM   span µs   busy µs mean / slowest   hand-over µs   barrier wait µs least / mean
-    qkv            108      36.0      2.0     46.57     35.21 /   46.57             1.56           1.64 /   13.23
-    attention       36      36.0      1.0     22.01     20.52 /   22.09             2.06           2.18 /   14.08
-    wo              72      36.0      2.0     20.66     19.32 /   20.60             1.48           1.61 /    2.91
-    wi             216      36.0      2.0     74.83     72.89 /   74.17             1.33           1.43 /    3.10
-    wo_mlp          72      36.0      2.0     44.76     36.94 /   44.86
-    layer 215.24 µs (spans 208.83 + hand-overs 6.43); 3.00 µs from one layer's end to the next's start; attention span global 30.16, sliding-window 17.35 µs
-  head (13 launches), 72 tokens: 206.85 / 207.12 µs
-  forward pass, per-step kernels (124 launches + a copy), 72 tokens: 2.378 ms (fastest 2.376)
-  forward pass, the layer kernel (36 launches + a copy), 72 tokens: 2.471 ms (fastest 2.467)
-  forward pass, the layer kernel, qkv 32/1 wo 32/3 wi 64/1 wo_mlp 32/4 kv 3/2 (36 launches + a copy), 72 tokens: 2.517 ms (fastest 2.512)
-  head (13 launches), 363 tokens: 476.32 / 476.77 µs
-  forward pass, per-step kernels (124 launches + a copy), 363 tokens: 5.306 ms (fastest 5.304)
-  forward pass, the layer kernel (36 launches + a copy), 363 tokens: 5.395 ms (fastest 5.308)
-  forward pass, the layer kernel, qkv 64/1 wo 32/1 wi 64/1 wo_mlp 64/2 kv 1/1 (36 launches + a copy), 363 tokens: 5.288 ms (fastest 5.282)
-  encoder, per-step kernels, 128 tokens: 3.141 ms
-  layer kernel plans, 128 tokens, encoder ms (median); default qkv 32/1 wo 32/3 wi 64/1 wo_mlp 32/3 kv 1/1: 2.552; the per-step rule qkv 32/1 wo 32/1 wi 32/1 wo_mlp 32/1 kv 1/1: 3.028; per GEMM: tile/split ms (estimated phase µs)
-    qkv      32/1 2.552 (11.0)  32/2 2.838 (17.8)  32/3 3.060 (24.2)  32/4 3.444 (30.6)  64/1 2.605 (14.2)  64/2 2.693 (16.1)  64/3 3.019 (27.5)  64/4 3.140 (29.7)
-    wo       32/1 2.551 (9.2)  32/2 2.545 (9.3)  32/3 2.552 (8.9)  32/4 2.772 (14.9)  64/1 2.657 (14.2)  64/2 2.659 (13.7)  64/3 2.639 (13.8)  64/4 2.684 (16.5)
-    wi       32/1 2.747 (22.1)  32/2 3.425 (34.9)  32/3 3.921 (47.3)  32/4 4.602 (59.7)  64/1 2.552 (17.0)  64/2 3.132 (30.6)  64/3 3.605 (43.4)  64/4 4.105 (56.2)
-    wo_mlp   32/1 2.841 (17.6)  32/2 2.585 (14.4)  32/3 2.552 (12.2)  32/4 2.810 (19.5)  64/1 3.014 (22.6)  64/2 2.726 (17.9)  64/3 2.627 (16.6)  64/4 2.656 (19.0)
-    kv global   1 2.552  2 2.569  3 2.583  4 2.621  6 2.656
-    kv sliding  1 2.552  2 2.582  3 2.603
-    each phase's best together: qkv 32/1 wo 32/2 wi 64/1 wo_mlp 32/3 kv 1/1: 2.543 (default 2.552); with the two-fence barrier: 2.577 (default 2.585)
-  encoder, per-step kernels, 192 tokens: 3.609 ms
-  layer kernel plans, 192 tokens, encoder ms (median); default qkv 64/1 wo 32/1 wi 64/1 wo_mlp 32/2 kv 2/1: 3.455; the per-step rule qkv 32/1 wo 32/1 wi 32/1 wo_mlp 32/1 kv 1/1: 3.873; per GEMM: tile/split ms (estimated phase µs)
-    qkv      32/1 3.603 (20.2)  32/2 3.917 (26.4)  32/3 4.338 (38.3)  32/4 4.822 (45.2)  64/1 3.455 (17.0)  64/2 3.857 (28.2)  64/3 4.219 (41.2)  64/4 4.370 (43.0)
-    wo       32/1 3.455 (9.2)  32/2 3.479 (9.3)  32/3 3.781 (15.3)  32/4 3.771 (16.1)  64/1 3.577 (14.2)  64/2 3.744 (13.7)  64/3 3.989 (16.1)  64/4 4.072 (16.5)
-    wi       32/1 4.425 (33.1)  32/2 4.828 (51.9)  32/3 5.295 (70.3)  32/4 6.298 (88.7)  64/1 3.455 (31.2)  64/2 4.083 (45.2)  64/3 4.933 (68.5)  64/4 5.509 (82.8)
-    wo_mlp   32/1 3.680 (17.6)  32/2 3.455 (14.4)  32/3 3.740 (21.4)  32/4 3.706 (21.2)  64/1 3.814 (22.6)  64/2 3.534 (17.9)  64/3 3.520 (19.4)  64/4 3.501 (19.0)
-    kv global   1 3.441  2 3.455  3 3.465  4 3.484  6 3.613
-    kv sliding  1 3.455  2 3.476  3 3.512
-    each phase's best together: qkv 64/1 wo 32/1 wi 64/1 wo_mlp 32/2 kv 1/1: 3.440 (default 3.455); with the two-fence barrier: 3.513 (default 3.533)
-  encoder, per-step kernels, 256 tokens: 4.285 ms
-  layer kernel plans, 256 tokens, encoder ms (median); default qkv 64/1 wo 32/1 wi 64/1 wo_mlp 64/3 kv 2/1: 3.781; the per-step rule qkv 64/1 wo 64/1 wi 64/1 wo_mlp 64/1 kv 1/1: 4.037; per GEMM: tile/split ms (estimated phase µs)
-    qkv      32/1 3.987 (22.1)  32/2 4.551 (34.9)  32/3 4.981 (47.3)  32/4 5.755 (59.7)  64/1 3.781 (17.0)  64/2 4.299 (30.6)  64/3 4.687 (43.4)  64/4 5.178 (56.2)
-    wo       32/1 3.781 (11.0)  32/2 4.044 (16.4)  32/3 4.071 (16.6)  32/4 4.346 (23.4)  64/1 3.847 (14.2)  64/2 3.910 (16.1)  64/3 3.949 (16.1)  64/4 4.298 (27.5)
-    wi       32/1 4.138 (44.2)  32/2 5.427 (69.0)  32/3 6.453 (93.4)  32/4 7.827 (117.8)  64/1 3.781 (34.1)  64/2 4.875 (59.7)  64/3 5.780 (84.5)  64/4 6.783 (109.3)
-    wo_mlp   32/1 3.891 (21.1)  32/2 4.112 (25.7)  32/3 4.018 (23.3)  32/4 4.282 (30.9)  64/1 3.997 (22.6)  64/2 3.865 (21.2)  64/3 3.781 (19.4)  64/4 4.188 (32.1)
-    kv global   1 3.756  2 3.781  3 3.799  4 3.858  6 3.932
-    kv sliding  1 3.781  2 3.815  3 3.992
-    each phase's best together: qkv 64/1 wo 32/1 wi 64/1 wo_mlp 64/3 kv 1/1: 3.756 (default 3.781); with the two-fence barrier: 3.798 (default 3.820)
-  encoder, per-step kernels, 320 tokens: 5.122 ms
-  layer kernel plans, 320 tokens, encoder ms (median); default qkv 64/1 wo 32/1 wi 64/1 wo_mlp 32/1 kv 2/1: 4.960; the per-step rule qkv 64/1 wo 64/1 wi 64/1 wo_mlp 64/1 kv 1/1: 5.063; per GEMM: tile/split ms (estimated phase µs)
-    qkv      32/1 5.010 (31.3)  32/2 5.593 (43.4)  32/3 6.216 (61.4)  32/4 7.080 (74.2)  64/1 4.960 (31.2)  64/2 5.417 (42.7)  64/3 5.829 (57.1)  64/4 6.360 (69.5)
-    wo       32/1 4.960 (11.0)  32/2 5.256 (17.8)  32/3 5.473 (23.0)  32/4 5.743 (29.4)  64/1 5.046 (14.2)  64/2 5.147 (16.1)  64/3 5.518 (27.5)  64/4 5.578 (29.7)
-    wi       32/1 5.191 (55.2)  32/2 6.779 (86.0)  32/3 8.058 (116.4)  32/4 9.794 (146.8)  64/1 4.960 (48.3)  64/2 6.097 (74.2)  64/3 7.394 (109.6)  64/4 8.460 (135.8)
-    wo_mlp   32/1 4.960 (21.1)  32/2 5.242 (27.9)  32/3 5.454 (32.5)  32/4 5.685 (39.1)  64/1 5.058 (22.6)  64/2 4.966 (21.2)  64/3 5.400 (33.6)  64/4 5.382 (34.8)
-    kv global   1 4.907  2 4.960  3 5.035  4 5.170  6 5.201
-    kv sliding  1 4.960  2 5.146  3 5.228
-    each phase's best together: qkv 64/1 wo 32/1 wi 64/1 wo_mlp 32/1 kv 1/1: 4.974 (default 4.960); with the two-fence barrier: 5.520 (default 5.447)
-  encoder, per-step kernels, 448 tokens: 7.386 ms
-  layer kernel plans, 448 tokens, encoder ms (median); default qkv 64/1 wo 64/1 wi 64/1 wo_mlp 64/1 kv 1/1: 6.511; the per-step rule qkv 64/1 wo 64/1 wi 64/1 wo_mlp 64/1 kv 1/1: 6.467; per GEMM: tile/split ms (estimated phase µs)
-    qkv      32/1 6.731 (42.3)  32/2 7.591 (60.4)  32/3 8.432 (84.4)  32/4 9.681 (103.2)  64/1 6.511 (34.1)  64/2 7.328 (57.3)  64/3 8.119 (82.2)  64/4 8.740 (96.0)
-    wo       32/1 6.649 (20.2)  32/2 6.969 (24.9)  32/3 7.180 (30.6)  32/4 7.452 (37.9)  64/1 6.511 (17.0)  64/2 6.865 (28.2)  64/3 6.926 (29.8)  64/4 7.288 (40.8)
-    wi       32/1 6.962 (77.3)  32/2 9.053 (120.1)  32/3 10.855 (162.5)  32/4 13.288 (204.9)  64/1 6.511 (65.3)  64/2 8.114 (103.2)  64/3 9.864 (150.6)  64/4 11.481 (188.8)
-    wo_mlp   32/1 6.916 (38.7)  32/2 6.881 (39.2)  32/3 7.063 (43.5)  32/4 7.362 (50.5)  64/1 6.511 (27.1)  64/2 6.782 (37.5)  64/3 6.669 (36.5)  64/4 7.032 (47.9)
-    kv global   1 6.511  2 6.490  3 6.522  4 6.555  6 6.808
-    kv sliding  1 6.511  2 6.605  3 6.709
-    each phase's best together: qkv 64/1 wo 64/1 wi 64/1 wo_mlp 64/1 kv 2/1: 6.495 (default 6.511); with the two-fence barrier: 6.545 (default 6.510)
-  encoder, per-step kernels, 512 tokens: 7.003 ms
-  layer kernel plans, 512 tokens, encoder ms (median); default qkv 64/1 wo 64/1 wi 64/1 wo_mlp 64/1 kv 1/1: 6.687; the per-step rule qkv 64/1 wo 64/1 wi 64/1 wo_mlp 64/1 kv 1/1: 6.686; per GEMM: tile/split ms (estimated phase µs)
-    qkv      32/1 7.021 (44.2)  32/2 8.129 (69.0)  32/3 8.975 (93.4)  32/4 10.502 (117.8)  64/1 6.687 (34.1)  64/2 8.322 (59.7)  64/3 8.712 (84.5)  64/4 9.432 (109.3)
-    wo       32/1 8.143 (20.2)  32/2 8.254 (26.4)  32/3 8.272 (31.9)  32/4 8.550 (43.9)  64/1 6.687 (17.0)  64/2 8.048 (28.2)  64/3 8.076 (29.8)  64/4 8.289 (43.0)
-    wi       32/1 8.972 (88.3)  32/2 10.021 (137.1)  32/3 11.903 (185.5)  32/4 14.651 (233.9)  64/1 6.687 (68.2)  64/2 8.782 (117.8)  64/3 10.600 (166.6)  64/4 12.655 (215.4)
-    wo_mlp   32/1 7.077 (38.7)  32/2 7.154 (41.5)  32/3 7.367 (45.4)  32/4 7.935 (58.7)  64/1 6.687 (27.1)  64/2 7.018 (37.5)  64/3 6.957 (36.5)  64/4 7.389 (50.5)
-    kv global   1 6.687  2 6.660  3 6.688  4 6.775  6 7.038
-    kv sliding  1 6.687  2 6.845  3 6.891
-    each phase's best together: qkv 64/1 wo 64/1 wi 64/1 wo_mlp 64/1 kv 2/1: 6.658 (default 6.687); with the two-fence barrier: 6.696 (default 6.718)
-  encoder, per-step kernels, 607 tokens: 7.900 ms
-  layer kernel plans, 607 tokens, encoder ms (median); default qkv 64/1 wo 64/1 wi 64/1 wo_mlp 64/1 kv 1/1: 7.906; the per-step rule qkv 64/1 wo 64/1 wi 64/1 wo_mlp 64/1 kv 1/1: 7.904; per GEMM: tile/split ms (estimated phase µs)
-    qkv      32/1 8.151 (55.2)  32/2 9.480 (84.6)  32/3 10.517 (115.1)  32/4 12.228 (139.5)  64/1 7.906 (48.3)  64/2 8.902 (74.2)  64/3 9.960 (109.6)  64/4 11.122 (135.8)
-    wo       32/1 8.094 (22.1)  32/2 8.623 (33.5)  32/3 8.886 (39.6)  32/4 9.426 (51.2)  64/1 7.906 (17.0)  64/2 8.393 (30.6)  64/3 8.762 (41.2)  64/4 9.172 (54.0)
-    wi       32/1 8.694 (108.6)  32/2 11.528 (162.7)  32/3 14.078 (222.6)  32/4 17.302 (277.5)  64/1 7.906 (85.2)  64/2 10.503 (146.8)  64/3 12.769 (207.6)  64/4 15.299 (268.4)
-    wo_mlp   32/1 8.414 (42.2)  32/2 8.885 (52.8)  32/3 9.037 (56.4)  32/4 9.598 (68.4)  64/1 7.906 (27.1)  64/2 8.399 (40.7)  64/3 8.746 (50.7)  64/4 9.129 (63.7)
-    kv global   1 7.906  2 7.979  3 8.045  4 8.166  6 8.329
-    kv sliding  1 7.906  2 8.110  3 8.236
-    each phase's best together: qkv 64/1 wo 64/1 wi 64/1 wo_mlp 64/1 kv 1/1: 7.903 (default 7.906); with the two-fence barrier: 7.945 (default 7.943)
+    qkv            108      36.0      2.0     25.66     19.62 /   25.67             0.83           0.85 /    6.94
+    attention    72/36      36.0      1.4     13.65     11.62 /   13.59             1.05           1.17 /    6.11
+    wo              72      36.0      2.0     11.54     11.03 /   11.48             0.85           0.89 /    1.39
+    wi             216      36.0      2.0     41.70     40.47 /   41.61             0.79           0.86 /    2.04
+    wo_mlp          72      36.0      2.0     22.43     19.52 /   22.39
+    layer 118.51 µs (spans 114.97 + hand-overs 3.52); 2.12 µs from one layer's end to the next's start; attention span global 18.75, sliding-window 10.73 µs
+    GEMM tasks, µs per task: phase   tasks  prologue    K loop   split-K   epilogue (tasks)   sum   % of busy
+      qkv                     108.0      1.42      8.33      0.22      2.51 (108.0)  12.48       95.5
+      wo                       72.0      1.50      7.34      0.23      1.23 ( 72.0)  10.30       93.4
+      wi                      216.0      1.13      9.10      0.22      2.80 (216.0)  13.24       98.2
+      wo_mlp                   72.0      1.62     13.32      2.78      2.00 ( 36.0)  18.72       95.9
+  head, every row (13 launches), 72 tokens: 114.29 / 114.37 µs
+  head, last layer on the marker rows (14 launches), 72 tokens: 108.79 / 108.88 µs
+  forward pass, per-step kernels (125 launches + a copy), 72 tokens: 1.351 ms (fastest 1.350)
+  forward pass, the layer kernel (37 launches + a copy), 72 tokens: 1.403 ms (fastest 1.401)
+  forward pass, the layer kernel, qkv 32/1 wo 32/2 wi 64/1 wo_mlp 32/4 kv 1/1 (37 launches + a copy), 72 tokens: 1.404 ms (fastest 1.401)
+  forward pass, the megakernel (15 launches), 72 tokens: 1.367 ms (fastest 1.364)
+  forward pass, the megakernel, qkv 32/1 wo 32/2 wi 64/1 wo_mlp 32/4 kv 1/1 (15 launches), 72 tokens: 1.367 ms (fastest 1.364)
+  forward pass, the megakernel, preload (15 launches), 72 tokens: 1.422 ms (fastest 1.422)
+  forward pass, the megakernel with the head (1 launch), 72 tokens: 1.359 ms (fastest 1.356)
+  forward pass, the megakernel with the head, preload (1 launch), 72 tokens: 1.408 ms (fastest 1.407)
+  head, every row (13 launches), 363 tokens: 237.08 / 237.72 µs
+  head, last layer on the marker rows (14 launches), 363 tokens: 201.58 / 201.81 µs
+  forward pass, per-step kernels (125 launches + a copy), 363 tokens: 2.748 ms (fastest 2.745)
+  forward pass, the layer kernel (37 launches + a copy), 363 tokens: 2.868 ms (fastest 2.865)
+  forward pass, the layer kernel, qkv 64/1 wo 32/1 wi 64/1 wo_mlp 64/2 kv 2/1 (37 launches + a copy), 363 tokens: 2.784 ms (fastest 2.781)
+  forward pass, the megakernel (15 launches), 363 tokens: 2.843 ms (fastest 2.841)
+  forward pass, the megakernel, qkv 64/1 wo 32/1 wi 64/1 wo_mlp 64/2 kv 2/1 (15 launches), 363 tokens: 2.744 ms (fastest 2.741)
+  forward pass, the megakernel, preload (15 launches), 363 tokens: 2.905 ms (fastest 2.903)
+  forward pass, the megakernel with the head (1 launch), 363 tokens: 2.851 ms (fastest 2.848)
+  forward pass, the megakernel with the head, preload (1 launch), 363 tokens: 2.934 ms (fastest 2.932)
+  encoder, per-step kernels, 128 tokens: 1.816 ms
+  layer kernel plans, 128 tokens, encoder ms (median); default qkv 32/1 wo 32/3 wi 64/1 wo_mlp 32/3 kv 1/1: 1.415; the per-step rule qkv 32/1 wo 32/1 wi 32/1 wo_mlp 32/1 kv 1/1: 1.730; per GEMM: tile/split ms (estimated phase µs)
+    qkv      32/1 1.415 (11.0)  32/2 1.575 (17.8)  32/3 1.699 (24.2)  32/4 1.899 (30.6)  64/1 1.450 (14.2)  64/2 1.490 (16.1)  64/3 1.676 (27.5)  64/4 1.734 (29.7)
+    wo       32/1 1.427 (9.2)  32/2 1.417 (9.3)  32/3 1.415 (8.9)  32/4 1.517 (14.9)  64/1 1.456 (14.2)  64/2 1.441 (13.7)  64/3 1.440 (13.8)  64/4 1.467 (16.5)
+    wi       32/1 1.529 (22.1)  32/2 1.910 (34.9)  32/3 2.161 (47.3)  32/4 2.524 (59.7)  64/1 1.415 (17.0)  64/2 1.754 (30.6)  64/3 1.986 (43.4)  64/4 2.229 (56.2)
+    wo_mlp   32/1 1.605 (17.6)  32/2 1.445 (14.4)  32/3 1.415 (12.2)  32/4 1.526 (19.5)  64/1 1.664 (22.6)  64/2 1.480 (17.9)  64/3 1.438 (16.6)  64/4 1.434 (19.0)
+    kv global   1 1.415  2 1.421  3 1.428  4 1.447  6 1.472
+    kv sliding  1 1.415  2 1.425  3 1.437
+    each phase's best together: qkv 32/1 wo 32/3 wi 64/1 wo_mlp 32/3 kv 1/1: 1.415 (default 1.415); with the two-fence barrier: 1.434 (default 1.434)
+  encoder, per-step kernels, 192 tokens: 1.989 ms
+  layer kernel plans, 192 tokens, encoder ms (median); default qkv 64/1 wo 32/1 wi 64/1 wo_mlp 32/2 kv 2/1: 1.877; the per-step rule qkv 32/1 wo 32/1 wi 32/1 wo_mlp 32/1 kv 1/1: 2.181; per GEMM: tile/split ms (estimated phase µs)
+    qkv      32/1 1.981 (20.2)  32/2 2.155 (26.4)  32/3 2.396 (38.3)  32/4 2.625 (45.2)  64/1 1.877 (17.0)  64/2 2.104 (28.2)  64/3 2.326 (41.2)  64/4 2.398 (43.0)
+    wo       32/1 1.877 (9.2)  32/2 1.873 (9.3)  32/3 1.969 (15.3)  32/4 1.999 (16.1)  64/1 1.899 (14.2)  64/2 1.892 (13.7)  64/3 1.918 (16.1)  64/4 1.940 (16.5)
+    wi       32/1 1.915 (33.1)  32/2 2.470 (51.9)  32/3 2.863 (70.3)  32/4 3.409 (88.7)  64/1 1.877 (31.2)  64/2 2.247 (45.2)  64/3 2.686 (68.5)  64/4 2.975 (82.8)
+    wo_mlp   32/1 2.049 (17.6)  32/2 1.877 (14.4)  32/3 2.000 (21.4)  32/4 1.980 (21.2)  64/1 2.070 (22.6)  64/2 1.902 (17.9)  64/3 1.882 (19.4)  64/4 1.879 (19.0)
+    kv global   1 1.870  2 1.877  3 1.875  4 1.888  6 1.968
+    kv sliding  1 1.877  2 1.876  3 1.890
+    each phase's best together: qkv 64/1 wo 32/2 wi 64/1 wo_mlp 32/2 kv 1/2: 1.868 (default 1.877); with the two-fence barrier: 1.888 (default 1.898)
+  encoder, per-step kernels, 256 tokens: 2.255 ms
+  layer kernel plans, 256 tokens, encoder ms (median); default qkv 64/1 wo 32/1 wi 64/1 wo_mlp 64/3 kv 2/1: 2.021; the per-step rule qkv 64/1 wo 64/1 wi 64/1 wo_mlp 64/1 kv 1/1: 2.177; per GEMM: tile/split ms (estimated phase µs)
+    qkv      32/1 2.123 (22.1)  32/2 2.440 (34.9)  32/3 2.688 (47.3)  32/4 3.043 (59.7)  64/1 2.021 (17.0)  64/2 2.296 (30.6)  64/3 2.534 (43.4)  64/4 2.775 (56.2)
+    wo       32/1 2.021 (11.0)  32/2 2.133 (16.4)  32/3 2.133 (16.6)  32/4 2.259 (23.4)  64/1 2.031 (14.2)  64/2 2.047 (16.1)  64/3 2.084 (16.1)  64/4 2.215 (27.5)
+    wi       32/1 2.192 (44.2)  32/2 2.923 (69.0)  32/3 3.458 (93.4)  32/4 4.187 (117.8)  64/1 2.021 (34.1)  64/2 2.638 (59.7)  64/3 3.101 (84.5)  64/4 3.619 (109.3)
+    wo_mlp   32/1 2.140 (21.1)  32/2 2.202 (25.7)  32/3 2.135 (23.3)  32/4 2.266 (30.9)  64/1 2.169 (22.6)  64/2 2.044 (21.2)  64/3 2.021 (19.4)  64/4 2.195 (32.1)
+    kv global   1 2.015  2 2.021  3 2.035  4 2.075  6 2.120
+    kv sliding  1 2.021  2 2.025  3 2.051
+    each phase's best together: qkv 64/1 wo 32/1 wi 64/1 wo_mlp 64/3 kv 1/1: 2.013 (default 2.021); with the two-fence barrier: 2.033 (default 2.036)
+  encoder, per-step kernels, 320 tokens: 2.539 ms
+  layer kernel plans, 320 tokens, encoder ms (median); default qkv 64/1 wo 32/1 wi 64/1 wo_mlp 32/1 kv 2/1: 2.676; the per-step rule qkv 64/1 wo 64/1 wi 64/1 wo_mlp 64/1 kv 1/1: 2.706; per GEMM: tile/split ms (estimated phase µs)
+    qkv      32/1 2.703 (31.3)  32/2 3.031 (43.4)  32/3 3.393 (61.4)  32/4 3.793 (74.2)  64/1 2.676 (31.2)  64/2 2.927 (42.7)  64/3 3.181 (57.1)  64/4 3.431 (69.5)
+    wo       32/1 2.676 (11.0)  32/2 2.805 (17.8)  32/3 2.898 (23.0)  32/4 3.030 (29.4)  64/1 2.701 (14.2)  64/2 2.736 (16.1)  64/3 2.897 (27.5)  64/4 2.937 (29.7)
+    wi       32/1 2.775 (55.2)  32/2 3.679 (86.0)  32/3 4.354 (116.4)  32/4 5.266 (146.8)  64/1 2.676 (48.3)  64/2 3.331 (74.2)  64/3 4.012 (109.6)  64/4 4.568 (135.8)
+    wo_mlp   32/1 2.676 (21.1)  32/2 2.756 (27.9)  32/3 2.843 (32.5)  32/4 2.968 (39.1)  64/1 2.710 (22.6)  64/2 2.595 (21.2)  64/3 2.797 (33.6)  64/4 2.802 (34.8)
+    kv global   1 2.660  2 2.676  3 2.731  4 2.767  6 2.811
+    kv sliding  1 2.676  2 2.713  3 2.816
+    each phase's best together: qkv 64/1 wo 32/1 wi 64/1 wo_mlp 64/2 kv 1/1: 2.578 (default 2.676); with the two-fence barrier: 2.600 (default 2.699)
+  encoder, per-step kernels, 448 tokens: 3.322 ms
+  layer kernel plans, 448 tokens, encoder ms (median); default qkv 64/1 wo 64/1 wi 64/1 wo_mlp 64/1 kv 1/1: 3.333; the per-step rule qkv 64/1 wo 64/1 wi 64/1 wo_mlp 64/1 kv 1/1: 3.332; per GEMM: tile/split ms (estimated phase µs)
+    qkv      32/1 3.473 (42.3)  32/2 3.953 (60.4)  32/3 4.439 (84.4)  32/4 5.007 (103.2)  64/1 3.333 (34.1)  64/2 3.791 (57.3)  64/3 4.229 (82.2)  64/4 4.517 (96.0)
+    wo       32/1 3.427 (20.2)  32/2 3.539 (24.9)  32/3 3.639 (30.6)  32/4 3.816 (37.9)  64/1 3.333 (17.0)  64/2 3.511 (28.2)  64/3 3.555 (29.8)  64/4 3.699 (40.8)
+    wi       32/1 3.492 (77.3)  32/2 4.740 (120.1)  32/3 5.701 (162.5)  32/4 7.036 (204.9)  64/1 3.333 (65.3)  64/2 4.261 (103.2)  64/3 5.185 (150.6)  64/4 6.058 (188.8)
+    wo_mlp   32/1 3.603 (38.7)  32/2 3.545 (39.2)  32/3 3.606 (43.5)  32/4 3.759 (50.5)  64/1 3.333 (27.1)  64/2 3.468 (37.5)  64/3 3.430 (36.5)  64/4 3.587 (47.9)
+    kv global   1 3.333  2 3.377  3 3.380  4 3.403  6 3.551
+    kv sliding  1 3.333  2 3.414  3 3.487
+    each phase's best together: qkv 64/1 wo 64/1 wi 64/1 wo_mlp 64/1 kv 1/1: 3.330 (default 3.333); with the two-fence barrier: 3.356 (default 3.356)
+  encoder, per-step kernels, 512 tokens: 3.406 ms
+  layer kernel plans, 512 tokens, encoder ms (median); default qkv 64/1 wo 64/1 wi 64/1 wo_mlp 64/1 kv 1/1: 3.459; the per-step rule qkv 64/1 wo 64/1 wi 64/1 wo_mlp 64/1 kv 1/1: 3.459; per GEMM: tile/split ms (estimated phase µs)
+    qkv      32/1 3.620 (44.2)  32/2 4.239 (69.0)  32/3 4.736 (93.4)  32/4 5.447 (117.8)  64/1 3.459 (34.1)  64/2 3.967 (59.7)  64/3 4.408 (84.5)  64/4 4.879 (109.3)
+    wo       32/1 3.554 (20.2)  32/2 3.684 (26.4)  32/3 3.792 (31.9)  32/4 4.059 (43.9)  64/1 3.459 (17.0)  64/2 3.640 (28.2)  64/3 3.711 (29.8)  64/4 3.875 (43.0)
+    wi       32/1 3.752 (88.3)  32/2 5.177 (137.1)  32/3 6.267 (185.5)  32/4 7.800 (233.9)  64/1 3.459 (68.2)  64/2 4.628 (117.8)  64/3 5.575 (166.6)  64/4 6.686 (215.4)
+    wo_mlp   32/1 3.726 (38.7)  32/2 3.692 (41.5)  32/3 3.759 (45.4)  32/4 4.055 (58.7)  64/1 3.459 (27.1)  64/2 3.595 (37.5)  64/3 3.579 (36.5)  64/4 3.782 (50.5)
+    kv global   1 3.459  2 3.472  3 3.475  4 3.525  6 3.685
+    kv sliding  1 3.459  2 3.559  3 3.593
+    each phase's best together: qkv 64/1 wo 64/1 wi 64/1 wo_mlp 64/1 kv 1/1: 3.459 (default 3.459); with the two-fence barrier: 3.481 (default 3.481)
+  encoder, per-step kernels, 607 tokens: 3.950 ms
+  layer kernel plans, 607 tokens, encoder ms (median); default qkv 64/1 wo 64/1 wi 64/1 wo_mlp 64/1 kv 1/1: 4.077; the per-step rule qkv 64/1 wo 64/1 wi 64/1 wo_mlp 64/1 kv 1/1: 4.078; per GEMM: tile/split ms (estimated phase µs)
+    qkv      32/1 4.184 (55.2)  32/2 4.938 (84.6)  32/3 5.546 (115.1)  32/4 6.283 (139.5)  64/1 4.077 (48.3)  64/2 4.621 (74.2)  64/3 5.226 (109.6)  64/4 5.764 (135.8)
+    wo       32/1 4.185 (22.1)  32/2 4.430 (33.5)  32/3 4.538 (39.6)  32/4 4.819 (51.2)  64/1 4.077 (17.0)  64/2 4.304 (30.6)  64/3 4.476 (41.2)  64/4 4.649 (54.0)
+    wi       32/1 4.419 (108.6)  32/2 6.035 (162.7)  32/3 7.412 (222.6)  32/4 9.217 (277.5)  64/1 4.077 (85.2)  64/2 5.524 (146.8)  64/3 6.684 (207.6)  64/4 8.101 (268.4)
+    wo_mlp   32/1 4.375 (42.2)  32/2 4.539 (52.8)  32/3 4.578 (56.4)  32/4 4.889 (68.4)  64/1 4.077 (27.1)  64/2 4.300 (40.7)  64/3 4.434 (50.7)  64/4 4.628 (63.7)
+    kv global   1 4.077  2 4.133  3 4.187  4 4.250  6 4.338
+    kv sliding  1 4.077  2 4.206  3 4.289
+    each phase's best together: qkv 64/1 wo 64/1 wi 64/1 wo_mlp 64/1 kv 1/1: 4.076 (default 4.077); with the two-fence barrier: 4.098 (default 4.098)
