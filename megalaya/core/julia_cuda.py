@@ -75,19 +75,75 @@ class Engine:
         if not self.handle:
             raise RuntimeError(f"julia-cuda: {self.err.value.decode()}")
         self.max_length = max_length
+        # The options last set with `configure` (shared by every backend on this engine).
+        self.options = dict(preload=False, head_full=False, batch_concat=False)
         self.path = path
         self.tier = lib.julia_cuda_tier().decode()
+        # Encoder paths julia_cuda_run takes; older libraries lack the function and take 2
+        # (running any nonzero path as the layer kernel), so a mega request is refused there.
+        if hasattr(lib, "julia_cuda_paths"):
+            lib.julia_cuda_paths.restype = c.c_int
+            self.paths = lib.julia_cuda_paths()
+        else:
+            self.paths = 2
         name = ctypes.create_string_buffer(256)
         lib.julia_cuda_device(self.handle, name, len(name))
         self.device = name.value.decode()
 
-    def run(self, ids, lens, markers, n_markers, qtypes, layer_fused):
-        """Logits (concatenated, one per marker) and per-sequence GPU ms, for host arrays."""
+    def configure(self, preload=False, head_full=False, batch_concat=False):
+        """Engine options (julia_cuda_configure; flags 1 mega_preload, 2 head_full, 4 batch_concat).
+
+        Needs a library that has the function; without it, asking for any option raises (asking
+        for none is a no-op).
+        """
+        flags = int(preload) | int(head_full) << 1 | int(batch_concat) << 2
+        options = dict(preload=preload, head_full=head_full, batch_concat=batch_concat)
+        if not hasattr(self.lib, "julia_cuda_configure"):
+            if flags:
+                raise RuntimeError(
+                    "julia-cuda: this library has no julia_cuda_configure, so no preload / head_full "
+                    "/ batch_concat (needs a library from opt/capi-more or later)")
+            self.options = options
+            return
+        f = self.lib.julia_cuda_configure
+        f.argtypes = [ctypes.c_void_p, ctypes.c_uint32, ctypes.c_char_p, ctypes.c_size_t]
+        f.restype = ctypes.c_int
+        if f(self.handle, flags, self.err, len(self.err)):
+            raise RuntimeError(f"julia-cuda: {self.err.value.decode()}")
+        self.options = options
+
+    def set_batch_rows(self, rows):
+        """Lets batch_concat's batches grow to `rows` rows (julia_cuda_set_batch_rows: at least
+        max_length, at most 16384; reallocates the engine's buffers). Libraries without the
+        function keep batches at max_length rows; asking for more there raises."""
+        if not hasattr(self.lib, "julia_cuda_set_batch_rows"):
+            if rows > self.max_length:
+                raise RuntimeError(
+                    "julia-cuda: this library has no julia_cuda_set_batch_rows, so batches stop at "
+                    f"{self.max_length} rows (needs a library from opt/batch-rows or later)")
+            return
+        f = self.lib.julia_cuda_set_batch_rows
+        f.argtypes = [ctypes.c_void_p, ctypes.c_size_t, ctypes.c_char_p, ctypes.c_size_t]
+        f.restype = ctypes.c_int
+        if f(self.handle, rows, self.err, len(self.err)):
+            raise RuntimeError(f"julia-cuda: {self.err.value.decode()}")
+
+    def run(self, ids, lens, markers, n_markers, qtypes, path):
+        """Logits (concatenated, one per marker) and per-sequence GPU ms, for host arrays.
+
+        `path`: 0 per-step kernels, 1 layer kernel, 2 megakernel, 3 megakernel with the head
+        in-kernel (mega-head; needs a library from opt/capi-more) (2 needs opt/capi-mega or later; with an older one this raises instead of running the layer
+        kernel).
+        """
+        if path >= self.paths:
+            raise RuntimeError(
+                f"julia-cuda: this library takes paths 0..{self.paths - 1}, not {path} "
+                "(the megakernel needs a library from opt/capi-mega or later)")
         b = len(lens)
         logits = np.empty(int(n_markers.sum()), dtype=np.float32)
         gpu_ms = np.empty(b, dtype=np.float32)
         if self.lib.julia_cuda_run(self.handle, b, ids, lens, markers, n_markers, qtypes,
-                                   int(layer_fused), logits, gpu_ms, self.err, len(self.err)):
+                                   int(path), logits, gpu_ms, self.err, len(self.err)):
             raise RuntimeError(f"julia-cuda: {self.err.value.decode()}")
         return logits, gpu_ms
 

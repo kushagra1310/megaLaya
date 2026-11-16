@@ -1,10 +1,14 @@
 """julia-cuda's own measurements, through its CLI (kernels/julia-cuda/dist/julia-cuda-<tier>).
 
 uv run python -m megalaya.e2e.julia_cuda_cli [--repeat 3] [--skip-check] [--skip-time]
+    [--modes per-step,mega,per-step-batch] [--batch-rows 4096 | --batch-rows 1024,4096,8192]
+    [--out julia-cuda-batch]
 
 - The 2000 typed-decisions questions (the pinned test split, encoded as megalaya.core.inputs
-  does), one request at a time, through the per-step kernels and the layer kernel, alternated
-  --repeat times so clock drift hits both alike. Per run: accuracy against the labels, the
+  does) through each of MODES (the per-step kernels, the layer kernel, the megakernels one
+  request at a time; the -batch modes concatenating consecutive requests into batches of up to
+  --batch-rows rows; with several row counts, each -batch mode once per count, named e.g.
+  per-step-batch-2048), alternated --repeat times so clock drift hits all alike. Per run: accuracy against the labels, the
   latency percentiles julia-cuda reports (wall: parse to result; GPU: embed to logits), and
   agreement with the first per-step run, and the clocks and throttling NVML saw during it (a
   laptop GPU can slow down mid-run even with its SM clock locked).
@@ -12,7 +16,7 @@ uv run python -m megalaya.e2e.julia_cuda_cli [--repeat 3] [--skip-check] [--skip
 - `--time`: every kernel's GPU time, the GEMM configuration sweep, and the layer kernel's
   per-phase profile (its own timestamps), on a 72- and a 363-token request.
 
-Writes runs/<gpu>/julia-cuda/: requests.jsonl, labels.jsonl, <mode>-<i>.jsonl and .log,
+Writes runs/<gpu>/julia-cuda/ (or runs/<gpu>/<--out>/): requests.jsonl, labels.jsonl, <mode>-<i>.jsonl and .log,
 check.log, time.log, and summary.json.
 """
 
@@ -28,7 +32,20 @@ from megalaya.core.julia_cuda import DIST, tier
 from megalaya.core.runs import run_dir
 from megalaya.forward.bench import Clocks, Energy
 
-MODES = {"per-step": [], "layer": ["--layer-fused"]}
+MODES = {
+    "per-step": [],
+    "layer": ["--layer-fused"],
+    "mega": ["--mega"],
+    "mega-preload": ["--mega", "--mega-preload"],
+    "mega-head": ["--mega-head"],
+    "mega-head-preload": ["--mega-head", "--mega-preload"],
+    # Consecutive requests concatenated into batches of up to BATCH_ROWS rows, one forward pass
+    # each; "per request" is then a batch's time divided by its requests (the throughput), and
+    # the batches' own times (the latency) are in summary.json's batch_wall / batch_gpu.
+    "per-step-batch": ["--batch-concat", "--batch-rows", "{rows}"],
+    "layer-batch": ["--layer-fused", "--batch-concat", "--batch-rows", "{rows}"],
+}
+BATCH_ROWS = 4096
 PROTOCOL = ["--max-length", "1024", "--head-length", "512"]
 
 
@@ -56,6 +73,23 @@ def latency(log, what):
     return {k: float(v) for k, v in re.findall(r"(\w+) ([\d.]+)", m[1])} if m else None
 
 
+def batch_stats(log):
+    """The batch lines julia-cuda prints with --batch-concat (per batch wall / GPU, throughput),
+    or {} for a run without them."""
+    out = {}
+    for what in ("wall", "GPU"):
+        m = re.search(rf"per batch, {what}:\s+(mean .*?) ms", log)
+        if m:
+            out[f"batch_{what.lower()}"] = {k: float(v) for k, v in re.findall(r"(\w+) ([\d.]+)", m[1])}
+    m = re.search(r"batches: (\d+) after the first, ([\d.]+) requests and (\d+) rows each", log)
+    if m:
+        out.update(batches=int(m[1]), requests_per_batch=float(m[2]), rows_per_batch=int(m[3]))
+    m = re.search(r"throughput: (\d+) requests/s on the GPU, (\d+) requests/s wall; ([\d.]+) µs per row", log)
+    if m:
+        out.update(gpu_requests_per_s=int(m[1]), wall_requests_per_s=int(m[2]), gpu_us_per_row=float(m[3]))
+    return out
+
+
 def argmax(p):
     return max(range(len(p)), key=p.__getitem__)
 
@@ -65,6 +99,13 @@ def main():
     ap.add_argument("--repeat", type=int, default=3, help="alternated runs of each mode")
     ap.add_argument("--skip-check", action="store_true")
     ap.add_argument("--skip-time", action="store_true")
+    ap.add_argument("--batch-rows", default=str(BATCH_ROWS),
+                    help="rows per batch for the -batch modes (julia-cuda --batch-rows); a comma "
+                         "list runs each -batch mode once per row count")
+    ap.add_argument("--out", default="julia-cuda", help="directory under runs/<gpu>/")
+    ap.add_argument("--keep-results", action="store_true",
+                    help="keep every run's <mode>-<i>.jsonl (default: only round 1's)")
+    ap.add_argument("--modes", help="comma list of modes to run (default: all)")
     args = ap.parse_args()
 
     import torch
@@ -73,17 +114,30 @@ def main():
     if not binary.exists():
         sys.exit(f"no {binary}: scripts/julia_cuda.py fetch (or build)")
     model = julia.checkpoint()
-    out = run_dir("julia-cuda")
+    out = run_dir(args.out)
     out.mkdir(parents=True, exist_ok=True)
     rows, labels = requests_and_labels()
     req = out / "requests.jsonl"
     req.write_text("".join(json.dumps(r) + "\n" for r in rows))
     (out / "labels.jsonl").write_text("".join(json.dumps(l) + "\n" for l in labels))
 
-    summary = dict(binary=binary.name, gpu=torch.cuda.get_device_name(0), questions=len(rows), runs=[])
+    rows_list = [int(r) for r in args.batch_rows.split(",")]
+    modes = {}
+    for m, fl in MODES.items():
+        if args.modes and m not in args.modes.split(","):
+            continue
+        if "{rows}" not in " ".join(fl):
+            modes[m] = fl
+        elif len(rows_list) == 1:
+            modes[m] = [f.format(rows=rows_list[0]) for f in fl]
+        else:
+            for r in rows_list:
+                modes[f"{m}-{r}"] = [f.format(rows=r) for f in fl]
+    summary = dict(binary=binary.name, gpu=torch.cuda.get_device_name(0), questions=len(rows),
+                   batch_rows=rows_list, runs=[])
     first = None
     for i in range(args.repeat):
-        for mode, flags in MODES.items():
+        for mode, flags in modes.items():
             name = f"{mode}-{i + 1}"
             t = time.perf_counter()
             with req.open() as stdin, (out / f"{name}.jsonl").open("w") as stdout, Clocks() as clocks:
@@ -98,21 +152,25 @@ def main():
             pred = [argmax(r["probabilities"]) for r in results]
             correct = sum(l["keys"][k] == l["gold"] for l, k in zip(labels, pred))
             first = first or pred
+            if i and not args.keep_results:
+                (out / f"{name}.jsonl").unlink()  # round 1's are kept, for scoring
             run = dict(mode=mode, run=i + 1, correct=correct, same_as_first_per_step=sum(a == b for a, b in zip(pred, first)),
                        wall=latency(log, "wall"), gpu=latency(log, "GPU"), seconds=time.perf_counter() - t,
-                       clocks=clocks.summary(), **state)
+                       clocks=clocks.summary(), **batch_stats(log), **state)
             summary["runs"].append(run)
             c = run["clocks"] or {}
             print(f"{name:12s} {correct}/{len(rows)} correct; GPU {run['gpu']}; wall {run['wall']}; "
                   f"SM {c.get('sm_median', '-')} MHz ({c.get('sm_min', '-')}-{c.get('sm_max', '-')}), "
                   f"{run.get('temp_c', '-')} C, throttle {','.join(run.get('throttle', [])) or '-'}", flush=True)
-    for mode in MODES:
+    for mode in modes:
         means = [r["gpu"]["mean"] for r in summary["runs"] if r["mode"] == mode and r["gpu"]]
         summary[f"{mode}_gpu_mean_ms"] = sum(means) / len(means) if means else None
-    a, b = summary["per-step_gpu_mean_ms"], summary["layer_gpu_mean_ms"]
-    if a and b:
-        summary["layer_speedup"] = a / b
-        print(f"GPU mean: per-step {a:.3f} ms, layer {b:.3f} ms ({(a / b - 1) * 100:.1f}% faster)")
+    a = summary.get("per-step_gpu_mean_ms")
+    for mode in [m for m in modes if m != "per-step"]:
+        b = summary[f"{mode}_gpu_mean_ms"]
+        if a and b:
+            summary[f"{mode}_speedup"] = a / b
+            print(f"GPU mean: per-step {a:.3f} ms, {mode} {b:.3f} ms ({(a / b - 1) * 100:+.1f}%)")
 
     for flag, skip in (("--check", args.skip_check), ("--time", args.skip_time)):
         if skip:

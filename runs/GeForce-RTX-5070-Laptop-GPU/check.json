@@ -1,0 +1,91 @@
+{
+  "dtype": "bf16",
+  "julia_revision": "a85b127321d580d65176c89ced8273f305745d85",
+  "rule": "vs FP32, no worse than step 1 by more than the margins",
+  "prob_margin": 0.05,
+  "top1_margin": 0.02,
+  "questions_per_n": 100,
+  "passed": true,
+  "rows": [
+    {
+      "backend": "hf",
+      "seq": 512,
+      "batch": 5,
+      "passed": true,
+      "vs_step1": {
+        "max_dlogit": 0.0,
+        "max_dprob": 0.0,
+        "top1": 1.0
+      },
+      "vs_fp32": {
+        "max_dlogit": 1.6284103393554688,
+        "max_dprob": 0.4023154675960541,
+        "top1": 0.96
+      }
+    },
+    {
+      "backend": "reference",
+      "seq": 512,
+      "batch": 5,
+      "passed": true,
+      "vs_step1": {
+        "max_dlogit": 0.0625,
+        "max_dprob": 0.005735665559768677,
+        "top1": 1.0
+      },
+      "vs_fp32": {
+        "max_dlogit": 1.6284103393554688,
+        "max_dprob": 0.4023154675960541,
+        "top1": 0.96
+      }
+    },
+    {
+      "backend": "graphs",
+      "seq": 512,
+      "batch": 5,
+      "passed": true,
+      "vs_step1": {
+        "max_dlogit": 0.0,
+        "max_dprob": 0.0,
+        "top1": 1.0
+      },
+      "vs_fp32": {
+        "max_dlogit": 1.6284103393554688,
+        "max_dprob": 0.4023154675960541,
+        "top1": 0.96
+      }
+    },
+    {
+      "backend": "unfused",
+      "seq": 512,
+      "batch": 5,
+      "passed": true,
+      "vs_step1": {
+        "max_dlogit": 1.55537748336792,
+        "max_dprob": 0.39289626479148865,
+        "top1": 0.96
+      },
+      "vs_fp32": {
+        "max_dlogit": 0.28099524974823,
+        "max_dprob": 0.06165328621864319,
+        "top1": 1.0
+      }
+    },
+    {
+      "backend": "fused",
+      "seq": 512,
+      "batch": 5,
+      "passed": true,
+      "vs_step1": {
+        "max_dlogit": 1.583367109298706,
+        "max_dprob": 0.3754512369632721,
+        "top1": 0.96
+      },
+      "vs_fp32": {
+        "max_dlogit": 0.16906750202178955,
+        "max_dprob": 0.03230845928192139,
+        "top1": 1.0
+      }
+    }
+  ]
+}

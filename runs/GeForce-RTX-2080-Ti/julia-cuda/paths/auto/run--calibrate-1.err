@@ -1,0 +1,21 @@
+gpu: NVIDIA GeForce RTX 2080 Ti (sm_75), sm_75 kernels
+model: 22 layers, hidden 384, intermediate 1152 (474 ms to open)
+weights: 288.3 MB f16, 4553.7 KB f32 (396 ms to prepare)
+uploaded in 52 ms
+calibrate:   64 tokens: per-step 0.948 ms, layer kernel 0.994 ms, mega 0.967 ms, mega + head 0.959 ms
+calibrate:  128 tokens: per-step 1.200 ms, layer kernel 1.212 ms, mega 1.193 ms, mega + head 1.205 ms
+calibrate:  256 tokens: per-step 1.642 ms, layer kernel 1.825 ms, mega 1.778 ms, mega + head 1.822 ms
+calibrate:  384 tokens: per-step 2.114 ms, layer kernel 2.132 ms, mega 2.103 ms, mega + head 2.123 ms
+calibrate:  512 tokens: per-step 2.660 ms, layer kernel 2.716 ms, mega 2.679 ms, mega + head 2.710 ms
+calibrate:  768 tokens: per-step 3.628 ms, layer kernel 3.627 ms, mega 3.508 ms, mega + head 3.584 ms
+calibrate: 1024 tokens: per-step 4.434 ms, layer kernel 4.456 ms, mega 4.358 ms, mega + head 4.428 ms
+calibrate: up to 64 tokens: PerStep
+calibrate: up to 128 tokens: Mega
+calibrate: up to 256 tokens: PerStep
+calibrate: up to 384 tokens: Mega
+calibrate: up to 512 tokens: PerStep
+calibrate: up to 768 tokens: Mega
+calibrate: up to 1024 tokens: Mega
+2000 requests, 293 tokens on average (123–607); the first took 2.4 ms (wall, loading the kernels)
+  per request, wall (parse, tokenize, upload, run, download): mean 2.052, p50 2.064, p90 2.343, p99 2.984, max 3.219 ms
+  per request, GPU (embed to logits):                         mean 1.895, p50 1.897, p90 2.166, p99 2.724, max 2.818 ms

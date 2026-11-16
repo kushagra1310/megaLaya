@@ -16,14 +16,15 @@ steps and the weekly milestones.
 | 1   | Julia runtime (HF ModernBERT, BF16 autocast) | done      | `megalaya/core/backends/hf.py`                            |
 | 2   | CUDA Graphs over step 1                      | done      | `megalaya/core/backends/graphs.py`                        |
 | 3   | Layer-fused kernels (one launch per layer)   | done      | `kernels/julia-cuda/`, backend `fused`                    |
-| 4   | Full megakernel with weight prefetch         | weeks 5–7 | `kernels/julia-cuda/`                                     |
+| 4   | Full megakernel with weight prefetch         | megakernel, encoder in one launch; untested on GPU | `kernels/julia-cuda/`, backend `mega` |
 
 Steps 3 and 4 live in [julia-cuda](https://github.com/arnu515/julia-cuda), a Rust (cuda-oxide)
 engine added as a submodule with the CPU engine [julia-rs](https://github.com/arnu515/julia-rs);
 see [kernels/README.md](kernels/README.md). The harness runs step 3 through julia-cuda's C library
 (`megalaya/core/julia_cuda.py`): backend `fused` is its layer kernel, and `unfused` its per-step
-kernels (the same kernels, one launch per step) as step 3's reference point. `mega.py` is still a
-stub.
+kernels (the same kernels, one launch per step) as step 3's reference point. `mega` is the megakernel (the encoder in one
+launch, `--mega`; path 2 of the C API, which needs a library built from julia-cuda's
+`opt/capi-mega` or later; weight prefetch is not in yet).
 
 ## Quickstart
 
@@ -47,10 +48,10 @@ Targets never trigger each other, so re-running `make report` does not redo the 
 **Steps 1-3 with julia-cuda** (`scripts/measure.sh`, one GPU): julia-cuda's library and CLI
 for this GPU's tier (`scripts/julia_cuda.py fetch` from its CI with `GITHUB_TOKEN` or
 `GITHUB_TOKEN_FILE`, or `build` in its nix shell), then env, roofline, check, bench of
-`hf,graphs,unfused,fused` at B = 1 and 5, the 2,000 questions through each backend (eval, plots,
+`hf,graphs,unfused,fused,mega` at B = 1 and 5, the 2,000 questions through each backend (eval, plots,
 report), nsys timelines and the ncu kernel roofline, julia-cuda's own measurements
-(`megalaya.e2e.julia_cuda_cli`: its CLI on the 2,000 questions, alternating per-step and layer
-kernel, plus `--check` and `--time`), and compare.
+(`megalaya.e2e.julia_cuda_cli`: its CLI on the 2,000 questions, alternating per-step, layer
+kernel and megakernel, plus `--check` and `--time`), and compare.
 
 ```sh
 scripts/measure.sh --lock --sm 1500          # everything on GPU 0, SM clock locked

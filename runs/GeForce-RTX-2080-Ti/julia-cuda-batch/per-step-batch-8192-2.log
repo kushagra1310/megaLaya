@@ -1,0 +1,11 @@
+gpu: NVIDIA GeForce RTX 2080 Ti (sm_75), sm_75 kernels
+model: 22 layers, hidden 384, intermediate 1152 (532 ms to open)
+weights: 288.3 MB f16, 4553.7 KB f32 (378 ms to prepare)
+uploaded in 92 ms
+2000 requests, 293 tokens on average (123–607); the first took 0.4 ms (wall, loading the kernels)
+  per request, wall (parse, tokenize, upload, run, download): mean 0.879, p50 0.925, p90 1.135, p99 1.407, max 1.548 ms
+  per request, GPU (embed to logits):                         mean 0.871, p50 0.917, p90 1.126, p99 1.397, max 1.537 ms
+  batches: 78 after the first, 25.2 requests and 7447 rows each on average (largest 8192 rows)
+  per batch, wall:                                           mean 22.360, p50 23.912, p90 24.259, p99 24.420, max 24.764 ms
+  per batch, GPU:                                            mean 22.157, p50 23.707, p90 24.072, p99 24.233, max 24.593 ms
+  throughput: 1139 requests/s on the GPU, 1128 requests/s wall; 2.98 µs per row on the GPU

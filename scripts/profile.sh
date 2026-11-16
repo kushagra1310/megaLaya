@@ -10,6 +10,11 @@
 # ncu needs access to GPU performance counters (admin, or NVreg_RestrictProfilingToAdminUsers=0).
 set -euo pipefail
 tool="$1"; backend="$2"; n="$3"; b="${4:-1}"
+# a CUDA install often puts ncu only in its own bin (nsys may be in /usr/local/bin)
+for d in "${CUDA_HOME:-/usr/local/cuda}/bin" /usr/local/cuda/bin; do
+  [[ -d "$d" && ":$PATH:" != *":$d:"* ]] && PATH="$PATH:$d"
+done
+export PATH
 dir=$(uv run python -c "from megalaya.core.runs import run_dir; print(run_dir('profiles'))")
 out="$dir/${backend}_N${n}_B${b}"
 # the venv's interpreter, not uv run: under ncu application replay a (snap) uv parent hangs the capture
