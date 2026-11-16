@@ -1,50 +1,50 @@
 {
  "fused_N512_B1": {
   "copies": 4.0,
-  "copy_ms": 0.00386565,
+  "copy_ms": 0.0040608,
   "elementwise_ms": 0.0,
   "forwards": 20,
   "kernels": 37.0,
-  "math_ms": 1.2788636
+  "math_ms": 1.2459803
  },
  "graphs_N512_B1": {
   "copies": 10.0,
-  "copy_ms": 0.47288225,
-  "elementwise_ms": 0.6341808000000001,
+  "copy_ms": 0.47655885,
+  "elementwise_ms": 0.6347825500000001,
   "forwards": 20,
   "kernels": 802.0,
-  "math_ms": 1.42073425
+  "math_ms": 1.5776953
  },
  "hf_N512_B1": {
   "copies": 6.0,
-  "copy_ms": 0.50121195,
-  "elementwise_ms": 0.6596054,
+  "copy_ms": 0.50042895,
+  "elementwise_ms": 0.66389785,
   "forwards": 20,
   "kernels": 798.0,
-  "math_ms": 1.43279705
+  "math_ms": 1.58902375
  },
  "mega-head_N512_B1": {
   "copies": 4.0,
-  "copy_ms": 0.0015168,
+  "copy_ms": 0.001576,
   "elementwise_ms": 0.0,
   "forwards": 20,
   "kernels": 1.0,
-  "math_ms": 1.3163089
+  "math_ms": 1.2790888
  },
  "mega_N512_B1": {
   "copies": 4.0,
-  "copy_ms": 0.0039136,
+  "copy_ms": 0.003936,
   "elementwise_ms": 0.0,
   "forwards": 20,
   "kernels": 15.0,
-  "math_ms": 1.2744791000000002
+  "math_ms": 1.23471355
  },
  "unfused_N512_B1": {
   "copies": 4.0,
-  "copy_ms": 0.0038352,
+  "copy_ms": 0.0039824000000000005,
   "elementwise_ms": 0.0,
   "forwards": 20,
   "kernels": 125.0,
-  "math_ms": 0.9909532
+  "math_ms": 0.98423335
  }
 }

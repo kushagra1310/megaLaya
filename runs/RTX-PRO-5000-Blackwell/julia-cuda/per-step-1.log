@@ -1,7 +1,7 @@
 gpu: NVIDIA RTX PRO 5000 Blackwell (sm_120), sm_120 kernels
-model: 22 layers, hidden 384, intermediate 1152 (273 ms to open)
-weights: 288.3 MB f16, 4553.7 KB f32 (234 ms to prepare)
-uploaded in 24 ms
-2000 requests, 293 tokens on average (123–607); the first took 1.2 ms (wall, loading the kernels)
-  per request, wall (parse, tokenize, upload, run, download): mean 0.929, p50 0.967, p90 1.029, p99 1.184, max 1.360 ms
-  per request, GPU (embed to logits):                         mean 0.852, p50 0.886, p90 0.937, p99 1.044, max 1.174 ms
+model: 22 layers, hidden 384, intermediate 1152 (219 ms to open)
+weights: 288.3 MB f16, 4553.7 KB f32 (135 ms to prepare)
+uploaded in 17 ms
+2000 requests, 293 tokens on average (123–607); the first took 1.1 ms (wall, loading the kernels)
+  per request, wall (parse, tokenize, upload, run, download): mean 0.891, p50 0.925, p90 0.984, p99 1.115, max 1.260 ms
+  per request, GPU (embed to logits):                         mean 0.842, p50 0.874, p90 0.929, p99 1.031, max 1.139 ms
