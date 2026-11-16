@@ -1,4 +1,12 @@
 {
+ "fused-batch_N512_B5": {
+  "copies": 17.0,
+  "copy_ms": 0.0226798,
+  "elementwise_ms": 0.0,
+  "forwards": 20,
+  "kernels": 41.0,
+  "math_ms": 8.920207900000001
+ },
  "fused_N512_B1": {
   "copies": 4.0,
   "copy_ms": 0.00661275,
@@ -6,6 +14,14 @@
   "forwards": 20,
   "kernels": 37.0,
   "math_ms": 3.4498517
+ },
+ "fused_N512_B5": {
+  "copies": 16.0,
+  "copy_ms": 0.026828599999999998,
+  "elementwise_ms": 0.0,
+  "forwards": 20,
+  "kernels": 185.0,
+  "math_ms": 13.025124550000001
  },
  "graphs_N512_B1": {
   "copies": 10.0,
@@ -39,6 +55,22 @@
   "kernels": 15.0,
   "math_ms": 3.39081125
  },
+ "mega_N512_B5": {
+  "copies": 16.0,
+  "copy_ms": 0.0269662,
+  "elementwise_ms": 0.0,
+  "forwards": 20,
+  "kernels": 75.0,
+  "math_ms": 12.7802661
+ },
+ "unfused-batch_N512_B5": {
+  "copies": 17.0,
+  "copy_ms": 0.0227423,
+  "elementwise_ms": 0.0,
+  "forwards": 20,
+  "kernels": 129.0,
+  "math_ms": 7.9572841500000004
+ },
  "unfused_N512_B1": {
   "copies": 4.0,
   "copy_ms": 0.0066752,
@@ -46,5 +78,13 @@
   "forwards": 20,
   "kernels": 125.0,
   "math_ms": 3.3750321000000003
+ },
+ "unfused_N512_B5": {
+  "copies": 16.0,
+  "copy_ms": 0.02662705,
+  "elementwise_ms": 0.0,
+  "forwards": 20,
+  "kernels": 625.0,
+  "math_ms": 12.716273050000002
  }
 }
