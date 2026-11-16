@@ -176,15 +176,12 @@
   "span_ms": 15.495902300000001
  },
  "fused_N512_B1": {
-  "busy_ms": 7.08609255,
-  "copies": 19.0,
-  "copy_ms": 0.05255045,
+  "copies": 4.0,
+  "copy_ms": 0.00691685,
   "elementwise_ms": 0.0,
   "forwards": 20,
-  "gpu_ms": 8.300623893737793,
-  "kernels": 36.0,
-  "math_ms": 7.0335421,
-  "span_ms": 8.401605949999999
+  "kernels": 37.0,
+  "math_ms": 3.5372564
  },
  "fused_N512_B5": {
   "busy_ms": 35.43547855,
@@ -308,15 +305,12 @@
   "span_ms": 14.67312165
  },
  "graphs_N512_B1": {
-  "busy_ms": 13.077934,
   "copies": 8.0,
-  "copy_ms": 2.29860825,
-  "elementwise_ms": 2.75851885,
+  "copy_ms": 1.7246046499999999,
+  "elementwise_ms": 1.5388041499999998,
   "forwards": 20,
-  "gpu_ms": 13.373952388763428,
   "kernels": 801.0,
-  "math_ms": 8.0208069,
-  "span_ms": 13.2754462
+  "math_ms": 4.2046639500000005
  },
  "graphs_N512_B5": {
   "busy_ms": 51.965871,
@@ -440,15 +434,12 @@
   "span_ms": 16.4586234
  },
  "hf_N512_B1": {
-  "busy_ms": 13.478778349999999,
   "copies": 4.0,
-  "copy_ms": 2.3992801,
-  "elementwise_ms": 2.9433791499999997,
+  "copy_ms": 1.8007315,
+  "elementwise_ms": 1.64803195,
   "forwards": 20,
-  "gpu_ms": 14.819744110107422,
   "kernels": 797.0,
-  "math_ms": 8.1361191,
-  "span_ms": 15.7635276
+  "math_ms": 4.2797839
  },
  "hf_N512_B5": {
   "busy_ms": 52.70955155,
@@ -460,6 +451,22 @@
   "kernels": 803.0,
   "math_ms": 36.17567365,
   "span_ms": 54.498521200000006
+ },
+ "mega-head_N512_B1": {
+  "copies": 4.0,
+  "copy_ms": 0.00308,
+  "elementwise_ms": 0.0,
+  "forwards": 20,
+  "kernels": 1.0,
+  "math_ms": 3.50418025
+ },
+ "mega_N512_B1": {
+  "copies": 4.0,
+  "copy_ms": 0.0067456,
+  "elementwise_ms": 0.0,
+  "forwards": 20,
+  "kernels": 15.0,
+  "math_ms": 3.4923996
  },
  "unfused_N1024_B1": {
   "busy_ms": 13.52184915,
@@ -506,15 +513,12 @@
   "span_ms": 18.393940949999998
  },
  "unfused_N512_B1": {
-  "busy_ms": 7.600529,
-  "copies": 19.0,
-  "copy_ms": 0.05330565,
+  "copies": 4.0,
+  "copy_ms": 0.00690725,
   "elementwise_ms": 0.0,
   "forwards": 20,
-  "gpu_ms": 8.884176254272461,
-  "kernels": 124.0,
-  "math_ms": 7.547223349999999,
-  "span_ms": 8.99492525
+  "kernels": 125.0,
+  "math_ms": 3.5209665
  },
  "unfused_N512_B5": {
   "busy_ms": 38.0575891,

@@ -1,0 +1,11 @@
+gpu: NVIDIA GeForce RTX 4070 Laptop GPU (sm_89), sm_89 kernels
+model: 22 layers, hidden 384, intermediate 1152 (399 ms to open)
+weights: 288.3 MB f16, 4553.7 KB f32 (235 ms to prepare)
+uploaded in 37 ms
+2000 requests, 293 tokens on average (123–607); the first took 0.9 ms (wall, loading the kernels)
+  per request, wall (parse, tokenize, upload, run, download): mean 1.592, p50 1.678, p90 2.065, p99 2.574, max 2.885 ms
+  per request, GPU (embed to logits):                         mean 1.583, p50 1.670, p90 2.050, p99 2.564, max 2.873 ms
+  batches: 78 after the first, 25.2 requests and 7447 rows each on average (largest 8192 rows)
+  per batch, wall:                                           mean 40.464, p50 43.362, p90 44.359, p99 44.919, max 46.167 ms
+  per batch, GPU:                                            mean 40.222, p50 43.060, p90 44.138, p99 44.698, max 45.965 ms
+  throughput: 627 requests/s on the GPU, 624 requests/s wall; 5.40 µs per row on the GPU
