@@ -7,7 +7,7 @@ runs/<gpu>/
   timeline.json       scripts/profile.sh nsys (launches, GPU time by kernel type per forward)
   bench/<time>.json   megalaya.forward.bench (one file per invocation)
   eval/               megalaya.e2e.eval_typed (<model>.jsonl, <model>.meta.json)
-  plots/ index.html   megalaya.e2e.plots, megalaya.e2e.report
+  plots/              megalaya.e2e.plots
   profiles/           nsys / ncu / torch.profiler output (git-ignored, large)
 runs/summary.md, runs/roofline.png megalaya.forward.compare, across all GPUs
 

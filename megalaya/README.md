@@ -16,7 +16,7 @@ Pins the typed-decisions test split and builds fixed [B, N] batches from it.
 
 ### kernel_types.py
 Sorts CUDA kernels into coarse types (gemm, attention, elementwise, norm, copy, ...) by name, for
-the flame graphs and the kernel roofline.
+the flame graphs and the nsys timelines.
 
 ### runs.py
 Decides where results go: one `runs/<gpu>/` per GPU, or `MEGALAYA_RUN` to point at another.
@@ -57,7 +57,8 @@ Step latency (GPU and wall time, energy) at each N and B.
 Cross-GPU table (`runs/summary.md`) and forward-pass roofline (`runs/roofline.png`).
 
 ### kernel_roofline.py
-Per-kernel roofline from Nsight Compute counters, one plot per GPU.
+Exports per-kernel Nsight Compute counters (time, FLOPs, DRAM / L2 / shared-memory bytes) to
+`runs/<gpu>/kernels/*.csv`, which `compare.py` sums per forward for `runs/roofline.png`.
 
 ## e2e/
 
@@ -73,8 +74,8 @@ Latency of one request through the full runtime.
 torch.profiler run per model and backend, written as folded stacks with kernel names.
 
 ### plots.py
-Confusion matrices, latency CDF, reliability diagrams and interactive flame graphs (via the
-bundled `flamegraph.pl`).
+One folder per benchmark under `runs/<gpu>/plots/` (typed-decisions, jevbench, bfcl, anli, bright,
+mmlu-pro): confusion matrices (a row per model, in its own hue), reliability, latency CDF, and for the
+Decision Index benchmarks the kit's score against chance. Interactive flame graphs (via the bundled
+`flamegraph.pl`) stay in `plots/`.
 
-### report.py
-The per-GPU results page, `runs/<gpu>/index.html`.

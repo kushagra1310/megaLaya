@@ -8,7 +8,7 @@
 julia-cuda: GPU time per kernel and per Rust call stack that launched it (julia_cuda::flame's CUDA
 events around every launch), the counterpart of the torch.profiler GPU flame graphs; --cpu adds
 CPU samples of the host. -> runs/<gpu>/plots/flame_gpu_julia-cuda_{per-step,layer}.svg (and
-flame_cpu_...), which the results page (megalaya.e2e.report) picks up.
+flame_cpu_...).
 julia-rs: CPU samples of every thread (pprof's SIGPROF timer; no perf access needed).
 -> runs/<cpu>/plots/flame_cpu_julia-rs.svg.
 

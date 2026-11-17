@@ -1,10 +1,11 @@
-"""Coarse kernel types from CUDA kernel names, shared by the flame graphs and the kernel roofline."""
+"""Coarse kernel types from CUDA kernel names, shared by the flame graphs and the nsys timelines."""
 
 import re
 
 # first match wins: attention before gemm (fmha kernels are cutlass too), norm/softmax before reduce
 KERNEL_TYPES = [
     ("layer", r"^layer$"),  # julia-cuda's persistent layer kernel: a whole encoder layer
+    ("megakernel", r"^model(_head)?$"),  # julia-cuda's megakernel: the whole forward (and head)
     ("attention", r"fmha|flash|attention|sdpa"),
     ("gemm", r"gemm|gemv|cutlass|cublas|xmma|matmul|_mm_|bmm"),
     ("norm", r"norm"),

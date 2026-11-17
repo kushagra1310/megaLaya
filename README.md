@@ -43,7 +43,7 @@ Laya `convaiinnovations/laya@7b928d82` only when it is evaluated) and the pinned
 
 Everything runs from the repo root through `make`. Single steps call the Python modules
 directly; the full protocol, profiling and clock locking call the scripts in `scripts/`.
-Targets never trigger each other, so re-running `make report` does not redo the eval.
+Targets never trigger each other, so re-running `make plots` does not redo the eval.
 
 **Steps 1-3 with julia-cuda** (`scripts/measure.sh`, one GPU): julia-cuda's library and CLI
 for this GPU's tier (`scripts/julia_cuda.py fetch` from its CI with `GITHUB_TOKEN` or
@@ -60,7 +60,7 @@ scripts/measure.sh --baselines --no-profile  # with the PyTorch baselines (sm_80
 ```
 
 **Full protocol** (`scripts/run_gpu.sh`, one GPU): env, roofline, check, bench (steps 1-4 at
-B = 1 and 5), then eval, plots and report. `check` must pass before anything is timed.
+B = 1 and 5), then eval and plots. `check` must pass before anything is timed.
 
 ```sh
 make all                              # everything, GPU 0
@@ -76,22 +76,21 @@ srun --gres=gpu:1 make all            # SLURM: uses the allocated GPU
 | `make env`: GPU features, toolchain, clocks            | `make eval`: accuracy + case latency (`MODELS="julia laya"`)    |
 | `make roofline`: measured peaks, per-N floors          | `make trial`: one request through the full runtime              |
 | `make check`: `BACKENDS` against step 1                | `make plots`: confusion, latency CDF, reliability, flame graphs |
-| `make bench`: latency of `BACKENDS` at `SEQ` × `BATCH` | `make report`: `runs/<gpu>/index.html`                          |
-| `make test`: pytest                                    | `make e2e`: eval, plots, report                                 |
+| `make bench`: latency of `BACKENDS` at `SEQ` × `BATCH` | `make e2e`: eval, plots                                         |
+| `make test`: pytest                                    |                                                                 |
 
 **Profiling** (`scripts/profile.sh` for the Nsight tools):
 
 ```sh
 make flame BACKEND=graphs           # torch.profiler on Julia and Laya, then interactive flame-graph SVGs
-make kernel-roofline SEQ=512        # ncu counters per kernel -> runs/<gpu>/plots/kernel_roofline.png
+make kernel-roofline SEQ=512        # ncu counters per kernel -> runs/<gpu>/kernels/*.csv (bytes for runs/roofline.png)
 make nsys SEQ=512                   # Nsight Systems timeline per backend x N
 make ncu SEQ=512                    # full Nsight Compute report per backend x N (slow)
 ```
 
-The flame graphs open in a browser (hover, click to zoom, Ctrl+F to search). The kernel roofline
-replays the whole application once per counter pass with warm caches (one forward per shape), and
-draws each kernel against the hardware peaks at the clocks it actually ran at, and against what a
-large cuBLAS GEMM and copy reach. Its shared-memory / L2 / DRAM bytes also feed `runs/roofline.png`. ncu needs GPU counter access (admin, or
+The flame graphs open in a browser (hover, click to zoom, Ctrl+F to search). The kernel-roofline
+capture replays the whole application once per counter pass with warm caches (one forward per
+shape); its shared-memory / L2 / DRAM bytes feed `runs/roofline.png`. ncu needs GPU counter access (admin, or
 `NVreg_RestrictProfilingToAdminUsers=0`).
 
 **Clocks.** Without arguments the lock uses each clock's max. Laptop GPUs cannot hold their max
@@ -115,7 +114,7 @@ Run `make all` on each machine, commit `runs/<gpu>/`, pull everything together, 
 floor) and `runs/roofline.png` (one hierarchical roofline per GPU: every step's whole forward at
 N = 128 / 512 / 1024 against shared memory, L2 and DRAM, labelled with its GPU time; a GPU without a
 `make kernel-roofline` capture shows only the analytic DRAM point). Profiler output (`runs/<gpu>/profiles/`) stays local because it is
-large; the kernel roofline's per-kernel CSVs (`runs/<gpu>/kernels/`) are small and committed.
+large; the per-kernel ncu CSVs (`runs/<gpu>/kernels/`) are small and committed.
 To redo a collected run's plots on another machine, set `MEGALAYA_RUN=runs/<gpu>`.
 
 ## Measurements so far
@@ -172,10 +171,10 @@ megalaya/
   forward/           model forward only, fixed [B, N]
     env.py roofline.py bench.py   machine report, peaks + floors, step latency
     compare.py       cross-GPU table and forward-pass roofline per GPU
-    kernel_roofline.py   per-kernel roofline from Nsight Compute, one plot per GPU
+    kernel_roofline.py   per-kernel Nsight Compute counters -> runs/<gpu>/kernels/*.csv
   e2e/               full runtime on real requests
     eval_typed.py trial_run.py   typed-decisions accuracy, request latency
-    profile_run.py plots.py report.py   profiling, plots + flame graphs, HTML report
+    profile_run.py plots.py   profiling, plots + flame graphs
 Makefile             `make help`: every step as a target; protocol, profiling and clocks via scripts/
 kernels/             julia-cuda (GPU, steps 3-4) and julia-rs (CPU) as submodules (see kernels/README.md)
 scripts/             run_gpu.sh (whole protocol, one GPU), measure.sh (steps 1-3 with julia-cuda),

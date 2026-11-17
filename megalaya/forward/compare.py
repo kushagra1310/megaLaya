@@ -229,7 +229,6 @@ def table(gpus):
     return "\n".join(lines) + "\n"
 
 
-MARKERS = {128: "o", 512: "s", 1024: "^"}
 LEVEL_LINES = ("-.", ":")  # L2, shared-memory roofs
 
 
@@ -237,7 +236,7 @@ def measured_bytes(g, batch):
     """{(backend, N): (shared, L2, DRAM bytes)} of one forward from runs/<g>/kernels/*.csv, and the
     hardware {"L2": GB/s, "shared": GB/s} averaged over those captures. Empty for CSVs exported
     before shared memory and L2 were recorded."""
-    from .kernel_roofline import kernels  # kernel_roofline imports this module
+    from .kernel_roofline import kernels
 
     levels, bw = {}, {"L2": [], "shared": []}
     for f in sorted((ROOT / g / "kernels").glob(f"*_N*_B{batch}.csv")):
@@ -254,120 +253,94 @@ def measured_bytes(g, batch):
 
 
 def roofline(gpus, batch):
+    """runs/roofline.png: a column per GPU, a row per N, every step's whole forward in each panel."""
     names = [g for g in gpus if gpus[g]["work"] and all(gpus[g]["peaks"])]
     if batch != 1 or not names:
         print(
             "skip roofline.png: needs roofline.json (B = 1 rows) on at least one GPU, and --batch 1"
         )
         return None
+    ns = sorted({n for g in names for n in gpus[g]["work"]})
     fig, axes = plt.subplots(
-        1, len(names), figsize=(6 * len(names), 5.2), squeeze=False, facecolor=SURFACE
+        len(ns), len(names), figsize=(5.2 * len(names), 4.2 * len(ns)), squeeze=False, facecolor=SURFACE
     )
-    for ax, g in zip(axes[0], names):
+    for col, g in enumerate(names):
         tflops, gbps = gpus[g]["peaks"]
         levels, cache_gbps = measured_bytes(g, batch)
-        ax.set_facecolor(SURFACE)
-        x = np.logspace(-1, 4, 300)
-        bottom = tflops / 100
-        ax.plot(
-            x, np.minimum(tflops, gbps * x / 1e3), color=INK, linewidth=1.5, zorder=1
-        )
-        for (name, bw), style in zip(cache_gbps.items(), LEVEL_LINES):
-            ax.plot(x, np.minimum(tflops, bw * x / 1e3), color=INK2, linewidth=1, linestyle=style, zorder=1)
-            ax.text(  # just left of where the slope meets the compute roof
-                tflops * 1e3 / bw / 1.1, tflops * 1.08, f"{name} {bw / 1e3:.1f} TB/s",
-                fontsize=7, color=INK2, ha="right",
-            )
         ridge = tflops * 1e3 / gbps
-        ax.axvline(ridge, color=GRID, linestyle="--", linewidth=1)
-        ax.text(
-            ridge * 1.08,
-            tflops * 1.25,
-            f"ridge {ridge:.0f} FLOP/B",
-            fontsize=7,
-            color=INK2,
-        )
-        xs = []
-        for n, (flops, nbytes) in sorted(gpus[g]["work"].items()):
-            ai = flops / nbytes
+        xs = [ridge]
+        for row, n in enumerate(ns):
+            ax = axes[row, col]
+            ax.set_facecolor(SURFACE)
+            if not any(k[1:] == (n, batch) for k in gpus[g]["ms"]):  # nothing benched at this N
+                ax.set_axis_off()
+                continue
+            x = np.logspace(-1, 4, 300)
+            ax.plot(x, np.minimum(tflops, gbps * x / 1e3), color=INK, linewidth=1.5, zorder=1)
+            for (name, bw), style in zip(cache_gbps.items(), LEVEL_LINES):
+                ax.plot(x, np.minimum(tflops, bw * x / 1e3), color=INK2, linewidth=1, linestyle=style, zorder=1)
+                ax.text(  # just left of where the slope meets the compute roof
+                    tflops * 1e3 / bw / 1.1, tflops * 1.08, f"{name} {bw / 1e3:.1f} TB/s",
+                    fontsize=7, color=INK2, ha="right",
+                )
+            ax.text(tflops * 1e3 / gbps * 1.1, tflops * 1.08, f"DRAM {gbps:.0f} GB/s", fontsize=7, color=INK)
+            ax.axvline(ridge, color=GRID, linestyle="--", linewidth=1)
+            flops, nbytes = gpus[g]["work"][n]
             times = {s: gpus[g]["ms"].get((s, n, batch), {}).get("median") for s in LADDER}
             times = {s: v for s, v in times.items() if v is not None}
             fastest = min(times, key=times.get, default=None)
             for s, ms in times.items():
                 perf = flops / (ms * 1e-3) / 1e12
-                m = MARKERS.get(n, "o")
+                ai = flops / nbytes
                 if (s, n) in levels:  # measured: shared, L2, DRAM at the same y, joined
                     smem, l2, ai = (flops / b for b in levels[s, n])
                     xs += [smem, l2]
                     ax.plot([min(smem, l2), ai], [perf, perf], color=COLORS[s], linewidth=0.8, zorder=2)
-                    ax.scatter(smem, perf, marker=m, s=30, facecolor=SURFACE, edgecolor=COLORS[s], linewidth=1.2, zorder=3)
-                    ax.scatter(l2, perf, marker=m, s=60, facecolor=SURFACE, edgecolor=COLORS[s], linewidth=1.2, zorder=3)
+                    ax.scatter(smem, perf, s=22, facecolor=SURFACE, edgecolor=COLORS[s], linewidth=1.2, zorder=3)
+                    ax.scatter(l2, perf, s=45, facecolor=SURFACE, edgecolor=COLORS[s], linewidth=1.2, zorder=3)
                 xs.append(ai)
-                ax.scatter(
-                    ai,
-                    perf,
-                    marker=m,
-                    s=70,
-                    color=COLORS[s],
-                    edgecolor=SURFACE,
-                    linewidth=1.2,
-                    zorder=3,
+                ax.scatter(ai, perf, s=55, color=COLORS[s], edgecolor=SURFACE, linewidth=1.2, zorder=3)
+                if s in ("hf", fastest):  # label step 1 and the fastest; the rest are in summary.md
+                    ax.annotate(
+                        f"{ms:.1f} ms", (ai, perf), xytext=(6, -10 if s == "hf" else 5),
+                        textcoords="offset points", fontsize=7, color=COLORS[s],
+                    )
+            ax.set_xscale("log")
+            ax.set_yscale("log")
+            ax.set_ylim(tflops / 100, tflops * 2.5)
+            ax.grid(True, which="major", color=GRID, linewidth=0.6)
+            ax.set_axisbelow(True)
+            for side in ("top", "right"):
+                ax.spines[side].set_visible(False)
+            ax.tick_params(colors=INK2)
+            if row == len(ns) - 1:
+                ax.set_xlabel("useful FLOP per byte", color=INK2)
+            if col == 0:
+                ax.set_ylabel(f"N = {n}\nachieved TFLOP/s (useful FLOPs / GPU time)", color=INK2)
+            if row == 0:
+                env = gpus[g]["env"]
+                ax.set_title(
+                    f"{env.get('gpu', g)} · B = {batch}\n{clock_label(env)}\n"
+                    f"compute roof: measured GEMM {tflops:.1f} TFLOP/s"
+                    + ("" if levels else "\nDRAM only, analytic (no ncu capture)"),
+                    loc="left", fontsize=9, color=INK,
                 )
-                if s not in ("hf", fastest):
-                    continue  # label step 1 and the fastest only; the rest are in summary.md
-                below = s == "hf"  # step 1 is slowest, so lowest: label it under, the fastest over
-                ax.annotate(
-                    f"{ms:.1f} ms",
-                    (ai, perf),
-                    xytext=(0, -12 if below else 7),
-                    textcoords="offset points",
-                    ha="center",
-                    fontsize=7,
-                    color=COLORS[s],
-                )
-        ax.set_xscale("log")
-        ax.set_yscale("log")
-        ax.set_xlim(min(10, 10 ** np.floor(np.log10(min(xs, default=10) / 1.2))), 1e4)
-        ax.set_ylim(bottom, tflops * 2.5)
-        ax.grid(True, which="major", color=GRID, linewidth=0.6)
-        ax.set_axisbelow(True)
-        for side in ("top", "right"):
-            ax.spines[side].set_visible(False)
-        ax.tick_params(colors=INK2)
-        ax.set_xlabel(
-            "arithmetic intensity of the forward, useful FLOP per byte", color=INK2
-        )
-        ax.set_ylabel("achieved TFLOP/s (useful FLOPs / GPU time)", color=INK2)
-        env = gpus[g]["env"]
-        ax.set_title(
-            f"{env.get('gpu', g)} · B = {batch}\n{clock_label(env)}\n"
-            f"roof: measured {tflops:.1f} TFLOP/s, DRAM {gbps:.0f} GB/s"
-            + ("" if levels else " · DRAM only, analytic (no ncu capture)"),
-            loc="left",
-            fontsize=9,
-            color=INK,
-        )
+        lo = min(10, 10 ** np.floor(np.log10(min(xs) / 1.2)))
+        for ax in axes[:, col]:
+            ax.set_xlim(lo, 1e4)
     handles = [
         Line2D([], [], marker="o", linestyle="", color=COLORS[s], label=NAMES[s])
         for s in LADDER
         if any(k[0] == s and k[2] == batch for g in names for k in gpus[g]["ms"])
     ]
     handles += [
-        Line2D([], [], marker=m, linestyle="", color=INK2, label=f"N = {n}")
-        for n, m in MARKERS.items()
-    ]
-    handles += [
-        Line2D([], [], marker="o", linestyle="", color=INK2, label="DRAM"),
-        Line2D([], [], marker="o", linestyle="", markersize=7, markerfacecolor=SURFACE, color=INK2, label="L2"),
-        Line2D([], [], marker="o", linestyle="", markersize=5, markerfacecolor=SURFACE, color=INK2, label="shared memory"),
+        Line2D([], [], marker="o", linestyle="", color=INK2, label="bytes from DRAM"),
+        Line2D([], [], marker="o", linestyle="", markersize=7, markerfacecolor=SURFACE, color=INK2, label="bytes from L2"),
+        Line2D([], [], marker="o", linestyle="", markersize=5, markerfacecolor=SURFACE, color=INK2,
+               label="bytes from shared memory"),
     ]
     axes[0][-1].legend(
-        handles=handles,
-        frameon=False,
-        loc="upper left",
-        bbox_to_anchor=(1, 1),
-        labelcolor=INK,
-        fontsize=8,
+        handles=handles, frameon=False, loc="upper left", bbox_to_anchor=(1, 1), labelcolor=INK, fontsize=8,
     )
     fig.tight_layout()
     path = ROOT / "roofline.png"
