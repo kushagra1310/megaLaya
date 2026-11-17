@@ -1,0 +1,176 @@
+
+== julia-cuda's library and CLI  (11:27:51)
+-rwxrwxr-x 1 manasm manasm 4722752 Nov 17 10:39 kernels/julia-cuda/dist/julia-cuda-sm_89
+-rw-rw-r-- 1 manasm manasm 3647616 Nov 17 10:39 kernels/julia-cuda/dist/libjulia_cuda-sm_89.so
+name, driver_version, compute_cap, memory.total [MiB], clocks.max.sm [MHz], power.limit [W]
+NVIDIA RTX 5000 Ada Generation, 560.35.05, 8.9, 32760 MiB, 3105 MHz, 250.00 W
+NVIDIA RTX 5000 Ada Generation, 560.35.05, 8.9, 32760 MiB, 3105 MHz, 250.00 W
+NVIDIA RTX 5000 Ada Generation, 560.35.05, 8.9, 32760 MiB, 3105 MHz, 250.00 W
+[shim] skipping uv sync (torch cu126 kept for driver 560)
+
+== environment  (11:27:51)
+wrote /scratch/manas/runs/RTX-5000-Ada-Generation/env.json
+host                               pkgpu
+python                             3.14.0rc2
+torch                              2.14.1+cu126
+torch_cuda                         12.6
+cuda_home                          /scratch/manas/.venv/lib/python3.14/site-packages/nvidia/cu13
+nvcc                               Cuda compilation tools, release 13.2, V13.2.86
+gpu                                NVIDIA RTX 5000 Ada Generation
+compute_capability                 8.9
+sms                                100
+vram_gib                           31.5
+l2_mib                             64.0
+smem_per_block_optin_kib           99
+smem_per_sm_kib                    100
+features:
+  bf16 tensor cores                True
+  cp.async (LDGSTS)                True
+  mbarrier (arrive/wait)           True
+  fp8 tensor cores                 True
+  TMA + mbarrier expect_tx         False
+  thread-block clusters / DSMEM    False
+wgmma                              False
+uuid                               GPU-ff85a486-def7-3cc9-11d3-3f5b9dba7a34
+locked_sm_mhz                      None
+locked_mem_mhz                     None
+clocks_locked                      False
+nvidia_smi:
+  driver                           560.35.05
+  sm_clock                         240 MHz
+  sm_clock_max                     3105 MHz
+  mem_clock                        405 MHz
+  mem_clock_max                    9001 MHz
+  power_limit                      250.00 W
+  persistence                      Disabled
+
+NOTE: nvcc 13.x but torch is built for CUDA 12.6; torch extensions need the same major version.
+
+== julia-cuda: --check, --time, and the 2,000 questions alone and as batches of 1024,2048,4096,8192,16384 rows  (11:27:54)
+Fetching 46 files:   0%|          | 0/46 [00:00<?, ?it/s]Fetching 46 files: 100%|██████████| 46/46 [00:00<00:00, 1079.82it/s]
+per-step-1   1451/2000 correct; GPU {'mean': 0.939, 'p50': 0.944, 'p90': 1.036, 'p99': 1.175, 'max': 4.947}; wall {'mean': 1.091, 'p50': 1.095, 'p90': 1.208, 'p99': 1.515, 'max': 5.13}; SM 2685.0 MHz (2070.0-2700.0), 60 C, throttle -
+layer-1      1451/2000 correct; GPU {'mean': 0.979, 'p50': 0.92, 'p90': 1.157, 'p99': 1.236, 'max': 1.266}; wall {'mean': 1.108, 'p50': 1.055, 'p90': 1.283, 'p99': 1.432, 'max': 4.03}; SM 2700.0 MHz (2640.0-2700.0), 62 C, throttle -
+mega-1       1451/2000 correct; GPU {'mean': 0.959, 'p50': 0.897, 'p90': 1.134, 'p99': 1.209, 'max': 1.237}; wall {'mean': 1.123, 'p50': 1.108, 'p90': 1.292, 'p99': 1.476, 'max': 1.8}; SM 2700.0 MHz (2550.0-2700.0), 63 C, throttle -
+per-step-batch-1024-1 1451/2000 correct; GPU {'mean': 0.561, 'p50': 0.561, 'p90': 0.781, 'p99': 1.228, 'max': 1.266}; wall {'mean': 0.579, 'p50': 0.576, 'p90': 0.801, 'p99': 1.247, 'max': 1.931}; SM 2685.0 MHz (2490.0-2700.0), 61 C, throttle -
+per-step-batch-2048-1 1452/2000 correct; GPU {'mean': 0.396, 'p50': 0.417, 'p90': 0.513, 'p99': 0.845, 'max': 0.875}; wall {'mean': 0.411, 'p50': 0.433, 'p90': 0.533, 'p99': 0.866, 'max': 0.899}; SM 2700.0 MHz (2325.0-2700.0), 60 C, throttle -
+per-step-batch-4096-1 1452/2000 correct; GPU {'mean': 0.333, 'p50': 0.35, 'p90': 0.444, 'p99': 0.585, 'max': 0.731}; wall {'mean': 0.341, 'p50': 0.358, 'p90': 0.453, 'p99': 0.596, 'max': 0.744}; SM 2700.0 MHz (1080.0-2700.0), 62 C, throttle -
+per-step-batch-8192-1 1451/2000 correct; GPU {'mean': 0.333, 'p50': 0.349, 'p90': 0.435, 'p99': 0.537, 'max': 0.594}; wall {'mean': 0.345, 'p50': 0.361, 'p90': 0.448, 'p99': 0.551, 'max': 0.608}; SM 2700.0 MHz (1980.0-2700.0), 62 C, throttle -
+per-step-batch-16384-1 1450/2000 correct; GPU {'mean': 0.343, 'p50': 0.367, 'p90': 0.436, 'p99': 0.504, 'max': 0.504}; wall {'mean': 0.355, 'p50': 0.379, 'p90': 0.448, 'p99': 0.516, 'max': 0.516}; SM 2685.0 MHz (1815.0-2700.0), 60 C, throttle -
+layer-batch-1024-1 1450/2000 correct; GPU {'mean': 0.605, 'p50': 0.605, 'p90': 0.865, 'p99': 1.301, 'max': 1.337}; wall {'mean': 0.629, 'p50': 0.627, 'p90': 0.895, 'p99': 1.323, 'max': 2.404}; SM 2685.0 MHz (2490.0-2700.0), 62 C, throttle -
+layer-batch-2048-1 1450/2000 correct; GPU {'mean': 0.449, 'p50': 0.475, 'p90': 0.584, 'p99': 0.907, 'max': 0.972}; wall {'mean': 0.466, 'p50': 0.491, 'p90': 0.602, 'p99': 0.943, 'max': 0.995}; SM 2685.0 MHz (2340.0-2700.0), 61 C, throttle -
+layer-batch-4096-1 1451/2000 correct; GPU {'mean': 0.409, 'p50': 0.431, 'p90': 0.534, 'p99': 0.723, 'max': 0.888}; wall {'mean': 0.423, 'p50': 0.444, 'p90': 0.549, 'p99': 0.739, 'max': 0.906}; SM 2685.0 MHz (2250.0-2700.0), 61 C, throttle -
+layer-batch-8192-1 1452/2000 correct; GPU {'mean': 0.403, 'p50': 0.424, 'p90': 0.53, 'p99': 0.648, 'max': 0.714}; wall {'mean': 0.412, 'p50': 0.432, 'p90': 0.538, 'p99': 0.656, 'max': 0.723}; SM 2700.0 MHz (2100.0-2700.0), 61 C, throttle -
+layer-batch-16384-1 1451/2000 correct; GPU {'mean': 0.405, 'p50': 0.426, 'p90': 0.51, 'p99': 0.576, 'max': 0.576}; wall {'mean': 0.417, 'p50': 0.437, 'p90': 0.523, 'p99': 0.588, 'max': 0.588}; SM 2700.0 MHz (2085.0-2700.0), 61 C, throttle -
+per-step-2   1451/2000 correct; GPU {'mean': 0.948, 'p50': 0.948, 'p90': 1.045, 'p99': 1.185, 'max': 1.23}; wall {'mean': 1.126, 'p50': 1.105, 'p90': 1.318, 'p99': 1.759, 'max': 4.485}; SM 2685.0 MHz (2550.0-2700.0), 66 C, throttle sw_power_cap
+layer-2      1452/2000 correct; GPU {'mean': 0.984, 'p50': 0.926, 'p90': 1.163, 'p99': 1.244, 'max': 1.278}; wall {'mean': 1.182, 'p50': 1.184, 'p90': 1.35, 'p99': 1.657, 'max': 3.609}; SM 2685.0 MHz (2670.0-2700.0), 67 C, throttle -
+mega-2       1451/2000 correct; GPU {'mean': 0.959, 'p50': 0.9, 'p90': 1.14, 'p99': 1.213, 'max': 1.245}; wall {'mean': 1.137, 'p50': 1.12, 'p90': 1.303, 'p99': 1.478, 'max': 1.738}; SM 2685.0 MHz (2550.0-2700.0), 67 C, throttle -
+per-step-batch-1024-2 1451/2000 correct; GPU {'mean': 0.562, 'p50': 0.561, 'p90': 0.785, 'p99': 1.236, 'max': 1.272}; wall {'mean': 0.603, 'p50': 0.594, 'p90': 0.851, 'p99': 1.267, 'max': 2.007}; SM 2685.0 MHz (2505.0-2685.0), 66 C, throttle -
+per-step-batch-2048-2 1451/2000 correct; GPU {'mean': 0.397, 'p50': 0.419, 'p90': 0.516, 'p99': 0.848, 'max': 0.878}; wall {'mean': 0.412, 'p50': 0.434, 'p90': 0.533, 'p99': 0.867, 'max': 0.899}; SM 2685.0 MHz (2310.0-2685.0), 64 C, throttle -
+per-step-batch-4096-2 1451/2000 correct; GPU {'mean': 0.329, 'p50': 0.346, 'p90': 0.438, 'p99': 0.578, 'max': 0.716}; wall {'mean': 0.346, 'p50': 0.36, 'p90': 0.453, 'p99': 0.68, 'max': 1.06}; SM 2550.0 MHz (2175.0-2685.0), 66 C, throttle -
+per-step-batch-8192-2 1451/2000 correct; GPU {'mean': 0.335, 'p50': 0.351, 'p90': 0.434, 'p99': 0.542, 'max': 0.598}; wall {'mean': 0.347, 'p50': 0.363, 'p90': 0.447, 'p99': 0.556, 'max': 0.613}; SM 2550.0 MHz (990.0-2685.0), 63 C, throttle -
+per-step-batch-16384-2 1451/2000 correct; GPU {'mean': 0.342, 'p50': 0.369, 'p90': 0.434, 'p99': 0.492, 'max': 0.492}; wall {'mean': 0.354, 'p50': 0.381, 'p90': 0.445, 'p99': 0.504, 'max': 0.504}; SM 2685.0 MHz (1785.0-2685.0), 63 C, throttle -
+layer-batch-1024-2 1451/2000 correct; GPU {'mean': 0.608, 'p50': 0.608, 'p90': 0.872, 'p99': 1.305, 'max': 1.343}; wall {'mean': 0.631, 'p50': 0.63, 'p90': 0.901, 'p99': 1.329, 'max': 1.372}; SM 2610.0 MHz (2460.0-2685.0), 64 C, throttle -
+layer-batch-2048-2 1452/2000 correct; GPU {'mean': 0.452, 'p50': 0.478, 'p90': 0.589, 'p99': 0.913, 'max': 0.98}; wall {'mean': 0.468, 'p50': 0.494, 'p90': 0.607, 'p99': 0.935, 'max': 1.005}; SM 2685.0 MHz (2325.0-2685.0), 64 C, throttle -
+layer-batch-4096-2 1450/2000 correct; GPU {'mean': 0.413, 'p50': 0.436, 'p90': 0.539, 'p99': 0.727, 'max': 0.888}; wall {'mean': 0.427, 'p50': 0.45, 'p90': 0.555, 'p99': 0.743, 'max': 0.906}; SM 2685.0 MHz (2235.0-2685.0), 64 C, throttle -
+layer-batch-8192-2 1450/2000 correct; GPU {'mean': 0.407, 'p50': 0.425, 'p90': 0.53, 'p99': 0.651, 'max': 0.722}; wall {'mean': 0.42, 'p50': 0.437, 'p90': 0.543, 'p99': 0.665, 'max': 0.735}; SM 2685.0 MHz (2100.0-2685.0), 63 C, throttle -
+layer-batch-16384-2 1451/2000 correct; GPU {'mean': 0.404, 'p50': 0.425, 'p90': 0.512, 'p99': 0.581, 'max': 0.581}; wall {'mean': 0.417, 'p50': 0.436, 'p90': 0.529, 'p99': 0.609, 'max': 0.609}; SM 2685.0 MHz (1042.0-2685.0), 63 C, throttle -
+per-step-3   1452/2000 correct; GPU {'mean': 0.945, 'p50': 0.947, 'p90': 1.045, 'p99': 1.186, 'max': 1.228}; wall {'mean': 1.091, 'p50': 1.091, 'p90': 1.219, 'p99': 1.567, 'max': 4.755}; SM 2685.0 MHz (2550.0-2685.0), 68 C, throttle -
+layer-3      1451/2000 correct; GPU {'mean': 0.985, 'p50': 0.927, 'p90': 1.164, 'p99': 1.248, 'max': 1.836}; wall {'mean': 1.174, 'p50': 1.185, 'p90': 1.343, 'p99': 1.526, 'max': 7.278}; SM 2685.0 MHz (2655.0-2685.0), 69 C, throttle -
+mega-3       1451/2000 correct; GPU {'mean': 0.962, 'p50': 0.904, 'p90': 1.143, 'p99': 1.221, 'max': 1.255}; wall {'mean': 1.129, 'p50': 1.102, 'p90': 1.302, 'p99': 1.542, 'max': 9.582}; SM 2685.0 MHz (2640.0-2685.0), 70 C, throttle -
+per-step-batch-1024-3 1450/2000 correct; GPU {'mean': 0.568, 'p50': 0.568, 'p90': 0.792, 'p99': 1.245, 'max': 1.82}; wall {'mean': 0.592, 'p50': 0.591, 'p90': 0.822, 'p99': 1.269, 'max': 1.853}; SM 2685.0 MHz (2460.0-2685.0), 67 C, throttle -
+per-step-batch-2048-3 1451/2000 correct; GPU {'mean': 0.398, 'p50': 0.42, 'p90': 0.517, 'p99': 0.847, 'max': 0.878}; wall {'mean': 0.414, 'p50': 0.436, 'p90': 0.534, 'p99': 0.874, 'max': 0.899}; SM 2685.0 MHz (2295.0-2685.0), 66 C, throttle -
+per-step-batch-4096-3 1451/2000 correct; GPU {'mean': 0.327, 'p50': 0.343, 'p90': 0.436, 'p99': 0.571, 'max': 0.713}; wall {'mean': 0.341, 'p50': 0.357, 'p90': 0.45, 'p99': 0.588, 'max': 0.732}; SM 2550.0 MHz (2160.0-2685.0), 68 C, throttle -
+per-step-batch-8192-3 1451/2000 correct; GPU {'mean': 0.335, 'p50': 0.352, 'p90': 0.438, 'p99': 0.542, 'max': 0.597}; wall {'mean': 0.347, 'p50': 0.364, 'p90': 0.449, 'p99': 0.555, 'max': 0.61}; SM 2685.0 MHz (1980.0-2685.0), 65 C, throttle -
+per-step-batch-16384-3 1451/2000 correct; GPU {'mean': 0.345, 'p50': 0.374, 'p90': 0.436, 'p99': 0.493, 'max': 0.493}; wall {'mean': 0.357, 'p50': 0.385, 'p90': 0.448, 'p99': 0.505, 'max': 0.505}; SM 2685.0 MHz (1740.0-2685.0), 65 C, throttle -
+layer-batch-1024-3 1451/2000 correct; GPU {'mean': 0.61, 'p50': 0.608, 'p90': 0.874, 'p99': 1.311, 'max': 1.345}; wall {'mean': 0.634, 'p50': 0.63, 'p90': 0.902, 'p99': 1.334, 'max': 2.806}; SM 2685.0 MHz (2445.0-2685.0), 66 C, throttle -
+layer-batch-2048-3 1452/2000 correct; GPU {'mean': 0.453, 'p50': 0.479, 'p90': 0.59, 'p99': 0.915, 'max': 0.982}; wall {'mean': 0.469, 'p50': 0.495, 'p90': 0.608, 'p99': 0.94, 'max': 1.004}; SM 2685.0 MHz (2310.0-2685.0), 65 C, throttle -
+layer-batch-4096-3 1450/2000 correct; GPU {'mean': 0.413, 'p50': 0.435, 'p90': 0.54, 'p99': 0.728, 'max': 0.895}; wall {'mean': 0.433, 'p50': 0.453, 'p90': 0.561, 'p99': 0.846, 'max': 1.201}; SM 2550.0 MHz (2235.0-2685.0), 65 C, throttle -
+layer-batch-8192-3 1452/2000 correct; GPU {'mean': 0.407, 'p50': 0.428, 'p90': 0.529, 'p99': 0.652, 'max': 0.716}; wall {'mean': 0.418, 'p50': 0.439, 'p90': 0.54, 'p99': 0.666, 'max': 0.73}; SM 2685.0 MHz (2100.0-2685.0), 64 C, throttle -
+layer-batch-16384-3 1451/2000 correct; GPU {'mean': 0.406, 'p50': 0.424, 'p90': 0.515, 'p99': 0.578, 'max': 0.578}; wall {'mean': 0.418, 'p50': 0.436, 'p90': 0.527, 'p99': 0.591, 'max': 0.591}; SM 2685.0 MHz (2055.0-2685.0), 65 C, throttle -
+GPU mean: per-step 0.944 ms, layer 0.983 ms (-3.9%)
+GPU mean: per-step 0.944 ms, mega 0.960 ms (-1.7%)
+GPU mean: per-step 0.944 ms, per-step-batch-1024 0.564 ms (+67.5%)
+GPU mean: per-step 0.944 ms, per-step-batch-2048 0.397 ms (+137.8%)
+GPU mean: per-step 0.944 ms, per-step-batch-4096 0.330 ms (+186.3%)
+GPU mean: per-step 0.944 ms, per-step-batch-8192 0.334 ms (+182.4%)
+GPU mean: per-step 0.944 ms, per-step-batch-16384 0.343 ms (+175.0%)
+GPU mean: per-step 0.944 ms, layer-batch-1024 0.608 ms (+55.3%)
+GPU mean: per-step 0.944 ms, layer-batch-2048 0.451 ms (+109.2%)
+GPU mean: per-step 0.944 ms, layer-batch-4096 0.412 ms (+129.3%)
+GPU mean: per-step 0.944 ms, layer-batch-8192 0.406 ms (+132.7%)
+GPU mean: per-step 0.944 ms, layer-batch-16384 0.405 ms (+133.1%)
+julia-cuda --check: ok -> /scratch/manas/runs/RTX-5000-Ada-Generation/julia-cuda-batch/check.log
+julia-cuda --time: ok -> /scratch/manas/runs/RTX-5000-Ada-Generation/julia-cuda-batch/time.log
+wrote /scratch/manas/runs/RTX-5000-Ada-Generation/julia-cuda-batch/summary.json
+
+== correctness of julia-cuda's backends (the batch ones included)  (11:30:51)
+Fetching 46 files:   0%|          | 0/46 [00:00<?, ?it/s]Fetching 46 files: 100%|██████████| 46/46 [00:00<00:00, 1106.26it/s]
+gpu: NVIDIA RTX 5000 Ada Generation (sm_89), sm_89 kernels
+                                   vs step 1               vs FP32 (step 1 in brackets)
+backend              N  dlogit  dprob   top-1    dlogit           dprob             top-1
+hf                 128   0.000  0.000  100.0%     2.060  0.295 (0.295)   97.0% ( 97.0%)  ok
+hf                 512   0.000  0.000  100.0%     1.449  0.228 (0.228)   99.0% ( 99.0%)  ok
+hf                1024   0.000  0.000  100.0%     1.449  0.162 (0.162)  100.0% (100.0%)  ok
+reference          128   0.062  0.007  100.0%     2.060  0.292 (0.295)   97.0% ( 97.0%)  ok
+reference          512   0.062  0.002  100.0%     1.449  0.228 (0.228)   99.0% ( 99.0%)  ok
+reference         1024   0.062  0.001  100.0%     1.449  0.162 (0.162)  100.0% (100.0%)  ok
+unfused            128   2.015  0.307   95.0%     0.235  0.039 (0.295)   98.0% ( 97.0%)  ok
+unfused            512   1.402  0.231   99.0%     0.168  0.036 (0.228)  100.0% ( 99.0%)  ok
+unfused           1024   1.454  0.112  100.0%     0.242  0.062 (0.162)  100.0% (100.0%)  ok
+fused              128   2.061  0.276   97.0%     0.225  0.036 (0.295)  100.0% ( 97.0%)  ok
+fused              512   1.365  0.207   99.0%     0.275  0.033 (0.228)  100.0% ( 99.0%)  ok
+fused             1024   1.418  0.120  100.0%     0.226  0.055 (0.162)  100.0% (100.0%)  ok
+mega               128   2.112  0.276   97.0%     0.178  0.037 (0.295)  100.0% ( 97.0%)  ok
+mega               512   1.435  0.218   99.0%     0.194  0.044 (0.228)  100.0% ( 99.0%)  ok
+mega              1024   1.410  0.120  100.0%     0.244  0.051 (0.162)  100.0% (100.0%)  ok
+unfused-batch      128   2.322  0.285   97.0%     0.262  0.034 (0.295)  100.0% ( 97.0%)  ok
+unfused-batch      512   1.467  0.215   99.0%     0.174  0.030 (0.228)  100.0% ( 99.0%)  ok
+unfused-batch     1024   1.501  0.112  100.0%     0.209  0.057 (0.162)  100.0% (100.0%)  ok
+fused-batch        128   2.305  0.284   97.0%     0.253  0.034 (0.295)  100.0% ( 97.0%)  ok
+fused-batch        512   1.428  0.237   99.0%     0.162  0.025 (0.228)  100.0% ( 99.0%)  ok
+fused-batch       1024   1.394  0.146  100.0%     0.207  0.049 (0.162)  100.0% (100.0%)  ok
+wrote /scratch/manas/runs/RTX-5000-Ada-Generation/check.json
+
+== forward latency, B = 1 and 5  (11:31:19)
+Fetching 46 files:   0%|          | 0/46 [00:00<?, ?it/s]Fetching 46 files: 100%|██████████| 46/46 [00:00<00:00, 1270.25it/s]
+backend         step     N   B        gpu ms (95% CI)     p95  wall ms      mJ     W  SM MHz (min-max) mem MHz (min-max)  throttle
+graphs             2   128   1    2.001 (2.000-2.001)   2.100    2.013   252.1 124.7  2700 (2550-2700)  9000 (9000-9000)  -
+graphs             2   512   1    2.695 (2.694-2.695)   2.720    2.708   540.2 203.1  2685 (2685-2700)  9000 (9000-9000)  -
+graphs             2  1024   1    3.880 (3.879-3.881)   3.914    3.893   819.9 211.7  2655 (2655-2700)  9000 (9000-9000)  sw_power_cap
+graphs             2   128   5    2.517 (2.517-2.518)   2.554    2.530   441.7 177.9  2685 (2685-2700)  9000 (9000-9000)  -
+graphs             2   512   5    6.606 (6.605-6.608)   6.738    6.620  1317.7 199.7  2400 (2385-2430)  9000 (9000-9000)  sw_power_cap
+graphs             2  1024   5 16.594 (16.590-16.600)  16.646   16.610  3579.6 215.6  2325 (2310-2340)  9000 (9000-9000)  sw_power_cap
+gpu: NVIDIA RTX 5000 Ada Generation (sm_89), sm_89 kernels
+unfused            -   128   1    0.923 (0.922-0.924)   0.935    0.936    58.4  66.8  2685 (2685-2685)  9000 (9000-9000)  -
+unfused            -   512   1    1.260 (1.258-1.261)   1.275    1.273   188.9 146.9  2685 (2520-2685)  9000 (9000-9000)  sw_power_cap
+unfused            -  1024   1    1.901 (1.900-1.903)   1.923    1.914   398.1 203.9  2430 (2385-2685)  9000 (9000-9000)  sw_power_cap
+unfused            -   128   5    4.176 (4.175-4.178)   4.220    4.194   644.4 147.3  2685 (2685-2685)  9000 (9000-9000)  -
+unfused            -   512   5    6.019 (6.014-6.029)   6.070    6.032  1318.4 218.4  2460 (2460-2490)  9000 (9000-9000)  sw_power_cap
+unfused            -  1024   5    9.303 (9.299-9.308)   9.353    9.317  1961.1 210.3  2340 (2340-2355)  9000 (9000-9000)  sw_power_cap
+fused              3   128   1    0.866 (0.865-0.867)   0.878    0.879   124.9 136.0  2685 (2685-2685)  9000 (9000-9000)  -
+fused              3   512   1    1.352 (1.351-1.353)   1.364    1.364   225.8 162.9  2685 (2550-2685)  9000 (9000-9000)  sw_power_cap
+fused              3  1024   1    2.088 (2.086-2.089)   2.107    2.101   381.6 184.0  2385 (2355-2685)  9000 (9000-9000)  sw_power_cap
+fused              3   128   5    3.952 (3.951-3.954)   4.347    3.965   837.9 158.7  2685 (2685-2685)  9000 (9000-9000)  -
+fused              3   512   5    6.480 (6.469-6.485)   6.501    6.493  1670.5 212.2  2505 (2505-2685)  9000 (9000-9000)  sw_power_cap
+fused              3  1024   5 10.231 (10.227-10.244)  10.492   10.245  2392.0 211.8  2325 (2325-2670)  9000 (9000-9000)  sw_power_cap
+mega               4   128   1    0.844 (0.843-0.845)   0.857    0.857   137.7 149.9  2685 (2685-2685)  9000 (9000-9000)  -
+mega               4   512   1    1.332 (1.331-1.334)   1.346    1.346   334.4 193.9  2670 (2535-2685)  9000 (9000-9000)  sw_power_cap
+mega               4  1024   1    2.056 (2.053-2.057)   2.071    2.069   389.9 190.0  2565 (2355-2685)  9000 (9000-9000)  sw_power_cap
+mega               4   128   5    3.832 (3.830-3.833)   3.871    3.845   915.2 153.4  2685 (2670-2685)  9000 (9000-9000)  -
+mega               4   512   5    6.369 (6.364-6.372)   6.892    6.382  1460.0 215.2  2490 (2490-2550)  9000 (9000-9000)  sw_power_cap
+mega               4  1024   5 10.021 (10.017-10.024)  10.070   10.034  2194.4 219.0  2295 (2295-2325)  9000 (9000-9000)  sw_power_cap
+unfused-batch      -   128   1    0.907 (0.906-0.908)   1.264    0.920   183.4 206.8  2685 (2685-2685)  9000 (9000-9000)  -
+unfused-batch      -   512   1    1.280 (1.278-1.282)   1.309    1.294   233.7 184.9  2588 (2490-2685)  9000 (9000-9000)  sw_power_cap
+unfused-batch      -  1024   1    1.931 (1.930-1.932)   1.940    1.944   402.8 206.2  2475 (2355-2685)  9000 (9000-9000)  sw_power_cap
+unfused-batch      -   128   5    1.383 (1.382-1.386)   1.428    1.397   247.6 180.9  2640 (2490-2685)  9000 (9000-9000)  sw_power_cap
+unfused-batch      -   512   5    3.453 (3.451-3.455)   3.477    3.466   773.7 224.0  2220 (2205-2505)  9000 (9000-9000)  sw_power_cap
+unfused-batch      -  1024   5    7.146 (7.138-7.152)   7.179    7.160  1529.2 183.9  2115 (1057-2685)  9000 (9000-9000)  sw_power_cap
+fused-batch        -   128   1    0.880 (0.880-0.881)   0.888    0.893   383.7 110.1  2685 (2685-2685)  9000 (9000-9000)  -
+fused-batch        -   512   1    1.362 (1.361-1.362)   1.368    1.375   465.0 144.9  2565 (2550-2685)  9000 (9000-9000)  sw_power_cap
+fused-batch        -  1024   1    2.100 (2.099-2.101)   2.113    2.113   380.9 179.9  2445 (2355-2685)  9000 (9000-9000)  sw_power_cap
+fused-batch        -   128   5    1.452 (1.451-1.454)   1.493    1.465   257.3 179.2  2535 (2520-2685)  9000 (9000-9000)  sw_power_cap
+fused-batch        -   512   5    4.266 (4.265-4.267)   4.282    4.279  1171.7 205.5  2310 (2295-2685)  9000 (9000-9000)  sw_power_cap
+fused-batch        -  1024   5    8.056 (8.051-8.063)   8.106    8.069  1774.3 220.0  2145 (2130-2250)  9000 (9000-9000)  sw_power_cap
+wrote /scratch/manas/runs/RTX-5000-Ada-Generation/bench/20261117-113129.json
+done: /scratch/manas/runs/RTX-5000-Ada-Generation
+EXIT=0

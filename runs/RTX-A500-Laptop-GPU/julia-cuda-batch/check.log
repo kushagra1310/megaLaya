@@ -1,0 +1,259 @@
+gpu: NVIDIA RTX A500 Laptop GPU (sm_86), sm_80 kernels
+model: 22 layers, hidden 384, intermediate 1152 (386 ms to open)
+weights: 288.3 MB f16, 4553.7 KB f32 (283 ms to prepare)
+uploaded in 52 ms
+upload verified: both buffers bit-exact
+embed + qkv (layer 0) for 72 tokens: 0.255 ms, first call (wall clock)
+gemm configurations for 72 tokens on 16 SMs: qkv 32x64 split 1, wo 32x64 split 1, wi 32x64 split 1, wo_mlp 32x64 split 1
+embed: vs julia-rs 2.94e-4 relative; vs emulation 2 of 27648 values 1 ulp off, worst 1 ulp
+qkv (layer 0): vs julia-rs 3.23e-4 relative; vs emulation 1.05e-5 relative, worst 5 ulp
+the GEMMs, each layer from julia-rs's stream and attention output, 72 tokens (relative error vs julia-rs; stats: resstats row sums vs Σ of the output)
+  layer     qkv      attn o   x+o·Wo   GeGLU m  x+m·Wo2  stats
+      0  2.96e-4  0.00e0  2.86e-4  4.69e-4  3.64e-4  1.6e-7
+      1  2.91e-4  0.00e0  3.01e-4  5.47e-4  3.50e-4  2.0e-7
+      2  2.83e-4  0.00e0  2.89e-4  5.88e-4  3.62e-4  1.4e-7
+      3  3.09e-4  0.00e0  2.93e-4  5.87e-4  3.58e-4  1.6e-7
+      4  2.93e-4  0.00e0  2.95e-4  5.81e-4  3.84e-4  2.3e-7
+      5  3.06e-4  0.00e0  3.05e-4  5.76e-4  3.97e-4  1.6e-7
+      6  3.12e-4  0.00e0  2.93e-4  5.29e-4  3.84e-4  1.5e-7
+      7  2.95e-4  0.00e0  2.96e-4  5.25e-4  3.83e-4  1.4e-7
+      8  3.01e-4  0.00e0  3.01e-4  5.70e-4  3.61e-4  1.8e-7
+      9  3.18e-4  0.00e0  3.01e-4  5.62e-4  3.85e-4  1.9e-7
+     10  3.02e-4  0.00e0  2.93e-4  5.44e-4  3.62e-4  1.8e-7
+     11  3.04e-4  0.00e0  2.90e-4  2.32e-4  3.82e-4  1.4e-7
+     12  3.08e-4  0.00e0  3.02e-4  5.53e-4  3.14e-4  1.8e-7
+     13  2.98e-4  0.00e0  2.12e-4  5.56e-4  3.45e-4  1.9e-7
+     14  3.00e-4  0.00e0  2.74e-4  5.38e-4  3.16e-4  1.8e-7
+     15  3.21e-4  0.00e0  3.10e-4  5.68e-4  3.46e-4  1.3e-7
+     16  3.04e-4  0.00e0  3.44e-4  6.02e-4  4.06e-4  1.7e-7
+     17  3.06e-4  0.00e0  2.97e-4  5.01e-4  5.25e-4  2.1e-7
+     18  3.24e-4  0.00e0  1.95e-4  1.26e-4  2.66e-4  1.4e-7
+     19  3.14e-4  0.00e0  3.41e-4  5.78e-4  4.81e-4  1.4e-7
+     20  3.20e-4  0.00e0  3.61e-4  5.13e-4  5.11e-4  1.9e-7
+     21  3.37e-4  0.00e0  3.42e-4  5.57e-4  3.30e-4  2.0e-7
+  worst: qkv 3.37e-4, o 0.00e0, x+o·Wo 3.61e-4, m 6.02e-4, x+m·Wo2 5.25e-4, stats 2.3e-7
+each layer from julia-rs's stream, attention on the GPU, 72 tokens (relative error vs julia-rs; stats: resstats row sums vs Σ of the output)
+  layer     qkv      attn o   x+o·Wo   GeGLU m  x+m·Wo2  stats
+      0  2.96e-4  6.93e-4  2.91e-4  5.47e-4  3.98e-4  1.4e-7
+      1  2.91e-4  1.11e-3  3.10e-4  7.16e-4  3.78e-4  1.4e-7
+      2  2.83e-4  1.43e-3  3.09e-4  9.09e-4  4.03e-4  1.7e-7
+      3  3.09e-4  7.93e-4  3.05e-4  6.70e-4  3.82e-4  1.8e-7
+      4  2.93e-4  1.22e-3  3.27e-4  7.64e-4  4.27e-4  1.6e-7
+      5  3.06e-4  5.68e-4  3.11e-4  6.12e-4  4.07e-4  1.9e-7
+      6  3.12e-4  7.35e-4  3.13e-4  5.96e-4  4.00e-4  1.5e-7
+      7  2.95e-4  6.31e-4  3.08e-4  5.96e-4  3.94e-4  1.7e-7
+      8  3.01e-4  4.85e-4  3.10e-4  6.19e-4  3.74e-4  1.9e-7
+      9  3.18e-4  6.38e-4  3.21e-4  6.68e-4  4.12e-4  1.7e-7
+     10  3.02e-4  5.73e-4  3.09e-4  6.17e-4  3.76e-4  1.8e-7
+     11  3.04e-4  5.74e-4  3.05e-4  2.32e-4  3.82e-4  1.8e-7
+     12  3.08e-4  9.36e-4  3.02e-4  8.98e-4  3.14e-4  1.5e-7
+     13  2.98e-4  5.26e-4  2.13e-4  6.53e-4  3.45e-4  1.3e-7
+     14  3.00e-4  6.40e-4  2.74e-4  6.10e-4  3.16e-4  1.9e-7
+     15  3.21e-4  9.38e-4  3.10e-4  7.84e-4  3.47e-4  1.8e-7
+     16  3.04e-4  6.21e-4  3.44e-4  6.63e-4  4.06e-4  1.8e-7
+     17  3.06e-4  4.89e-4  2.97e-4  5.83e-4  5.25e-4  1.4e-7
+     18  3.24e-4  8.66e-4  1.97e-4  1.91e-4  1.92e-4  1.5e-7
+     19  3.14e-4  1.05e-3  3.42e-4  6.62e-4  4.82e-4  1.8e-7
+     20  3.20e-4  1.19e-3  3.61e-4  5.28e-4  5.11e-4  1.3e-7
+     21  3.37e-4  6.13e-4  3.43e-4  6.21e-4  3.31e-4  2.0e-7
+  worst: qkv 3.37e-4, o 1.43e-3, x+o·Wo 3.61e-4, m 9.09e-4, x+m·Wo2 5.25e-4, stats 2.0e-7
+the encoder, chained from embed's output, 72 tokens (relative error vs julia-rs; stats: resstats row sums vs Σ of the output)
+  layer     qkv      attn o   x+o·Wo   GeGLU m  x+m·Wo2  stats
+      0  3.23e-4  7.47e-4  3.71e-4  5.82e-4  4.34e-4  1.6e-7
+      1  4.10e-4  1.66e-3  4.88e-4  1.08e-3  5.37e-4  1.7e-7
+      2  4.72e-4  1.92e-3  5.73e-4  1.42e-3  6.34e-4  1.4e-7
+      3  7.07e-4  1.47e-3  6.70e-4  1.61e-3  7.26e-4  1.5e-7
+      4  5.95e-4  1.62e-3  7.68e-4  1.65e-3  8.37e-4  1.8e-7
+      5  7.20e-4  1.42e-3  8.79e-4  1.51e-3  8.95e-4  1.5e-7
+      6  8.94e-4  1.61e-3  9.30e-4  1.56e-3  9.11e-4  1.5e-7
+      7  7.92e-4  1.66e-3  9.41e-4  1.65e-3  9.27e-4  1.4e-7
+      8  8.51e-4  1.38e-3  9.42e-4  1.67e-3  9.02e-4  1.8e-7
+      9  1.02e-3  1.67e-3  9.46e-4  1.79e-3  1.01e-3  1.5e-7
+     10  9.36e-4  1.74e-3  1.04e-3  1.86e-3  1.05e-3  1.5e-7
+     11  1.08e-3  1.77e-3  1.08e-3  2.33e-4  3.87e-4  1.5e-7
+     12  1.18e-3  1.89e-3  3.66e-4  2.19e-3  3.04e-4  2.0e-7
+     13  1.32e-3  2.14e-3  3.67e-4  2.43e-3  4.89e-4  1.8e-7
+     14  1.37e-3  2.53e-3  5.35e-4  2.52e-3  6.19e-4  1.7e-7
+     15  1.69e-3  2.88e-3  6.59e-4  2.73e-3  5.82e-4  1.4e-7
+     16  1.53e-3  2.72e-3  6.07e-4  2.93e-3  6.41e-4  1.7e-7
+     17  1.78e-3  2.57e-3  6.97e-4  2.89e-3  7.29e-4  2.0e-7
+     18  2.12e-3  3.29e-3  7.12e-4  7.18e-3  4.33e-3  1.8e-7
+     19  2.10e-3  3.83e-3  4.33e-3  3.70e-3  4.31e-3  1.6e-7
+     20  2.24e-3  4.93e-3  4.37e-3  4.06e-3  4.22e-3  1.6e-7
+     21  2.56e-3  4.03e-3  4.27e-3  3.72e-3  4.31e-3  1.5e-7
+  worst: qkv 2.56e-3, o 4.93e-3, x+o·Wo 4.37e-3, m 7.18e-3, x+m·Wo2 4.33e-3, stats 2.0e-7
+every GEMM configuration on layer 1:
+  32x64 split 1      qkv 2.91e-4  x+o·Wo 3.01e-4  m 5.47e-4  x+m·Wo2 3.50e-4  stats 1.7e-7
+  32x64 split 2      qkv 2.91e-4  x+o·Wo 3.01e-4  m 5.47e-4  x+m·Wo2 3.50e-4  stats 2.1e-7
+  32x64 split 3      qkv 2.91e-4  x+o·Wo 3.01e-4  m 5.47e-4  x+m·Wo2 3.50e-4  stats 1.8e-7
+  32x64 split 4      qkv 2.91e-4  x+o·Wo 3.01e-4  m 5.47e-4  x+m·Wo2 3.50e-4  stats 1.8e-7
+  64x64 split 1      qkv 2.91e-4  x+o·Wo 3.01e-4  m 5.46e-4  x+m·Wo2 3.50e-4  stats 1.8e-7
+  64x64 split 2      qkv 2.91e-4  x+o·Wo 3.01e-4  m 5.47e-4  x+m·Wo2 3.50e-4  stats 1.8e-7
+  64x64 split 3      qkv 2.91e-4  x+o·Wo 3.01e-4  m 5.47e-4  x+m·Wo2 3.50e-4  stats 1.8e-7
+  64x64 split 4      qkv 2.91e-4  x+o·Wo 3.01e-4  m 5.47e-4  x+m·Wo2 3.50e-4  stats 1.8e-7
+  128x64 split 1     qkv 2.91e-4  x+o·Wo 3.01e-4  m 5.47e-4  x+m·Wo2 3.50e-4  stats 2.0e-7
+  128x64 split 2     qkv 2.91e-4  x+o·Wo 3.01e-4  m 5.47e-4  x+m·Wo2 3.50e-4  stats 1.8e-7
+  128x64 split 3     qkv 2.91e-4  x+o·Wo 3.01e-4  m 5.47e-4  x+m·Wo2 3.50e-4  stats 1.8e-7
+  128x64 split 4     qkv 2.91e-4  x+o·Wo 3.01e-4  m 5.47e-4  x+m·Wo2 3.50e-4  stats 1.7e-7
+  128w8x64 split 1   qkv 2.91e-4  x+o·Wo 3.01e-4  m 5.47e-4  x+m·Wo2 3.50e-4  stats 2.1e-7
+  128w8x64 split 2   qkv 2.91e-4  x+o·Wo 3.01e-4  m 5.47e-4  x+m·Wo2 3.50e-4  stats 2.0e-7
+  128w8x64 split 3   qkv 2.91e-4  x+o·Wo 3.01e-4  m 5.47e-4  x+m·Wo2 3.50e-4  stats 1.8e-7
+  128w8x64 split 4   qkv 2.91e-4  x+o·Wo 3.01e-4  m 5.47e-4  x+m·Wo2 3.50e-4  stats 2.0e-7
+each layer from julia-rs's stream, attention on the GPU, 363 tokens (relative error vs julia-rs; stats: resstats row sums vs Σ of the output)
+  worst: qkv 3.33e-4, o 1.11e-3, x+o·Wo 3.22e-4, m 9.24e-4, x+m·Wo2 5.07e-4, stats 2.7e-7
+the encoder, chained from embed's output, 363 tokens (relative error vs julia-rs; stats: resstats row sums vs Σ of the output)
+  worst: qkv 2.89e-3, o 5.52e-3, x+o·Wo 4.72e-3, m 7.82e-3, x+m·Wo2 4.80e-3, stats 3.6e-7
+head from julia-rs's encoder output: stream 2.84e-4, 4.08e-4, 4.84e-4 (input, then after each layer); logits [-9.526, -9.506, -10.177, -3.259] vs [-9.526, -9.507, -10.177, -3.259], max |Δ| 4.3e-4
+head on the marker rows only: last layer's 4 marker rows 4.42e-4; logits [-9.526, -9.506, -10.177, -3.259], max |Δ| 4.3e-4 from julia-rs, 4.8e-6 from the full head (3 of 4 bit-identical)
+forward pass, 72 tokens: logits [-9.523, -9.509, -10.179, -3.223] vs julia-rs [-9.526, -9.507, -10.177, -3.259], max |Δ| 3.6e-2; answer Choice(3) vs Choice(3) (probabilities [0.002, 0.002, 0.001, 0.995] vs [0.002, 0.002, 0.001, 0.995])
+head from julia-rs's encoder output: stream 2.84e-4, 4.14e-4, 4.98e-4 (input, then after each layer); logits [-9.627, -10.445, -10.476, -3.724] vs [-9.627, -10.445, -10.476, -3.725], max |Δ| 2.8e-4
+head on the marker rows only: last layer's 4 marker rows 4.55e-4; logits [-9.627, -10.444, -10.476, -3.724], max |Δ| 3.2e-4 from julia-rs, 1.2e-4 from the full head (0 of 4 bit-identical)
+forward pass, 363 tokens: logits [-9.622, -10.443, -10.478, -3.711] vs julia-rs [-9.627, -10.445, -10.476, -3.725], max |Δ| 1.3e-2; answer Choice(3) vs Choice(3) (probabilities [0.003, 0.001, 0.001, 0.995] vs [0.003, 0.001, 0.001, 0.995])
+the layer kernel (one launch per layer), 72 tokens: qkv 32/1 wo 32/1 wi 32/1 wo_mlp 32/1 kv 1/1, 32 blocks (relative error of the stream after each layer)
+  layer   chained: vs julia-rs   vs the per-step kernels   one launch per phase, vs julia-rs
+      0   4.34e-4             3.09e-5                  4.34e-4
+      1   5.37e-4             1.45e-4                  5.36e-4
+      2   6.38e-4             2.93e-4                  6.37e-4
+      3   7.32e-4             4.27e-4                  7.27e-4
+      4   8.46e-4             5.45e-4                  8.38e-4
+      5   9.18e-4             6.07e-4                  9.08e-4
+      6   9.46e-4             6.98e-4                  9.61e-4
+      7   9.51e-4             7.50e-4                  9.67e-4
+      8   9.57e-4             7.58e-4                  9.57e-4
+      9   1.05e-3             8.74e-4                  1.05e-3
+     10   1.08e-3             9.18e-4                  1.08e-3
+     11   3.87e-4             5.80e-5                  3.87e-4
+     12   3.05e-4             6.90e-5                  3.05e-4
+     13   4.90e-4             7.81e-5                  4.89e-4
+     14   6.20e-4             8.62e-5                  6.19e-4
+     15   5.83e-4             1.06e-4                  5.83e-4
+     16   6.43e-4             1.21e-4                  6.42e-4
+     17   7.33e-4             1.37e-4                  7.32e-4
+     18   2.19e-3             1.77e-3                  2.57e-3
+     19   2.16e-3             1.77e-3                  2.56e-3
+     20   2.05e-3             1.78e-3                  2.47e-3
+     21   2.15e-3             1.80e-3                  2.55e-3
+  worst: each layer from julia-rs's stream 5.25e-4; chained 2.19e-3 vs julia-rs, 1.80e-3 vs the per-step kernels; one launch per phase 2.57e-3 vs julia-rs
+  plan qkv 64/2 wo 32/3 wi 64/1 wo_mlp 32/4 kv 2/3: chained, worst 3.86e-3 vs julia-rs
+  plan qkv 32/1 wo 64/2 wi 32/2 wo_mlp 64/1 kv 4/2: chained, worst 1.40e-3 vs julia-rs
+  plan qkv 32/1 wo 32/1 wi 32/1 wo_mlp 32/1 kv 6/1: chained, worst 2.35e-3 vs julia-rs
+with the layer kernel: forward pass, 72 tokens: logits [-9.522, -9.504, -10.178, -3.246] vs julia-rs [-9.526, -9.507, -10.177, -3.259], max |Δ| 1.3e-2; answer Choice(3) vs Choice(3) (probabilities [0.002, 0.002, 0.001, 0.995] vs [0.002, 0.002, 0.001, 0.995])
+the layer kernel (one launch per layer), 363 tokens: qkv 64/1 wo 64/1 wi 64/1 wo_mlp 64/1 kv 1/1, 32 blocks (relative error of the stream after each layer)
+  layer   chained: vs julia-rs   vs the per-step kernels   one launch per phase, vs julia-rs
+      0   4.39e-4             2.24e-5                  4.39e-4
+      1   5.48e-4             1.43e-4                  5.47e-4
+      2   6.88e-4             3.26e-4                  6.88e-4
+      3   7.70e-4             4.65e-4                  7.72e-4
+      4   9.04e-4             6.34e-4                  9.09e-4
+      5   9.73e-4             7.43e-4                  9.85e-4
+      6   9.89e-4             8.00e-4                  9.99e-4
+      7   1.03e-3             8.65e-4                  1.05e-3
+      8   1.07e-3             8.96e-4                  1.08e-3
+      9   1.12e-3             9.54e-4                  1.12e-3
+     10   1.16e-3             1.01e-3                  1.16e-3
+     11   3.19e-4             1.02e-4                  3.16e-4
+     12   3.09e-4             1.23e-4                  3.06e-4
+     13   3.38e-4             1.45e-4                  3.34e-4
+     14   4.44e-4             1.64e-4                  4.41e-4
+     15   5.04e-4             2.12e-4                  4.99e-4
+     16   5.81e-4             2.49e-4                  5.77e-4
+     17   7.05e-4             3.10e-4                  6.99e-4
+     18   4.58e-3             6.73e-3                  5.20e-3
+     19   4.65e-3             6.75e-3                  5.21e-3
+     20   4.72e-3             6.75e-3                  5.28e-3
+     21   4.80e-3             6.77e-3                  5.39e-3
+  worst: each layer from julia-rs's stream 5.07e-4; chained 4.80e-3 vs julia-rs, 6.77e-3 vs the per-step kernels; one launch per phase 5.39e-3 vs julia-rs
+  plan qkv 64/2 wo 32/3 wi 64/1 wo_mlp 32/4 kv 2/3: chained, worst 6.52e-3 vs julia-rs
+  plan qkv 32/1 wo 64/2 wi 32/2 wo_mlp 64/1 kv 4/2: chained, worst 4.24e-3 vs julia-rs
+  plan qkv 64/1 wo 64/1 wi 64/1 wo_mlp 64/1 kv 6/1: chained, worst 4.22e-3 vs julia-rs
+with the layer kernel: forward pass, 363 tokens: logits [-9.624, -10.443, -10.476, -3.713] vs julia-rs [-9.627, -10.445, -10.476, -3.725], max |Δ| 1.2e-2; answer Choice(3) vs Choice(3) (probabilities [0.003, 0.001, 0.001, 0.995] vs [0.003, 0.001, 0.001, 0.995])
+the megakernel (embed and the layers in one launch), 72 tokens: qkv 32/1 wo 32/1 wi 32/1 wo_mlp 32/1 kv 1/1, 32 blocks
+  its embedding vs the embed kernel: 0 of 27648 values differ, worst 0 ulp
+  layers  vs julia-rs   vs the layer kernel
+       1  4.34e-4      1.71e-6
+       2  5.36e-4      1.05e-4
+       3  6.35e-4      1.92e-4
+       4  7.31e-4      4.15e-4
+       5  8.39e-4      5.63e-4
+       6  9.13e-4      6.15e-4
+       7  9.42e-4      6.42e-4
+       8  9.69e-4      7.99e-4
+       9  9.16e-4      7.61e-4
+      10  1.02e-3      8.78e-4
+      11  1.07e-3      9.52e-4
+      12  3.86e-4      6.02e-5
+      13  3.05e-4      8.11e-5
+      14  4.90e-4      8.77e-5
+      15  6.19e-4      9.48e-5
+      16  5.83e-4      1.11e-4
+      17  6.42e-4      1.24e-4
+      18  7.30e-4      1.51e-4
+      19  4.17e-3      3.58e-3
+      20  2.85e-3      3.66e-3
+      21  3.88e-3      4.37e-3
+      22  5.25e-3      5.93e-3
+  plan qkv 64/2 wo 32/3 wi 64/1 wo_mlp 32/4 kv 2/3, 32 blocks: the encoder's output 1.52e-3 vs julia-rs
+  plan qkv 32/1 wo 64/2 wi 32/2 wo_mlp 64/1 kv 4/2, 32 blocks: the encoder's output 5.71e-3 vs julia-rs
+  plan qkv 32/1 wo 32/1 wi 32/1 wo_mlp 32/1 kv 6/1, 32 blocks: the encoder's output 2.82e-3 vs julia-rs
+  worst: 5.25e-3 vs julia-rs, 5.93e-3 vs the layer kernel; other plans 5.71e-3 vs julia-rs
+with the megakernel: forward pass, 72 tokens: logits [-9.524, -9.504, -10.179, -3.228] vs julia-rs [-9.526, -9.507, -10.177, -3.259], max |Δ| 3.0e-2; answer Choice(3) vs Choice(3) (probabilities [0.002, 0.002, 0.001, 0.995] vs [0.002, 0.002, 0.001, 0.995])
+the megakernel with the head inside, 72 tokens: logits [-9.520, -9.502, -10.180, -3.242], max |Δ| 2.5e-4 from the launched head on the same run (0 of 4 bit-identical), 1.4e-2 from an earlier run's
+the megakernel with the head inside (preload), 72 tokens: logits [-9.519, -9.505, -10.179, -3.231], max |Δ| 4.4e-5 from the launched head on the same run (1 of 4 bit-identical), 5.6e-3 from an earlier run's
+with the head inside the megakernel: forward pass, 72 tokens: logits [-9.520, -9.502, -10.180, -3.242] vs julia-rs [-9.526, -9.507, -10.177, -3.259], max |Δ| 1.6e-2; answer Choice(3) vs Choice(3) (probabilities [0.002, 0.002, 0.001, 0.995] vs [0.002, 0.002, 0.001, 0.995])
+the megakernel (embed and the layers in one launch), 363 tokens: qkv 64/1 wo 64/1 wi 64/1 wo_mlp 64/1 kv 1/1, 32 blocks
+  its embedding vs the embed kernel: 0 of 139392 values differ, worst 0 ulp
+  layers  vs julia-rs   vs the layer kernel
+       1  4.39e-4      5.62e-6
+       2  5.47e-4      1.26e-4
+       3  6.84e-4      3.23e-4
+       4  7.71e-4      4.45e-4
+       5  9.12e-4      6.03e-4
+       6  9.74e-4      7.28e-4
+       7  1.00e-3      7.81e-4
+       8  1.04e-3      8.61e-4
+       9  1.07e-3      8.86e-4
+      10  1.12e-3      9.45e-4
+      11  1.16e-3      9.90e-4
+      12  3.17e-4      1.00e-4
+      13  6.66e-4      5.76e-4
+      14  3.39e-4      1.49e-4
+      15  4.41e-4      1.59e-4
+      16  4.98e-4      2.06e-4
+      17  5.80e-4      2.57e-4
+      18  7.02e-4      2.76e-4
+      19  5.70e-3      5.25e-3
+      20  5.14e-3      4.41e-3
+      21  4.89e-3      3.80e-3
+      22  4.42e-3      3.40e-3
+  plan qkv 64/2 wo 32/3 wi 64/1 wo_mlp 32/4 kv 2/3, 32 blocks: the encoder's output 6.17e-3 vs julia-rs
+  plan qkv 32/1 wo 64/2 wi 32/2 wo_mlp 64/1 kv 4/2, 32 blocks: the encoder's output 4.55e-3 vs julia-rs
+  plan qkv 64/1 wo 64/1 wi 64/1 wo_mlp 64/1 kv 6/1, 32 blocks: the encoder's output 5.27e-3 vs julia-rs
+  worst: 5.70e-3 vs julia-rs, 5.25e-3 vs the layer kernel; other plans 6.17e-3 vs julia-rs
+with the megakernel: forward pass, 363 tokens: logits [-9.626, -10.445, -10.476, -3.716] vs julia-rs [-9.627, -10.445, -10.476, -3.725], max |Δ| 8.3e-3; answer Choice(3) vs Choice(3) (probabilities [0.003, 0.001, 0.001, 0.995] vs [0.003, 0.001, 0.001, 0.995])
+the megakernel with the head inside, 363 tokens: logits [-9.622, -10.446, -10.477, -3.721], max |Δ| 1.6e-4 from the launched head on the same run (1 of 4 bit-identical), 5.1e-3 from an earlier run's
+the megakernel with the head inside (preload), 363 tokens: logits [-9.630, -10.447, -10.478, -3.714], max |Δ| 5.0e-5 from the launched head on the same run (1 of 4 bit-identical), 4.7e-3 from an earlier run's
+with the head inside the megakernel: forward pass, 363 tokens: logits [-9.622, -10.446, -10.477, -3.721] vs julia-rs [-9.627, -10.445, -10.476, -3.725], max |Δ| 5.1e-3; answer Choice(3) vs Choice(3) (probabilities [0.003, 0.001, 0.001, 0.995] vs [0.003, 0.001, 0.001, 0.995])
+batch (PerStep): each request alone twice, max |Δ logit| 8.8e-3
+batch (PerStep) of 2 requests, 435 rows: max |Δ logit| vs alone: 72 tokens 2.7e-2, 363 tokens 4.6e-3
+batch (PerStep) of 3 requests, 507 rows: max |Δ logit| vs alone: 363 tokens 2.2e-3, 72 tokens 8.6e-3, 72 tokens 9.4e-3
+batch (PerStep) of 24 requests, 5220 rows: max |Δ logit| vs alone: 72 tokens 3.9e-3, 363 tokens 1.1e-2, 72 tokens 4.6e-3, 363 tokens 3.5e-3, 72 tokens 1.5e-2, 363 tokens 1.0e-2, 72 tokens 3.2e-3, 363 tokens 3.1e-3, 72 tokens 1.3e-2, 363 tokens 8.9e-3, 72 tokens 2.6e-2, 363 tokens 7.0e-3, 72 tokens 1.1e-2, 363 tokens 4.3e-3, 72 tokens 1.3e-2, 363 tokens 2.9e-3, 72 tokens 3.4e-3, 363 tokens 2.0e-3, 72 tokens 8.2e-3, 363 tokens 3.9e-3, 72 tokens 2.7e-2, 363 tokens 7.1e-3, 72 tokens 1.7e-2, 363 tokens 6.8e-3
+batch (PerStep) of one, 72 tokens: max |Δ logit| vs launch 1.2e-2
+batch (PerStep) of one, 363 tokens: max |Δ logit| vs launch 1.4e-2
+batch (PerStep, full head): each request alone twice, max |Δ logit| 1.4e-2
+batch (PerStep, full head) of 2 requests, 435 rows: max |Δ logit| vs alone: 72 tokens 9.7e-3, 363 tokens 6.2e-3
+batch (PerStep, full head) of 3 requests, 507 rows: max |Δ logit| vs alone: 363 tokens 6.1e-3, 72 tokens 7.1e-3, 72 tokens 2.0e-2
+batch (PerStep, full head) of 24 requests, 5220 rows: max |Δ logit| vs alone: 72 tokens 7.2e-3, 363 tokens 3.9e-3, 72 tokens 1.9e-2, 363 tokens 7.7e-3, 72 tokens 1.0e-2, 363 tokens 2.3e-3, 72 tokens 3.4e-3, 363 tokens 3.3e-3, 72 tokens 1.1e-2, 363 tokens 4.6e-3, 72 tokens 1.4e-2, 363 tokens 6.4e-3, 72 tokens 5.9e-3, 363 tokens 1.1e-2, 72 tokens 6.9e-3, 363 tokens 4.3e-3, 72 tokens 5.4e-3, 363 tokens 1.0e-2, 72 tokens 2.3e-2, 363 tokens 6.8e-3, 72 tokens 3.3e-3, 363 tokens 4.2e-3, 72 tokens 6.0e-3, 363 tokens 8.3e-3
+batch (PerStep, full head) of one, 72 tokens: max |Δ logit| vs launch 9.3e-3
+batch (PerStep, full head) of one, 363 tokens: max |Δ logit| vs launch 2.8e-3
+batch (LayerKernel): each request alone twice, max |Δ logit| 1.4e-2
+batch (LayerKernel) of 2 requests, 435 rows: max |Δ logit| vs alone: 72 tokens 1.6e-2, 363 tokens 7.1e-3
+batch (LayerKernel) of 3 requests, 507 rows: max |Δ logit| vs alone: 363 tokens 8.8e-3, 72 tokens 9.3e-3, 72 tokens 2.4e-2
+batch (LayerKernel) of 24 requests, 5220 rows: max |Δ logit| vs alone: 72 tokens 3.8e-3, 363 tokens 7.0e-3, 72 tokens 6.1e-3, 363 tokens 1.6e-2, 72 tokens 5.8e-3, 363 tokens 1.4e-2, 72 tokens 7.7e-3, 363 tokens 1.3e-2, 72 tokens 7.6e-3, 363 tokens 4.9e-3, 72 tokens 1.4e-2, 363 tokens 3.9e-3, 72 tokens 1.7e-2, 363 tokens 3.7e-3, 72 tokens 1.4e-2, 363 tokens 8.6e-3, 72 tokens 5.5e-3, 363 tokens 8.1e-3, 72 tokens 2.4e-2, 363 tokens 4.9e-3, 72 tokens 4.8e-3, 363 tokens 7.1e-3, 72 tokens 4.4e-3, 363 tokens 2.6e-3
+batch (LayerKernel) of one, 72 tokens: max |Δ logit| vs launch 1.8e-2
+batch (LayerKernel) of one, 363 tokens: max |Δ logit| vs launch 6.2e-3
+batch (LayerKernel, full head): each request alone twice, max |Δ logit| 2.6e-2
+batch (LayerKernel, full head) of 2 requests, 435 rows: max |Δ logit| vs alone: 72 tokens 2.8e-2, 363 tokens 7.6e-3
+batch (LayerKernel, full head) of 3 requests, 507 rows: max |Δ logit| vs alone: 363 tokens 7.8e-3, 72 tokens 3.5e-2, 72 tokens 2.5e-2
+batch (LayerKernel, full head) of 24 requests, 5220 rows: max |Δ logit| vs alone: 72 tokens 4.4e-2, 363 tokens 7.3e-3, 72 tokens 2.6e-2, 363 tokens 5.8e-3, 72 tokens 3.8e-2, 363 tokens 1.0e-2, 72 tokens 6.4e-3, 363 tokens 6.1e-3, 72 tokens 3.1e-2, 363 tokens 6.0e-3, 72 tokens 1.5e-2, 363 tokens 2.6e-3, 72 tokens 6.7e-3, 363 tokens 7.3e-3, 72 tokens 4.7e-2, 363 tokens 5.1e-3, 72 tokens 2.1e-2, 363 tokens 9.9e-3, 72 tokens 1.2e-2, 363 tokens 1.5e-3, 72 tokens 2.7e-2, 363 tokens 3.6e-3, 72 tokens 2.3e-2, 363 tokens 5.4e-3
+batch (LayerKernel, full head) of one, 72 tokens: max |Δ logit| vs launch 2.8e-2
+batch (LayerKernel, full head) of one, 363 tokens: max |Δ logit| vs launch 4.8e-3

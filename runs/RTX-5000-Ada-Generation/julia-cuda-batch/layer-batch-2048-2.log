@@ -1,0 +1,11 @@
+gpu: NVIDIA RTX 5000 Ada Generation (sm_89), sm_89 kernels
+model: 22 layers, hidden 384, intermediate 1152 (566 ms to open)
+weights: 288.3 MB f16, 4553.7 KB f32 (449 ms to prepare)
+uploaded in 555 ms
+2000 requests, 293 tokens on average (123–607); the first took 0.3 ms (wall, loading the kernels)
+  per request, wall (parse, tokenize, upload, run, download): mean 0.468, p50 0.494, p90 0.607, p99 0.935, max 1.005 ms
+  per request, GPU (embed to logits):                         mean 0.452, p50 0.478, p90 0.589, p99 0.913, max 0.980 ms
+  batches: 313 after the first, 6.3 requests and 1866 rows each on average (largest 2046 rows)
+  per batch, wall:                                           mean 2.977, p50 2.987, p90 3.052, p99 3.098, max 3.131 ms
+  per batch, GPU:                                            mean 2.878, p50 2.890, p90 2.956, p99 3.013, max 3.031 ms
+  throughput: 2205 requests/s on the GPU, 2132 requests/s wall; 1.54 µs per row on the GPU
