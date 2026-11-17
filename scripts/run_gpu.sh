@@ -52,7 +52,6 @@ fi
 if [[ $eval == 1 ]]; then
   "${py[@]}" megalaya.e2e.eval_typed
   "${py[@]}" megalaya.e2e.plots
-  "${py[@]}" megalaya.e2e.report
 fi
 if [[ $profile == 1 ]]; then
   for backend in hf graphs; do  # add fused / mega once they exist

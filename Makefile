@@ -1,6 +1,6 @@
 # Orchestrates the megalaya scripts. Override any variable: make bench SEQ=512 BACKENDS=hf
 # Every target writes into runs/<gpu>/ (layout in megalaya/core/runs.py). Targets don't depend on each
-# other, so `make report` never re-runs the eval. The full protocol lives in scripts/run_gpu.sh;
+# other, so `make plots` never re-runs the eval. The full protocol lives in scripts/run_gpu.sh;
 # forward and all call it, with ARGS passed through (e.g. ARGS="--lock --quick --profile").
 
 GPU      ?= 0
@@ -62,12 +62,10 @@ trial:  ## end-to-end request latency for MODELS
 	$(PY) megalaya.e2e.trial_run $(MODELS)
 profile:  ## torch.profiler of MODELS on each BACKEND (comma list), CASES cases -> profiles/*.folded
 	for b in $(subst $(comma), ,$(BACKEND)); do $(PY) megalaya.e2e.profile_run $(MODELS) $$b $(CASES) || exit 1; done
-plots:  ## confusion, latency CDF, reliability, flame graph SVGs -> plots/
+plots:  ## per-benchmark confusion, reliability, latency, scores -> plots/<benchmark>/; flame SVGs -> plots/
 	$(PY) megalaya.e2e.plots
-report:  ## results page -> index.html
-	$(PY) megalaya.e2e.report
 flame: profile plots  ## profile, then render the flame graphs
-e2e: eval plots report  ## the end-to-end protocol
+e2e: eval plots  ## the end-to-end protocol
 cli:  ## julia-cuda's own measurements through its CLI (accuracy, latency, --check, --time) -> julia-cuda/
 	$(PY) megalaya.e2e.julia_cuda_cli
 
@@ -78,7 +76,7 @@ ncu:  ## full Nsight Compute report per backend x N (slow)
 	$(call each_backend_seq,scripts/profile.sh ncu $$b $$n $(BATCH))
 nsys:  ## Nsight Systems timeline per backend x N
 	$(call each_backend_seq,scripts/profile.sh nsys $$b $$n $(BATCH))
-kernel-roofline:  ## capture roofline counters per backend x N, export, plot every GPU
+kernel-roofline:  ## capture ncu counters per backend x N -> kernels/*.csv (bytes for runs/roofline.png)
 	$(call each_backend_seq,scripts/profile.sh roofline $$b $$n $(BATCH))
 	$(PY) megalaya.forward.kernel_roofline --export --batch $(BATCH)
 compare:  ## step ladder across all runs/<gpu>/ -> runs/summary.md, roofline.png, latency_wall.png, latency_diff.png
@@ -101,7 +99,7 @@ sweep:  ## everything on one GPU: forward, the 2,000 questions (Julia + Laya), p
 	$(MAKE) nsys BATCH=1
 	$(MAKE) nsys BATCH=5
 	$(MAKE) kernel-roofline BACKENDS=$(BACKENDS)
-	$(MAKE) compare plots report
+	$(MAKE) compare plots
 
 # -------------------------------
 # Clock locking
