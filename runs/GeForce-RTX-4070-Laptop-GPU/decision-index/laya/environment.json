@@ -1,0 +1,19 @@
+{
+  "engine": "megalaya.e2e.decision_index:LayaEngine",
+  "engine_options": {},
+  "model_source": {
+    "repo": "convaiinnovations/laya",
+    "revision": "7b928d828b7b0e022f929d9bd2e44165aa270148",
+    "weights_sha256": "891102d372688fc2a094dac56a384bc537b87c63f21f9f3dac0be2b7cbc8d86c",
+    "runtime": "rl_agent_api.RLAgent, max_len 8192, head_max_len 8187, 48-token option clip lifted, no truncation"
+  },
+  "loaded_seconds": 12.932097773998976,
+  "frozen_corpus_sha256": null,
+  "rows_path": [
+    "/home/ritvik/.cache/megalaya/decision-index/suite-0.3-partial/selected-rows.jsonl.gz",
+    "/home/ritvik/.cache/megalaya/decision-index/suite-0.3-partial/added-rows.jsonl.gz",
+    "/home/ritvik/.cache/megalaya/decision-index/suite-0.3-partial/gsm8k-rows.jsonl.gz"
+  ],
+  "runner_sha256": "f4c9f36c4c557f537f1d8184db7bf00c5a84d9f4f0aa67f8c06198cead25818d",
+  "latency": "In-process request wall time of Laya's own runtime (RLAgent, eager, BF16 autocast); excludes model loading."
+}

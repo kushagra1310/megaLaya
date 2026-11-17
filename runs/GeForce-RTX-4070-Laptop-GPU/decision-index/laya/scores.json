@@ -1,0 +1,67 @@
+{
+  "engine": "laya",
+  "edition": "0.3",
+  "kit_revision": "25c6ec7b6b5f44a216c63c3a700de3a9c6d6699d",
+  "benchmarks": [
+    {
+      "id": 1,
+      "benchmark": "BFCL",
+      "metric": "case exact accuracy",
+      "requests": 1694,
+      "answered": 1694,
+      "unsupported": 0,
+      "errors": 0,
+      "native": 0.3795749704840614,
+      "raw": 0.3796,
+      "skill": 0.1625,
+      "chance": 0.25923526048695894,
+      "coverage": 1.0,
+      "median_ms": 180.26973100131727
+    },
+    {
+      "id": 12,
+      "benchmark": "ANLI",
+      "metric": "macro-F1",
+      "requests": 3200,
+      "answered": 3200,
+      "unsupported": 0,
+      "errors": 0,
+      "native": 0.4876721231721825,
+      "raw": 0.4877,
+      "skill": 0.23262432594367893,
+      "chance": 0.3324,
+      "coverage": 1.0,
+      "median_ms": 38.39959499964607
+    },
+    {
+      "id": 36,
+      "benchmark": "BRIGHT",
+      "metric": "nDCG@10",
+      "requests": 220,
+      "answered": 220,
+      "unsupported": 0,
+      "errors": 0,
+      "native": 0.18656954164618514,
+      "raw": 0.1866,
+      "skill": 0.0798,
+      "chance": 0.11603950340539329,
+      "coverage": 1.0,
+      "median_ms": 4409.236013001646
+    },
+    {
+      "id": 57,
+      "benchmark": "MMLU-Pro",
+      "metric": "accuracy",
+      "requests": 12032,
+      "answered": 12032,
+      "unsupported": 0,
+      "errors": 0,
+      "native": 0.1356382978723404,
+      "raw": 0.1356,
+      "skill": 0.0278,
+      "chance": 0.1109,
+      "coverage": 1.0,
+      "median_ms": 40.03749850016902
+    }
+  ]
+}

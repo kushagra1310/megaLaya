@@ -1,0 +1,93 @@
+{
+  "edition": "0.3",
+  "kit_revision": "25c6ec7b6b5f44a216c63c3a700de3a9c6d6699d",
+  "benchmarks": [
+    {
+      "catalog_id": 1,
+      "dataset": "BFCL",
+      "requests": 1694,
+      "answered": 1694,
+      "unsupported": 0,
+      "errors": 0,
+      "abstained": 0,
+      "pending": 0,
+      "scored_requests": 1694,
+      "metric": "case exact accuracy",
+      "score": 0.3795749704840614,
+      "reference_same_cases": null,
+      "median_ms": 180.26973100131727,
+      "detail": {
+        "field_accuracy": 0.39807046979865773,
+        "case_exact_accuracy": 0.3795749704840614,
+        "custom_metrics": {},
+        "positive_micro_f1": 0.5328776041666666
+      }
+    },
+    {
+      "catalog_id": 12,
+      "dataset": "ANLI",
+      "requests": 3200,
+      "answered": 3200,
+      "unsupported": 0,
+      "errors": 0,
+      "abstained": 0,
+      "pending": 0,
+      "scored_requests": 3200,
+      "metric": "macro-F1",
+      "score": 0.4876721231721825,
+      "reference_same_cases": null,
+      "median_ms": 38.39959499964607,
+      "detail": {
+        "field_accuracy": 0.4984375,
+        "case_exact_accuracy": 0.4984375,
+        "macro_f1": 0.4876721231721825,
+        "custom_metrics": {}
+      }
+    },
+    {
+      "catalog_id": 36,
+      "dataset": "BRIGHT",
+      "requests": 220,
+      "answered": 220,
+      "unsupported": 0,
+      "errors": 0,
+      "abstained": 0,
+      "pending": 0,
+      "scored_requests": 220,
+      "metric": "nDCG@10",
+      "score": 0.18656954164618514,
+      "reference_same_cases": null,
+      "median_ms": 4409.236013001646,
+      "detail": {
+        "field_accuracy": null,
+        "case_exact_accuracy": null,
+        "custom_metrics": {
+          "ndcg_at_10": 0.18656954164618514,
+          "mrr": 0.2684634114215327,
+          "recall_at_10": 0.24709856864984622,
+          "candidate_recall": 0.5445170600851817,
+          "scorable_candidate_recall": 0.5445170600851817,
+          "candidates_scored": 32,
+          "candidates_retrieved": 32,
+          "bm25_ndcg_at_10": 0.2761244257399229
+        }
+      }
+    },
+    {
+      "catalog_id": 57,
+      "dataset": "MMLU-Pro",
+      "requests": 12032,
+      "answered": 12032,
+      "unsupported": 0,
+      "errors": 0,
+      "abstained": 0,
+      "pending": 0,
+      "scored_fields": 12032,
+      "metric": "accuracy",
+      "score": 0.1356382978723404,
+      "field_accuracy": 0.1356382978723404,
+      "median_ms": 40.03749850016902,
+      "chance": 0.11087694718844986
+    }
+  ]
+}
