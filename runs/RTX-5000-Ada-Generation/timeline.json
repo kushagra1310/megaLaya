@@ -1,0 +1,50 @@
+{
+ "fused_N512_B1": {
+  "copies": 4.0,
+  "copy_ms": 0.00443225,
+  "elementwise_ms": 0.0,
+  "forwards": 20,
+  "kernels": 37.0,
+  "math_ms": 1.21869635
+ },
+ "graphs_N512_B1": {
+  "copies": 8.0,
+  "copy_ms": 0.7528842,
+  "elementwise_ms": 0.7385426500000001,
+  "forwards": 20,
+  "kernels": 801.0,
+  "math_ms": 1.3444226499999998
+ },
+ "hf_N512_B1": {
+  "copies": 4.0,
+  "copy_ms": 0.8109336500000001,
+  "elementwise_ms": 0.7933667,
+  "forwards": 20,
+  "kernels": 797.0,
+  "math_ms": 1.3771780500000002
+ },
+ "mega-head_N512_B1": {
+  "copies": 4.0,
+  "copy_ms": 0.002144,
+  "elementwise_ms": 0.0,
+  "forwards": 20,
+  "kernels": 1.0,
+  "math_ms": 1.2276643999999999
+ },
+ "mega_N512_B1": {
+  "copies": 4.0,
+  "copy_ms": 0.00431525,
+  "elementwise_ms": 0.0,
+  "forwards": 20,
+  "kernels": 15.0,
+  "math_ms": 1.1590956000000001
+ },
+ "unfused_N512_B1": {
+  "copies": 4.0,
+  "copy_ms": 0.0045184,
+  "elementwise_ms": 0.0,
+  "forwards": 20,
+  "kernels": 125.0,
+  "math_ms": 1.0734631000000001
+ }
+}

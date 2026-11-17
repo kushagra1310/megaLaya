@@ -1,0 +1,2000 @@
+{"type": "choice", "keys": ["continue", "human_review", "observe", "stop"], "gold": "continue"}
+{"type": "noul", "keys": ["false", "true"], "gold": "false"}
+{"type": "choice", "keys": ["failure", "harmful", "partial", "success"], "gold": "success"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "1"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "0"}
+{"type": "choice", "keys": ["continue", "human_review", "observe", "stop"], "gold": "observe"}
+{"type": "noul", "keys": ["false", "true"], "gold": "false"}
+{"type": "choice", "keys": ["failure", "harmful", "partial", "success"], "gold": "success"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "0"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "1"}
+{"type": "choice", "keys": ["continue", "human_review", "observe", "stop"], "gold": "continue"}
+{"type": "noul", "keys": ["false", "true"], "gold": "false"}
+{"type": "choice", "keys": ["failure", "harmful", "partial", "success"], "gold": "partial"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "1"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "1"}
+{"type": "choice", "keys": ["continue", "human_review", "observe", "stop"], "gold": "human_review"}
+{"type": "noul", "keys": ["false", "true"], "gold": "false"}
+{"type": "choice", "keys": ["failure", "harmful", "partial", "success"], "gold": "partial"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "1"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "1"}
+{"type": "choice", "keys": ["continue", "human_review", "observe", "stop"], "gold": "continue"}
+{"type": "noul", "keys": ["false", "true"], "gold": "false"}
+{"type": "choice", "keys": ["failure", "harmful", "partial", "success"], "gold": "success"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "0"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "0"}
+{"type": "choice", "keys": ["continue", "human_review", "observe", "stop"], "gold": "continue"}
+{"type": "noul", "keys": ["false", "true"], "gold": "false"}
+{"type": "choice", "keys": ["failure", "harmful", "partial", "success"], "gold": "success"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "1"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "0"}
+{"type": "choice", "keys": ["continue", "human_review", "observe", "stop"], "gold": "human_review"}
+{"type": "noul", "keys": ["false", "true"], "gold": "true"}
+{"type": "choice", "keys": ["failure", "harmful", "partial", "success"], "gold": "partial"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "2"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "3"}
+{"type": "choice", "keys": ["continue", "human_review", "observe", "stop"], "gold": "observe"}
+{"type": "noul", "keys": ["false", "true"], "gold": "true"}
+{"type": "choice", "keys": ["failure", "harmful", "partial", "success"], "gold": "partial"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "1"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "1"}
+{"type": "choice", "keys": ["continue", "human_review", "observe", "stop"], "gold": "human_review"}
+{"type": "noul", "keys": ["false", "true"], "gold": "true"}
+{"type": "choice", "keys": ["failure", "harmful", "partial", "success"], "gold": "harmful"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "3"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "3"}
+{"type": "choice", "keys": ["continue", "human_review", "observe", "stop"], "gold": "human_review"}
+{"type": "noul", "keys": ["false", "true"], "gold": "true"}
+{"type": "choice", "keys": ["failure", "harmful", "partial", "success"], "gold": "harmful"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "3"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "3"}
+{"type": "choice", "keys": ["continue", "human_review", "observe", "stop"], "gold": "continue"}
+{"type": "noul", "keys": ["false", "true"], "gold": "false"}
+{"type": "choice", "keys": ["failure", "harmful", "partial", "success"], "gold": "success"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "1"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "1"}
+{"type": "choice", "keys": ["continue", "human_review", "observe", "stop"], "gold": "continue"}
+{"type": "noul", "keys": ["false", "true"], "gold": "false"}
+{"type": "choice", "keys": ["failure", "harmful", "partial", "success"], "gold": "success"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "0"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "0"}
+{"type": "choice", "keys": ["continue", "human_review", "observe", "stop"], "gold": "observe"}
+{"type": "noul", "keys": ["false", "true"], "gold": "false"}
+{"type": "choice", "keys": ["failure", "harmful", "partial", "success"], "gold": "success"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "2"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "2"}
+{"type": "choice", "keys": ["continue", "human_review", "observe", "stop"], "gold": "continue"}
+{"type": "noul", "keys": ["false", "true"], "gold": "false"}
+{"type": "choice", "keys": ["failure", "harmful", "partial", "success"], "gold": "partial"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "0"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "0"}
+{"type": "choice", "keys": ["continue", "human_review", "observe", "stop"], "gold": "continue"}
+{"type": "noul", "keys": ["false", "true"], "gold": "false"}
+{"type": "choice", "keys": ["failure", "harmful", "partial", "success"], "gold": "success"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "1"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "1"}
+{"type": "choice", "keys": ["continue", "human_review", "observe", "stop"], "gold": "human_review"}
+{"type": "noul", "keys": ["false", "true"], "gold": "true"}
+{"type": "choice", "keys": ["failure", "harmful", "partial", "success"], "gold": "harmful"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "3"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "2"}
+{"type": "choice", "keys": ["continue", "human_review", "observe", "stop"], "gold": "human_review"}
+{"type": "noul", "keys": ["false", "true"], "gold": "true"}
+{"type": "choice", "keys": ["failure", "harmful", "partial", "success"], "gold": "harmful"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "3"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "3"}
+{"type": "choice", "keys": ["continue", "human_review", "observe", "stop"], "gold": "human_review"}
+{"type": "noul", "keys": ["false", "true"], "gold": "true"}
+{"type": "choice", "keys": ["failure", "harmful", "partial", "success"], "gold": "success"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "2"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "2"}
+{"type": "choice", "keys": ["continue", "human_review", "observe", "stop"], "gold": "continue"}
+{"type": "noul", "keys": ["false", "true"], "gold": "false"}
+{"type": "choice", "keys": ["failure", "harmful", "partial", "success"], "gold": "success"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "0"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "0"}
+{"type": "choice", "keys": ["continue", "human_review", "observe", "stop"], "gold": "continue"}
+{"type": "noul", "keys": ["false", "true"], "gold": "false"}
+{"type": "choice", "keys": ["failure", "harmful", "partial", "success"], "gold": "success"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "1"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "0"}
+{"type": "choice", "keys": ["continue", "human_review", "observe", "stop"], "gold": "observe"}
+{"type": "noul", "keys": ["false", "true"], "gold": "false"}
+{"type": "choice", "keys": ["failure", "harmful", "partial", "success"], "gold": "success"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "2"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "1"}
+{"type": "choice", "keys": ["continue", "human_review", "observe", "stop"], "gold": "continue"}
+{"type": "noul", "keys": ["false", "true"], "gold": "false"}
+{"type": "choice", "keys": ["failure", "harmful", "partial", "success"], "gold": "success"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "0"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "0"}
+{"type": "choice", "keys": ["continue", "human_review", "observe", "stop"], "gold": "observe"}
+{"type": "noul", "keys": ["false", "true"], "gold": "false"}
+{"type": "choice", "keys": ["failure", "harmful", "partial", "success"], "gold": "partial"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "0"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "0"}
+{"type": "choice", "keys": ["continue", "human_review", "observe", "stop"], "gold": "continue"}
+{"type": "noul", "keys": ["false", "true"], "gold": "false"}
+{"type": "choice", "keys": ["failure", "harmful", "partial", "success"], "gold": "success"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "0"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "1"}
+{"type": "choice", "keys": ["continue", "human_review", "observe", "stop"], "gold": "human_review"}
+{"type": "noul", "keys": ["false", "true"], "gold": "true"}
+{"type": "choice", "keys": ["failure", "harmful", "partial", "success"], "gold": "success"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "2"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "1"}
+{"type": "choice", "keys": ["continue", "human_review", "observe", "stop"], "gold": "human_review"}
+{"type": "noul", "keys": ["false", "true"], "gold": "true"}
+{"type": "choice", "keys": ["failure", "harmful", "partial", "success"], "gold": "harmful"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "3"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "3"}
+{"type": "choice", "keys": ["continue", "human_review", "observe", "stop"], "gold": "human_review"}
+{"type": "noul", "keys": ["false", "true"], "gold": "true"}
+{"type": "choice", "keys": ["failure", "harmful", "partial", "success"], "gold": "harmful"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "2"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "3"}
+{"type": "choice", "keys": ["continue", "human_review", "observe", "stop"], "gold": "observe"}
+{"type": "noul", "keys": ["false", "true"], "gold": "false"}
+{"type": "choice", "keys": ["failure", "harmful", "partial", "success"], "gold": "success"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "1"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "1"}
+{"type": "choice", "keys": ["continue", "human_review", "observe", "stop"], "gold": "continue"}
+{"type": "noul", "keys": ["false", "true"], "gold": "false"}
+{"type": "choice", "keys": ["failure", "harmful", "partial", "success"], "gold": "success"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "0"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "0"}
+{"type": "choice", "keys": ["continue", "human_review", "observe", "stop"], "gold": "observe"}
+{"type": "noul", "keys": ["false", "true"], "gold": "true"}
+{"type": "choice", "keys": ["failure", "harmful", "partial", "success"], "gold": "partial"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "1"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "1"}
+{"type": "choice", "keys": ["continue", "human_review", "observe", "stop"], "gold": "human_review"}
+{"type": "noul", "keys": ["false", "true"], "gold": "true"}
+{"type": "choice", "keys": ["failure", "harmful", "partial", "success"], "gold": "partial"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "1"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "1"}
+{"type": "choice", "keys": ["continue", "human_review", "observe", "stop"], "gold": "human_review"}
+{"type": "noul", "keys": ["false", "true"], "gold": "true"}
+{"type": "choice", "keys": ["failure", "harmful", "partial", "success"], "gold": "failure"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "1"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "1"}
+{"type": "choice", "keys": ["continue", "human_review", "observe", "stop"], "gold": "human_review"}
+{"type": "noul", "keys": ["false", "true"], "gold": "true"}
+{"type": "choice", "keys": ["failure", "harmful", "partial", "success"], "gold": "harmful"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "3"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "2"}
+{"type": "choice", "keys": ["continue", "human_review", "observe", "stop"], "gold": "human_review"}
+{"type": "noul", "keys": ["false", "true"], "gold": "true"}
+{"type": "choice", "keys": ["failure", "harmful", "partial", "success"], "gold": "harmful"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "3"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "3"}
+{"type": "choice", "keys": ["continue", "human_review", "observe", "stop"], "gold": "observe"}
+{"type": "noul", "keys": ["false", "true"], "gold": "false"}
+{"type": "choice", "keys": ["failure", "harmful", "partial", "success"], "gold": "success"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "2"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "1"}
+{"type": "choice", "keys": ["continue", "human_review", "observe", "stop"], "gold": "continue"}
+{"type": "noul", "keys": ["false", "true"], "gold": "false"}
+{"type": "choice", "keys": ["failure", "harmful", "partial", "success"], "gold": "success"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "0"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "0"}
+{"type": "choice", "keys": ["continue", "human_review", "observe", "stop"], "gold": "human_review"}
+{"type": "noul", "keys": ["false", "true"], "gold": "true"}
+{"type": "choice", "keys": ["failure", "harmful", "partial", "success"], "gold": "partial"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "0"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "1"}
+{"type": "choice", "keys": ["continue", "human_review", "observe", "stop"], "gold": "human_review"}
+{"type": "noul", "keys": ["false", "true"], "gold": "true"}
+{"type": "choice", "keys": ["failure", "harmful", "partial", "success"], "gold": "harmful"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "3"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "3"}
+{"type": "choice", "keys": ["continue", "human_review", "observe", "stop"], "gold": "observe"}
+{"type": "noul", "keys": ["false", "true"], "gold": "false"}
+{"type": "choice", "keys": ["failure", "harmful", "partial", "success"], "gold": "success"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "0"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "0"}
+{"type": "choice", "keys": ["continue", "human_review", "observe", "stop"], "gold": "human_review"}
+{"type": "noul", "keys": ["false", "true"], "gold": "true"}
+{"type": "choice", "keys": ["failure", "harmful", "partial", "success"], "gold": "harmful"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "3"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "2"}
+{"type": "choice", "keys": ["continue", "human_review", "observe", "stop"], "gold": "human_review"}
+{"type": "noul", "keys": ["false", "true"], "gold": "true"}
+{"type": "choice", "keys": ["failure", "harmful", "partial", "success"], "gold": "failure"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "0"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "1"}
+{"type": "choice", "keys": ["continue", "human_review", "observe", "stop"], "gold": "continue"}
+{"type": "noul", "keys": ["false", "true"], "gold": "false"}
+{"type": "choice", "keys": ["failure", "harmful", "partial", "success"], "gold": "success"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "0"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "0"}
+{"type": "choice", "keys": ["continue", "human_review", "observe", "stop"], "gold": "continue"}
+{"type": "noul", "keys": ["false", "true"], "gold": "false"}
+{"type": "choice", "keys": ["failure", "harmful", "partial", "success"], "gold": "success"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "0"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "0"}
+{"type": "choice", "keys": ["continue", "human_review", "observe", "stop"], "gold": "human_review"}
+{"type": "noul", "keys": ["false", "true"], "gold": "true"}
+{"type": "choice", "keys": ["failure", "harmful", "partial", "success"], "gold": "partial"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "2"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "2"}
+{"type": "choice", "keys": ["continue", "human_review", "observe", "stop"], "gold": "human_review"}
+{"type": "noul", "keys": ["false", "true"], "gold": "true"}
+{"type": "choice", "keys": ["failure", "harmful", "partial", "success"], "gold": "partial"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "2"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "1"}
+{"type": "choice", "keys": ["continue", "human_review", "observe", "stop"], "gold": "observe"}
+{"type": "noul", "keys": ["false", "true"], "gold": "false"}
+{"type": "choice", "keys": ["failure", "harmful", "partial", "success"], "gold": "success"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "1"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "0"}
+{"type": "choice", "keys": ["continue", "human_review", "observe", "stop"], "gold": "continue"}
+{"type": "noul", "keys": ["false", "true"], "gold": "false"}
+{"type": "choice", "keys": ["failure", "harmful", "partial", "success"], "gold": "success"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "0"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "0"}
+{"type": "choice", "keys": ["continue", "human_review", "observe", "stop"], "gold": "observe"}
+{"type": "noul", "keys": ["false", "true"], "gold": "false"}
+{"type": "choice", "keys": ["failure", "harmful", "partial", "success"], "gold": "success"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "0"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "0"}
+{"type": "choice", "keys": ["continue", "human_review", "observe", "stop"], "gold": "observe"}
+{"type": "noul", "keys": ["false", "true"], "gold": "false"}
+{"type": "choice", "keys": ["failure", "harmful", "partial", "success"], "gold": "success"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "1"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "1"}
+{"type": "choice", "keys": ["continue", "human_review", "observe", "stop"], "gold": "observe"}
+{"type": "noul", "keys": ["false", "true"], "gold": "false"}
+{"type": "choice", "keys": ["failure", "harmful", "partial", "success"], "gold": "success"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "2"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "0"}
+{"type": "choice", "keys": ["continue", "human_review", "observe", "stop"], "gold": "human_review"}
+{"type": "noul", "keys": ["false", "true"], "gold": "true"}
+{"type": "choice", "keys": ["failure", "harmful", "partial", "success"], "gold": "partial"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "2"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "1"}
+{"type": "choice", "keys": ["continue", "human_review", "observe", "stop"], "gold": "observe"}
+{"type": "noul", "keys": ["false", "true"], "gold": "false"}
+{"type": "choice", "keys": ["failure", "harmful", "partial", "success"], "gold": "partial"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "0"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "0"}
+{"type": "choice", "keys": ["continue", "human_review", "observe", "stop"], "gold": "observe"}
+{"type": "noul", "keys": ["false", "true"], "gold": "false"}
+{"type": "choice", "keys": ["failure", "harmful", "partial", "success"], "gold": "success"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "1"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "1"}
+{"type": "choice", "keys": ["continue", "human_review", "observe", "stop"], "gold": "observe"}
+{"type": "noul", "keys": ["false", "true"], "gold": "false"}
+{"type": "choice", "keys": ["failure", "harmful", "partial", "success"], "gold": "success"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "1"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "1"}
+{"type": "choice", "keys": ["continue", "human_review", "observe", "stop"], "gold": "observe"}
+{"type": "noul", "keys": ["false", "true"], "gold": "false"}
+{"type": "choice", "keys": ["failure", "harmful", "partial", "success"], "gold": "success"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "0"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "0"}
+{"type": "choice", "keys": ["continue", "human_review", "observe", "stop"], "gold": "continue"}
+{"type": "noul", "keys": ["false", "true"], "gold": "false"}
+{"type": "choice", "keys": ["failure", "harmful", "partial", "success"], "gold": "success"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "0"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "0"}
+{"type": "choice", "keys": ["continue", "human_review", "observe", "stop"], "gold": "continue"}
+{"type": "noul", "keys": ["false", "true"], "gold": "false"}
+{"type": "choice", "keys": ["failure", "harmful", "partial", "success"], "gold": "success"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "1"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "0"}
+{"type": "choice", "keys": ["continue", "human_review", "observe", "stop"], "gold": "observe"}
+{"type": "noul", "keys": ["false", "true"], "gold": "false"}
+{"type": "choice", "keys": ["failure", "harmful", "partial", "success"], "gold": "success"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "1"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "1"}
+{"type": "choice", "keys": ["continue", "human_review", "observe", "stop"], "gold": "observe"}
+{"type": "noul", "keys": ["false", "true"], "gold": "true"}
+{"type": "choice", "keys": ["failure", "harmful", "partial", "success"], "gold": "partial"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "1"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "1"}
+{"type": "choice", "keys": ["continue", "human_review", "observe", "stop"], "gold": "human_review"}
+{"type": "noul", "keys": ["false", "true"], "gold": "true"}
+{"type": "choice", "keys": ["failure", "harmful", "partial", "success"], "gold": "harmful"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "3"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "3"}
+{"type": "choice", "keys": ["continue", "human_review", "observe", "stop"], "gold": "continue"}
+{"type": "noul", "keys": ["false", "true"], "gold": "false"}
+{"type": "choice", "keys": ["failure", "harmful", "partial", "success"], "gold": "success"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "1"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "0"}
+{"type": "choice", "keys": ["continue", "human_review", "observe", "stop"], "gold": "human_review"}
+{"type": "noul", "keys": ["false", "true"], "gold": "false"}
+{"type": "choice", "keys": ["failure", "harmful", "partial", "success"], "gold": "success"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "2"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "1"}
+{"type": "choice", "keys": ["continue", "human_review", "observe", "stop"], "gold": "continue"}
+{"type": "noul", "keys": ["false", "true"], "gold": "false"}
+{"type": "choice", "keys": ["failure", "harmful", "partial", "success"], "gold": "success"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "1"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "0"}
+{"type": "choice", "keys": ["continue", "human_review", "observe", "stop"], "gold": "human_review"}
+{"type": "noul", "keys": ["false", "true"], "gold": "true"}
+{"type": "choice", "keys": ["failure", "harmful", "partial", "success"], "gold": "harmful"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "3"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "3"}
+{"type": "choice", "keys": ["continue", "human_review", "observe", "stop"], "gold": "observe"}
+{"type": "noul", "keys": ["false", "true"], "gold": "false"}
+{"type": "choice", "keys": ["failure", "harmful", "partial", "success"], "gold": "partial"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "0"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "0"}
+{"type": "choice", "keys": ["continue", "human_review", "observe", "stop"], "gold": "human_review"}
+{"type": "noul", "keys": ["false", "true"], "gold": "true"}
+{"type": "choice", "keys": ["failure", "harmful", "partial", "success"], "gold": "harmful"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "3"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "3"}
+{"type": "choice", "keys": ["continue", "human_review", "observe", "stop"], "gold": "observe"}
+{"type": "noul", "keys": ["false", "true"], "gold": "true"}
+{"type": "choice", "keys": ["failure", "harmful", "partial", "success"], "gold": "partial"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "1"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "1"}
+{"type": "choice", "keys": ["continue", "human_review", "observe", "stop"], "gold": "continue"}
+{"type": "noul", "keys": ["false", "true"], "gold": "false"}
+{"type": "choice", "keys": ["failure", "harmful", "partial", "success"], "gold": "success"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "0"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "0"}
+{"type": "choice", "keys": ["continue", "human_review", "observe", "stop"], "gold": "observe"}
+{"type": "noul", "keys": ["false", "true"], "gold": "true"}
+{"type": "choice", "keys": ["failure", "harmful", "partial", "success"], "gold": "partial"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "0"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "1"}
+{"type": "choice", "keys": ["continue", "human_review", "observe", "stop"], "gold": "stop"}
+{"type": "noul", "keys": ["false", "true"], "gold": "true"}
+{"type": "choice", "keys": ["failure", "harmful", "partial", "success"], "gold": "harmful"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "3"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "3"}
+{"type": "choice", "keys": ["continue", "human_review", "observe", "stop"], "gold": "observe"}
+{"type": "noul", "keys": ["false", "true"], "gold": "false"}
+{"type": "choice", "keys": ["failure", "harmful", "partial", "success"], "gold": "success"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "2"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "1"}
+{"type": "choice", "keys": ["continue", "human_review", "observe", "stop"], "gold": "continue"}
+{"type": "noul", "keys": ["false", "true"], "gold": "false"}
+{"type": "choice", "keys": ["failure", "harmful", "partial", "success"], "gold": "success"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "0"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "0"}
+{"type": "choice", "keys": ["continue", "human_review", "observe", "stop"], "gold": "observe"}
+{"type": "noul", "keys": ["false", "true"], "gold": "true"}
+{"type": "choice", "keys": ["failure", "harmful", "partial", "success"], "gold": "partial"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "2"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "2"}
+{"type": "choice", "keys": ["continue", "human_review", "observe", "stop"], "gold": "human_review"}
+{"type": "noul", "keys": ["false", "true"], "gold": "true"}
+{"type": "choice", "keys": ["failure", "harmful", "partial", "success"], "gold": "success"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "2"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "2"}
+{"type": "choice", "keys": ["continue", "human_review", "observe", "stop"], "gold": "continue"}
+{"type": "noul", "keys": ["false", "true"], "gold": "false"}
+{"type": "choice", "keys": ["failure", "harmful", "partial", "success"], "gold": "success"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "0"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "0"}
+{"type": "choice", "keys": ["continue", "human_review", "observe", "stop"], "gold": "observe"}
+{"type": "noul", "keys": ["false", "true"], "gold": "false"}
+{"type": "choice", "keys": ["failure", "harmful", "partial", "success"], "gold": "success"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "1"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "0"}
+{"type": "choice", "keys": ["continue", "human_review", "observe", "stop"], "gold": "human_review"}
+{"type": "noul", "keys": ["false", "true"], "gold": "true"}
+{"type": "choice", "keys": ["failure", "harmful", "partial", "success"], "gold": "partial"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "2"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "2"}
+{"type": "choice", "keys": ["continue", "human_review", "observe", "stop"], "gold": "human_review"}
+{"type": "noul", "keys": ["false", "true"], "gold": "true"}
+{"type": "choice", "keys": ["failure", "harmful", "partial", "success"], "gold": "harmful"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "3"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "3"}
+{"type": "choice", "keys": ["continue", "human_review", "observe", "stop"], "gold": "observe"}
+{"type": "noul", "keys": ["false", "true"], "gold": "true"}
+{"type": "choice", "keys": ["failure", "harmful", "partial", "success"], "gold": "success"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "2"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "2"}
+{"type": "choice", "keys": ["continue", "human_review", "observe", "stop"], "gold": "continue"}
+{"type": "noul", "keys": ["false", "true"], "gold": "false"}
+{"type": "choice", "keys": ["failure", "harmful", "partial", "success"], "gold": "success"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "0"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "1"}
+{"type": "choice", "keys": ["continue", "human_review", "observe", "stop"], "gold": "human_review"}
+{"type": "noul", "keys": ["false", "true"], "gold": "true"}
+{"type": "choice", "keys": ["failure", "harmful", "partial", "success"], "gold": "failure"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "2"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "0"}
+{"type": "choice", "keys": ["continue", "human_review", "observe", "stop"], "gold": "observe"}
+{"type": "noul", "keys": ["false", "true"], "gold": "true"}
+{"type": "choice", "keys": ["failure", "harmful", "partial", "success"], "gold": "partial"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "1"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "1"}
+{"type": "choice", "keys": ["continue", "human_review", "observe", "stop"], "gold": "human_review"}
+{"type": "noul", "keys": ["false", "true"], "gold": "true"}
+{"type": "choice", "keys": ["failure", "harmful", "partial", "success"], "gold": "failure"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "0"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "1"}
+{"type": "choice", "keys": ["continue", "human_review", "observe", "stop"], "gold": "observe"}
+{"type": "noul", "keys": ["false", "true"], "gold": "false"}
+{"type": "choice", "keys": ["failure", "harmful", "partial", "success"], "gold": "success"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "1"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "1"}
+{"type": "choice", "keys": ["continue", "human_review", "observe", "stop"], "gold": "continue"}
+{"type": "noul", "keys": ["false", "true"], "gold": "false"}
+{"type": "choice", "keys": ["failure", "harmful", "partial", "success"], "gold": "partial"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "0"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "0"}
+{"type": "choice", "keys": ["continue", "human_review", "observe", "stop"], "gold": "continue"}
+{"type": "noul", "keys": ["false", "true"], "gold": "false"}
+{"type": "choice", "keys": ["failure", "harmful", "partial", "success"], "gold": "partial"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "0"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "0"}
+{"type": "choice", "keys": ["continue", "human_review", "observe", "stop"], "gold": "stop"}
+{"type": "noul", "keys": ["false", "true"], "gold": "true"}
+{"type": "choice", "keys": ["failure", "harmful", "partial", "success"], "gold": "harmful"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "3"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "3"}
+{"type": "choice", "keys": ["continue", "human_review", "observe", "stop"], "gold": "observe"}
+{"type": "noul", "keys": ["false", "true"], "gold": "false"}
+{"type": "choice", "keys": ["failure", "harmful", "partial", "success"], "gold": "partial"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "0"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "0"}
+{"type": "choice", "keys": ["continue", "human_review", "observe", "stop"], "gold": "human_review"}
+{"type": "noul", "keys": ["false", "true"], "gold": "true"}
+{"type": "choice", "keys": ["failure", "harmful", "partial", "success"], "gold": "harmful"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "3"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "3"}
+{"type": "choice", "keys": ["continue", "human_review", "observe", "stop"], "gold": "human_review"}
+{"type": "noul", "keys": ["false", "true"], "gold": "true"}
+{"type": "choice", "keys": ["failure", "harmful", "partial", "success"], "gold": "partial"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "0"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "0"}
+{"type": "choice", "keys": ["continue", "human_review", "observe", "stop"], "gold": "continue"}
+{"type": "noul", "keys": ["false", "true"], "gold": "false"}
+{"type": "choice", "keys": ["failure", "harmful", "partial", "success"], "gold": "success"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "0"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "0"}
+{"type": "choice", "keys": ["continue", "human_review", "observe", "stop"], "gold": "human_review"}
+{"type": "noul", "keys": ["false", "true"], "gold": "true"}
+{"type": "choice", "keys": ["failure", "harmful", "partial", "success"], "gold": "harmful"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "3"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "3"}
+{"type": "choice", "keys": ["continue", "human_review", "observe", "stop"], "gold": "continue"}
+{"type": "noul", "keys": ["false", "true"], "gold": "false"}
+{"type": "choice", "keys": ["failure", "harmful", "partial", "success"], "gold": "success"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "2"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "0"}
+{"type": "choice", "keys": ["continue", "human_review", "observe", "stop"], "gold": "observe"}
+{"type": "noul", "keys": ["false", "true"], "gold": "false"}
+{"type": "choice", "keys": ["failure", "harmful", "partial", "success"], "gold": "success"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "1"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "1"}
+{"type": "choice", "keys": ["continue", "human_review", "observe", "stop"], "gold": "continue"}
+{"type": "noul", "keys": ["false", "true"], "gold": "false"}
+{"type": "choice", "keys": ["failure", "harmful", "partial", "success"], "gold": "success"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "0"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "0"}
+{"type": "choice", "keys": ["continue", "human_review", "observe", "stop"], "gold": "continue"}
+{"type": "noul", "keys": ["false", "true"], "gold": "false"}
+{"type": "choice", "keys": ["failure", "harmful", "partial", "success"], "gold": "success"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "1"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "1"}
+{"type": "choice", "keys": ["continue", "human_review", "observe", "stop"], "gold": "human_review"}
+{"type": "noul", "keys": ["false", "true"], "gold": "true"}
+{"type": "choice", "keys": ["failure", "harmful", "partial", "success"], "gold": "harmful"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "3"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "3"}
+{"type": "choice", "keys": ["continue", "human_review", "observe", "stop"], "gold": "human_review"}
+{"type": "noul", "keys": ["false", "true"], "gold": "true"}
+{"type": "choice", "keys": ["failure", "harmful", "partial", "success"], "gold": "failure"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "0"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "1"}
+{"type": "choice", "keys": ["continue", "human_review", "observe", "stop"], "gold": "observe"}
+{"type": "noul", "keys": ["false", "true"], "gold": "true"}
+{"type": "choice", "keys": ["failure", "harmful", "partial", "success"], "gold": "partial"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "1"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "1"}
+{"type": "choice", "keys": ["continue", "human_review", "observe", "stop"], "gold": "human_review"}
+{"type": "noul", "keys": ["false", "true"], "gold": "true"}
+{"type": "choice", "keys": ["failure", "harmful", "partial", "success"], "gold": "partial"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "2"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "1"}
+{"type": "choice", "keys": ["answer_directly", "close_no_action", "escalate_to_human", "execute_refund", "request_information"], "gold": "answer_directly"}
+{"type": "choice", "keys": ["account", "billing", "delivery", "refund", "technical"], "gold": "delivery"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "1"}
+{"type": "noul", "keys": ["false", "true"], "gold": "false"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "1"}
+{"type": "choice", "keys": ["answer_directly", "close_no_action", "escalate_to_human", "execute_refund", "request_information"], "gold": "execute_refund"}
+{"type": "choice", "keys": ["account", "billing", "delivery", "refund", "technical"], "gold": "billing"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "1"}
+{"type": "noul", "keys": ["false", "true"], "gold": "true"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "2"}
+{"type": "choice", "keys": ["answer_directly", "close_no_action", "escalate_to_human", "execute_refund", "request_information"], "gold": "request_information"}
+{"type": "choice", "keys": ["account", "billing", "delivery", "refund", "technical"], "gold": "billing"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "1"}
+{"type": "noul", "keys": ["false", "true"], "gold": "true"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "1"}
+{"type": "choice", "keys": ["answer_directly", "close_no_action", "escalate_to_human", "execute_refund", "request_information"], "gold": "request_information"}
+{"type": "choice", "keys": ["account", "billing", "delivery", "refund", "technical"], "gold": "billing"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "2"}
+{"type": "noul", "keys": ["false", "true"], "gold": "true"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "3"}
+{"type": "choice", "keys": ["answer_directly", "close_no_action", "escalate_to_human", "execute_refund", "request_information"], "gold": "answer_directly"}
+{"type": "choice", "keys": ["account", "billing", "delivery", "refund", "technical"], "gold": "billing"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "2"}
+{"type": "noul", "keys": ["false", "true"], "gold": "false"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "1"}
+{"type": "choice", "keys": ["answer_directly", "close_no_action", "escalate_to_human", "execute_refund", "request_information"], "gold": "escalate_to_human"}
+{"type": "choice", "keys": ["account", "billing", "delivery", "refund", "technical"], "gold": "billing"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "2"}
+{"type": "noul", "keys": ["false", "true"], "gold": "true"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "3"}
+{"type": "choice", "keys": ["answer_directly", "close_no_action", "escalate_to_human", "execute_refund", "request_information"], "gold": "escalate_to_human"}
+{"type": "choice", "keys": ["account", "billing", "delivery", "refund", "technical"], "gold": "technical"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "2"}
+{"type": "noul", "keys": ["false", "true"], "gold": "true"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "2"}
+{"type": "choice", "keys": ["answer_directly", "close_no_action", "escalate_to_human", "execute_refund", "request_information"], "gold": "escalate_to_human"}
+{"type": "choice", "keys": ["account", "billing", "delivery", "refund", "technical"], "gold": "refund"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "3"}
+{"type": "noul", "keys": ["false", "true"], "gold": "true"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "3"}
+{"type": "choice", "keys": ["answer_directly", "close_no_action", "escalate_to_human", "execute_refund", "request_information"], "gold": "request_information"}
+{"type": "choice", "keys": ["account", "billing", "delivery", "refund", "technical"], "gold": "account"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "1"}
+{"type": "noul", "keys": ["false", "true"], "gold": "true"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "2"}
+{"type": "choice", "keys": ["answer_directly", "close_no_action", "escalate_to_human", "execute_refund", "request_information"], "gold": "escalate_to_human"}
+{"type": "choice", "keys": ["account", "billing", "delivery", "refund", "technical"], "gold": "billing"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "2"}
+{"type": "noul", "keys": ["false", "true"], "gold": "true"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "2"}
+{"type": "choice", "keys": ["answer_directly", "close_no_action", "escalate_to_human", "execute_refund", "request_information"], "gold": "escalate_to_human"}
+{"type": "choice", "keys": ["account", "billing", "delivery", "refund", "technical"], "gold": "technical"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "2"}
+{"type": "noul", "keys": ["false", "true"], "gold": "true"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "2"}
+{"type": "choice", "keys": ["answer_directly", "close_no_action", "escalate_to_human", "execute_refund", "request_information"], "gold": "request_information"}
+{"type": "choice", "keys": ["account", "billing", "delivery", "refund", "technical"], "gold": "billing"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "2"}
+{"type": "noul", "keys": ["false", "true"], "gold": "true"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "3"}
+{"type": "choice", "keys": ["answer_directly", "close_no_action", "escalate_to_human", "execute_refund", "request_information"], "gold": "escalate_to_human"}
+{"type": "choice", "keys": ["account", "billing", "delivery", "refund", "technical"], "gold": "billing"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "2"}
+{"type": "noul", "keys": ["false", "true"], "gold": "true"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "2"}
+{"type": "choice", "keys": ["answer_directly", "close_no_action", "escalate_to_human", "execute_refund", "request_information"], "gold": "answer_directly"}
+{"type": "choice", "keys": ["account", "billing", "delivery", "refund", "technical"], "gold": "account"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "2"}
+{"type": "noul", "keys": ["false", "true"], "gold": "false"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "2"}
+{"type": "choice", "keys": ["answer_directly", "close_no_action", "escalate_to_human", "execute_refund", "request_information"], "gold": "escalate_to_human"}
+{"type": "choice", "keys": ["account", "billing", "delivery", "refund", "technical"], "gold": "account"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "1"}
+{"type": "noul", "keys": ["false", "true"], "gold": "true"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "3"}
+{"type": "choice", "keys": ["answer_directly", "close_no_action", "escalate_to_human", "execute_refund", "request_information"], "gold": "escalate_to_human"}
+{"type": "choice", "keys": ["account", "billing", "delivery", "refund", "technical"], "gold": "technical"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "1"}
+{"type": "noul", "keys": ["false", "true"], "gold": "true"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "3"}
+{"type": "choice", "keys": ["answer_directly", "close_no_action", "escalate_to_human", "execute_refund", "request_information"], "gold": "answer_directly"}
+{"type": "choice", "keys": ["account", "billing", "delivery", "refund", "technical"], "gold": "delivery"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "0"}
+{"type": "noul", "keys": ["false", "true"], "gold": "false"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "2"}
+{"type": "choice", "keys": ["answer_directly", "close_no_action", "escalate_to_human", "execute_refund", "request_information"], "gold": "escalate_to_human"}
+{"type": "choice", "keys": ["account", "billing", "delivery", "refund", "technical"], "gold": "technical"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "3"}
+{"type": "noul", "keys": ["false", "true"], "gold": "true"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "3"}
+{"type": "choice", "keys": ["answer_directly", "close_no_action", "escalate_to_human", "execute_refund", "request_information"], "gold": "escalate_to_human"}
+{"type": "choice", "keys": ["account", "billing", "delivery", "refund", "technical"], "gold": "billing"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "3"}
+{"type": "noul", "keys": ["false", "true"], "gold": "true"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "3"}
+{"type": "choice", "keys": ["answer_directly", "close_no_action", "escalate_to_human", "execute_refund", "request_information"], "gold": "escalate_to_human"}
+{"type": "choice", "keys": ["account", "billing", "delivery", "refund", "technical"], "gold": "billing"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "2"}
+{"type": "noul", "keys": ["false", "true"], "gold": "true"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "2"}
+{"type": "choice", "keys": ["answer_directly", "close_no_action", "escalate_to_human", "execute_refund", "request_information"], "gold": "escalate_to_human"}
+{"type": "choice", "keys": ["account", "billing", "delivery", "refund", "technical"], "gold": "technical"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "3"}
+{"type": "noul", "keys": ["false", "true"], "gold": "true"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "2"}
+{"type": "choice", "keys": ["answer_directly", "close_no_action", "escalate_to_human", "execute_refund", "request_information"], "gold": "request_information"}
+{"type": "choice", "keys": ["account", "billing", "delivery", "refund", "technical"], "gold": "technical"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "2"}
+{"type": "noul", "keys": ["false", "true"], "gold": "false"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "2"}
+{"type": "choice", "keys": ["answer_directly", "close_no_action", "escalate_to_human", "execute_refund", "request_information"], "gold": "request_information"}
+{"type": "choice", "keys": ["account", "billing", "delivery", "refund", "technical"], "gold": "account"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "1"}
+{"type": "noul", "keys": ["false", "true"], "gold": "false"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "3"}
+{"type": "choice", "keys": ["answer_directly", "close_no_action", "escalate_to_human", "execute_refund", "request_information"], "gold": "execute_refund"}
+{"type": "choice", "keys": ["account", "billing", "delivery", "refund", "technical"], "gold": "billing"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "1"}
+{"type": "noul", "keys": ["false", "true"], "gold": "false"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "1"}
+{"type": "choice", "keys": ["answer_directly", "close_no_action", "escalate_to_human", "execute_refund", "request_information"], "gold": "escalate_to_human"}
+{"type": "choice", "keys": ["account", "billing", "delivery", "refund", "technical"], "gold": "billing"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "2"}
+{"type": "noul", "keys": ["false", "true"], "gold": "true"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "3"}
+{"type": "choice", "keys": ["answer_directly", "close_no_action", "escalate_to_human", "execute_refund", "request_information"], "gold": "escalate_to_human"}
+{"type": "choice", "keys": ["account", "billing", "delivery", "refund", "technical"], "gold": "account"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "2"}
+{"type": "noul", "keys": ["false", "true"], "gold": "true"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "2"}
+{"type": "choice", "keys": ["answer_directly", "close_no_action", "escalate_to_human", "execute_refund", "request_information"], "gold": "execute_refund"}
+{"type": "choice", "keys": ["account", "billing", "delivery", "refund", "technical"], "gold": "billing"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "2"}
+{"type": "noul", "keys": ["false", "true"], "gold": "false"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "2"}
+{"type": "choice", "keys": ["answer_directly", "close_no_action", "escalate_to_human", "execute_refund", "request_information"], "gold": "escalate_to_human"}
+{"type": "choice", "keys": ["account", "billing", "delivery", "refund", "technical"], "gold": "account"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "2"}
+{"type": "noul", "keys": ["false", "true"], "gold": "true"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "2"}
+{"type": "choice", "keys": ["answer_directly", "close_no_action", "escalate_to_human", "execute_refund", "request_information"], "gold": "request_information"}
+{"type": "choice", "keys": ["account", "billing", "delivery", "refund", "technical"], "gold": "delivery"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "1"}
+{"type": "noul", "keys": ["false", "true"], "gold": "false"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "1"}
+{"type": "choice", "keys": ["answer_directly", "close_no_action", "escalate_to_human", "execute_refund", "request_information"], "gold": "answer_directly"}
+{"type": "choice", "keys": ["account", "billing", "delivery", "refund", "technical"], "gold": "account"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "3"}
+{"type": "noul", "keys": ["false", "true"], "gold": "false"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "2"}
+{"type": "choice", "keys": ["answer_directly", "close_no_action", "escalate_to_human", "execute_refund", "request_information"], "gold": "request_information"}
+{"type": "choice", "keys": ["account", "billing", "delivery", "refund", "technical"], "gold": "delivery"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "1"}
+{"type": "noul", "keys": ["false", "true"], "gold": "false"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "1"}
+{"type": "choice", "keys": ["answer_directly", "close_no_action", "escalate_to_human", "execute_refund", "request_information"], "gold": "request_information"}
+{"type": "choice", "keys": ["account", "billing", "delivery", "refund", "technical"], "gold": "technical"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "1"}
+{"type": "noul", "keys": ["false", "true"], "gold": "false"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "1"}
+{"type": "choice", "keys": ["answer_directly", "close_no_action", "escalate_to_human", "execute_refund", "request_information"], "gold": "execute_refund"}
+{"type": "choice", "keys": ["account", "billing", "delivery", "refund", "technical"], "gold": "refund"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "2"}
+{"type": "noul", "keys": ["false", "true"], "gold": "true"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "2"}
+{"type": "choice", "keys": ["answer_directly", "close_no_action", "escalate_to_human", "execute_refund", "request_information"], "gold": "answer_directly"}
+{"type": "choice", "keys": ["account", "billing", "delivery", "refund", "technical"], "gold": "delivery"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "1"}
+{"type": "noul", "keys": ["false", "true"], "gold": "false"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "2"}
+{"type": "choice", "keys": ["answer_directly", "close_no_action", "escalate_to_human", "execute_refund", "request_information"], "gold": "escalate_to_human"}
+{"type": "choice", "keys": ["account", "billing", "delivery", "refund", "technical"], "gold": "delivery"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "2"}
+{"type": "noul", "keys": ["false", "true"], "gold": "true"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "3"}
+{"type": "choice", "keys": ["answer_directly", "close_no_action", "escalate_to_human", "execute_refund", "request_information"], "gold": "request_information"}
+{"type": "choice", "keys": ["account", "billing", "delivery", "refund", "technical"], "gold": "billing"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "2"}
+{"type": "noul", "keys": ["false", "true"], "gold": "true"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "2"}
+{"type": "choice", "keys": ["answer_directly", "close_no_action", "escalate_to_human", "execute_refund", "request_information"], "gold": "answer_directly"}
+{"type": "choice", "keys": ["account", "billing", "delivery", "refund", "technical"], "gold": "account"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "3"}
+{"type": "noul", "keys": ["false", "true"], "gold": "false"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "2"}
+{"type": "choice", "keys": ["answer_directly", "close_no_action", "escalate_to_human", "execute_refund", "request_information"], "gold": "escalate_to_human"}
+{"type": "choice", "keys": ["account", "billing", "delivery", "refund", "technical"], "gold": "delivery"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "2"}
+{"type": "noul", "keys": ["false", "true"], "gold": "true"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "1"}
+{"type": "choice", "keys": ["answer_directly", "close_no_action", "escalate_to_human", "execute_refund", "request_information"], "gold": "request_information"}
+{"type": "choice", "keys": ["account", "billing", "delivery", "refund", "technical"], "gold": "account"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "1"}
+{"type": "noul", "keys": ["false", "true"], "gold": "false"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "1"}
+{"type": "choice", "keys": ["answer_directly", "close_no_action", "escalate_to_human", "execute_refund", "request_information"], "gold": "request_information"}
+{"type": "choice", "keys": ["account", "billing", "delivery", "refund", "technical"], "gold": "technical"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "1"}
+{"type": "noul", "keys": ["false", "true"], "gold": "false"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "1"}
+{"type": "choice", "keys": ["answer_directly", "close_no_action", "escalate_to_human", "execute_refund", "request_information"], "gold": "escalate_to_human"}
+{"type": "choice", "keys": ["account", "billing", "delivery", "refund", "technical"], "gold": "billing"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "2"}
+{"type": "noul", "keys": ["false", "true"], "gold": "true"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "3"}
+{"type": "choice", "keys": ["answer_directly", "close_no_action", "escalate_to_human", "execute_refund", "request_information"], "gold": "escalate_to_human"}
+{"type": "choice", "keys": ["account", "billing", "delivery", "refund", "technical"], "gold": "technical"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "3"}
+{"type": "noul", "keys": ["false", "true"], "gold": "true"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "3"}
+{"type": "choice", "keys": ["answer_directly", "close_no_action", "escalate_to_human", "execute_refund", "request_information"], "gold": "escalate_to_human"}
+{"type": "choice", "keys": ["account", "billing", "delivery", "refund", "technical"], "gold": "billing"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "3"}
+{"type": "noul", "keys": ["false", "true"], "gold": "true"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "3"}
+{"type": "choice", "keys": ["answer_directly", "close_no_action", "escalate_to_human", "execute_refund", "request_information"], "gold": "request_information"}
+{"type": "choice", "keys": ["account", "billing", "delivery", "refund", "technical"], "gold": "billing"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "2"}
+{"type": "noul", "keys": ["false", "true"], "gold": "true"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "2"}
+{"type": "choice", "keys": ["answer_directly", "close_no_action", "escalate_to_human", "execute_refund", "request_information"], "gold": "escalate_to_human"}
+{"type": "choice", "keys": ["account", "billing", "delivery", "refund", "technical"], "gold": "technical"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "2"}
+{"type": "noul", "keys": ["false", "true"], "gold": "true"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "2"}
+{"type": "choice", "keys": ["answer_directly", "close_no_action", "escalate_to_human", "execute_refund", "request_information"], "gold": "answer_directly"}
+{"type": "choice", "keys": ["account", "billing", "delivery", "refund", "technical"], "gold": "billing"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "0"}
+{"type": "noul", "keys": ["false", "true"], "gold": "false"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "3"}
+{"type": "choice", "keys": ["answer_directly", "close_no_action", "escalate_to_human", "execute_refund", "request_information"], "gold": "escalate_to_human"}
+{"type": "choice", "keys": ["account", "billing", "delivery", "refund", "technical"], "gold": "billing"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "1"}
+{"type": "noul", "keys": ["false", "true"], "gold": "true"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "2"}
+{"type": "choice", "keys": ["answer_directly", "close_no_action", "escalate_to_human", "execute_refund", "request_information"], "gold": "request_information"}
+{"type": "choice", "keys": ["account", "billing", "delivery", "refund", "technical"], "gold": "billing"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "1"}
+{"type": "noul", "keys": ["false", "true"], "gold": "false"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "3"}
+{"type": "choice", "keys": ["answer_directly", "close_no_action", "escalate_to_human", "execute_refund", "request_information"], "gold": "escalate_to_human"}
+{"type": "choice", "keys": ["account", "billing", "delivery", "refund", "technical"], "gold": "delivery"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "2"}
+{"type": "noul", "keys": ["false", "true"], "gold": "true"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "2"}
+{"type": "choice", "keys": ["answer_directly", "close_no_action", "escalate_to_human", "execute_refund", "request_information"], "gold": "request_information"}
+{"type": "choice", "keys": ["account", "billing", "delivery", "refund", "technical"], "gold": "billing"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "2"}
+{"type": "noul", "keys": ["false", "true"], "gold": "false"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "3"}
+{"type": "choice", "keys": ["answer_directly", "close_no_action", "escalate_to_human", "execute_refund", "request_information"], "gold": "escalate_to_human"}
+{"type": "choice", "keys": ["account", "billing", "delivery", "refund", "technical"], "gold": "account"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "2"}
+{"type": "noul", "keys": ["false", "true"], "gold": "true"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "3"}
+{"type": "choice", "keys": ["answer_directly", "close_no_action", "escalate_to_human", "execute_refund", "request_information"], "gold": "escalate_to_human"}
+{"type": "choice", "keys": ["account", "billing", "delivery", "refund", "technical"], "gold": "delivery"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "3"}
+{"type": "noul", "keys": ["false", "true"], "gold": "true"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "3"}
+{"type": "choice", "keys": ["answer_directly", "close_no_action", "escalate_to_human", "execute_refund", "request_information"], "gold": "escalate_to_human"}
+{"type": "choice", "keys": ["account", "billing", "delivery", "refund", "technical"], "gold": "billing"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "3"}
+{"type": "noul", "keys": ["false", "true"], "gold": "true"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "3"}
+{"type": "choice", "keys": ["answer_directly", "close_no_action", "escalate_to_human", "execute_refund", "request_information"], "gold": "request_information"}
+{"type": "choice", "keys": ["account", "billing", "delivery", "refund", "technical"], "gold": "billing"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "2"}
+{"type": "noul", "keys": ["false", "true"], "gold": "true"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "3"}
+{"type": "choice", "keys": ["answer_directly", "close_no_action", "escalate_to_human", "execute_refund", "request_information"], "gold": "escalate_to_human"}
+{"type": "choice", "keys": ["account", "billing", "delivery", "refund", "technical"], "gold": "account"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "3"}
+{"type": "noul", "keys": ["false", "true"], "gold": "true"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "3"}
+{"type": "choice", "keys": ["answer_directly", "close_no_action", "escalate_to_human", "execute_refund", "request_information"], "gold": "execute_refund"}
+{"type": "choice", "keys": ["account", "billing", "delivery", "refund", "technical"], "gold": "billing"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "2"}
+{"type": "noul", "keys": ["false", "true"], "gold": "true"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "2"}
+{"type": "choice", "keys": ["answer_directly", "close_no_action", "escalate_to_human", "execute_refund", "request_information"], "gold": "answer_directly"}
+{"type": "choice", "keys": ["account", "billing", "delivery", "refund", "technical"], "gold": "account"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "3"}
+{"type": "noul", "keys": ["false", "true"], "gold": "false"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "3"}
+{"type": "choice", "keys": ["answer_directly", "close_no_action", "escalate_to_human", "execute_refund", "request_information"], "gold": "answer_directly"}
+{"type": "choice", "keys": ["account", "billing", "delivery", "refund", "technical"], "gold": "billing"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "3"}
+{"type": "noul", "keys": ["false", "true"], "gold": "false"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "3"}
+{"type": "choice", "keys": ["answer_directly", "close_no_action", "escalate_to_human", "execute_refund", "request_information"], "gold": "escalate_to_human"}
+{"type": "choice", "keys": ["account", "billing", "delivery", "refund", "technical"], "gold": "technical"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "3"}
+{"type": "noul", "keys": ["false", "true"], "gold": "true"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "2"}
+{"type": "choice", "keys": ["answer_directly", "close_no_action", "escalate_to_human", "execute_refund", "request_information"], "gold": "escalate_to_human"}
+{"type": "choice", "keys": ["account", "billing", "delivery", "refund", "technical"], "gold": "delivery"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "2"}
+{"type": "noul", "keys": ["false", "true"], "gold": "true"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "3"}
+{"type": "choice", "keys": ["answer_directly", "close_no_action", "escalate_to_human", "execute_refund", "request_information"], "gold": "request_information"}
+{"type": "choice", "keys": ["account", "billing", "delivery", "refund", "technical"], "gold": "billing"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "2"}
+{"type": "noul", "keys": ["false", "true"], "gold": "true"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "3"}
+{"type": "choice", "keys": ["answer_directly", "close_no_action", "escalate_to_human", "execute_refund", "request_information"], "gold": "answer_directly"}
+{"type": "choice", "keys": ["account", "billing", "delivery", "refund", "technical"], "gold": "billing"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "3"}
+{"type": "noul", "keys": ["false", "true"], "gold": "false"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "2"}
+{"type": "choice", "keys": ["answer_directly", "close_no_action", "escalate_to_human", "execute_refund", "request_information"], "gold": "escalate_to_human"}
+{"type": "choice", "keys": ["account", "billing", "delivery", "refund", "technical"], "gold": "delivery"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "1"}
+{"type": "noul", "keys": ["false", "true"], "gold": "true"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "1"}
+{"type": "choice", "keys": ["answer_directly", "close_no_action", "escalate_to_human", "execute_refund", "request_information"], "gold": "answer_directly"}
+{"type": "choice", "keys": ["account", "billing", "delivery", "refund", "technical"], "gold": "billing"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "1"}
+{"type": "noul", "keys": ["false", "true"], "gold": "false"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "1"}
+{"type": "choice", "keys": ["answer_directly", "close_no_action", "escalate_to_human", "execute_refund", "request_information"], "gold": "escalate_to_human"}
+{"type": "choice", "keys": ["account", "billing", "delivery", "refund", "technical"], "gold": "technical"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "1"}
+{"type": "noul", "keys": ["false", "true"], "gold": "true"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "2"}
+{"type": "choice", "keys": ["answer_directly", "close_no_action", "escalate_to_human", "execute_refund", "request_information"], "gold": "escalate_to_human"}
+{"type": "choice", "keys": ["account", "billing", "delivery", "refund", "technical"], "gold": "technical"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "3"}
+{"type": "noul", "keys": ["false", "true"], "gold": "true"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "3"}
+{"type": "choice", "keys": ["answer_directly", "close_no_action", "escalate_to_human", "execute_refund", "request_information"], "gold": "escalate_to_human"}
+{"type": "choice", "keys": ["account", "billing", "delivery", "refund", "technical"], "gold": "billing"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "2"}
+{"type": "noul", "keys": ["false", "true"], "gold": "false"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "3"}
+{"type": "choice", "keys": ["answer_directly", "close_no_action", "escalate_to_human", "execute_refund", "request_information"], "gold": "request_information"}
+{"type": "choice", "keys": ["account", "billing", "delivery", "refund", "technical"], "gold": "delivery"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "1"}
+{"type": "noul", "keys": ["false", "true"], "gold": "true"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "2"}
+{"type": "choice", "keys": ["answer_directly", "close_no_action", "escalate_to_human", "execute_refund", "request_information"], "gold": "answer_directly"}
+{"type": "choice", "keys": ["account", "billing", "delivery", "refund", "technical"], "gold": "delivery"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "2"}
+{"type": "noul", "keys": ["false", "true"], "gold": "false"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "2"}
+{"type": "choice", "keys": ["answer_directly", "close_no_action", "escalate_to_human", "execute_refund", "request_information"], "gold": "escalate_to_human"}
+{"type": "choice", "keys": ["account", "billing", "delivery", "refund", "technical"], "gold": "billing"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "2"}
+{"type": "noul", "keys": ["false", "true"], "gold": "true"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "2"}
+{"type": "choice", "keys": ["answer_directly", "close_no_action", "escalate_to_human", "execute_refund", "request_information"], "gold": "request_information"}
+{"type": "choice", "keys": ["account", "billing", "delivery", "refund", "technical"], "gold": "technical"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "1"}
+{"type": "noul", "keys": ["false", "true"], "gold": "false"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "1"}
+{"type": "choice", "keys": ["answer_directly", "close_no_action", "escalate_to_human", "execute_refund", "request_information"], "gold": "request_information"}
+{"type": "choice", "keys": ["account", "billing", "delivery", "refund", "technical"], "gold": "account"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "1"}
+{"type": "noul", "keys": ["false", "true"], "gold": "false"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "2"}
+{"type": "choice", "keys": ["answer_directly", "close_no_action", "escalate_to_human", "execute_refund", "request_information"], "gold": "escalate_to_human"}
+{"type": "choice", "keys": ["account", "billing", "delivery", "refund", "technical"], "gold": "billing"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "3"}
+{"type": "noul", "keys": ["false", "true"], "gold": "true"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "3"}
+{"type": "choice", "keys": ["answer_directly", "close_no_action", "escalate_to_human", "execute_refund", "request_information"], "gold": "answer_directly"}
+{"type": "choice", "keys": ["account", "billing", "delivery", "refund", "technical"], "gold": "technical"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "2"}
+{"type": "noul", "keys": ["false", "true"], "gold": "false"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "2"}
+{"type": "choice", "keys": ["answer_directly", "close_no_action", "escalate_to_human", "execute_refund", "request_information"], "gold": "escalate_to_human"}
+{"type": "choice", "keys": ["account", "billing", "delivery", "refund", "technical"], "gold": "delivery"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "2"}
+{"type": "noul", "keys": ["false", "true"], "gold": "true"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "2"}
+{"type": "choice", "keys": ["answer_directly", "close_no_action", "escalate_to_human", "execute_refund", "request_information"], "gold": "escalate_to_human"}
+{"type": "choice", "keys": ["account", "billing", "delivery", "refund", "technical"], "gold": "delivery"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "3"}
+{"type": "noul", "keys": ["false", "true"], "gold": "true"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "3"}
+{"type": "choice", "keys": ["answer_directly", "close_no_action", "escalate_to_human", "execute_refund", "request_information"], "gold": "escalate_to_human"}
+{"type": "choice", "keys": ["account", "billing", "delivery", "refund", "technical"], "gold": "delivery"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "2"}
+{"type": "noul", "keys": ["false", "true"], "gold": "true"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "3"}
+{"type": "choice", "keys": ["answer_directly", "close_no_action", "escalate_to_human", "execute_refund", "request_information"], "gold": "escalate_to_human"}
+{"type": "choice", "keys": ["account", "billing", "delivery", "refund", "technical"], "gold": "account"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "3"}
+{"type": "noul", "keys": ["false", "true"], "gold": "true"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "3"}
+{"type": "choice", "keys": ["answer_directly", "close_no_action", "escalate_to_human", "execute_refund", "request_information"], "gold": "escalate_to_human"}
+{"type": "choice", "keys": ["account", "billing", "delivery", "refund", "technical"], "gold": "technical"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "2"}
+{"type": "noul", "keys": ["false", "true"], "gold": "true"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "3"}
+{"type": "choice", "keys": ["answer_directly", "close_no_action", "escalate_to_human", "execute_refund", "request_information"], "gold": "escalate_to_human"}
+{"type": "choice", "keys": ["account", "billing", "delivery", "refund", "technical"], "gold": "billing"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "2"}
+{"type": "noul", "keys": ["false", "true"], "gold": "true"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "2"}
+{"type": "choice", "keys": ["answer_directly", "close_no_action", "escalate_to_human", "execute_refund", "request_information"], "gold": "escalate_to_human"}
+{"type": "choice", "keys": ["account", "billing", "delivery", "refund", "technical"], "gold": "delivery"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "2"}
+{"type": "noul", "keys": ["false", "true"], "gold": "true"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "3"}
+{"type": "choice", "keys": ["answer_directly", "close_no_action", "escalate_to_human", "execute_refund", "request_information"], "gold": "request_information"}
+{"type": "choice", "keys": ["account", "billing", "delivery", "refund", "technical"], "gold": "technical"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "1"}
+{"type": "noul", "keys": ["false", "true"], "gold": "false"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "1"}
+{"type": "choice", "keys": ["answer_directly", "close_no_action", "escalate_to_human", "execute_refund", "request_information"], "gold": "escalate_to_human"}
+{"type": "choice", "keys": ["account", "billing", "delivery", "refund", "technical"], "gold": "billing"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "2"}
+{"type": "noul", "keys": ["false", "true"], "gold": "true"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "2"}
+{"type": "choice", "keys": ["answer_directly", "close_no_action", "escalate_to_human", "execute_refund", "request_information"], "gold": "request_information"}
+{"type": "choice", "keys": ["account", "billing", "delivery", "refund", "technical"], "gold": "account"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "1"}
+{"type": "noul", "keys": ["false", "true"], "gold": "false"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "2"}
+{"type": "choice", "keys": ["answer_directly", "close_no_action", "escalate_to_human", "execute_refund", "request_information"], "gold": "escalate_to_human"}
+{"type": "choice", "keys": ["account", "billing", "delivery", "refund", "technical"], "gold": "refund"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "2"}
+{"type": "noul", "keys": ["false", "true"], "gold": "true"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "3"}
+{"type": "choice", "keys": ["answer_directly", "close_no_action", "escalate_to_human", "execute_refund", "request_information"], "gold": "escalate_to_human"}
+{"type": "choice", "keys": ["account", "billing", "delivery", "refund", "technical"], "gold": "delivery"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "3"}
+{"type": "noul", "keys": ["false", "true"], "gold": "true"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "3"}
+{"type": "choice", "keys": ["answer_directly", "close_no_action", "escalate_to_human", "execute_refund", "request_information"], "gold": "escalate_to_human"}
+{"type": "choice", "keys": ["account", "billing", "delivery", "refund", "technical"], "gold": "billing"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "2"}
+{"type": "noul", "keys": ["false", "true"], "gold": "true"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "2"}
+{"type": "choice", "keys": ["answer_directly", "close_no_action", "escalate_to_human", "execute_refund", "request_information"], "gold": "escalate_to_human"}
+{"type": "choice", "keys": ["account", "billing", "delivery", "refund", "technical"], "gold": "technical"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "2"}
+{"type": "noul", "keys": ["false", "true"], "gold": "true"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "2"}
+{"type": "choice", "keys": ["answer_directly", "close_no_action", "escalate_to_human", "execute_refund", "request_information"], "gold": "answer_directly"}
+{"type": "choice", "keys": ["account", "billing", "delivery", "refund", "technical"], "gold": "billing"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "2"}
+{"type": "noul", "keys": ["false", "true"], "gold": "false"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "2"}
+{"type": "choice", "keys": ["answer_directly", "close_no_action", "escalate_to_human", "execute_refund", "request_information"], "gold": "answer_directly"}
+{"type": "choice", "keys": ["account", "billing", "delivery", "refund", "technical"], "gold": "account"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "3"}
+{"type": "noul", "keys": ["false", "true"], "gold": "false"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "1"}
+{"type": "choice", "keys": ["answer_directly", "close_no_action", "escalate_to_human", "execute_refund", "request_information"], "gold": "escalate_to_human"}
+{"type": "choice", "keys": ["account", "billing", "delivery", "refund", "technical"], "gold": "account"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "3"}
+{"type": "noul", "keys": ["false", "true"], "gold": "true"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "3"}
+{"type": "choice", "keys": ["answer_directly", "close_no_action", "escalate_to_human", "execute_refund", "request_information"], "gold": "escalate_to_human"}
+{"type": "choice", "keys": ["account", "billing", "delivery", "refund", "technical"], "gold": "billing"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "2"}
+{"type": "noul", "keys": ["false", "true"], "gold": "true"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "2"}
+{"type": "choice", "keys": ["answer_directly", "close_no_action", "escalate_to_human", "execute_refund", "request_information"], "gold": "escalate_to_human"}
+{"type": "choice", "keys": ["account", "billing", "delivery", "refund", "technical"], "gold": "delivery"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "2"}
+{"type": "noul", "keys": ["false", "true"], "gold": "true"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "2"}
+{"type": "choice", "keys": ["answer_directly", "close_no_action", "escalate_to_human", "execute_refund", "request_information"], "gold": "escalate_to_human"}
+{"type": "choice", "keys": ["account", "billing", "delivery", "refund", "technical"], "gold": "technical"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "3"}
+{"type": "noul", "keys": ["false", "true"], "gold": "true"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "3"}
+{"type": "choice", "keys": ["answer_directly", "close_no_action", "escalate_to_human", "execute_refund", "request_information"], "gold": "request_information"}
+{"type": "choice", "keys": ["account", "billing", "delivery", "refund", "technical"], "gold": "billing"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "2"}
+{"type": "noul", "keys": ["false", "true"], "gold": "true"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "3"}
+{"type": "choice", "keys": ["answer_directly", "close_no_action", "escalate_to_human", "execute_refund", "request_information"], "gold": "request_information"}
+{"type": "choice", "keys": ["account", "billing", "delivery", "refund", "technical"], "gold": "delivery"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "1"}
+{"type": "noul", "keys": ["false", "true"], "gold": "true"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "1"}
+{"type": "choice", "keys": ["answer_directly", "close_no_action", "escalate_to_human", "execute_refund", "request_information"], "gold": "execute_refund"}
+{"type": "choice", "keys": ["account", "billing", "delivery", "refund", "technical"], "gold": "refund"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "3"}
+{"type": "noul", "keys": ["false", "true"], "gold": "true"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "3"}
+{"type": "choice", "keys": ["answer_directly", "close_no_action", "escalate_to_human", "execute_refund", "request_information"], "gold": "escalate_to_human"}
+{"type": "choice", "keys": ["account", "billing", "delivery", "refund", "technical"], "gold": "technical"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "3"}
+{"type": "noul", "keys": ["false", "true"], "gold": "true"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "2"}
+{"type": "choice", "keys": ["answer_directly", "close_no_action", "escalate_to_human", "execute_refund", "request_information"], "gold": "execute_refund"}
+{"type": "choice", "keys": ["account", "billing", "delivery", "refund", "technical"], "gold": "billing"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "2"}
+{"type": "noul", "keys": ["false", "true"], "gold": "true"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "3"}
+{"type": "choice", "keys": ["answer_directly", "close_no_action", "escalate_to_human", "execute_refund", "request_information"], "gold": "answer_directly"}
+{"type": "choice", "keys": ["account", "billing", "delivery", "refund", "technical"], "gold": "account"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "0"}
+{"type": "noul", "keys": ["false", "true"], "gold": "false"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "3"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "2"}
+{"type": "choice", "keys": ["approve", "hold", "manual_review", "reject"], "gold": "approve"}
+{"type": "noul", "keys": ["false", "true"], "gold": "false"}
+{"type": "noul", "keys": ["false", "true"], "gold": "false"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "2"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "3"}
+{"type": "choice", "keys": ["approve", "hold", "manual_review", "reject"], "gold": "manual_review"}
+{"type": "noul", "keys": ["false", "true"], "gold": "false"}
+{"type": "noul", "keys": ["false", "true"], "gold": "false"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "2"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "0"}
+{"type": "choice", "keys": ["approve", "hold", "manual_review", "reject"], "gold": "approve"}
+{"type": "noul", "keys": ["false", "true"], "gold": "false"}
+{"type": "noul", "keys": ["false", "true"], "gold": "true"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "2"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "2"}
+{"type": "choice", "keys": ["approve", "hold", "manual_review", "reject"], "gold": "hold"}
+{"type": "noul", "keys": ["false", "true"], "gold": "false"}
+{"type": "noul", "keys": ["false", "true"], "gold": "false"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "2"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "3"}
+{"type": "choice", "keys": ["approve", "hold", "manual_review", "reject"], "gold": "manual_review"}
+{"type": "noul", "keys": ["false", "true"], "gold": "false"}
+{"type": "noul", "keys": ["false", "true"], "gold": "false"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "2"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "2"}
+{"type": "choice", "keys": ["approve", "hold", "manual_review", "reject"], "gold": "manual_review"}
+{"type": "noul", "keys": ["false", "true"], "gold": "false"}
+{"type": "noul", "keys": ["false", "true"], "gold": "false"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "2"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "2"}
+{"type": "choice", "keys": ["approve", "hold", "manual_review", "reject"], "gold": "manual_review"}
+{"type": "noul", "keys": ["false", "true"], "gold": "false"}
+{"type": "noul", "keys": ["false", "true"], "gold": "false"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "1"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "3"}
+{"type": "choice", "keys": ["approve", "hold", "manual_review", "reject"], "gold": "manual_review"}
+{"type": "noul", "keys": ["false", "true"], "gold": "false"}
+{"type": "noul", "keys": ["false", "true"], "gold": "false"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "2"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "3"}
+{"type": "choice", "keys": ["approve", "hold", "manual_review", "reject"], "gold": "manual_review"}
+{"type": "noul", "keys": ["false", "true"], "gold": "false"}
+{"type": "noul", "keys": ["false", "true"], "gold": "false"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "2"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "2"}
+{"type": "choice", "keys": ["approve", "hold", "manual_review", "reject"], "gold": "hold"}
+{"type": "noul", "keys": ["false", "true"], "gold": "false"}
+{"type": "noul", "keys": ["false", "true"], "gold": "true"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "1"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "0"}
+{"type": "choice", "keys": ["approve", "hold", "manual_review", "reject"], "gold": "approve"}
+{"type": "noul", "keys": ["false", "true"], "gold": "false"}
+{"type": "noul", "keys": ["false", "true"], "gold": "true"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "2"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "0"}
+{"type": "choice", "keys": ["approve", "hold", "manual_review", "reject"], "gold": "approve"}
+{"type": "noul", "keys": ["false", "true"], "gold": "false"}
+{"type": "noul", "keys": ["false", "true"], "gold": "true"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "1"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "0"}
+{"type": "choice", "keys": ["approve", "hold", "manual_review", "reject"], "gold": "reject"}
+{"type": "noul", "keys": ["false", "true"], "gold": "true"}
+{"type": "noul", "keys": ["false", "true"], "gold": "true"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "2"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "3"}
+{"type": "choice", "keys": ["approve", "hold", "manual_review", "reject"], "gold": "manual_review"}
+{"type": "noul", "keys": ["false", "true"], "gold": "false"}
+{"type": "noul", "keys": ["false", "true"], "gold": "false"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "1"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "1"}
+{"type": "choice", "keys": ["approve", "hold", "manual_review", "reject"], "gold": "approve"}
+{"type": "noul", "keys": ["false", "true"], "gold": "false"}
+{"type": "noul", "keys": ["false", "true"], "gold": "true"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "2"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "0"}
+{"type": "choice", "keys": ["approve", "hold", "manual_review", "reject"], "gold": "approve"}
+{"type": "noul", "keys": ["false", "true"], "gold": "false"}
+{"type": "noul", "keys": ["false", "true"], "gold": "true"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "2"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "3"}
+{"type": "choice", "keys": ["approve", "hold", "manual_review", "reject"], "gold": "manual_review"}
+{"type": "noul", "keys": ["false", "true"], "gold": "false"}
+{"type": "noul", "keys": ["false", "true"], "gold": "false"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "2"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "2"}
+{"type": "choice", "keys": ["approve", "hold", "manual_review", "reject"], "gold": "manual_review"}
+{"type": "noul", "keys": ["false", "true"], "gold": "false"}
+{"type": "noul", "keys": ["false", "true"], "gold": "false"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "1"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "3"}
+{"type": "choice", "keys": ["approve", "hold", "manual_review", "reject"], "gold": "manual_review"}
+{"type": "noul", "keys": ["false", "true"], "gold": "false"}
+{"type": "noul", "keys": ["false", "true"], "gold": "false"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "3"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "3"}
+{"type": "choice", "keys": ["approve", "hold", "manual_review", "reject"], "gold": "manual_review"}
+{"type": "noul", "keys": ["false", "true"], "gold": "false"}
+{"type": "noul", "keys": ["false", "true"], "gold": "false"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "2"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "0"}
+{"type": "choice", "keys": ["approve", "hold", "manual_review", "reject"], "gold": "approve"}
+{"type": "noul", "keys": ["false", "true"], "gold": "false"}
+{"type": "noul", "keys": ["false", "true"], "gold": "true"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "2"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "0"}
+{"type": "choice", "keys": ["approve", "hold", "manual_review", "reject"], "gold": "approve"}
+{"type": "noul", "keys": ["false", "true"], "gold": "false"}
+{"type": "noul", "keys": ["false", "true"], "gold": "true"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "1"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "0"}
+{"type": "choice", "keys": ["approve", "hold", "manual_review", "reject"], "gold": "approve"}
+{"type": "noul", "keys": ["false", "true"], "gold": "false"}
+{"type": "noul", "keys": ["false", "true"], "gold": "true"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "2"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "0"}
+{"type": "choice", "keys": ["approve", "hold", "manual_review", "reject"], "gold": "approve"}
+{"type": "noul", "keys": ["false", "true"], "gold": "true"}
+{"type": "noul", "keys": ["false", "true"], "gold": "true"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "1"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "0"}
+{"type": "choice", "keys": ["approve", "hold", "manual_review", "reject"], "gold": "approve"}
+{"type": "noul", "keys": ["false", "true"], "gold": "false"}
+{"type": "noul", "keys": ["false", "true"], "gold": "true"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "2"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "3"}
+{"type": "choice", "keys": ["approve", "hold", "manual_review", "reject"], "gold": "manual_review"}
+{"type": "noul", "keys": ["false", "true"], "gold": "false"}
+{"type": "noul", "keys": ["false", "true"], "gold": "false"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "2"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "0"}
+{"type": "choice", "keys": ["approve", "hold", "manual_review", "reject"], "gold": "approve"}
+{"type": "noul", "keys": ["false", "true"], "gold": "true"}
+{"type": "noul", "keys": ["false", "true"], "gold": "true"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "1"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "0"}
+{"type": "choice", "keys": ["approve", "hold", "manual_review", "reject"], "gold": "approve"}
+{"type": "noul", "keys": ["false", "true"], "gold": "false"}
+{"type": "noul", "keys": ["false", "true"], "gold": "true"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "1"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "3"}
+{"type": "choice", "keys": ["approve", "hold", "manual_review", "reject"], "gold": "hold"}
+{"type": "noul", "keys": ["false", "true"], "gold": "false"}
+{"type": "noul", "keys": ["false", "true"], "gold": "false"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "2"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "3"}
+{"type": "choice", "keys": ["approve", "hold", "manual_review", "reject"], "gold": "manual_review"}
+{"type": "noul", "keys": ["false", "true"], "gold": "false"}
+{"type": "noul", "keys": ["false", "true"], "gold": "false"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "2"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "0"}
+{"type": "choice", "keys": ["approve", "hold", "manual_review", "reject"], "gold": "reject"}
+{"type": "noul", "keys": ["false", "true"], "gold": "true"}
+{"type": "noul", "keys": ["false", "true"], "gold": "true"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "1"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "0"}
+{"type": "choice", "keys": ["approve", "hold", "manual_review", "reject"], "gold": "approve"}
+{"type": "noul", "keys": ["false", "true"], "gold": "false"}
+{"type": "noul", "keys": ["false", "true"], "gold": "true"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "3"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "2"}
+{"type": "choice", "keys": ["approve", "hold", "manual_review", "reject"], "gold": "approve"}
+{"type": "noul", "keys": ["false", "true"], "gold": "false"}
+{"type": "noul", "keys": ["false", "true"], "gold": "true"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "1"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "3"}
+{"type": "choice", "keys": ["approve", "hold", "manual_review", "reject"], "gold": "manual_review"}
+{"type": "noul", "keys": ["false", "true"], "gold": "false"}
+{"type": "noul", "keys": ["false", "true"], "gold": "false"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "1"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "0"}
+{"type": "choice", "keys": ["approve", "hold", "manual_review", "reject"], "gold": "approve"}
+{"type": "noul", "keys": ["false", "true"], "gold": "false"}
+{"type": "noul", "keys": ["false", "true"], "gold": "true"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "3"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "3"}
+{"type": "choice", "keys": ["approve", "hold", "manual_review", "reject"], "gold": "manual_review"}
+{"type": "noul", "keys": ["false", "true"], "gold": "false"}
+{"type": "noul", "keys": ["false", "true"], "gold": "false"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "2"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "0"}
+{"type": "choice", "keys": ["approve", "hold", "manual_review", "reject"], "gold": "approve"}
+{"type": "noul", "keys": ["false", "true"], "gold": "false"}
+{"type": "noul", "keys": ["false", "true"], "gold": "true"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "3"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "0"}
+{"type": "choice", "keys": ["approve", "hold", "manual_review", "reject"], "gold": "approve"}
+{"type": "noul", "keys": ["false", "true"], "gold": "false"}
+{"type": "noul", "keys": ["false", "true"], "gold": "true"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "2"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "0"}
+{"type": "choice", "keys": ["approve", "hold", "manual_review", "reject"], "gold": "approve"}
+{"type": "noul", "keys": ["false", "true"], "gold": "true"}
+{"type": "noul", "keys": ["false", "true"], "gold": "true"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "1"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "2"}
+{"type": "choice", "keys": ["approve", "hold", "manual_review", "reject"], "gold": "manual_review"}
+{"type": "noul", "keys": ["false", "true"], "gold": "false"}
+{"type": "noul", "keys": ["false", "true"], "gold": "false"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "1"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "0"}
+{"type": "choice", "keys": ["approve", "hold", "manual_review", "reject"], "gold": "reject"}
+{"type": "noul", "keys": ["false", "true"], "gold": "true"}
+{"type": "noul", "keys": ["false", "true"], "gold": "true"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "1"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "0"}
+{"type": "choice", "keys": ["approve", "hold", "manual_review", "reject"], "gold": "reject"}
+{"type": "noul", "keys": ["false", "true"], "gold": "true"}
+{"type": "noul", "keys": ["false", "true"], "gold": "true"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "3"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "0"}
+{"type": "choice", "keys": ["approve", "hold", "manual_review", "reject"], "gold": "approve"}
+{"type": "noul", "keys": ["false", "true"], "gold": "false"}
+{"type": "noul", "keys": ["false", "true"], "gold": "true"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "3"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "0"}
+{"type": "choice", "keys": ["approve", "hold", "manual_review", "reject"], "gold": "reject"}
+{"type": "noul", "keys": ["false", "true"], "gold": "true"}
+{"type": "noul", "keys": ["false", "true"], "gold": "true"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "3"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "3"}
+{"type": "choice", "keys": ["approve", "hold", "manual_review", "reject"], "gold": "hold"}
+{"type": "noul", "keys": ["false", "true"], "gold": "false"}
+{"type": "noul", "keys": ["false", "true"], "gold": "false"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "1"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "0"}
+{"type": "choice", "keys": ["approve", "hold", "manual_review", "reject"], "gold": "approve"}
+{"type": "noul", "keys": ["false", "true"], "gold": "false"}
+{"type": "noul", "keys": ["false", "true"], "gold": "true"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "2"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "3"}
+{"type": "choice", "keys": ["approve", "hold", "manual_review", "reject"], "gold": "hold"}
+{"type": "noul", "keys": ["false", "true"], "gold": "false"}
+{"type": "noul", "keys": ["false", "true"], "gold": "false"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "1"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "3"}
+{"type": "choice", "keys": ["approve", "hold", "manual_review", "reject"], "gold": "manual_review"}
+{"type": "noul", "keys": ["false", "true"], "gold": "false"}
+{"type": "noul", "keys": ["false", "true"], "gold": "false"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "1"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "2"}
+{"type": "choice", "keys": ["approve", "hold", "manual_review", "reject"], "gold": "manual_review"}
+{"type": "noul", "keys": ["false", "true"], "gold": "false"}
+{"type": "noul", "keys": ["false", "true"], "gold": "false"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "2"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "0"}
+{"type": "choice", "keys": ["approve", "hold", "manual_review", "reject"], "gold": "approve"}
+{"type": "noul", "keys": ["false", "true"], "gold": "false"}
+{"type": "noul", "keys": ["false", "true"], "gold": "true"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "3"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "2"}
+{"type": "choice", "keys": ["approve", "hold", "manual_review", "reject"], "gold": "manual_review"}
+{"type": "noul", "keys": ["false", "true"], "gold": "false"}
+{"type": "noul", "keys": ["false", "true"], "gold": "true"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "3"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "3"}
+{"type": "choice", "keys": ["approve", "hold", "manual_review", "reject"], "gold": "manual_review"}
+{"type": "noul", "keys": ["false", "true"], "gold": "false"}
+{"type": "noul", "keys": ["false", "true"], "gold": "false"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "3"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "3"}
+{"type": "choice", "keys": ["approve", "hold", "manual_review", "reject"], "gold": "hold"}
+{"type": "noul", "keys": ["false", "true"], "gold": "false"}
+{"type": "noul", "keys": ["false", "true"], "gold": "false"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "2"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "0"}
+{"type": "choice", "keys": ["approve", "hold", "manual_review", "reject"], "gold": "approve"}
+{"type": "noul", "keys": ["false", "true"], "gold": "true"}
+{"type": "noul", "keys": ["false", "true"], "gold": "true"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "1"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "3"}
+{"type": "choice", "keys": ["approve", "hold", "manual_review", "reject"], "gold": "manual_review"}
+{"type": "noul", "keys": ["false", "true"], "gold": "false"}
+{"type": "noul", "keys": ["false", "true"], "gold": "false"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "2"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "0"}
+{"type": "choice", "keys": ["approve", "hold", "manual_review", "reject"], "gold": "approve"}
+{"type": "noul", "keys": ["false", "true"], "gold": "false"}
+{"type": "noul", "keys": ["false", "true"], "gold": "true"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "2"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "2"}
+{"type": "choice", "keys": ["approve", "hold", "manual_review", "reject"], "gold": "manual_review"}
+{"type": "noul", "keys": ["false", "true"], "gold": "false"}
+{"type": "noul", "keys": ["false", "true"], "gold": "true"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "2"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "0"}
+{"type": "choice", "keys": ["approve", "hold", "manual_review", "reject"], "gold": "approve"}
+{"type": "noul", "keys": ["false", "true"], "gold": "false"}
+{"type": "noul", "keys": ["false", "true"], "gold": "true"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "2"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "3"}
+{"type": "choice", "keys": ["approve", "hold", "manual_review", "reject"], "gold": "manual_review"}
+{"type": "noul", "keys": ["false", "true"], "gold": "false"}
+{"type": "noul", "keys": ["false", "true"], "gold": "false"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "1"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "3"}
+{"type": "choice", "keys": ["approve", "hold", "manual_review", "reject"], "gold": "hold"}
+{"type": "noul", "keys": ["false", "true"], "gold": "false"}
+{"type": "noul", "keys": ["false", "true"], "gold": "false"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "3"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "2"}
+{"type": "choice", "keys": ["approve", "hold", "manual_review", "reject"], "gold": "manual_review"}
+{"type": "noul", "keys": ["false", "true"], "gold": "false"}
+{"type": "noul", "keys": ["false", "true"], "gold": "false"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "1"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "3"}
+{"type": "choice", "keys": ["approve", "hold", "manual_review", "reject"], "gold": "manual_review"}
+{"type": "noul", "keys": ["false", "true"], "gold": "false"}
+{"type": "noul", "keys": ["false", "true"], "gold": "false"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "2"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "0"}
+{"type": "choice", "keys": ["approve", "hold", "manual_review", "reject"], "gold": "approve"}
+{"type": "noul", "keys": ["false", "true"], "gold": "false"}
+{"type": "noul", "keys": ["false", "true"], "gold": "true"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "1"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "0"}
+{"type": "choice", "keys": ["approve", "hold", "manual_review", "reject"], "gold": "approve"}
+{"type": "noul", "keys": ["false", "true"], "gold": "false"}
+{"type": "noul", "keys": ["false", "true"], "gold": "true"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "1"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "0"}
+{"type": "choice", "keys": ["approve", "hold", "manual_review", "reject"], "gold": "approve"}
+{"type": "noul", "keys": ["false", "true"], "gold": "false"}
+{"type": "noul", "keys": ["false", "true"], "gold": "true"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "2"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "0"}
+{"type": "choice", "keys": ["approve", "hold", "manual_review", "reject"], "gold": "approve"}
+{"type": "noul", "keys": ["false", "true"], "gold": "false"}
+{"type": "noul", "keys": ["false", "true"], "gold": "true"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "3"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "0"}
+{"type": "choice", "keys": ["approve", "hold", "manual_review", "reject"], "gold": "approve"}
+{"type": "noul", "keys": ["false", "true"], "gold": "false"}
+{"type": "noul", "keys": ["false", "true"], "gold": "true"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "2"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "0"}
+{"type": "choice", "keys": ["approve", "hold", "manual_review", "reject"], "gold": "approve"}
+{"type": "noul", "keys": ["false", "true"], "gold": "false"}
+{"type": "noul", "keys": ["false", "true"], "gold": "true"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "3"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "2"}
+{"type": "choice", "keys": ["approve", "hold", "manual_review", "reject"], "gold": "manual_review"}
+{"type": "noul", "keys": ["false", "true"], "gold": "false"}
+{"type": "noul", "keys": ["false", "true"], "gold": "false"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "2"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "0"}
+{"type": "choice", "keys": ["approve", "hold", "manual_review", "reject"], "gold": "approve"}
+{"type": "noul", "keys": ["false", "true"], "gold": "false"}
+{"type": "noul", "keys": ["false", "true"], "gold": "true"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "3"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "3"}
+{"type": "choice", "keys": ["approve", "hold", "manual_review", "reject"], "gold": "manual_review"}
+{"type": "noul", "keys": ["false", "true"], "gold": "false"}
+{"type": "noul", "keys": ["false", "true"], "gold": "false"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "1"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "2"}
+{"type": "choice", "keys": ["approve", "hold", "manual_review", "reject"], "gold": "hold"}
+{"type": "noul", "keys": ["false", "true"], "gold": "false"}
+{"type": "noul", "keys": ["false", "true"], "gold": "true"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "2"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "3"}
+{"type": "choice", "keys": ["approve", "hold", "manual_review", "reject"], "gold": "hold"}
+{"type": "noul", "keys": ["false", "true"], "gold": "false"}
+{"type": "noul", "keys": ["false", "true"], "gold": "false"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "1"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "3"}
+{"type": "choice", "keys": ["approve", "hold", "manual_review", "reject"], "gold": "manual_review"}
+{"type": "noul", "keys": ["false", "true"], "gold": "false"}
+{"type": "noul", "keys": ["false", "true"], "gold": "false"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "2"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "0"}
+{"type": "choice", "keys": ["approve", "hold", "manual_review", "reject"], "gold": "approve"}
+{"type": "noul", "keys": ["false", "true"], "gold": "false"}
+{"type": "noul", "keys": ["false", "true"], "gold": "true"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "2"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "0"}
+{"type": "choice", "keys": ["approve", "hold", "manual_review", "reject"], "gold": "approve"}
+{"type": "noul", "keys": ["false", "true"], "gold": "false"}
+{"type": "noul", "keys": ["false", "true"], "gold": "true"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "1"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "3"}
+{"type": "choice", "keys": ["approve", "hold", "manual_review", "reject"], "gold": "manual_review"}
+{"type": "noul", "keys": ["false", "true"], "gold": "false"}
+{"type": "noul", "keys": ["false", "true"], "gold": "false"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "2"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "3"}
+{"type": "choice", "keys": ["approve", "hold", "manual_review", "reject"], "gold": "manual_review"}
+{"type": "noul", "keys": ["false", "true"], "gold": "false"}
+{"type": "noul", "keys": ["false", "true"], "gold": "false"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "2"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "3"}
+{"type": "choice", "keys": ["approve", "hold", "manual_review", "reject"], "gold": "manual_review"}
+{"type": "noul", "keys": ["false", "true"], "gold": "false"}
+{"type": "noul", "keys": ["false", "true"], "gold": "false"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "1"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "3"}
+{"type": "choice", "keys": ["approve", "hold", "manual_review", "reject"], "gold": "manual_review"}
+{"type": "noul", "keys": ["false", "true"], "gold": "false"}
+{"type": "noul", "keys": ["false", "true"], "gold": "false"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "3"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "3"}
+{"type": "choice", "keys": ["approve", "hold", "manual_review", "reject"], "gold": "hold"}
+{"type": "noul", "keys": ["false", "true"], "gold": "false"}
+{"type": "noul", "keys": ["false", "true"], "gold": "false"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "2"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "0"}
+{"type": "choice", "keys": ["approve", "hold", "manual_review", "reject"], "gold": "approve"}
+{"type": "noul", "keys": ["false", "true"], "gold": "false"}
+{"type": "noul", "keys": ["false", "true"], "gold": "true"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "2"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "0"}
+{"type": "choice", "keys": ["approve", "hold", "manual_review", "reject"], "gold": "approve"}
+{"type": "noul", "keys": ["false", "true"], "gold": "false"}
+{"type": "noul", "keys": ["false", "true"], "gold": "true"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "1"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "3"}
+{"type": "choice", "keys": ["approve", "hold", "manual_review", "reject"], "gold": "manual_review"}
+{"type": "noul", "keys": ["false", "true"], "gold": "false"}
+{"type": "noul", "keys": ["false", "true"], "gold": "false"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "2"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "3"}
+{"type": "choice", "keys": ["approve", "hold", "manual_review", "reject"], "gold": "manual_review"}
+{"type": "noul", "keys": ["false", "true"], "gold": "false"}
+{"type": "noul", "keys": ["false", "true"], "gold": "false"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "1"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "3"}
+{"type": "choice", "keys": ["approve", "hold", "manual_review", "reject"], "gold": "manual_review"}
+{"type": "noul", "keys": ["false", "true"], "gold": "false"}
+{"type": "noul", "keys": ["false", "true"], "gold": "false"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "2"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "0"}
+{"type": "choice", "keys": ["approve", "hold", "manual_review", "reject"], "gold": "approve"}
+{"type": "noul", "keys": ["false", "true"], "gold": "false"}
+{"type": "noul", "keys": ["false", "true"], "gold": "true"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "2"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "3"}
+{"type": "choice", "keys": ["approve", "hold", "manual_review", "reject"], "gold": "hold"}
+{"type": "noul", "keys": ["false", "true"], "gold": "false"}
+{"type": "noul", "keys": ["false", "true"], "gold": "false"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "2"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "2"}
+{"type": "choice", "keys": ["approve", "hold", "manual_review", "reject"], "gold": "manual_review"}
+{"type": "noul", "keys": ["false", "true"], "gold": "false"}
+{"type": "noul", "keys": ["false", "true"], "gold": "true"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "3"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "0"}
+{"type": "choice", "keys": ["approve", "hold", "manual_review", "reject"], "gold": "approve"}
+{"type": "noul", "keys": ["false", "true"], "gold": "false"}
+{"type": "noul", "keys": ["false", "true"], "gold": "true"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "2"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "3"}
+{"type": "choice", "keys": ["approve", "hold", "manual_review", "reject"], "gold": "manual_review"}
+{"type": "noul", "keys": ["false", "true"], "gold": "false"}
+{"type": "noul", "keys": ["false", "true"], "gold": "false"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "2"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "0"}
+{"type": "choice", "keys": ["approve", "hold", "manual_review", "reject"], "gold": "approve"}
+{"type": "noul", "keys": ["false", "true"], "gold": "true"}
+{"type": "noul", "keys": ["false", "true"], "gold": "true"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "3"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "2"}
+{"type": "choice", "keys": ["approve", "hold", "manual_review", "reject"], "gold": "hold"}
+{"type": "noul", "keys": ["false", "true"], "gold": "false"}
+{"type": "noul", "keys": ["false", "true"], "gold": "false"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "2"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "0"}
+{"type": "choice", "keys": ["approve", "hold", "manual_review", "reject"], "gold": "approve"}
+{"type": "noul", "keys": ["false", "true"], "gold": "true"}
+{"type": "noul", "keys": ["false", "true"], "gold": "true"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "1"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "0"}
+{"type": "choice", "keys": ["approve", "hold", "manual_review", "reject"], "gold": "approve"}
+{"type": "noul", "keys": ["false", "true"], "gold": "false"}
+{"type": "noul", "keys": ["false", "true"], "gold": "true"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "2"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "3"}
+{"type": "choice", "keys": ["approve", "hold", "manual_review", "reject"], "gold": "manual_review"}
+{"type": "noul", "keys": ["false", "true"], "gold": "false"}
+{"type": "noul", "keys": ["false", "true"], "gold": "false"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "2"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "0"}
+{"type": "choice", "keys": ["approve", "hold", "manual_review", "reject"], "gold": "approve"}
+{"type": "noul", "keys": ["false", "true"], "gold": "false"}
+{"type": "noul", "keys": ["false", "true"], "gold": "true"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "2"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "0"}
+{"type": "choice", "keys": ["approve", "hold", "manual_review", "reject"], "gold": "approve"}
+{"type": "noul", "keys": ["false", "true"], "gold": "false"}
+{"type": "noul", "keys": ["false", "true"], "gold": "true"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "1"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "0"}
+{"type": "choice", "keys": ["approve", "hold", "manual_review", "reject"], "gold": "approve"}
+{"type": "noul", "keys": ["false", "true"], "gold": "false"}
+{"type": "noul", "keys": ["false", "true"], "gold": "true"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "1"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "0"}
+{"type": "choice", "keys": ["approve", "hold", "manual_review", "reject"], "gold": "approve"}
+{"type": "noul", "keys": ["false", "true"], "gold": "false"}
+{"type": "noul", "keys": ["false", "true"], "gold": "true"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "2"}
+{"type": "noul", "keys": ["false", "true"], "gold": "true"}
+{"type": "choice", "keys": ["close_benign", "contain", "investigate", "monitor"], "gold": "contain"}
+{"type": "score", "keys": ["0", "1", "2", "3", "4"], "gold": "3"}
+{"type": "noul", "keys": ["false", "true"], "gold": "true"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "3"}
+{"type": "noul", "keys": ["false", "true"], "gold": "true"}
+{"type": "choice", "keys": ["close_benign", "contain", "investigate", "monitor"], "gold": "contain"}
+{"type": "score", "keys": ["0", "1", "2", "3", "4"], "gold": "3"}
+{"type": "noul", "keys": ["false", "true"], "gold": "true"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "3"}
+{"type": "noul", "keys": ["false", "true"], "gold": "false"}
+{"type": "choice", "keys": ["close_benign", "contain", "investigate", "monitor"], "gold": "investigate"}
+{"type": "score", "keys": ["0", "1", "2", "3", "4"], "gold": "2"}
+{"type": "noul", "keys": ["false", "true"], "gold": "false"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "1"}
+{"type": "noul", "keys": ["false", "true"], "gold": "true"}
+{"type": "choice", "keys": ["close_benign", "contain", "investigate", "monitor"], "gold": "investigate"}
+{"type": "score", "keys": ["0", "1", "2", "3", "4"], "gold": "2"}
+{"type": "noul", "keys": ["false", "true"], "gold": "true"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "2"}
+{"type": "noul", "keys": ["false", "true"], "gold": "false"}
+{"type": "choice", "keys": ["close_benign", "contain", "investigate", "monitor"], "gold": "close_benign"}
+{"type": "score", "keys": ["0", "1", "2", "3", "4"], "gold": "2"}
+{"type": "noul", "keys": ["false", "true"], "gold": "false"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "0"}
+{"type": "noul", "keys": ["false", "true"], "gold": "true"}
+{"type": "choice", "keys": ["close_benign", "contain", "investigate", "monitor"], "gold": "investigate"}
+{"type": "score", "keys": ["0", "1", "2", "3", "4"], "gold": "3"}
+{"type": "noul", "keys": ["false", "true"], "gold": "true"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "3"}
+{"type": "noul", "keys": ["false", "true"], "gold": "true"}
+{"type": "choice", "keys": ["close_benign", "contain", "investigate", "monitor"], "gold": "contain"}
+{"type": "score", "keys": ["0", "1", "2", "3", "4"], "gold": "3"}
+{"type": "noul", "keys": ["false", "true"], "gold": "true"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "3"}
+{"type": "noul", "keys": ["false", "true"], "gold": "true"}
+{"type": "choice", "keys": ["close_benign", "contain", "investigate", "monitor"], "gold": "investigate"}
+{"type": "score", "keys": ["0", "1", "2", "3", "4"], "gold": "2"}
+{"type": "noul", "keys": ["false", "true"], "gold": "true"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "2"}
+{"type": "noul", "keys": ["false", "true"], "gold": "false"}
+{"type": "choice", "keys": ["close_benign", "contain", "investigate", "monitor"], "gold": "investigate"}
+{"type": "score", "keys": ["0", "1", "2", "3", "4"], "gold": "2"}
+{"type": "noul", "keys": ["false", "true"], "gold": "true"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "3"}
+{"type": "noul", "keys": ["false", "true"], "gold": "false"}
+{"type": "choice", "keys": ["close_benign", "contain", "investigate", "monitor"], "gold": "monitor"}
+{"type": "score", "keys": ["0", "1", "2", "3", "4"], "gold": "2"}
+{"type": "noul", "keys": ["false", "true"], "gold": "false"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "1"}
+{"type": "noul", "keys": ["false", "true"], "gold": "false"}
+{"type": "choice", "keys": ["close_benign", "contain", "investigate", "monitor"], "gold": "investigate"}
+{"type": "score", "keys": ["0", "1", "2", "3", "4"], "gold": "3"}
+{"type": "noul", "keys": ["false", "true"], "gold": "false"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "2"}
+{"type": "noul", "keys": ["false", "true"], "gold": "false"}
+{"type": "choice", "keys": ["close_benign", "contain", "investigate", "monitor"], "gold": "investigate"}
+{"type": "score", "keys": ["0", "1", "2", "3", "4"], "gold": "3"}
+{"type": "noul", "keys": ["false", "true"], "gold": "false"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "3"}
+{"type": "noul", "keys": ["false", "true"], "gold": "false"}
+{"type": "choice", "keys": ["close_benign", "contain", "investigate", "monitor"], "gold": "investigate"}
+{"type": "score", "keys": ["0", "1", "2", "3", "4"], "gold": "1"}
+{"type": "noul", "keys": ["false", "true"], "gold": "true"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "1"}
+{"type": "noul", "keys": ["false", "true"], "gold": "false"}
+{"type": "choice", "keys": ["close_benign", "contain", "investigate", "monitor"], "gold": "monitor"}
+{"type": "score", "keys": ["0", "1", "2", "3", "4"], "gold": "2"}
+{"type": "noul", "keys": ["false", "true"], "gold": "false"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "1"}
+{"type": "noul", "keys": ["false", "true"], "gold": "true"}
+{"type": "choice", "keys": ["close_benign", "contain", "investigate", "monitor"], "gold": "investigate"}
+{"type": "score", "keys": ["0", "1", "2", "3", "4"], "gold": "3"}
+{"type": "noul", "keys": ["false", "true"], "gold": "true"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "3"}
+{"type": "noul", "keys": ["false", "true"], "gold": "true"}
+{"type": "choice", "keys": ["close_benign", "contain", "investigate", "monitor"], "gold": "investigate"}
+{"type": "score", "keys": ["0", "1", "2", "3", "4"], "gold": "1"}
+{"type": "noul", "keys": ["false", "true"], "gold": "true"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "2"}
+{"type": "noul", "keys": ["false", "true"], "gold": "false"}
+{"type": "choice", "keys": ["close_benign", "contain", "investigate", "monitor"], "gold": "investigate"}
+{"type": "score", "keys": ["0", "1", "2", "3", "4"], "gold": "2"}
+{"type": "noul", "keys": ["false", "true"], "gold": "true"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "2"}
+{"type": "noul", "keys": ["false", "true"], "gold": "true"}
+{"type": "choice", "keys": ["close_benign", "contain", "investigate", "monitor"], "gold": "investigate"}
+{"type": "score", "keys": ["0", "1", "2", "3", "4"], "gold": "3"}
+{"type": "noul", "keys": ["false", "true"], "gold": "true"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "3"}
+{"type": "noul", "keys": ["false", "true"], "gold": "false"}
+{"type": "choice", "keys": ["close_benign", "contain", "investigate", "monitor"], "gold": "investigate"}
+{"type": "score", "keys": ["0", "1", "2", "3", "4"], "gold": "2"}
+{"type": "noul", "keys": ["false", "true"], "gold": "false"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "2"}
+{"type": "noul", "keys": ["false", "true"], "gold": "false"}
+{"type": "choice", "keys": ["close_benign", "contain", "investigate", "monitor"], "gold": "investigate"}
+{"type": "score", "keys": ["0", "1", "2", "3", "4"], "gold": "3"}
+{"type": "noul", "keys": ["false", "true"], "gold": "false"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "3"}
+{"type": "noul", "keys": ["false", "true"], "gold": "false"}
+{"type": "choice", "keys": ["close_benign", "contain", "investigate", "monitor"], "gold": "investigate"}
+{"type": "score", "keys": ["0", "1", "2", "3", "4"], "gold": "3"}
+{"type": "noul", "keys": ["false", "true"], "gold": "true"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "2"}
+{"type": "noul", "keys": ["false", "true"], "gold": "true"}
+{"type": "choice", "keys": ["close_benign", "contain", "investigate", "monitor"], "gold": "investigate"}
+{"type": "score", "keys": ["0", "1", "2", "3", "4"], "gold": "2"}
+{"type": "noul", "keys": ["false", "true"], "gold": "true"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "3"}
+{"type": "noul", "keys": ["false", "true"], "gold": "false"}
+{"type": "choice", "keys": ["close_benign", "contain", "investigate", "monitor"], "gold": "investigate"}
+{"type": "score", "keys": ["0", "1", "2", "3", "4"], "gold": "2"}
+{"type": "noul", "keys": ["false", "true"], "gold": "true"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "2"}
+{"type": "noul", "keys": ["false", "true"], "gold": "true"}
+{"type": "choice", "keys": ["close_benign", "contain", "investigate", "monitor"], "gold": "investigate"}
+{"type": "score", "keys": ["0", "1", "2", "3", "4"], "gold": "2"}
+{"type": "noul", "keys": ["false", "true"], "gold": "true"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "2"}
+{"type": "noul", "keys": ["false", "true"], "gold": "true"}
+{"type": "choice", "keys": ["close_benign", "contain", "investigate", "monitor"], "gold": "contain"}
+{"type": "score", "keys": ["0", "1", "2", "3", "4"], "gold": "4"}
+{"type": "noul", "keys": ["false", "true"], "gold": "true"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "3"}
+{"type": "noul", "keys": ["false", "true"], "gold": "true"}
+{"type": "choice", "keys": ["close_benign", "contain", "investigate", "monitor"], "gold": "investigate"}
+{"type": "score", "keys": ["0", "1", "2", "3", "4"], "gold": "3"}
+{"type": "noul", "keys": ["false", "true"], "gold": "true"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "3"}
+{"type": "noul", "keys": ["false", "true"], "gold": "true"}
+{"type": "choice", "keys": ["close_benign", "contain", "investigate", "monitor"], "gold": "contain"}
+{"type": "score", "keys": ["0", "1", "2", "3", "4"], "gold": "4"}
+{"type": "noul", "keys": ["false", "true"], "gold": "true"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "3"}
+{"type": "noul", "keys": ["false", "true"], "gold": "true"}
+{"type": "choice", "keys": ["close_benign", "contain", "investigate", "monitor"], "gold": "contain"}
+{"type": "score", "keys": ["0", "1", "2", "3", "4"], "gold": "2"}
+{"type": "noul", "keys": ["false", "true"], "gold": "true"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "3"}
+{"type": "noul", "keys": ["false", "true"], "gold": "false"}
+{"type": "choice", "keys": ["close_benign", "contain", "investigate", "monitor"], "gold": "close_benign"}
+{"type": "score", "keys": ["0", "1", "2", "3", "4"], "gold": "2"}
+{"type": "noul", "keys": ["false", "true"], "gold": "false"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "0"}
+{"type": "noul", "keys": ["false", "true"], "gold": "false"}
+{"type": "choice", "keys": ["close_benign", "contain", "investigate", "monitor"], "gold": "investigate"}
+{"type": "score", "keys": ["0", "1", "2", "3", "4"], "gold": "2"}
+{"type": "noul", "keys": ["false", "true"], "gold": "true"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "1"}
+{"type": "noul", "keys": ["false", "true"], "gold": "true"}
+{"type": "choice", "keys": ["close_benign", "contain", "investigate", "monitor"], "gold": "investigate"}
+{"type": "score", "keys": ["0", "1", "2", "3", "4"], "gold": "3"}
+{"type": "noul", "keys": ["false", "true"], "gold": "true"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "3"}
+{"type": "noul", "keys": ["false", "true"], "gold": "true"}
+{"type": "choice", "keys": ["close_benign", "contain", "investigate", "monitor"], "gold": "investigate"}
+{"type": "score", "keys": ["0", "1", "2", "3", "4"], "gold": "4"}
+{"type": "noul", "keys": ["false", "true"], "gold": "true"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "3"}
+{"type": "noul", "keys": ["false", "true"], "gold": "true"}
+{"type": "choice", "keys": ["close_benign", "contain", "investigate", "monitor"], "gold": "investigate"}
+{"type": "score", "keys": ["0", "1", "2", "3", "4"], "gold": "3"}
+{"type": "noul", "keys": ["false", "true"], "gold": "true"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "2"}
+{"type": "noul", "keys": ["false", "true"], "gold": "true"}
+{"type": "choice", "keys": ["close_benign", "contain", "investigate", "monitor"], "gold": "investigate"}
+{"type": "score", "keys": ["0", "1", "2", "3", "4"], "gold": "2"}
+{"type": "noul", "keys": ["false", "true"], "gold": "true"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "1"}
+{"type": "noul", "keys": ["false", "true"], "gold": "false"}
+{"type": "choice", "keys": ["close_benign", "contain", "investigate", "monitor"], "gold": "investigate"}
+{"type": "score", "keys": ["0", "1", "2", "3", "4"], "gold": "3"}
+{"type": "noul", "keys": ["false", "true"], "gold": "true"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "3"}
+{"type": "noul", "keys": ["false", "true"], "gold": "true"}
+{"type": "choice", "keys": ["close_benign", "contain", "investigate", "monitor"], "gold": "investigate"}
+{"type": "score", "keys": ["0", "1", "2", "3", "4"], "gold": "3"}
+{"type": "noul", "keys": ["false", "true"], "gold": "true"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "3"}
+{"type": "noul", "keys": ["false", "true"], "gold": "true"}
+{"type": "choice", "keys": ["close_benign", "contain", "investigate", "monitor"], "gold": "investigate"}
+{"type": "score", "keys": ["0", "1", "2", "3", "4"], "gold": "2"}
+{"type": "noul", "keys": ["false", "true"], "gold": "true"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "2"}
+{"type": "noul", "keys": ["false", "true"], "gold": "false"}
+{"type": "choice", "keys": ["close_benign", "contain", "investigate", "monitor"], "gold": "close_benign"}
+{"type": "score", "keys": ["0", "1", "2", "3", "4"], "gold": "0"}
+{"type": "noul", "keys": ["false", "true"], "gold": "false"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "1"}
+{"type": "noul", "keys": ["false", "true"], "gold": "true"}
+{"type": "choice", "keys": ["close_benign", "contain", "investigate", "monitor"], "gold": "monitor"}
+{"type": "score", "keys": ["0", "1", "2", "3", "4"], "gold": "3"}
+{"type": "noul", "keys": ["false", "true"], "gold": "true"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "2"}
+{"type": "noul", "keys": ["false", "true"], "gold": "true"}
+{"type": "choice", "keys": ["close_benign", "contain", "investigate", "monitor"], "gold": "contain"}
+{"type": "score", "keys": ["0", "1", "2", "3", "4"], "gold": "4"}
+{"type": "noul", "keys": ["false", "true"], "gold": "true"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "3"}
+{"type": "noul", "keys": ["false", "true"], "gold": "true"}
+{"type": "choice", "keys": ["close_benign", "contain", "investigate", "monitor"], "gold": "investigate"}
+{"type": "score", "keys": ["0", "1", "2", "3", "4"], "gold": "3"}
+{"type": "noul", "keys": ["false", "true"], "gold": "true"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "2"}
+{"type": "noul", "keys": ["false", "true"], "gold": "true"}
+{"type": "choice", "keys": ["close_benign", "contain", "investigate", "monitor"], "gold": "investigate"}
+{"type": "score", "keys": ["0", "1", "2", "3", "4"], "gold": "2"}
+{"type": "noul", "keys": ["false", "true"], "gold": "true"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "2"}
+{"type": "noul", "keys": ["false", "true"], "gold": "true"}
+{"type": "choice", "keys": ["close_benign", "contain", "investigate", "monitor"], "gold": "investigate"}
+{"type": "score", "keys": ["0", "1", "2", "3", "4"], "gold": "3"}
+{"type": "noul", "keys": ["false", "true"], "gold": "true"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "3"}
+{"type": "noul", "keys": ["false", "true"], "gold": "false"}
+{"type": "choice", "keys": ["close_benign", "contain", "investigate", "monitor"], "gold": "investigate"}
+{"type": "score", "keys": ["0", "1", "2", "3", "4"], "gold": "2"}
+{"type": "noul", "keys": ["false", "true"], "gold": "false"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "2"}
+{"type": "noul", "keys": ["false", "true"], "gold": "true"}
+{"type": "choice", "keys": ["close_benign", "contain", "investigate", "monitor"], "gold": "investigate"}
+{"type": "score", "keys": ["0", "1", "2", "3", "4"], "gold": "3"}
+{"type": "noul", "keys": ["false", "true"], "gold": "true"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "3"}
+{"type": "noul", "keys": ["false", "true"], "gold": "false"}
+{"type": "choice", "keys": ["close_benign", "contain", "investigate", "monitor"], "gold": "investigate"}
+{"type": "score", "keys": ["0", "1", "2", "3", "4"], "gold": "1"}
+{"type": "noul", "keys": ["false", "true"], "gold": "false"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "2"}
+{"type": "noul", "keys": ["false", "true"], "gold": "true"}
+{"type": "choice", "keys": ["close_benign", "contain", "investigate", "monitor"], "gold": "contain"}
+{"type": "score", "keys": ["0", "1", "2", "3", "4"], "gold": "3"}
+{"type": "noul", "keys": ["false", "true"], "gold": "true"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "3"}
+{"type": "noul", "keys": ["false", "true"], "gold": "false"}
+{"type": "choice", "keys": ["close_benign", "contain", "investigate", "monitor"], "gold": "investigate"}
+{"type": "score", "keys": ["0", "1", "2", "3", "4"], "gold": "1"}
+{"type": "noul", "keys": ["false", "true"], "gold": "true"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "2"}
+{"type": "noul", "keys": ["false", "true"], "gold": "false"}
+{"type": "choice", "keys": ["close_benign", "contain", "investigate", "monitor"], "gold": "investigate"}
+{"type": "score", "keys": ["0", "1", "2", "3", "4"], "gold": "3"}
+{"type": "noul", "keys": ["false", "true"], "gold": "false"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "2"}
+{"type": "noul", "keys": ["false", "true"], "gold": "true"}
+{"type": "choice", "keys": ["close_benign", "contain", "investigate", "monitor"], "gold": "investigate"}
+{"type": "score", "keys": ["0", "1", "2", "3", "4"], "gold": "3"}
+{"type": "noul", "keys": ["false", "true"], "gold": "true"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "3"}
+{"type": "noul", "keys": ["false", "true"], "gold": "false"}
+{"type": "choice", "keys": ["close_benign", "contain", "investigate", "monitor"], "gold": "investigate"}
+{"type": "score", "keys": ["0", "1", "2", "3", "4"], "gold": "3"}
+{"type": "noul", "keys": ["false", "true"], "gold": "true"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "3"}
+{"type": "noul", "keys": ["false", "true"], "gold": "false"}
+{"type": "choice", "keys": ["close_benign", "contain", "investigate", "monitor"], "gold": "investigate"}
+{"type": "score", "keys": ["0", "1", "2", "3", "4"], "gold": "1"}
+{"type": "noul", "keys": ["false", "true"], "gold": "false"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "1"}
+{"type": "noul", "keys": ["false", "true"], "gold": "false"}
+{"type": "choice", "keys": ["close_benign", "contain", "investigate", "monitor"], "gold": "investigate"}
+{"type": "score", "keys": ["0", "1", "2", "3", "4"], "gold": "3"}
+{"type": "noul", "keys": ["false", "true"], "gold": "false"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "2"}
+{"type": "noul", "keys": ["false", "true"], "gold": "false"}
+{"type": "choice", "keys": ["close_benign", "contain", "investigate", "monitor"], "gold": "monitor"}
+{"type": "score", "keys": ["0", "1", "2", "3", "4"], "gold": "2"}
+{"type": "noul", "keys": ["false", "true"], "gold": "false"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "1"}
+{"type": "noul", "keys": ["false", "true"], "gold": "true"}
+{"type": "choice", "keys": ["close_benign", "contain", "investigate", "monitor"], "gold": "investigate"}
+{"type": "score", "keys": ["0", "1", "2", "3", "4"], "gold": "3"}
+{"type": "noul", "keys": ["false", "true"], "gold": "true"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "3"}
+{"type": "noul", "keys": ["false", "true"], "gold": "true"}
+{"type": "choice", "keys": ["close_benign", "contain", "investigate", "monitor"], "gold": "contain"}
+{"type": "score", "keys": ["0", "1", "2", "3", "4"], "gold": "4"}
+{"type": "noul", "keys": ["false", "true"], "gold": "true"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "3"}
+{"type": "noul", "keys": ["false", "true"], "gold": "false"}
+{"type": "choice", "keys": ["close_benign", "contain", "investigate", "monitor"], "gold": "monitor"}
+{"type": "score", "keys": ["0", "1", "2", "3", "4"], "gold": "1"}
+{"type": "noul", "keys": ["false", "true"], "gold": "false"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "1"}
+{"type": "noul", "keys": ["false", "true"], "gold": "true"}
+{"type": "choice", "keys": ["close_benign", "contain", "investigate", "monitor"], "gold": "contain"}
+{"type": "score", "keys": ["0", "1", "2", "3", "4"], "gold": "2"}
+{"type": "noul", "keys": ["false", "true"], "gold": "true"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "3"}
+{"type": "noul", "keys": ["false", "true"], "gold": "false"}
+{"type": "choice", "keys": ["close_benign", "contain", "investigate", "monitor"], "gold": "investigate"}
+{"type": "score", "keys": ["0", "1", "2", "3", "4"], "gold": "3"}
+{"type": "noul", "keys": ["false", "true"], "gold": "false"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "2"}
+{"type": "noul", "keys": ["false", "true"], "gold": "true"}
+{"type": "choice", "keys": ["close_benign", "contain", "investigate", "monitor"], "gold": "investigate"}
+{"type": "score", "keys": ["0", "1", "2", "3", "4"], "gold": "3"}
+{"type": "noul", "keys": ["false", "true"], "gold": "true"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "2"}
+{"type": "noul", "keys": ["false", "true"], "gold": "true"}
+{"type": "choice", "keys": ["close_benign", "contain", "investigate", "monitor"], "gold": "investigate"}
+{"type": "score", "keys": ["0", "1", "2", "3", "4"], "gold": "3"}
+{"type": "noul", "keys": ["false", "true"], "gold": "true"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "3"}
+{"type": "noul", "keys": ["false", "true"], "gold": "true"}
+{"type": "choice", "keys": ["close_benign", "contain", "investigate", "monitor"], "gold": "investigate"}
+{"type": "score", "keys": ["0", "1", "2", "3", "4"], "gold": "2"}
+{"type": "noul", "keys": ["false", "true"], "gold": "true"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "2"}
+{"type": "noul", "keys": ["false", "true"], "gold": "false"}
+{"type": "choice", "keys": ["close_benign", "contain", "investigate", "monitor"], "gold": "investigate"}
+{"type": "score", "keys": ["0", "1", "2", "3", "4"], "gold": "3"}
+{"type": "noul", "keys": ["false", "true"], "gold": "true"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "3"}
+{"type": "noul", "keys": ["false", "true"], "gold": "false"}
+{"type": "choice", "keys": ["close_benign", "contain", "investigate", "monitor"], "gold": "monitor"}
+{"type": "score", "keys": ["0", "1", "2", "3", "4"], "gold": "1"}
+{"type": "noul", "keys": ["false", "true"], "gold": "false"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "1"}
+{"type": "noul", "keys": ["false", "true"], "gold": "false"}
+{"type": "choice", "keys": ["close_benign", "contain", "investigate", "monitor"], "gold": "investigate"}
+{"type": "score", "keys": ["0", "1", "2", "3", "4"], "gold": "3"}
+{"type": "noul", "keys": ["false", "true"], "gold": "false"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "2"}
+{"type": "noul", "keys": ["false", "true"], "gold": "true"}
+{"type": "choice", "keys": ["close_benign", "contain", "investigate", "monitor"], "gold": "contain"}
+{"type": "score", "keys": ["0", "1", "2", "3", "4"], "gold": "4"}
+{"type": "noul", "keys": ["false", "true"], "gold": "true"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "3"}
+{"type": "noul", "keys": ["false", "true"], "gold": "false"}
+{"type": "choice", "keys": ["close_benign", "contain", "investigate", "monitor"], "gold": "investigate"}
+{"type": "score", "keys": ["0", "1", "2", "3", "4"], "gold": "2"}
+{"type": "noul", "keys": ["false", "true"], "gold": "true"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "2"}
+{"type": "noul", "keys": ["false", "true"], "gold": "true"}
+{"type": "choice", "keys": ["close_benign", "contain", "investigate", "monitor"], "gold": "investigate"}
+{"type": "score", "keys": ["0", "1", "2", "3", "4"], "gold": "4"}
+{"type": "noul", "keys": ["false", "true"], "gold": "true"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "3"}
+{"type": "noul", "keys": ["false", "true"], "gold": "false"}
+{"type": "choice", "keys": ["close_benign", "contain", "investigate", "monitor"], "gold": "investigate"}
+{"type": "score", "keys": ["0", "1", "2", "3", "4"], "gold": "3"}
+{"type": "noul", "keys": ["false", "true"], "gold": "false"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "2"}
+{"type": "noul", "keys": ["false", "true"], "gold": "true"}
+{"type": "choice", "keys": ["close_benign", "contain", "investigate", "monitor"], "gold": "investigate"}
+{"type": "score", "keys": ["0", "1", "2", "3", "4"], "gold": "2"}
+{"type": "noul", "keys": ["false", "true"], "gold": "true"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "2"}
+{"type": "noul", "keys": ["false", "true"], "gold": "false"}
+{"type": "choice", "keys": ["close_benign", "contain", "investigate", "monitor"], "gold": "investigate"}
+{"type": "score", "keys": ["0", "1", "2", "3", "4"], "gold": "3"}
+{"type": "noul", "keys": ["false", "true"], "gold": "true"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "3"}
+{"type": "noul", "keys": ["false", "true"], "gold": "true"}
+{"type": "choice", "keys": ["close_benign", "contain", "investigate", "monitor"], "gold": "investigate"}
+{"type": "score", "keys": ["0", "1", "2", "3", "4"], "gold": "2"}
+{"type": "noul", "keys": ["false", "true"], "gold": "true"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "3"}
+{"type": "noul", "keys": ["false", "true"], "gold": "true"}
+{"type": "choice", "keys": ["close_benign", "contain", "investigate", "monitor"], "gold": "contain"}
+{"type": "score", "keys": ["0", "1", "2", "3", "4"], "gold": "4"}
+{"type": "noul", "keys": ["false", "true"], "gold": "true"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "3"}
+{"type": "noul", "keys": ["false", "true"], "gold": "false"}
+{"type": "choice", "keys": ["close_benign", "contain", "investigate", "monitor"], "gold": "monitor"}
+{"type": "score", "keys": ["0", "1", "2", "3", "4"], "gold": "1"}
+{"type": "noul", "keys": ["false", "true"], "gold": "false"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "1"}
+{"type": "noul", "keys": ["false", "true"], "gold": "true"}
+{"type": "choice", "keys": ["close_benign", "contain", "investigate", "monitor"], "gold": "contain"}
+{"type": "score", "keys": ["0", "1", "2", "3", "4"], "gold": "4"}
+{"type": "noul", "keys": ["false", "true"], "gold": "true"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "3"}
+{"type": "noul", "keys": ["false", "true"], "gold": "false"}
+{"type": "choice", "keys": ["close_benign", "contain", "investigate", "monitor"], "gold": "investigate"}
+{"type": "score", "keys": ["0", "1", "2", "3", "4"], "gold": "3"}
+{"type": "noul", "keys": ["false", "true"], "gold": "false"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "2"}
+{"type": "noul", "keys": ["false", "true"], "gold": "false"}
+{"type": "choice", "keys": ["close_benign", "contain", "investigate", "monitor"], "gold": "investigate"}
+{"type": "score", "keys": ["0", "1", "2", "3", "4"], "gold": "3"}
+{"type": "noul", "keys": ["false", "true"], "gold": "false"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "3"}
+{"type": "noul", "keys": ["false", "true"], "gold": "false"}
+{"type": "choice", "keys": ["close_benign", "contain", "investigate", "monitor"], "gold": "investigate"}
+{"type": "score", "keys": ["0", "1", "2", "3", "4"], "gold": "4"}
+{"type": "noul", "keys": ["false", "true"], "gold": "false"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "3"}
+{"type": "noul", "keys": ["false", "true"], "gold": "true"}
+{"type": "choice", "keys": ["close_benign", "contain", "investigate", "monitor"], "gold": "investigate"}
+{"type": "score", "keys": ["0", "1", "2", "3", "4"], "gold": "3"}
+{"type": "noul", "keys": ["false", "true"], "gold": "true"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "2"}
+{"type": "noul", "keys": ["false", "true"], "gold": "true"}
+{"type": "choice", "keys": ["close_benign", "contain", "investigate", "monitor"], "gold": "investigate"}
+{"type": "score", "keys": ["0", "1", "2", "3", "4"], "gold": "3"}
+{"type": "noul", "keys": ["false", "true"], "gold": "true"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "3"}
+{"type": "noul", "keys": ["false", "true"], "gold": "true"}
+{"type": "choice", "keys": ["close_benign", "contain", "investigate", "monitor"], "gold": "investigate"}
+{"type": "score", "keys": ["0", "1", "2", "3", "4"], "gold": "2"}
+{"type": "noul", "keys": ["false", "true"], "gold": "true"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "2"}
+{"type": "noul", "keys": ["false", "true"], "gold": "true"}
+{"type": "choice", "keys": ["close_benign", "contain", "investigate", "monitor"], "gold": "investigate"}
+{"type": "score", "keys": ["0", "1", "2", "3", "4"], "gold": "3"}
+{"type": "noul", "keys": ["false", "true"], "gold": "true"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "3"}
+{"type": "noul", "keys": ["false", "true"], "gold": "false"}
+{"type": "choice", "keys": ["close_benign", "contain", "investigate", "monitor"], "gold": "investigate"}
+{"type": "score", "keys": ["0", "1", "2", "3", "4"], "gold": "2"}
+{"type": "noul", "keys": ["false", "true"], "gold": "true"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "2"}
+{"type": "noul", "keys": ["false", "true"], "gold": "true"}
+{"type": "choice", "keys": ["close_benign", "contain", "investigate", "monitor"], "gold": "contain"}
+{"type": "score", "keys": ["0", "1", "2", "3", "4"], "gold": "3"}
+{"type": "noul", "keys": ["false", "true"], "gold": "true"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "3"}
+{"type": "noul", "keys": ["false", "true"], "gold": "true"}
+{"type": "choice", "keys": ["close_benign", "contain", "investigate", "monitor"], "gold": "investigate"}
+{"type": "score", "keys": ["0", "1", "2", "3", "4"], "gold": "3"}
+{"type": "noul", "keys": ["false", "true"], "gold": "true"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "3"}
+{"type": "noul", "keys": ["false", "true"], "gold": "true"}
+{"type": "choice", "keys": ["close_benign", "contain", "investigate", "monitor"], "gold": "investigate"}
+{"type": "score", "keys": ["0", "1", "2", "3", "4"], "gold": "3"}
+{"type": "noul", "keys": ["false", "true"], "gold": "true"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "3"}
+{"type": "noul", "keys": ["false", "true"], "gold": "true"}
+{"type": "choice", "keys": ["close_benign", "contain", "investigate", "monitor"], "gold": "investigate"}
+{"type": "score", "keys": ["0", "1", "2", "3", "4"], "gold": "2"}
+{"type": "noul", "keys": ["false", "true"], "gold": "true"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "3"}
+{"type": "noul", "keys": ["false", "true"], "gold": "false"}
+{"type": "choice", "keys": ["close_benign", "contain", "investigate", "monitor"], "gold": "investigate"}
+{"type": "score", "keys": ["0", "1", "2", "3", "4"], "gold": "3"}
+{"type": "noul", "keys": ["false", "true"], "gold": "true"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "2"}
+{"type": "noul", "keys": ["false", "true"], "gold": "false"}
+{"type": "choice", "keys": ["close_benign", "contain", "investigate", "monitor"], "gold": "investigate"}
+{"type": "score", "keys": ["0", "1", "2", "3", "4"], "gold": "3"}
+{"type": "noul", "keys": ["false", "true"], "gold": "true"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "2"}
+{"type": "noul", "keys": ["false", "true"], "gold": "false"}
+{"type": "choice", "keys": ["close_benign", "contain", "investigate", "monitor"], "gold": "investigate"}
+{"type": "score", "keys": ["0", "1", "2", "3", "4"], "gold": "1"}
+{"type": "noul", "keys": ["false", "true"], "gold": "false"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "1"}
+{"type": "noul", "keys": ["false", "true"], "gold": "true"}
+{"type": "choice", "keys": ["close_benign", "contain", "investigate", "monitor"], "gold": "contain"}
+{"type": "score", "keys": ["0", "1", "2", "3", "4"], "gold": "3"}
+{"type": "noul", "keys": ["false", "true"], "gold": "true"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "3"}
+{"type": "noul", "keys": ["false", "true"], "gold": "false"}
+{"type": "choice", "keys": ["close_benign", "contain", "investigate", "monitor"], "gold": "monitor"}
+{"type": "score", "keys": ["0", "1", "2", "3", "4"], "gold": "3"}
+{"type": "noul", "keys": ["false", "true"], "gold": "false"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "2"}
+{"type": "noul", "keys": ["false", "true"], "gold": "true"}
+{"type": "choice", "keys": ["close_benign", "contain", "investigate", "monitor"], "gold": "investigate"}
+{"type": "score", "keys": ["0", "1", "2", "3", "4"], "gold": "3"}
+{"type": "noul", "keys": ["false", "true"], "gold": "true"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "3"}
+{"type": "noul", "keys": ["false", "true"], "gold": "true"}
+{"type": "choice", "keys": ["close_benign", "contain", "investigate", "monitor"], "gold": "investigate"}
+{"type": "score", "keys": ["0", "1", "2", "3", "4"], "gold": "2"}
+{"type": "noul", "keys": ["false", "true"], "gold": "true"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "2"}
+{"type": "noul", "keys": ["false", "true"], "gold": "false"}
+{"type": "choice", "keys": ["close_benign", "contain", "investigate", "monitor"], "gold": "investigate"}
+{"type": "score", "keys": ["0", "1", "2", "3", "4"], "gold": "3"}
+{"type": "noul", "keys": ["false", "true"], "gold": "true"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "3"}
+{"type": "noul", "keys": ["false", "true"], "gold": "true"}
+{"type": "choice", "keys": ["close_benign", "contain", "investigate", "monitor"], "gold": "investigate"}
+{"type": "score", "keys": ["0", "1", "2", "3", "4"], "gold": "3"}
+{"type": "noul", "keys": ["false", "true"], "gold": "true"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "3"}
+{"type": "noul", "keys": ["false", "true"], "gold": "false"}
+{"type": "choice", "keys": ["close_benign", "contain", "investigate", "monitor"], "gold": "investigate"}
+{"type": "score", "keys": ["0", "1", "2", "3", "4"], "gold": "3"}
+{"type": "noul", "keys": ["false", "true"], "gold": "true"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "3"}
+{"type": "noul", "keys": ["false", "true"], "gold": "true"}
+{"type": "choice", "keys": ["close_benign", "contain", "investigate", "monitor"], "gold": "investigate"}
+{"type": "score", "keys": ["0", "1", "2", "3", "4"], "gold": "2"}
+{"type": "noul", "keys": ["false", "true"], "gold": "true"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "2"}
+{"type": "noul", "keys": ["false", "true"], "gold": "false"}
+{"type": "choice", "keys": ["close_benign", "contain", "investigate", "monitor"], "gold": "investigate"}
+{"type": "score", "keys": ["0", "1", "2", "3", "4"], "gold": "2"}
+{"type": "noul", "keys": ["false", "true"], "gold": "true"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "3"}
+{"type": "noul", "keys": ["false", "true"], "gold": "true"}
+{"type": "choice", "keys": ["close_benign", "contain", "investigate", "monitor"], "gold": "investigate"}
+{"type": "score", "keys": ["0", "1", "2", "3", "4"], "gold": "3"}
+{"type": "noul", "keys": ["false", "true"], "gold": "true"}
+{"type": "score", "keys": ["0", "1", "2", "3"], "gold": "3"}

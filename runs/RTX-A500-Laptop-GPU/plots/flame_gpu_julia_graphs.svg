@@ -432,320 +432,100 @@
 <text id="matched" x="1490.00" y="317" > </text>
 <g id="frames">
 <g >
-<title>void_at::native::elementwise_kernel&lt;128,_2,_at::native::gpu_kernel_impl_nocast&lt;at::native::(anonymous_namespace)::masked_fill_kernel(at::TensorIterator&amp;,_c10::Scalar_const&amp;)::{lambda()#1}::operator()()_const::{lambda()#7}::operator()()_const::{lambda(float,_bool)#1}&gt;(at::TensorIteratorBase&amp;,_at::native::(anonymous_namespace)::masked_fill_kernel(at::TensorIterator&amp;,_c10::Scalar_const&amp;)::{lambda()#1}::operator()()_const::{lambda()#7}::operator()()_const::{lambda(float,_bool)#1}_const&amp;)::{lambda(int)#1}&gt;(int,_at::native::gpu_kernel_impl_nocast&lt;at::native::(anonymous_namespace)::masked_fill_kernel(at::TensorIterator&amp;,_c10::Scalar_const&amp;)::{lambda()#1}::operator()()_const::{lambda()#7}::operator()()_const::{lambda(float,_bool)#1}&gt;(at::TensorIteratorBase&amp;,_at::native::(anonymous_namespace)::masked_fill_kernel(at::TensorIterator&amp;,_c10::Scalar_const&amp;)::{lambda()#1}::operator()()_const::{lambda()#7}::operator()()_const::{lambda(float,_bool)#1}_const&amp;)::{lambda(int)#1}) (436,576 ns, 0.03%)</title><rect x="428.1" y="61" width="0.4" height="15.0" fill="rgb(134,134,250)" rx="2" ry="2" />
-<text  x="431.10" y="71.5" ></text>
-</g>
-<g >
-<title>Memcpy_HtoD_(Pinned_-&gt;_Device) (151,932 ns, 0.01%)</title><rect x="11.3" y="109" width="0.2" height="15.0" fill="rgb(117,117,235)" rx="2" ry="2" />
-<text  x="14.32" y="119.5" ></text>
-</g>
-<g >
-<title>copy (151,932 ns, 0.01%)</title><rect x="11.3" y="125" width="0.2" height="15.0" fill="rgb(136,136,251)" rx="2" ry="2" />
-<text  x="14.32" y="135.5" ></text>
-</g>
-<g >
-<title>void_at::native::vectorized_elementwise_kernel&lt;4,_at::native::bfloat16_copy_kernel_cuda(at::TensorIteratorBase&amp;)::{lambda(float)#1},_std::array&lt;char*,_2ul&gt;,_false&gt;(int,_at::native::bfloat16_copy_kernel_cuda(at::TensorIteratorBase&amp;)::{lambda(float)#1},_std::array&lt;char*,_2ul&gt;) (278,762,270 ns, 16.43%)</title><rect x="167.3" y="61" width="259.6" height="15.0" fill="rgb(114,114,233)" rx="2" ry="2" />
-<text  x="170.34" y="71.5" >void_at::native::vectorized_elemen..</text>
-</g>
-<g >
-<title>julia/router/engine.py(172):__batches (1,696,486,590 ns, 100.00%)</title><rect x="10.1" y="189" width="1579.9" height="15.0" fill="rgb(83,83,207)" rx="2" ry="2" />
-<text  x="13.06" y="199.5" >julia/router/engine.py(172):__batches</text>
-</g>
-<g >
-<title>torch/utils/_contextlib.py(120):_decorate_context (1,696,550,340 ns, 100.00%)</title><rect x="10.0" y="269" width="1580.0" height="15.0" fill="rgb(87,87,211)" rx="2" ry="2" />
-<text  x="13.00" y="279.5" >torch/utils/_contextlib.py(120):_decorate_context</text>
-</g>
-<g >
-<title>void_at::native::vectorized_elementwise_kernel&lt;4,_at::native::cos_kernel_cuda(at::TensorIteratorBase&amp;)::{lambda()#2}::operator()()_const::{lambda()#2}::operator()()_const::{lambda(float)#1},_std::array&lt;char*,_2ul&gt;,_false&gt;(int,_at::native::cos_kernel_cuda(at::TensorIteratorBase&amp;)::{lambda()#2}::operator()()_const::{lambda()#2}::operator()()_const::{lambda(float)#1},_std::array&lt;char*,_2ul&gt;) (331,781 ns, 0.02%)</title><rect x="906.2" y="61" width="0.3" height="15.0" fill="rgb(120,120,239)" rx="2" ry="2" />
-<text  x="909.18" y="71.5" ></text>
-</g>
-<g >
-<title>elementwise (115,296 ns, 0.01%)</title><rect x="10.8" y="141" width="0.1" height="15.0" fill="rgb(136,136,252)" rx="2" ry="2" />
-<text  x="13.81" y="151.5" ></text>
-</g>
-<g >
-<title>ampere_bf16_s1688gemm_bf16_128x128_ldg8_relu_f2f_tn (5,834,586 ns, 0.34%)</title><rect x="1302.2" y="61" width="5.5" height="15.0" fill="rgb(127,127,244)" rx="2" ry="2" />
-<text  x="1305.25" y="71.5" ></text>
-</g>
-<g >
-<title>std::enable_if&lt;!(false),_void&gt;::type_internal::gemvx::kernel&lt;int,_int,___nv_bfloat16,___nv_bfloat16,___nv_bfloat16,_float,_false,_true,_true,_false,_7,_false,_cublasGemvParamsEx&lt;int,_cublasGemvTensorStridedBatched&lt;__nv_bfloat16_const&gt;,_cublasGemvTensorStridedBatched&lt;__nv_bfloat16_const&gt;,_cublasGemvTensorStridedBatched&lt;__nv_bfloat16&gt;,_float&gt;_&gt;(cublasGemvParamsEx&lt;int,_cublasGemvTensorStridedBatched&lt;__nv_bfloat16_const&gt;,_cublasGemvTensorStridedBatched&lt;__nv_bfloat16_const&gt;,_cublasGemvTensorStridedBatched&lt;__nv_bfloat16&gt;,_float&gt;) (200,896 ns, 0.01%)</title><rect x="1307.9" y="61" width="0.2" height="15.0" fill="rgb(88,88,212)" rx="2" ry="2" />
-<text  x="1310.94" y="71.5" ></text>
-</g>
-<g >
-<title>void_at::native::elementwise_kernel&lt;128,_2,_at::native::gpu_kernel_impl_nocast&lt;at::native::direct_copy_kernel_cuda(at::TensorIteratorBase&amp;)::{lambda()#3}::operator()()_const::{lambda()#7}::operator()()_const::{lambda(float)#1}&gt;(at::TensorIteratorBase&amp;,_at::native::direct_copy_kernel_cuda(at::TensorIteratorBase&amp;)::{lambda()#3}::operator()()_const::{lambda()#7}::operator()()_const::{lambda(float)#1}_const&amp;)::{lambda(int)#1}&gt;(int,_at::native::gpu_kernel_impl_nocast&lt;at::native::direct_copy_kernel_cuda(at::TensorIteratorBase&amp;)::{lambda()#3}::operator()()_const::{lambda()#7}::operator()()_const::{lambda(float)#1}&gt;(at::TensorIteratorBase&amp;,_at::native::direct_copy_kernel_cuda(at::TensorIteratorBase&amp;)::{lambda()#3}::operator()()_const::{lambda()#7}::operator()()_const::{lambda(float)#1}_const&amp;)::{lambda(int)#1}) (287,102 ns, 0.02%)</title><rect x="159.7" y="61" width="0.3" height="15.0" fill="rgb(90,90,213)" rx="2" ry="2" />
-<text  x="162.72" y="71.5" ></text>
-</g>
-<g >
-<title>void_at::native::elementwise_kernel&lt;128,_4,_at::native::gpu_kernel_impl_nocast&lt;at::native::neg_kernel_cuda(at::TensorIteratorBase&amp;)::{lambda()#2}::operator()()_const::{lambda()#9}::operator()()_const::{lambda(c10::BFloat16)#1}&gt;(at::TensorIteratorBase&amp;,_at::native::neg_kernel_cuda(at::TensorIteratorBase&amp;)::{lambda()#2}::operator()()_const::{lambda()#9}::operator()()_const::{lambda(c10::BFloat16)#1}_const&amp;)::{lambda(int)#1}&gt;(int,_at::native::gpu_kernel_impl_nocast&lt;at::native::neg_kernel_cuda(at::TensorIteratorBase&amp;)::{lambda()#2}::operator()()_const::{lambda()#9}::operator()()_const::{lambda(c10::BFloat16)#1}&gt;(at::TensorIteratorBase&amp;,_at::native::neg_kernel_cuda(at::TensorIteratorBase&amp;)::{lambda()#2}::operator()()_const::{lambda()#9}::operator()()_const::{lambda(c10::BFloat16)#1}_const&amp;)::{lambda(int)#1}) (25,592,695 ns, 1.51%)</title><rect x="787.1" y="61" width="23.8" height="15.0" fill="rgb(96,96,219)" rx="2" ry="2" />
-<text  x="790.07" y="71.5" >v..</text>
-</g>
-<g >
-<title>aten::bitwise_not (257,189 ns, 0.02%)</title><rect x="11.0" y="173" width="0.2" height="15.0" fill="rgb(111,111,231)" rx="2" ry="2" />
-<text  x="13.98" y="183.5" ></text>
-</g>
-<g >
-<title>julia/router/engine.py(127):__pack (189,662 ns, 0.01%)</title><rect x="11.3" y="173" width="0.2" height="15.0" fill="rgb(125,125,242)" rx="2" ry="2" />
-<text  x="14.32" y="183.5" ></text>
-</g>
-<g >
-<title>void_at::native::vectorized_elementwise_kernel&lt;4,_at::native::AUnaryFunctor&lt;float,_float,_bool,_at::native::(anonymous_namespace)::CompareEqFunctor&lt;float&gt;_&gt;,_std::array&lt;char*,_2ul&gt;,_false&gt;(int,_at::native::AUnaryFunctor&lt;float,_float,_bool,_at::native::(anonymous_namespace)::CompareEqFunctor&lt;float&gt;_&gt;,_std::array&lt;char*,_2ul&gt;) (111,105 ns, 0.01%)</title><rect x="10.6" y="125" width="0.1" height="15.0" fill="rgb(105,105,226)" rx="2" ry="2" />
-<text  x="13.60" y="135.5" ></text>
-</g>
-<g >
 <title>elementwise (514,197,047 ns, 30.31%)</title><rect x="427.9" y="77" width="478.9" height="15.0" fill="rgb(136,136,252)" rx="2" ry="2" />
 <text  x="430.93" y="87.5" >elementwise</text>
-</g>
-<g >
-<title>void_at::native::elementwise_kernel&lt;128,_4,_at::native::gpu_kernel_impl&lt;at::native::BinaryFunctor&lt;float,_float,_float,_at::native::binary_internal::MulFunctor&lt;float&gt;_&gt;_&gt;(at::TensorIteratorBase&amp;,_at::native::BinaryFunctor&lt;float,_float,_float,_at::native::binary_internal::MulFunctor&lt;float&gt;_&gt;_const&amp;)::{lambda(int)#1}&gt;(int,_at::native::gpu_kernel_impl&lt;at::native::BinaryFunctor&lt;float,_float,_float,_at::native::binary_internal::MulFunctor&lt;float&gt;_&gt;_&gt;(at::TensorIteratorBase&amp;,_at::native::BinaryFunctor&lt;float,_float,_float,_at::native::binary_internal::MulFunctor&lt;float&gt;_&gt;_const&amp;)::{lambda(int)#1}) (129,036,669 ns, 7.61%)</title><rect x="529.4" y="61" width="120.2" height="15.0" fill="rgb(89,89,212)" rx="2" ry="2" />
-<text  x="532.41" y="71.5" >void_at::nativ..</text>
-</g>
-<g >
-<title>void_at::native::elementwise_kernel&lt;128,_4,_at::native::gpu_kernel_impl_nocast&lt;at::native::direct_copy_kernel_cuda(at::TensorIteratorBase&amp;)::{lambda()#3}::operator()()_const::{lambda()#12}::operator()()_const::{lambda(c10::BFloat16)#1}&gt;(at::TensorIteratorBase&amp;,_at::native::direct_copy_kernel_cuda(at::TensorIteratorBase&amp;)::{lambda()#3}::operator()()_const::{lambda()#12}::operator()()_const::{lambda(c10::BFloat16)#1}_const&amp;)::{lambda(int)#1}&gt;(int,_at::native::gpu_kernel_impl_nocast&lt;at::native::direct_copy_kernel_cuda(at::TensorIteratorBase&amp;)::{lambda()#3}::operator()()_const::{lambda()#12}::operator()()_const::{lambda(c10::BFloat16)#1}&gt;(at::TensorIteratorBase&amp;,_at::native::direct_copy_kernel_cuda(at::TensorIteratorBase&amp;)::{lambda()#3}::operator()()_const::{lambda()#12}::operator()()_const::{lambda(c10::BFloat16)#1}_const&amp;)::{lambda(int)#1}) (7,000,503 ns, 0.41%)</title><rect x="160.0" y="61" width="6.5" height="15.0" fill="rgb(88,88,211)" rx="2" ry="2" />
-<text  x="162.99" y="71.5" ></text>
-</g>
-<g >
-<title>julia/router/engine.py(195):_predict (1,696,550,340 ns, 100.00%)</title><rect x="10.0" y="253" width="1580.0" height="15.0" fill="rgb(109,109,229)" rx="2" ry="2" />
-<text  x="13.00" y="263.5" >julia/router/engine.py(195):_predict</text>
-</g>
-<g >
-<title>fmha_cutlassF_bf16_aligned_64x64_rf_sm80(PyTorchMemEffAttention::AttentionKernel&lt;cutlass::bfloat16_t,_cutlass::arch::Sm80,_true,_64,_64,_64,_true,_true&gt;::Params) (91,971,787 ns, 5.42%)</title><rect x="11.9" y="61" width="85.7" height="15.0" fill="rgb(131,131,248)" rx="2" ry="2" />
-<text  x="14.93" y="71.5" >fmha_cutla..</text>
-</g>
-<g >
-<title>&lt;built-in_method_isfinite_of_type_object&gt; (430,306 ns, 0.03%)</title><rect x="10.3" y="173" width="0.4" height="15.0" fill="rgb(91,91,214)" rx="2" ry="2" />
-<text  x="13.30" y="183.5" ></text>
-</g>
-<g >
-<title>void_at::native::_scatter_gather_elementwise_kernel&lt;128,_8,_at::native::_cuda_scatter_gather_internal_kernel&lt;false,_at::native::OpaqueType&lt;4&gt;,_long&gt;::operator()&lt;at::native::TensorAssign&gt;(at::TensorIterator&amp;,_long,_long,_long,_at::native::TensorAssign_const&amp;)::{lambda(int)#1}&gt;(int,_at::native::_cuda_scatter_gather_internal_kernel&lt;false,_at::native::OpaqueType&lt;4&gt;,_long&gt;::operator()&lt;at::native::TensorAssign&gt;(at::TensorIterator&amp;,_long,_long,_long,_at::native::TensorAssign_const&amp;)::{lambda(int)#1}) (416,004 ns, 0.02%)</title><rect x="159.3" y="61" width="0.4" height="15.0" fill="rgb(95,95,217)" rx="2" ry="2" />
-<text  x="162.33" y="71.5" ></text>
-</g>
-<g >
-<title>void_at::native::unrolled_elementwise_kernel&lt;at::native::direct_copy_kernel_cuda(at::TensorIteratorBase&amp;)::{lambda()#3}::operator()()_const::{lambda()#11}::operator()()_const::{lambda(bool)#1},_std::array&lt;char*,_2ul&gt;,_4,_TrivialOffsetCalculator&lt;1,_unsigned_int&gt;,_TrivialOffsetCalculator&lt;1,_unsigned_int&gt;,_at::native::memory::LoadWithCast&lt;1&gt;,_at::native::memory::StoreWithCast&lt;1&gt;_&gt;(int,_at::native::direct_copy_kernel_cuda(at::TensorIteratorBase&amp;)::{lambda()#3}::operator()()_const::{lambda()#11}::operator()()_const::{lambda(bool)#1},_std::array&lt;char*,_2ul&gt;,_TrivialOffsetCalculator&lt;1,_unsigned_int&gt;,_TrivialOffsetCalculator&lt;1,_unsigned_int&gt;,_at::native::memory::LoadWithCast&lt;1&gt;,_at::native::memory::StoreWithCast&lt;1&gt;) (451,299 ns, 0.03%)</title><rect x="166.5" y="61" width="0.4" height="15.0" fill="rgb(110,110,230)" rx="2" ry="2" />
-<text  x="169.51" y="71.5" ></text>
-</g>
-<g >
-<title>aten::masked_fill (115,296 ns, 0.01%)</title><rect x="10.8" y="157" width="0.1" height="15.0" fill="rgb(92,92,215)" rx="2" ry="2" />
-<text  x="13.81" y="167.5" ></text>
-</g>
-<g >
-<title>torch/utils/_contextlib.py(120):_decorate_context (1,694,939,898 ns, 99.91%)</title><rect x="11.5" y="157" width="1578.5" height="15.0" fill="rgb(87,87,211)" rx="2" ry="2" />
-<text  x="14.50" y="167.5" >torch/utils/_contextlib.py(120):_decorate_context</text>
 </g>
 <g >
 <title>void_at::native::(anonymous_namespace)::CatArrayBatchedCopy&lt;at::native::(anonymous_namespace)::OpaqueType&lt;2u&gt;,_unsigned_int,_4,_64,_64&gt;(at::native::(anonymous_namespace)::OpaqueType&lt;2u&gt;*,_at::native::(anonymous_namespace)::CatArrInputTensorMetadata&lt;at::native::(anonymous_namespace)::OpaqueType&lt;2u&gt;,_unsigned_int,_64,_64&gt;,_at::native::(anonymous_namespace)::TensorSizeStride&lt;unsigned_int,_4u&gt;,_int,_unsigned_int) (62,056,246 ns, 3.66%)</title><rect x="100.9" y="61" width="57.8" height="15.0" fill="rgb(97,97,219)" rx="2" ry="2" />
 <text  x="103.87" y="71.5" >void_a..</text>
 </g>
 <g >
-<title>Memcpy_DtoD_(Device_-&gt;_Device) (111,420 ns, 0.01%)</title><rect x="10.7" y="125" width="0.1" height="15.0" fill="rgb(136,136,252)" rx="2" ry="2" />
-<text  x="13.71" y="135.5" ></text>
-</g>
-<g >
-<title>&lt;built-in_method_replay_of_pybind11_builtins.pybind11_detail_function_record_v1_system_libstdcpp_gxx_abi_1xxx_use_cxx11_abi_1_object&gt; (1,694,482,688 ns, 99.88%)</title><rect x="11.9" y="109" width="1578.1" height="15.0" fill="rgb(129,129,246)" rx="2" ry="2" />
-<text  x="14.93" y="119.5" >&lt;built-in_method_replay_of_pybind11_builtins.pybind11_detail_function_record_v1_system_libstdcpp_gxx_abi_1xxx_use_cxx11_abi_1_object&gt;</text>
-</g>
-<g >
-<title>void_at::native::vectorized_elementwise_kernel&lt;4,_at::native::(anonymous_namespace)::masked_fill_kernel(at::TensorIterator&amp;,_c10::Scalar_const&amp;)::{lambda()#1}::operator()()_const::{lambda()#7}::operator()()_const::{lambda(float,_bool)#1},_std::array&lt;char*,_3ul&gt;,_false&gt;(int,_at::native::(anonymous_namespace)::masked_fill_kernel(at::TensorIterator&amp;,_c10::Scalar_const&amp;)::{lambda()#1}::operator()()_const::{lambda()#7}::operator()()_const::{lambda(float,_bool)#1},_std::array&lt;char*,_3ul&gt;) (760,998 ns, 0.04%)</title><rect x="904.1" y="61" width="0.7" height="15.0" fill="rgb(117,117,236)" rx="2" ry="2" />
-<text  x="907.14" y="71.5" ></text>
-</g>
-<g >
-<title>void_at::native::vectorized_elementwise_kernel&lt;4,_at::native::GeluCUDAKernelImpl(at::TensorIteratorBase&amp;,_at::native::GeluType)::{lambda()#2}::operator()()_const::{lambda()#4}::operator()()_const::{lambda(c10::BFloat16)#1},_std::array&lt;char*,_2ul&gt;,_false&gt;(int,_at::native::GeluCUDAKernelImpl(at::TensorIteratorBase&amp;,_at::native::GeluType)::{lambda()#2}::operator()()_const::{lambda()#4}::operator()()_const::{lambda(c10::BFloat16)#1},_std::array&lt;char*,_2ul&gt;) (127,715 ns, 0.01%)</title><rect x="905.6" y="61" width="0.1" height="15.0" fill="rgb(105,105,226)" rx="2" ry="2" />
-<text  x="908.57" y="71.5" ></text>
-</g>
-<g >
-<title>void_at::native::unrolled_elementwise_kernel&lt;at::native::CUDAFunctor_add&lt;float&gt;,_std::array&lt;char*,_3ul&gt;,_4,_TrivialOffsetCalculator&lt;2,_unsigned_int&gt;,_TrivialOffsetCalculator&lt;1,_unsigned_int&gt;,_at::native::memory::LoadWithCast&lt;2&gt;,_at::native::memory::StoreWithCast&lt;1&gt;_&gt;(int,_at::native::CUDAFunctor_add&lt;float&gt;,_std::array&lt;char*,_3ul&gt;,_TrivialOffsetCalculator&lt;2,_unsigned_int&gt;,_TrivialOffsetCalculator&lt;1,_unsigned_int&gt;,_at::native::memory::LoadWithCast&lt;2&gt;,_at::native::memory::StoreWithCast&lt;1&gt;) (89,636,759 ns, 5.28%)</title><rect x="810.9" y="61" width="83.5" height="15.0" fill="rgb(134,134,250)" rx="2" ry="2" />
-<text  x="813.90" y="71.5" >void_at::..</text>
-</g>
-<g >
-<title>copy (354,722,564 ns, 20.91%)</title><rect x="97.6" y="77" width="330.3" height="15.0" fill="rgb(136,136,251)" rx="2" ry="2" />
-<text  x="100.58" y="87.5" >copy</text>
-</g>
-<g >
-<title>void_at::native::vectorized_elementwise_kernel&lt;2,_at::native::FillFunctor&lt;long&gt;,_std::array&lt;char*,_1ul&gt;,_false&gt;(int,_at::native::FillFunctor&lt;long&gt;,_std::array&lt;char*,_1ul&gt;) (4,056,710 ns, 0.24%)</title><rect x="894.6" y="61" width="3.7" height="15.0" fill="rgb(93,93,216)" rx="2" ry="2" />
-<text  x="897.56" y="71.5" ></text>
+<title>megalaya/core/backends/graphs.py(60):___call (1,694,939,898 ns, 99.91%)</title><rect x="11.5" y="141" width="1578.5" height="15.0" fill="rgb(80,80,205)" rx="2" ry="2" />
+<text  x="14.50" y="151.5" >megalaya/core/backends/graphs.py(60):___call</text>
 </g>
 <g >
 <title>megalaya/e2e/eval_typed.py(35):_forward (1,694,939,898 ns, 99.91%)</title><rect x="11.5" y="173" width="1578.5" height="15.0" fill="rgb(93,93,215)" rx="2" ry="2" />
 <text  x="14.50" y="183.5" >megalaya/e2e/eval_typed.py(35):_forward</text>
 </g>
 <g >
-<title>void_(anonymous_namespace)::elementwise_kernel_with_index&lt;int,_at::native::arange_cuda_out(c10::Scalar_const&amp;,_c10::Scalar_const&amp;,_c10::Scalar_const&amp;,_at::Tensor&amp;)::{lambda()#1}::operator()()_const::{lambda()#4}::operator()()_const::{lambda(long)#1}&gt;(int,_at::native::arange_cuda_out(c10::Scalar_const&amp;,_c10::Scalar_const&amp;,_c10::Scalar_const&amp;,_at::Tensor&amp;)::{lambda()#1}::operator()()_const::{lambda()#4}::operator()()_const::{lambda(long)#1},_function_traits&lt;at::native::arange_cuda_out(c10::Scalar_const&amp;,_c10::Scalar_const&amp;,_c10::Scalar_const&amp;,_at::Tensor&amp;)::{lambda()#1}::operator()()_const::{lambda()#4}::operator()()_const::{lambda(long)#1}&gt;::result_type*) (180,062 ns, 0.01%)</title><rect x="427.9" y="61" width="0.2" height="15.0" fill="rgb(82,82,207)" rx="2" ry="2" />
-<text  x="430.93" y="71.5" ></text>
-</g>
-<g >
-<title>julia/typed.py(6):_predict_typed (1,696,550,340 ns, 100.00%)</title><rect x="10.0" y="237" width="1580.0" height="15.0" fill="rgb(84,84,208)" rx="2" ry="2" />
-<text  x="13.00" y="247.5" >julia/typed.py(6):_predict_typed</text>
-</g>
-<g >
-<title>&lt;built-in_method_masked_fill_of_Tensor_object&gt; (226,716 ns, 0.01%)</title><rect x="10.7" y="173" width="0.2" height="15.0" fill="rgb(84,84,208)" rx="2" ry="2" />
-<text  x="13.71" y="183.5" ></text>
-</g>
-<g >
-<title>&lt;built-in_method_all_of_Tensor_object&gt; (263,075 ns, 0.02%)</title><rect x="10.1" y="173" width="0.2" height="15.0" fill="rgb(129,129,246)" rx="2" ry="2" />
-<text  x="13.06" y="183.5" ></text>
-</g>
-<g >
-<title>copy (111,420 ns, 0.01%)</title><rect x="10.7" y="141" width="0.1" height="15.0" fill="rgb(136,136,251)" rx="2" ry="2" />
-<text  x="13.71" y="151.5" ></text>
-</g>
-<g >
-<title>void_at::native::vectorized_elementwise_kernel&lt;4,_at::native::BinaryFunctor&lt;bool,_bool,_bool,_at::native::binary_internal::MulFunctor&lt;bool&gt;_&gt;,_std::array&lt;char*,_3ul&gt;,_false&gt;(int,_at::native::BinaryFunctor&lt;bool,_bool,_bool,_at::native::binary_internal::MulFunctor&lt;bool&gt;_&gt;,_std::array&lt;char*,_3ul&gt;) (122,691 ns, 0.01%)</title><rect x="10.5" y="125" width="0.1" height="15.0" fill="rgb(92,92,215)" rx="2" ry="2" />
-<text  x="13.49" y="135.5" ></text>
-</g>
-<g >
-<title>void_at::native::elementwise_kernel&lt;128,_4,_at::native::gpu_kernel_impl_nocast&lt;at::native::bitwise_not_kernel_cuda(at::TensorIteratorBase&amp;)::{lambda(bool)#1}&gt;(at::TensorIteratorBase&amp;,_at::native::bitwise_not_kernel_cuda(at::TensorIteratorBase&amp;)::{lambda(bool)#1}_const&amp;)::{lambda(int)#1}&gt;(int,_at::native::gpu_kernel_impl_nocast&lt;at::native::bitwise_not_kernel_cuda(at::TensorIteratorBase&amp;)::{lambda(bool)#1}&gt;(at::TensorIteratorBase&amp;,_at::native::bitwise_not_kernel_cuda(at::TensorIteratorBase&amp;)::{lambda(bool)#1}_const&amp;)::{lambda(int)#1}) (362,048 ns, 0.02%)</title><rect x="786.7" y="61" width="0.4" height="15.0" fill="rgb(91,91,214)" rx="2" ry="2" />
-<text  x="789.73" y="71.5" ></text>
-</g>
-<g >
-<title>norm (82,046,350 ns, 4.84%)</title><rect x="1513.6" y="77" width="76.4" height="15.0" fill="rgb(128,128,245)" rx="2" ry="2" />
-<text  x="1516.59" y="87.5" >norm</text>
-</g>
-<g >
-<title>Memset_(Unknown) (2,213,644 ns, 0.13%)</title><rect x="97.6" y="61" width="2.0" height="15.0" fill="rgb(98,98,220)" rx="2" ry="2" />
-<text  x="100.58" y="71.5" ></text>
+<title>aten::copy (457,210 ns, 0.03%)</title><rect x="11.5" y="109" width="0.4" height="15.0" fill="rgb(90,90,213)" rx="2" ry="2" />
+<text  x="14.50" y="119.5" ></text>
 </g>
 <g >
 <title>aten::copy (111,420 ns, 0.01%)</title><rect x="10.7" y="157" width="0.1" height="15.0" fill="rgb(90,90,213)" rx="2" ry="2" />
 <text  x="13.71" y="167.5" ></text>
 </g>
 <g >
-<title>bmm_outer_product_kernel (278,985 ns, 0.02%)</title><rect x="1307.7" y="61" width="0.2" height="15.0" fill="rgb(87,87,211)" rx="2" ry="2" />
-<text  x="1310.68" y="71.5" ></text>
+<title>void_at::native::vectorized_elementwise_kernel&lt;4,_at::native::bitwise_not_kernel_cuda(at::TensorIteratorBase&amp;)::{lambda(bool)#1},_std::array&lt;char*,_2ul&gt;,_false&gt;(int,_at::native::bitwise_not_kernel_cuda(at::TensorIteratorBase&amp;)::{lambda(bool)#1},_std::array&lt;char*,_2ul&gt;) (257,189 ns, 0.02%)</title><rect x="11.0" y="141" width="0.2" height="15.0" fill="rgb(88,88,212)" rx="2" ry="2" />
+<text  x="13.98" y="151.5" ></text>
 </g>
 <g >
 <title>void_at::native::elementwise_kernel&lt;128,_4,_at::native::gpu_kernel_impl_nocast&lt;at::native::BinaryFunctor&lt;c10::BFloat16,_c10::BFloat16,_c10::BFloat16,_at::native::binary_internal::MulFunctor&lt;float&gt;_&gt;_&gt;(at::TensorIteratorBase&amp;,_at::native::BinaryFunctor&lt;c10::BFloat16,_c10::BFloat16,_c10::BFloat16,_at::native::binary_internal::MulFunctor&lt;float&gt;_&gt;_const&amp;)::{lambda(int)#1}&gt;(int,_at::native::gpu_kernel_impl_nocast&lt;at::native::BinaryFunctor&lt;c10::BFloat16,_c10::BFloat16,_c10::BFloat16,_at::native::binary_internal::MulFunctor&lt;float&gt;_&gt;_&gt;(at::TensorIteratorBase&amp;,_at::native::BinaryFunctor&lt;c10::BFloat16,_c10::BFloat16,_c10::BFloat16,_at::native::binary_internal::MulFunctor&lt;float&gt;_&gt;_const&amp;)::{lambda(int)#1}) (77,492,384 ns, 4.57%)</title><rect x="653.4" y="61" width="72.2" height="15.0" fill="rgb(83,83,207)" rx="2" ry="2" />
 <text  x="656.42" y="71.5" >void_at:..</text>
 </g>
 <g >
-<title>aten::ne (111,105 ns, 0.01%)</title><rect x="10.6" y="157" width="0.1" height="15.0" fill="rgb(88,88,212)" rx="2" ry="2" />
-<text  x="13.60" y="167.5" ></text>
+<title>void_at::native::elementwise_kernel&lt;128,_4,_at::native::gpu_kernel_impl&lt;at::native::BinaryFunctor&lt;float,_float,_float,_at::native::binary_internal::MulFunctor&lt;float&gt;_&gt;_&gt;(at::TensorIteratorBase&amp;,_at::native::BinaryFunctor&lt;float,_float,_float,_at::native::binary_internal::MulFunctor&lt;float&gt;_&gt;_const&amp;)::{lambda(int)#1}&gt;(int,_at::native::gpu_kernel_impl&lt;at::native::BinaryFunctor&lt;float,_float,_float,_at::native::binary_internal::MulFunctor&lt;float&gt;_&gt;_&gt;(at::TensorIteratorBase&amp;,_at::native::BinaryFunctor&lt;float,_float,_float,_at::native::binary_internal::MulFunctor&lt;float&gt;_&gt;_const&amp;)::{lambda(int)#1}) (129,036,669 ns, 7.61%)</title><rect x="529.4" y="61" width="120.2" height="15.0" fill="rgb(89,89,212)" rx="2" ry="2" />
+<text  x="532.41" y="71.5" >void_at::nativ..</text>
 </g>
 <g >
-<title>void_cutlass::Kernel2&lt;cutlass_80_tensorop_bf16_s16816gemm_relu_bf16_256x128_32x3_tn_align8&gt;(cutlass_80_tensorop_bf16_s16816gemm_relu_bf16_256x128_32x3_tn_align8::Params) (86,519,531 ns, 5.10%)</title><rect x="1335.5" y="61" width="80.6" height="15.0" fill="rgb(89,89,212)" rx="2" ry="2" />
-<text  x="1338.55" y="71.5" >void_cutl..</text>
-</g>
-<g >
-<title>void_at::native::vectorized_elementwise_kernel&lt;4,_at::native::(anonymous_namespace)::launch_clamp_scalar(at::TensorIteratorBase&amp;,_c10::Scalar,_c10::Scalar,_at::native::detail::ClampLimits)::{lambda()#1}::operator()()_const::{lambda()#9}::operator()()_const::{lambda(c10::BFloat16)#1},_std::array&lt;char*,_2ul&gt;,_false&gt;(int,_at::native::(anonymous_namespace)::launch_clamp_scalar(at::TensorIteratorBase&amp;,_c10::Scalar,_c10::Scalar,_at::native::detail::ClampLimits)::{lambda()#1}::operator()()_const::{lambda()#9}::operator()()_const::{lambda(c10::BFloat16)#1},_std::array&lt;char*,_2ul&gt;) (6,235,539 ns, 0.37%)</title><rect x="898.3" y="61" width="5.8" height="15.0" fill="rgb(99,99,221)" rx="2" ry="2" />
-<text  x="901.33" y="71.5" ></text>
-</g>
-<g >
-<title>void_at::native::elementwise_kernel&lt;128,_4,_at::native::gpu_kernel_impl&lt;at::native::CUDAFunctor_add&lt;float&gt;_&gt;(at::TensorIteratorBase&amp;,_at::native::CUDAFunctor_add&lt;float&gt;_const&amp;)::{lambda(int)#1}&gt;(int,_at::native::gpu_kernel_impl&lt;at::native::CUDAFunctor_add&lt;float&gt;_&gt;(at::TensorIteratorBase&amp;,_at::native::CUDAFunctor_add&lt;float&gt;_const&amp;)::{lambda(int)#1}) (4,126,864 ns, 0.24%)</title><rect x="649.6" y="61" width="3.8" height="15.0" fill="rgb(94,94,216)" rx="2" ry="2" />
-<text  x="652.58" y="71.5" ></text>
-</g>
-<g >
-<title>aten::bitwise_or (115,647 ns, 0.01%)</title><rect x="11.2" y="173" width="0.1" height="15.0" fill="rgb(139,139,254)" rx="2" ry="2" />
-<text  x="14.22" y="183.5" ></text>
-</g>
-<g >
-<title>elementwise (111,105 ns, 0.01%)</title><rect x="10.6" y="141" width="0.1" height="15.0" fill="rgb(136,136,252)" rx="2" ry="2" />
-<text  x="13.60" y="151.5" ></text>
-</g>
-<g >
-<title>void_at::native::vectorized_elementwise_kernel&lt;4,_at::native::BinaryFunctor&lt;bool,_bool,_bool,_at::native::BitwiseOrFunctor&lt;bool&gt;_&gt;,_std::array&lt;char*,_3ul&gt;,_false&gt;(int,_at::native::BinaryFunctor&lt;bool,_bool,_bool,_at::native::BitwiseOrFunctor&lt;bool&gt;_&gt;,_std::array&lt;char*,_3ul&gt;) (115,647 ns, 0.01%)</title><rect x="11.2" y="141" width="0.1" height="15.0" fill="rgb(91,91,214)" rx="2" ry="2" />
-<text  x="14.22" y="151.5" ></text>
-</g>
-<g >
-<title>&lt;built-in_method_copy__of_Tensor_object&gt; (457,210 ns, 0.03%)</title><rect x="11.5" y="125" width="0.4" height="15.0" fill="rgb(125,125,242)" rx="2" ry="2" />
-<text  x="14.50" y="135.5" ></text>
-</g>
-<g >
-<title>void_cutlass::Kernel2&lt;cutlass_80_tensorop_bf16_s16816gemm_relu_bf16_128x128_32x4_tn_align8&gt;(cutlass_80_tensorop_bf16_s16816gemm_relu_bf16_128x128_32x4_tn_align8::Params) (29,442,295 ns, 1.74%)</title><rect x="1308.1" y="61" width="27.4" height="15.0" fill="rgb(104,104,225)" rx="2" ry="2" />
-<text  x="1311.13" y="71.5" >v..</text>
-</g>
-<g >
-<title>void_at::native::(anonymous_namespace)::indexSelectSmallIndex&lt;float,_long,_unsigned_int,_2,_2,_-2&gt;(at::cuda::detail::TensorInfo&lt;float,_unsigned_int&gt;,_at::cuda::detail::TensorInfo&lt;float_const,_unsigned_int&gt;,_at::cuda::detail::TensorInfo&lt;long_const,_unsigned_int&gt;,_int,_int,_unsigned_int,_long) (296,031 ns, 0.02%)</title><rect x="159.1" y="61" width="0.2" height="15.0" fill="rgb(105,105,226)" rx="2" ry="2" />
-<text  x="162.06" y="71.5" ></text>
-</g>
-<g >
-<title>julia/router/engine.py(184):_logits (1,696,550,340 ns, 100.00%)</title><rect x="10.0" y="205" width="1580.0" height="15.0" fill="rgb(94,94,217)" rx="2" ry="2" />
-<text  x="13.00" y="215.5" >julia/router/engine.py(184):_logits</text>
-</g>
-<g >
-<title>void_at::native::vectorized_elementwise_kernel&lt;4,_at::native::bitwise_not_kernel_cuda(at::TensorIteratorBase&amp;)::{lambda(bool)#1},_std::array&lt;char*,_2ul&gt;,_false&gt;(int,_at::native::bitwise_not_kernel_cuda(at::TensorIteratorBase&amp;)::{lambda(bool)#1},_std::array&lt;char*,_2ul&gt;) (257,189 ns, 0.02%)</title><rect x="11.0" y="141" width="0.2" height="15.0" fill="rgb(88,88,212)" rx="2" ry="2" />
-<text  x="13.98" y="151.5" ></text>
-</g>
-<g >
-<title>void_at::native::elementwise_kernel&lt;128,_2,_at::native::gpu_kernel_impl_nocast&lt;at::native::CUDAFunctor_add&lt;long&gt;_&gt;(at::TensorIteratorBase&amp;,_at::native::CUDAFunctor_add&lt;long&gt;_const&amp;)::{lambda(int)#1}&gt;(int,_at::native::gpu_kernel_impl_nocast&lt;at::native::CUDAFunctor_add&lt;long&gt;_&gt;(at::TensorIteratorBase&amp;,_at::native::CUDAFunctor_add&lt;long&gt;_const&amp;)::{lambda(int)#1}) (161,601 ns, 0.01%)</title><rect x="529.3" y="61" width="0.1" height="15.0" fill="rgb(93,93,216)" rx="2" ry="2" />
-<text  x="532.26" y="71.5" ></text>
-</g>
-<g >
-<title>void_at::native::reduce_kernel&lt;512,_1,_at::native::ReduceOp&lt;bool,_at::native::func_wrapper_t&lt;bool,_at::native::and_kernel_cuda(at::TensorIterator&amp;)::{lambda()#1}::operator()()_const::{lambda()#12}::operator()()_const::{lambda(bool,_bool)#1}&gt;,_unsigned_int,_bool,_4,_4&gt;_&gt;(at::native::ReduceOp&lt;bool,_at::native::func_wrapper_t&lt;bool,_at::native::and_kernel_cuda(at::TensorIterator&amp;)::{lambda()#1}::operator()()_const::{lambda()#12}::operator()()_const::{lambda(bool,_bool)#1}&gt;,_unsigned_int,_bool,_4,_4&gt;) (263,075 ns, 0.02%)</title><rect x="10.1" y="125" width="0.2" height="15.0" fill="rgb(80,80,205)" rx="2" ry="2" />
-<text  x="13.06" y="135.5" ></text>
-</g>
-<g >
-<title>&lt;built-in_method_to_of_Tensor_object&gt; (151,932 ns, 0.01%)</title><rect x="11.3" y="157" width="0.2" height="15.0" fill="rgb(136,136,251)" rx="2" ry="2" />
-<text  x="14.32" y="167.5" ></text>
-</g>
-<g >
-<title>Memcpy_DtoD_(Device_-&gt;_Device) (457,210 ns, 0.03%)</title><rect x="11.5" y="77" width="0.4" height="15.0" fill="rgb(136,136,252)" rx="2" ry="2" />
-<text  x="14.50" y="87.5" ></text>
-</g>
-<g >
-<title>void_at::native::vectorized_elementwise_kernel&lt;4,_at::native::bitwise_not_kernel_cuda(at::TensorIteratorBase&amp;)::{lambda(bool)#1},_std::array&lt;char*,_2ul&gt;,_false&gt;(int,_at::native::bitwise_not_kernel_cuda(at::TensorIteratorBase&amp;)::{lambda(bool)#1},_std::array&lt;char*,_2ul&gt;) (344,361 ns, 0.02%)</title><rect x="905.7" y="61" width="0.3" height="15.0" fill="rgb(88,88,212)" rx="2" ry="2" />
-<text  x="908.69" y="71.5" ></text>
-</g>
-<g >
-<title>aten::copy (457,210 ns, 0.03%)</title><rect x="11.5" y="109" width="0.4" height="15.0" fill="rgb(90,90,213)" rx="2" ry="2" />
-<text  x="14.50" y="119.5" ></text>
-</g>
-<g >
-<title>void_at::native::elementwise_kernel&lt;128,_4,_at::native::gpu_kernel_impl_nocast&lt;at::native::GeluCUDAKernelImpl(at::TensorIteratorBase&amp;,_at::native::GeluType)::{lambda()#2}::operator()()_const::{lambda()#4}::operator()()_const::{lambda(c10::BFloat16)#1}&gt;(at::TensorIteratorBase&amp;,_at::native::GeluCUDAKernelImpl(at::TensorIteratorBase&amp;,_at::native::GeluType)::{lambda()#2}::operator()()_const::{lambda()#4}::operator()()_const::{lambda(c10::BFloat16)#1}_const&amp;)::{lambda(int)#1}&gt;(int,_at::native::gpu_kernel_impl_nocast&lt;at::native::GeluCUDAKernelImpl(at::TensorIteratorBase&amp;,_at::native::GeluType)::{lambda()#2}::operator()()_const::{lambda()#4}::operator()()_const::{lambda(c10::BFloat16)#1}&gt;(at::TensorIteratorBase&amp;,_at::native::GeluCUDAKernelImpl(at::TensorIteratorBase&amp;,_at::native::GeluType)::{lambda()#2}::operator()()_const::{lambda()#4}::operator()()_const::{lambda(c10::BFloat16)#1}_const&amp;)::{lambda(int)#1}) (60,535,658 ns, 3.57%)</title><rect x="730.4" y="61" width="56.3" height="15.0" fill="rgb(124,124,242)" rx="2" ry="2" />
-<text  x="733.35" y="71.5" >void_..</text>
-</g>
-<g >
-<title>void_at::native::unrolled_elementwise_kernel&lt;at::native::direct_copy_kernel_cuda(at::TensorIteratorBase&amp;)::{lambda()#3}::operator()()_const::{lambda()#7}::operator()()_const::{lambda(float)#1},_std::array&lt;char*,_2ul&gt;,_4,_TrivialOffsetCalculator&lt;1,_unsigned_int&gt;,_TrivialOffsetCalculator&lt;1,_unsigned_int&gt;,_at::native::memory::LoadWithCast&lt;1&gt;,_at::native::memory::StoreWithCast&lt;1&gt;_&gt;(int,_at::native::direct_copy_kernel_cuda(at::TensorIteratorBase&amp;)::{lambda()#3}::operator()()_const::{lambda()#7}::operator()()_const::{lambda(float)#1},_std::array&lt;char*,_2ul&gt;,_TrivialOffsetCalculator&lt;1,_unsigned_int&gt;,_TrivialOffsetCalculator&lt;1,_unsigned_int&gt;,_at::native::memory::LoadWithCast&lt;1&gt;,_at::native::memory::StoreWithCast&lt;1&gt;) (439,551 ns, 0.03%)</title><rect x="166.9" y="61" width="0.4" height="15.0" fill="rgb(94,94,216)" rx="2" ry="2" />
-<text  x="169.93" y="71.5" ></text>
-</g>
-<g >
-<title>memcpy32_post (1,312,516 ns, 0.08%)</title><rect x="99.6" y="61" width="1.3" height="15.0" fill="rgb(85,85,209)" rx="2" ry="2" />
-<text  x="102.64" y="71.5" ></text>
+<title>copy (457,210 ns, 0.03%)</title><rect x="11.5" y="93" width="0.4" height="15.0" fill="rgb(136,136,251)" rx="2" ry="2" />
+<text  x="14.50" y="103.5" ></text>
 </g>
 <g >
 <title>elementwise (115,647 ns, 0.01%)</title><rect x="11.2" y="157" width="0.1" height="15.0" fill="rgb(136,136,252)" rx="2" ry="2" />
 <text  x="14.22" y="167.5" ></text>
 </g>
 <g >
-<title>void_at::native::vectorized_gather_kernel&lt;16,_long&gt;(char*,_char*,_long*,_int,_long,_long,_long,_long,_bool) (1,055,969 ns, 0.06%)</title><rect x="426.9" y="61" width="1.0" height="15.0" fill="rgb(112,112,232)" rx="2" ry="2" />
-<text  x="429.95" y="71.5" ></text>
+<title>void_at::native::elementwise_kernel&lt;128,_2,_at::native::gpu_kernel_impl_nocast&lt;at::native::direct_copy_kernel_cuda(at::TensorIteratorBase&amp;)::{lambda()#3}::operator()()_const::{lambda()#7}::operator()()_const::{lambda(float)#1}&gt;(at::TensorIteratorBase&amp;,_at::native::direct_copy_kernel_cuda(at::TensorIteratorBase&amp;)::{lambda()#3}::operator()()_const::{lambda()#7}::operator()()_const::{lambda(float)#1}_const&amp;)::{lambda(int)#1}&gt;(int,_at::native::gpu_kernel_impl_nocast&lt;at::native::direct_copy_kernel_cuda(at::TensorIteratorBase&amp;)::{lambda()#3}::operator()()_const::{lambda()#7}::operator()()_const::{lambda(float)#1}&gt;(at::TensorIteratorBase&amp;,_at::native::direct_copy_kernel_cuda(at::TensorIteratorBase&amp;)::{lambda()#3}::operator()()_const::{lambda()#7}::operator()()_const::{lambda(float)#1}_const&amp;)::{lambda(int)#1}) (287,102 ns, 0.02%)</title><rect x="159.7" y="61" width="0.3" height="15.0" fill="rgb(90,90,213)" rx="2" ry="2" />
+<text  x="162.72" y="71.5" ></text>
 </g>
 <g >
-<title>reduce (263,075 ns, 0.02%)</title><rect x="10.1" y="141" width="0.2" height="15.0" fill="rgb(111,111,230)" rx="2" ry="2" />
-<text  x="13.06" y="151.5" ></text>
+<title>void_at::native::unrolled_elementwise_kernel&lt;at::native::direct_copy_kernel_cuda(at::TensorIteratorBase&amp;)::{lambda()#3}::operator()()_const::{lambda()#7}::operator()()_const::{lambda(float)#1},_std::array&lt;char*,_2ul&gt;,_4,_TrivialOffsetCalculator&lt;1,_unsigned_int&gt;,_TrivialOffsetCalculator&lt;1,_unsigned_int&gt;,_at::native::memory::LoadWithCast&lt;1&gt;,_at::native::memory::StoreWithCast&lt;1&gt;_&gt;(int,_at::native::direct_copy_kernel_cuda(at::TensorIteratorBase&amp;)::{lambda()#3}::operator()()_const::{lambda()#7}::operator()()_const::{lambda(float)#1},_std::array&lt;char*,_2ul&gt;,_TrivialOffsetCalculator&lt;1,_unsigned_int&gt;,_TrivialOffsetCalculator&lt;1,_unsigned_int&gt;,_at::native::memory::LoadWithCast&lt;1&gt;,_at::native::memory::StoreWithCast&lt;1&gt;) (439,551 ns, 0.03%)</title><rect x="166.9" y="61" width="0.4" height="15.0" fill="rgb(94,94,216)" rx="2" ry="2" />
+<text  x="169.93" y="71.5" ></text>
 </g>
 <g >
-<title>gemm (651,544,940 ns, 38.40%)</title><rect x="906.8" y="77" width="606.8" height="15.0" fill="rgb(118,118,237)" rx="2" ry="2" />
-<text  x="909.81" y="87.5" >gemm</text>
+<title>&lt;built-in_method_copy__of_Tensor_object&gt; (457,210 ns, 0.03%)</title><rect x="11.5" y="125" width="0.4" height="15.0" fill="rgb(125,125,242)" rx="2" ry="2" />
+<text  x="14.50" y="135.5" ></text>
 </g>
 <g >
-<title>attention (91,971,787 ns, 5.42%)</title><rect x="11.9" y="77" width="85.7" height="15.0" fill="rgb(97,97,219)" rx="2" ry="2" />
-<text  x="14.93" y="87.5" >attention</text>
+<title>void_at::native::vectorized_elementwise_kernel&lt;4,_at::native::GeluCUDAKernelImpl(at::TensorIteratorBase&amp;,_at::native::GeluType)::{lambda()#2}::operator()()_const::{lambda()#4}::operator()()_const::{lambda(c10::BFloat16)#1},_std::array&lt;char*,_2ul&gt;,_false&gt;(int,_at::native::GeluCUDAKernelImpl(at::TensorIteratorBase&amp;,_at::native::GeluType)::{lambda()#2}::operator()()_const::{lambda()#4}::operator()()_const::{lambda(c10::BFloat16)#1},_std::array&lt;char*,_2ul&gt;) (127,715 ns, 0.01%)</title><rect x="905.6" y="61" width="0.1" height="15.0" fill="rgb(105,105,226)" rx="2" ry="2" />
+<text  x="908.57" y="71.5" ></text>
 </g>
 <g >
-<title>torch/utils/_contextlib.py(120):_decorate_context (1,696,550,340 ns, 100.00%)</title><rect x="10.0" y="221" width="1580.0" height="15.0" fill="rgb(87,87,211)" rx="2" ry="2" />
-<text  x="13.00" y="231.5" >torch/utils/_contextlib.py(120):_decorate_context</text>
+<title>aten::all (263,075 ns, 0.02%)</title><rect x="10.1" y="157" width="0.2" height="15.0" fill="rgb(137,137,253)" rx="2" ry="2" />
+<text  x="13.06" y="167.5" ></text>
 </g>
 <g >
-<title>megalaya/core/backends/graphs.py(60):___call (1,694,939,898 ns, 99.91%)</title><rect x="11.5" y="141" width="1578.5" height="15.0" fill="rgb(80,80,205)" rx="2" ry="2" />
-<text  x="14.50" y="151.5" >megalaya/core/backends/graphs.py(60):___call</text>
+<title>norm (82,046,350 ns, 4.84%)</title><rect x="1513.6" y="77" width="76.4" height="15.0" fill="rgb(128,128,245)" rx="2" ry="2" />
+<text  x="1516.59" y="87.5" >norm</text>
 </g>
 <g >
-<title>aten::copy (151,932 ns, 0.01%)</title><rect x="11.3" y="141" width="0.2" height="15.0" fill="rgb(90,90,213)" rx="2" ry="2" />
-<text  x="14.32" y="151.5" ></text>
+<title>aten::bitwise_not (257,189 ns, 0.02%)</title><rect x="11.0" y="173" width="0.2" height="15.0" fill="rgb(111,111,231)" rx="2" ry="2" />
+<text  x="13.98" y="183.5" ></text>
 </g>
 <g >
-<title>void_at::native::vectorized_elementwise_kernel&lt;4,_at::native::sin_kernel_cuda(at::TensorIteratorBase&amp;)::{lambda()#2}::operator()()_const::{lambda()#2}::operator()()_const::{lambda(float)#1},_std::array&lt;char*,_2ul&gt;,_false&gt;(int,_at::native::sin_kernel_cuda(at::TensorIteratorBase&amp;)::{lambda()#2}::operator()()_const::{lambda()#2}::operator()()_const::{lambda(float)#1},_std::array&lt;char*,_2ul&gt;) (339,072 ns, 0.02%)</title><rect x="906.5" y="61" width="0.3" height="15.0" fill="rgb(103,103,224)" rx="2" ry="2" />
-<text  x="909.49" y="71.5" ></text>
+<title>void_at::native::vectorized_elementwise_kernel&lt;4,_at::native::FillFunctor&lt;float&gt;,_std::array&lt;char*,_1ul&gt;,_false&gt;(int,_at::native::FillFunctor&lt;float&gt;,_std::array&lt;char*,_1ul&gt;) (395,129 ns, 0.02%)</title><rect x="905.2" y="61" width="0.4" height="15.0" fill="rgb(116,116,235)" rx="2" ry="2" />
+<text  x="908.21" y="71.5" ></text>
 </g>
 <g >
-<title>ampere_bf16_s16816gemm_bf16_128x64_ldg8_f2f_stages_32x6_tn (81,343,193 ns, 4.79%)</title><rect x="906.8" y="61" width="75.8" height="15.0" fill="rgb(109,109,229)" rx="2" ry="2" />
-<text  x="909.81" y="71.5" >ampere_b..</text>
+<title>julia/router/engine.py(184):_logits (1,696,550,340 ns, 100.00%)</title><rect x="10.0" y="205" width="1580.0" height="15.0" fill="rgb(94,94,217)" rx="2" ry="2" />
+<text  x="13.00" y="215.5" >julia/router/engine.py(184):_logits</text>
 </g>
 <g >
-<title>cudaGraphLaunch (1,694,482,688 ns, 99.88%)</title><rect x="11.9" y="93" width="1578.1" height="15.0" fill="rgb(113,113,233)" rx="2" ry="2" />
-<text  x="14.93" y="103.5" >cudaGraphLaunch</text>
+<title>ampere_bf16_s1688gemm_bf16_128x128_ldg8_f2f_stages_32x1_tn (321,943,488 ns, 18.98%)</title><rect x="983.0" y="61" width="299.8" height="15.0" fill="rgb(133,133,249)" rx="2" ry="2" />
+<text  x="985.99" y="71.5" >ampere_bf16_s1688gemm_bf16_128x128_ldg8_..</text>
 </g>
 <g >
-<title>void_at::native::elementwise_kernel&lt;128,_4,_at::native::gpu_kernel_impl_nocast&lt;at::native::CUDAFunctor_add&lt;c10::BFloat16&gt;_&gt;(at::TensorIteratorBase&amp;,_at::native::CUDAFunctor_add&lt;c10::BFloat16&gt;_const&amp;)::{lambda(int)#1}&gt;(int,_at::native::gpu_kernel_impl_nocast&lt;at::native::CUDAFunctor_add&lt;c10::BFloat16&gt;_&gt;(at::TensorIteratorBase&amp;,_at::native::CUDAFunctor_add&lt;c10::BFloat16&gt;_const&amp;)::{lambda(int)#1}) (5,111,860 ns, 0.30%)</title><rect x="725.6" y="61" width="4.8" height="15.0" fill="rgb(92,92,215)" rx="2" ry="2" />
-<text  x="728.59" y="71.5" ></text>
+<title>ampere_bf16_s1688gemm_bf16_128x128_ldg8_relu_f2f_tn (5,834,586 ns, 0.34%)</title><rect x="1302.2" y="61" width="5.5" height="15.0" fill="rgb(127,127,244)" rx="2" ry="2" />
+<text  x="1305.25" y="71.5" ></text>
+</g>
+<g >
+<title>void_cutlass::Kernel2&lt;cutlass_80_wmma_tensorop_bf16_s161616gemm_bf16_32x32_128x1_tn_align8&gt;(cutlass_80_wmma_tensorop_bf16_s161616gemm_bf16_32x32_128x1_tn_align8::Params) (104,656,434 ns, 6.17%)</title><rect x="1416.1" y="61" width="97.5" height="15.0" fill="rgb(112,112,232)" rx="2" ry="2" />
+<text  x="1419.12" y="71.5" >void_cutlas..</text>
+</g>
+<g >
+<title>void_at::native::vectorized_elementwise_kernel&lt;4,_at::native::bitwise_not_kernel_cuda(at::TensorIteratorBase&amp;)::{lambda(bool)#1},_std::array&lt;char*,_2ul&gt;,_false&gt;(int,_at::native::bitwise_not_kernel_cuda(at::TensorIteratorBase&amp;)::{lambda(bool)#1},_std::array&lt;char*,_2ul&gt;) (344,361 ns, 0.02%)</title><rect x="905.7" y="61" width="0.3" height="15.0" fill="rgb(88,88,212)" rx="2" ry="2" />
+<text  x="908.69" y="71.5" ></text>
 </g>
 <g >
 <title>void_at::native::elementwise_kernel&lt;128,_2,_at::native::gpu_kernel_impl_nocast&lt;at::native::CUDAFunctor_add&lt;float&gt;_&gt;(at::TensorIteratorBase&amp;,_at::native::CUDAFunctor_add&lt;float&gt;_const&amp;)::{lambda(int)#1}&gt;(int,_at::native::gpu_kernel_impl_nocast&lt;at::native::CUDAFunctor_add&lt;float&gt;_&gt;(at::TensorIteratorBase&amp;,_at::native::CUDAFunctor_add&lt;float&gt;_const&amp;)::{lambda(int)#1}) (108,182,101 ns, 6.38%)</title><rect x="428.5" y="61" width="100.8" height="15.0" fill="rgb(110,110,230)" rx="2" ry="2" />
@@ -756,72 +536,292 @@
 <text  x="13.49" y="151.5" ></text>
 </g>
 <g >
-<title>torch/cuda/graphs.py(691):_replay (1,694,482,688 ns, 99.88%)</title><rect x="11.9" y="125" width="1578.1" height="15.0" fill="rgb(124,124,241)" rx="2" ry="2" />
-<text  x="14.93" y="135.5" >torch/cuda/graphs.py(691):_replay</text>
+<title>void_at::native::unrolled_elementwise_kernel&lt;at::native::CUDAFunctor_add&lt;float&gt;,_std::array&lt;char*,_3ul&gt;,_4,_TrivialOffsetCalculator&lt;2,_unsigned_int&gt;,_TrivialOffsetCalculator&lt;1,_unsigned_int&gt;,_at::native::memory::LoadWithCast&lt;2&gt;,_at::native::memory::StoreWithCast&lt;1&gt;_&gt;(int,_at::native::CUDAFunctor_add&lt;float&gt;,_std::array&lt;char*,_3ul&gt;,_TrivialOffsetCalculator&lt;2,_unsigned_int&gt;,_TrivialOffsetCalculator&lt;1,_unsigned_int&gt;,_at::native::memory::LoadWithCast&lt;2&gt;,_at::native::memory::StoreWithCast&lt;1&gt;) (89,636,759 ns, 5.28%)</title><rect x="810.9" y="61" width="83.5" height="15.0" fill="rgb(134,134,250)" rx="2" ry="2" />
+<text  x="813.90" y="71.5" >void_at::..</text>
 </g>
 <g >
-<title>aten::mul (122,691 ns, 0.01%)</title><rect x="10.5" y="157" width="0.1" height="15.0" fill="rgb(95,95,217)" rx="2" ry="2" />
-<text  x="13.49" y="167.5" ></text>
+<title>void_at::native::vectorized_elementwise_kernel&lt;4,_at::native::BinaryFunctor&lt;bool,_bool,_bool,_at::native::binary_internal::MulFunctor&lt;bool&gt;_&gt;,_std::array&lt;char*,_3ul&gt;,_false&gt;(int,_at::native::BinaryFunctor&lt;bool,_bool,_bool,_at::native::binary_internal::MulFunctor&lt;bool&gt;_&gt;,_std::array&lt;char*,_3ul&gt;) (122,691 ns, 0.01%)</title><rect x="10.5" y="125" width="0.1" height="15.0" fill="rgb(92,92,215)" rx="2" ry="2" />
+<text  x="13.49" y="135.5" ></text>
 </g>
 <g >
-<title>void_at::native::(anonymous_namespace)::vectorized_layer_norm_kernel&lt;float,_float,_false&gt;(int,_float,_float_const*,_float_const*,_float_const*,_float*,_float*,_float*) (82,046,350 ns, 4.84%)</title><rect x="1513.6" y="61" width="76.4" height="15.0" fill="rgb(123,123,241)" rx="2" ry="2" />
-<text  x="1516.59" y="71.5" >void_at:..</text>
+<title>void_at::native::vectorized_elementwise_kernel&lt;4,_at::native::(anonymous_namespace)::launch_clamp_scalar(at::TensorIteratorBase&amp;,_c10::Scalar,_c10::Scalar,_at::native::detail::ClampLimits)::{lambda()#1}::operator()()_const::{lambda()#9}::operator()()_const::{lambda(c10::BFloat16)#1},_std::array&lt;char*,_2ul&gt;,_false&gt;(int,_at::native::(anonymous_namespace)::launch_clamp_scalar(at::TensorIteratorBase&amp;,_c10::Scalar,_c10::Scalar,_at::native::detail::ClampLimits)::{lambda()#1}::operator()()_const::{lambda()#9}::operator()()_const::{lambda(c10::BFloat16)#1},_std::array&lt;char*,_2ul&gt;) (6,235,539 ns, 0.37%)</title><rect x="898.3" y="61" width="5.8" height="15.0" fill="rgb(99,99,221)" rx="2" ry="2" />
+<text  x="901.33" y="71.5" ></text>
 </g>
 <g >
-<title>void_at::native::vectorized_elementwise_kernel&lt;4,_at::native::compare_scalar_kernel&lt;long&gt;(at::TensorIteratorBase&amp;,_at::native::(anonymous_namespace)::OpType,_long)::{lambda(long)#1},_std::array&lt;char*,_2ul&gt;,_false&gt;(int,_at::native::compare_scalar_kernel&lt;long&gt;(at::TensorIteratorBase&amp;,_at::native::(anonymous_namespace)::OpType,_long)::{lambda(long)#1},_std::array&lt;char*,_2ul&gt;) (178,497 ns, 0.01%)</title><rect x="906.0" y="61" width="0.2" height="15.0" fill="rgb(104,104,225)" rx="2" ry="2" />
-<text  x="909.01" y="71.5" ></text>
+<title>fmha_cutlassF_bf16_aligned_64x64_rf_sm80(PyTorchMemEffAttention::AttentionKernel&lt;cutlass::bfloat16_t,_cutlass::arch::Sm80,_true,_64,_64,_64,_true,_true&gt;::Params) (91,971,787 ns, 5.42%)</title><rect x="11.9" y="61" width="85.7" height="15.0" fill="rgb(131,131,248)" rx="2" ry="2" />
+<text  x="14.93" y="71.5" >fmha_cutla..</text>
 </g>
 <g >
-<title>aten::all (263,075 ns, 0.02%)</title><rect x="10.1" y="157" width="0.2" height="15.0" fill="rgb(137,137,253)" rx="2" ry="2" />
-<text  x="13.06" y="167.5" ></text>
+<title>elementwise (257,189 ns, 0.02%)</title><rect x="11.0" y="157" width="0.2" height="15.0" fill="rgb(136,136,252)" rx="2" ry="2" />
+<text  x="13.98" y="167.5" ></text>
 </g>
 <g >
-<title>ampere_bf16_s1688gemm_bf16_128x128_ldg8_f2f_stages_32x1_tn (321,943,488 ns, 18.98%)</title><rect x="983.0" y="61" width="299.8" height="15.0" fill="rgb(133,133,249)" rx="2" ry="2" />
-<text  x="985.99" y="71.5" >ampere_bf16_s1688gemm_bf16_128x128_ldg8_..</text>
+<title>void_at::native::elementwise_kernel&lt;128,_4,_at::native::gpu_kernel_impl&lt;at::native::CUDAFunctor_add&lt;float&gt;_&gt;(at::TensorIteratorBase&amp;,_at::native::CUDAFunctor_add&lt;float&gt;_const&amp;)::{lambda(int)#1}&gt;(int,_at::native::gpu_kernel_impl&lt;at::native::CUDAFunctor_add&lt;float&gt;_&gt;(at::TensorIteratorBase&amp;,_at::native::CUDAFunctor_add&lt;float&gt;_const&amp;)::{lambda(int)#1}) (4,126,864 ns, 0.24%)</title><rect x="649.6" y="61" width="3.8" height="15.0" fill="rgb(94,94,216)" rx="2" ry="2" />
+<text  x="652.58" y="71.5" ></text>
 </g>
 <g >
-<title>void_at::native::vectorized_elementwise_kernel&lt;4,_at::native::FillFunctor&lt;float&gt;,_std::array&lt;char*,_1ul&gt;,_false&gt;(int,_at::native::FillFunctor&lt;float&gt;,_std::array&lt;char*,_1ul&gt;) (395,129 ns, 0.02%)</title><rect x="905.2" y="61" width="0.4" height="15.0" fill="rgb(116,116,235)" rx="2" ry="2" />
-<text  x="908.21" y="71.5" ></text>
+<title>memcpy32_post (1,312,516 ns, 0.08%)</title><rect x="99.6" y="61" width="1.3" height="15.0" fill="rgb(85,85,209)" rx="2" ry="2" />
+<text  x="102.64" y="71.5" ></text>
 </g>
 <g >
-<title>copy (457,210 ns, 0.03%)</title><rect x="11.5" y="93" width="0.4" height="15.0" fill="rgb(136,136,251)" rx="2" ry="2" />
-<text  x="14.50" y="103.5" ></text>
-</g>
-<g >
-<title>ampere_bf16_s16816gemm_bf16_64x64_sliced1x2_ldg8_relu_f2f_stages_64x5_tn (462,659 ns, 0.03%)</title><rect x="982.6" y="61" width="0.4" height="15.0" fill="rgb(109,109,229)" rx="2" ry="2" />
-<text  x="985.56" y="71.5" ></text>
-</g>
-<g >
-<title>void_at::native::vectorized_elementwise_kernel&lt;4,_at::native::(anonymous_namespace)::masked_fill_kernel(at::TensorIterator&amp;,_c10::Scalar_const&amp;)::{lambda()#1}::operator()()_const::{lambda()#7}::operator()()_const::{lambda(float,_bool)#1},_std::array&lt;char*,_3ul&gt;,_false&gt;(int,_at::native::(anonymous_namespace)::masked_fill_kernel(at::TensorIterator&amp;,_c10::Scalar_const&amp;)::{lambda()#1}::operator()()_const::{lambda()#7}::operator()()_const::{lambda(float,_bool)#1},_std::array&lt;char*,_3ul&gt;) (115,296 ns, 0.01%)</title><rect x="10.8" y="125" width="0.1" height="15.0" fill="rgb(117,117,236)" rx="2" ry="2" />
-<text  x="13.81" y="135.5" ></text>
-</g>
-<g >
-<title>void_at::native::vectorized_elementwise_kernel&lt;4,_at::native::AUnaryFunctor&lt;float,_float,_float,_at::native::binary_internal::MulFunctor&lt;float&gt;_&gt;,_std::array&lt;char*,_2ul&gt;,_false&gt;(int,_at::native::AUnaryFunctor&lt;float,_float,_float,_at::native::binary_internal::MulFunctor&lt;float&gt;_&gt;,_std::array&lt;char*,_2ul&gt;) (379,391 ns, 0.02%)</title><rect x="904.9" y="61" width="0.3" height="15.0" fill="rgb(100,100,221)" rx="2" ry="2" />
-<text  x="907.85" y="71.5" ></text>
-</g>
-<g >
-<title>all (1,696,550,340 ns, 100%)</title><rect x="10.0" y="285" width="1580.0" height="15.0" fill="rgb(90,90,213)" rx="2" ry="2" />
-<text  x="13.00" y="295.5" ></text>
-</g>
-<g >
-<title>void_cutlass::Kernel2&lt;cutlass_80_wmma_tensorop_bf16_s161616gemm_bf16_32x32_128x1_tn_align8&gt;(cutlass_80_wmma_tensorop_bf16_s161616gemm_bf16_32x32_128x1_tn_align8::Params) (104,656,434 ns, 6.17%)</title><rect x="1416.1" y="61" width="97.5" height="15.0" fill="rgb(112,112,232)" rx="2" ry="2" />
-<text  x="1419.12" y="71.5" >void_cutlas..</text>
-</g>
-<g >
-<title>void_at::native::vectorized_elementwise_kernel&lt;2,_at::native::AbsFunctor&lt;long&gt;,_std::array&lt;char*,_2ul&gt;,_false&gt;(int,_at::native::AbsFunctor&lt;long&gt;,_std::array&lt;char*,_2ul&gt;) (188,449 ns, 0.01%)</title><rect x="894.4" y="61" width="0.2" height="15.0" fill="rgb(90,90,213)" rx="2" ry="2" />
-<text  x="897.38" y="71.5" ></text>
+<title>&lt;built-in_method_masked_fill_of_Tensor_object&gt; (226,716 ns, 0.01%)</title><rect x="10.7" y="173" width="0.2" height="15.0" fill="rgb(84,84,208)" rx="2" ry="2" />
+<text  x="13.71" y="183.5" ></text>
 </g>
 <g >
 <title>ampere_bf16_s1688gemm_bf16_128x128_ldg8_relu_f2f_stages_32x1_tn (20,862,873 ns, 1.23%)</title><rect x="1282.8" y="61" width="19.4" height="15.0" fill="rgb(125,125,243)" rx="2" ry="2" />
 <text  x="1285.82" y="71.5" ></text>
 </g>
 <g >
+<title>torch/utils/_contextlib.py(120):_decorate_context (1,696,550,340 ns, 100.00%)</title><rect x="10.0" y="269" width="1580.0" height="15.0" fill="rgb(87,87,211)" rx="2" ry="2" />
+<text  x="13.00" y="279.5" >torch/utils/_contextlib.py(120):_decorate_context</text>
+</g>
+<g >
+<title>void_at::native::elementwise_kernel&lt;128,_4,_at::native::gpu_kernel_impl_nocast&lt;at::native::direct_copy_kernel_cuda(at::TensorIteratorBase&amp;)::{lambda()#3}::operator()()_const::{lambda()#12}::operator()()_const::{lambda(c10::BFloat16)#1}&gt;(at::TensorIteratorBase&amp;,_at::native::direct_copy_kernel_cuda(at::TensorIteratorBase&amp;)::{lambda()#3}::operator()()_const::{lambda()#12}::operator()()_const::{lambda(c10::BFloat16)#1}_const&amp;)::{lambda(int)#1}&gt;(int,_at::native::gpu_kernel_impl_nocast&lt;at::native::direct_copy_kernel_cuda(at::TensorIteratorBase&amp;)::{lambda()#3}::operator()()_const::{lambda()#12}::operator()()_const::{lambda(c10::BFloat16)#1}&gt;(at::TensorIteratorBase&amp;,_at::native::direct_copy_kernel_cuda(at::TensorIteratorBase&amp;)::{lambda()#3}::operator()()_const::{lambda()#12}::operator()()_const::{lambda(c10::BFloat16)#1}_const&amp;)::{lambda(int)#1}) (7,000,503 ns, 0.41%)</title><rect x="160.0" y="61" width="6.5" height="15.0" fill="rgb(88,88,211)" rx="2" ry="2" />
+<text  x="162.99" y="71.5" ></text>
+</g>
+<g >
+<title>void_at::native::elementwise_kernel&lt;128,_4,_at::native::gpu_kernel_impl_nocast&lt;at::native::bitwise_not_kernel_cuda(at::TensorIteratorBase&amp;)::{lambda(bool)#1}&gt;(at::TensorIteratorBase&amp;,_at::native::bitwise_not_kernel_cuda(at::TensorIteratorBase&amp;)::{lambda(bool)#1}_const&amp;)::{lambda(int)#1}&gt;(int,_at::native::gpu_kernel_impl_nocast&lt;at::native::bitwise_not_kernel_cuda(at::TensorIteratorBase&amp;)::{lambda(bool)#1}&gt;(at::TensorIteratorBase&amp;,_at::native::bitwise_not_kernel_cuda(at::TensorIteratorBase&amp;)::{lambda(bool)#1}_const&amp;)::{lambda(int)#1}) (362,048 ns, 0.02%)</title><rect x="786.7" y="61" width="0.4" height="15.0" fill="rgb(91,91,214)" rx="2" ry="2" />
+<text  x="789.73" y="71.5" ></text>
+</g>
+<g >
+<title>copy (354,722,564 ns, 20.91%)</title><rect x="97.6" y="77" width="330.3" height="15.0" fill="rgb(136,136,251)" rx="2" ry="2" />
+<text  x="100.58" y="87.5" >copy</text>
+</g>
+<g >
+<title>julia/router/engine.py(127):__pack (189,662 ns, 0.01%)</title><rect x="11.3" y="173" width="0.2" height="15.0" fill="rgb(125,125,242)" rx="2" ry="2" />
+<text  x="14.32" y="183.5" ></text>
+</g>
+<g >
+<title>void_at::native::vectorized_elementwise_kernel&lt;4,_at::native::AUnaryFunctor&lt;float,_float,_float,_at::native::binary_internal::MulFunctor&lt;float&gt;_&gt;,_std::array&lt;char*,_2ul&gt;,_false&gt;(int,_at::native::AUnaryFunctor&lt;float,_float,_float,_at::native::binary_internal::MulFunctor&lt;float&gt;_&gt;,_std::array&lt;char*,_2ul&gt;) (379,391 ns, 0.02%)</title><rect x="904.9" y="61" width="0.3" height="15.0" fill="rgb(100,100,221)" rx="2" ry="2" />
+<text  x="907.85" y="71.5" ></text>
+</g>
+<g >
+<title>void_at::native::elementwise_kernel&lt;128,_2,_at::native::gpu_kernel_impl_nocast&lt;at::native::CUDAFunctor_add&lt;long&gt;_&gt;(at::TensorIteratorBase&amp;,_at::native::CUDAFunctor_add&lt;long&gt;_const&amp;)::{lambda(int)#1}&gt;(int,_at::native::gpu_kernel_impl_nocast&lt;at::native::CUDAFunctor_add&lt;long&gt;_&gt;(at::TensorIteratorBase&amp;,_at::native::CUDAFunctor_add&lt;long&gt;_const&amp;)::{lambda(int)#1}) (161,601 ns, 0.01%)</title><rect x="529.3" y="61" width="0.1" height="15.0" fill="rgb(93,93,216)" rx="2" ry="2" />
+<text  x="532.26" y="71.5" ></text>
+</g>
+<g >
+<title>julia/typed.py(6):_predict_typed (1,696,550,340 ns, 100.00%)</title><rect x="10.0" y="237" width="1580.0" height="15.0" fill="rgb(84,84,208)" rx="2" ry="2" />
+<text  x="13.00" y="247.5" >julia/typed.py(6):_predict_typed</text>
+</g>
+<g >
+<title>&lt;built-in_method_replay_of_pybind11_builtins.pybind11_detail_function_record_v1_system_libstdcpp_gxx_abi_1xxx_use_cxx11_abi_1_object&gt; (1,694,482,688 ns, 99.88%)</title><rect x="11.9" y="109" width="1578.1" height="15.0" fill="rgb(129,129,246)" rx="2" ry="2" />
+<text  x="14.93" y="119.5" >&lt;built-in_method_replay_of_pybind11_builtins.pybind11_detail_function_record_v1_system_libstdcpp_gxx_abi_1xxx_use_cxx11_abi_1_object&gt;</text>
+</g>
+<g >
+<title>void_at::native::vectorized_elementwise_kernel&lt;4,_at::native::(anonymous_namespace)::masked_fill_kernel(at::TensorIterator&amp;,_c10::Scalar_const&amp;)::{lambda()#1}::operator()()_const::{lambda()#7}::operator()()_const::{lambda(float,_bool)#1},_std::array&lt;char*,_3ul&gt;,_false&gt;(int,_at::native::(anonymous_namespace)::masked_fill_kernel(at::TensorIterator&amp;,_c10::Scalar_const&amp;)::{lambda()#1}::operator()()_const::{lambda()#7}::operator()()_const::{lambda(float,_bool)#1},_std::array&lt;char*,_3ul&gt;) (760,998 ns, 0.04%)</title><rect x="904.1" y="61" width="0.7" height="15.0" fill="rgb(117,117,236)" rx="2" ry="2" />
+<text  x="907.14" y="71.5" ></text>
+</g>
+<g >
+<title>aten::copy (151,932 ns, 0.01%)</title><rect x="11.3" y="141" width="0.2" height="15.0" fill="rgb(90,90,213)" rx="2" ry="2" />
+<text  x="14.32" y="151.5" ></text>
+</g>
+<g >
+<title>torch/cuda/graphs.py(691):_replay (1,694,482,688 ns, 99.88%)</title><rect x="11.9" y="125" width="1578.1" height="15.0" fill="rgb(124,124,241)" rx="2" ry="2" />
+<text  x="14.93" y="135.5" >torch/cuda/graphs.py(691):_replay</text>
+</g>
+<g >
+<title>attention (91,971,787 ns, 5.42%)</title><rect x="11.9" y="77" width="85.7" height="15.0" fill="rgb(97,97,219)" rx="2" ry="2" />
+<text  x="14.93" y="87.5" >attention</text>
+</g>
+<g >
+<title>void_at::native::reduce_kernel&lt;512,_1,_at::native::ReduceOp&lt;bool,_at::native::func_wrapper_t&lt;bool,_at::native::and_kernel_cuda(at::TensorIterator&amp;)::{lambda()#1}::operator()()_const::{lambda()#12}::operator()()_const::{lambda(bool,_bool)#1}&gt;,_unsigned_int,_bool,_4,_4&gt;_&gt;(at::native::ReduceOp&lt;bool,_at::native::func_wrapper_t&lt;bool,_at::native::and_kernel_cuda(at::TensorIterator&amp;)::{lambda()#1}::operator()()_const::{lambda()#12}::operator()()_const::{lambda(bool,_bool)#1}&gt;,_unsigned_int,_bool,_4,_4&gt;) (263,075 ns, 0.02%)</title><rect x="10.1" y="125" width="0.2" height="15.0" fill="rgb(80,80,205)" rx="2" ry="2" />
+<text  x="13.06" y="135.5" ></text>
+</g>
+<g >
+<title>Memcpy_DtoD_(Device_-&gt;_Device) (457,210 ns, 0.03%)</title><rect x="11.5" y="77" width="0.4" height="15.0" fill="rgb(136,136,252)" rx="2" ry="2" />
+<text  x="14.50" y="87.5" ></text>
+</g>
+<g >
 <title>void_at::native::(anonymous_namespace)::CatArrayBatchedCopy&lt;at::native::(anonymous_namespace)::OpaqueType&lt;4u&gt;,_unsigned_int,_3,_64,_64&gt;(at::native::(anonymous_namespace)::OpaqueType&lt;4u&gt;*,_at::native::(anonymous_namespace)::CatArrInputTensorMetadata&lt;at::native::(anonymous_namespace)::OpaqueType&lt;4u&gt;,_unsigned_int,_64,_64&gt;,_at::native::(anonymous_namespace)::TensorSizeStride&lt;unsigned_int,_4u&gt;,_int,_unsigned_int) (427,653 ns, 0.03%)</title><rect x="158.7" y="61" width="0.4" height="15.0" fill="rgb(118,118,237)" rx="2" ry="2" />
 <text  x="161.66" y="71.5" ></text>
 </g>
 <g >
-<title>elementwise (257,189 ns, 0.02%)</title><rect x="11.0" y="157" width="0.2" height="15.0" fill="rgb(136,136,252)" rx="2" ry="2" />
-<text  x="13.98" y="167.5" ></text>
+<title>Memset_(Unknown) (2,213,644 ns, 0.13%)</title><rect x="97.6" y="61" width="2.0" height="15.0" fill="rgb(98,98,220)" rx="2" ry="2" />
+<text  x="100.58" y="71.5" ></text>
+</g>
+<g >
+<title>void_at::native::vectorized_gather_kernel&lt;16,_long&gt;(char*,_char*,_long*,_int,_long,_long,_long,_long,_bool) (1,055,969 ns, 0.06%)</title><rect x="426.9" y="61" width="1.0" height="15.0" fill="rgb(112,112,232)" rx="2" ry="2" />
+<text  x="429.95" y="71.5" ></text>
+</g>
+<g >
+<title>void_at::native::vectorized_elementwise_kernel&lt;4,_at::native::cos_kernel_cuda(at::TensorIteratorBase&amp;)::{lambda()#2}::operator()()_const::{lambda()#2}::operator()()_const::{lambda(float)#1},_std::array&lt;char*,_2ul&gt;,_false&gt;(int,_at::native::cos_kernel_cuda(at::TensorIteratorBase&amp;)::{lambda()#2}::operator()()_const::{lambda()#2}::operator()()_const::{lambda(float)#1},_std::array&lt;char*,_2ul&gt;) (331,781 ns, 0.02%)</title><rect x="906.2" y="61" width="0.3" height="15.0" fill="rgb(120,120,239)" rx="2" ry="2" />
+<text  x="909.18" y="71.5" ></text>
+</g>
+<g >
+<title>gemm (651,544,940 ns, 38.40%)</title><rect x="906.8" y="77" width="606.8" height="15.0" fill="rgb(118,118,237)" rx="2" ry="2" />
+<text  x="909.81" y="87.5" >gemm</text>
+</g>
+<g >
+<title>void_at::native::vectorized_elementwise_kernel&lt;4,_at::native::sin_kernel_cuda(at::TensorIteratorBase&amp;)::{lambda()#2}::operator()()_const::{lambda()#2}::operator()()_const::{lambda(float)#1},_std::array&lt;char*,_2ul&gt;,_false&gt;(int,_at::native::sin_kernel_cuda(at::TensorIteratorBase&amp;)::{lambda()#2}::operator()()_const::{lambda()#2}::operator()()_const::{lambda(float)#1},_std::array&lt;char*,_2ul&gt;) (339,072 ns, 0.02%)</title><rect x="906.5" y="61" width="0.3" height="15.0" fill="rgb(103,103,224)" rx="2" ry="2" />
+<text  x="909.49" y="71.5" ></text>
+</g>
+<g >
+<title>void_at::native::elementwise_kernel&lt;128,_4,_at::native::gpu_kernel_impl_nocast&lt;at::native::CUDAFunctor_add&lt;c10::BFloat16&gt;_&gt;(at::TensorIteratorBase&amp;,_at::native::CUDAFunctor_add&lt;c10::BFloat16&gt;_const&amp;)::{lambda(int)#1}&gt;(int,_at::native::gpu_kernel_impl_nocast&lt;at::native::CUDAFunctor_add&lt;c10::BFloat16&gt;_&gt;(at::TensorIteratorBase&amp;,_at::native::CUDAFunctor_add&lt;c10::BFloat16&gt;_const&amp;)::{lambda(int)#1}) (5,111,860 ns, 0.30%)</title><rect x="725.6" y="61" width="4.8" height="15.0" fill="rgb(92,92,215)" rx="2" ry="2" />
+<text  x="728.59" y="71.5" ></text>
+</g>
+<g >
+<title>&lt;built-in_method_to_of_Tensor_object&gt; (151,932 ns, 0.01%)</title><rect x="11.3" y="157" width="0.2" height="15.0" fill="rgb(136,136,251)" rx="2" ry="2" />
+<text  x="14.32" y="167.5" ></text>
+</g>
+<g >
+<title>aten::mul (122,691 ns, 0.01%)</title><rect x="10.5" y="157" width="0.1" height="15.0" fill="rgb(95,95,217)" rx="2" ry="2" />
+<text  x="13.49" y="167.5" ></text>
+</g>
+<g >
+<title>void_at::native::elementwise_kernel&lt;128,_4,_at::native::gpu_kernel_impl_nocast&lt;at::native::GeluCUDAKernelImpl(at::TensorIteratorBase&amp;,_at::native::GeluType)::{lambda()#2}::operator()()_const::{lambda()#4}::operator()()_const::{lambda(c10::BFloat16)#1}&gt;(at::TensorIteratorBase&amp;,_at::native::GeluCUDAKernelImpl(at::TensorIteratorBase&amp;,_at::native::GeluType)::{lambda()#2}::operator()()_const::{lambda()#4}::operator()()_const::{lambda(c10::BFloat16)#1}_const&amp;)::{lambda(int)#1}&gt;(int,_at::native::gpu_kernel_impl_nocast&lt;at::native::GeluCUDAKernelImpl(at::TensorIteratorBase&amp;,_at::native::GeluType)::{lambda()#2}::operator()()_const::{lambda()#4}::operator()()_const::{lambda(c10::BFloat16)#1}&gt;(at::TensorIteratorBase&amp;,_at::native::GeluCUDAKernelImpl(at::TensorIteratorBase&amp;,_at::native::GeluType)::{lambda()#2}::operator()()_const::{lambda()#4}::operator()()_const::{lambda(c10::BFloat16)#1}_const&amp;)::{lambda(int)#1}) (60,535,658 ns, 3.57%)</title><rect x="730.4" y="61" width="56.3" height="15.0" fill="rgb(124,124,242)" rx="2" ry="2" />
+<text  x="733.35" y="71.5" >void_..</text>
+</g>
+<g >
+<title>Memcpy_HtoD_(Pinned_-&gt;_Device) (151,932 ns, 0.01%)</title><rect x="11.3" y="109" width="0.2" height="15.0" fill="rgb(117,117,235)" rx="2" ry="2" />
+<text  x="14.32" y="119.5" ></text>
+</g>
+<g >
+<title>void_at::native::elementwise_kernel&lt;128,_4,_at::native::gpu_kernel_impl_nocast&lt;at::native::neg_kernel_cuda(at::TensorIteratorBase&amp;)::{lambda()#2}::operator()()_const::{lambda()#9}::operator()()_const::{lambda(c10::BFloat16)#1}&gt;(at::TensorIteratorBase&amp;,_at::native::neg_kernel_cuda(at::TensorIteratorBase&amp;)::{lambda()#2}::operator()()_const::{lambda()#9}::operator()()_const::{lambda(c10::BFloat16)#1}_const&amp;)::{lambda(int)#1}&gt;(int,_at::native::gpu_kernel_impl_nocast&lt;at::native::neg_kernel_cuda(at::TensorIteratorBase&amp;)::{lambda()#2}::operator()()_const::{lambda()#9}::operator()()_const::{lambda(c10::BFloat16)#1}&gt;(at::TensorIteratorBase&amp;,_at::native::neg_kernel_cuda(at::TensorIteratorBase&amp;)::{lambda()#2}::operator()()_const::{lambda()#9}::operator()()_const::{lambda(c10::BFloat16)#1}_const&amp;)::{lambda(int)#1}) (25,592,695 ns, 1.51%)</title><rect x="787.1" y="61" width="23.8" height="15.0" fill="rgb(96,96,219)" rx="2" ry="2" />
+<text  x="790.07" y="71.5" >v..</text>
+</g>
+<g >
+<title>ampere_bf16_s16816gemm_bf16_64x64_sliced1x2_ldg8_relu_f2f_stages_64x5_tn (462,659 ns, 0.03%)</title><rect x="982.6" y="61" width="0.4" height="15.0" fill="rgb(109,109,229)" rx="2" ry="2" />
+<text  x="985.56" y="71.5" ></text>
+</g>
+<g >
+<title>void_cutlass::Kernel2&lt;cutlass_80_tensorop_bf16_s16816gemm_relu_bf16_256x128_32x3_tn_align8&gt;(cutlass_80_tensorop_bf16_s16816gemm_relu_bf16_256x128_32x3_tn_align8::Params) (86,519,531 ns, 5.10%)</title><rect x="1335.5" y="61" width="80.6" height="15.0" fill="rgb(89,89,212)" rx="2" ry="2" />
+<text  x="1338.55" y="71.5" >void_cutl..</text>
+</g>
+<g >
+<title>std::enable_if&lt;!(false),_void&gt;::type_internal::gemvx::kernel&lt;int,_int,___nv_bfloat16,___nv_bfloat16,___nv_bfloat16,_float,_false,_true,_true,_false,_7,_false,_cublasGemvParamsEx&lt;int,_cublasGemvTensorStridedBatched&lt;__nv_bfloat16_const&gt;,_cublasGemvTensorStridedBatched&lt;__nv_bfloat16_const&gt;,_cublasGemvTensorStridedBatched&lt;__nv_bfloat16&gt;,_float&gt;_&gt;(cublasGemvParamsEx&lt;int,_cublasGemvTensorStridedBatched&lt;__nv_bfloat16_const&gt;,_cublasGemvTensorStridedBatched&lt;__nv_bfloat16_const&gt;,_cublasGemvTensorStridedBatched&lt;__nv_bfloat16&gt;,_float&gt;) (200,896 ns, 0.01%)</title><rect x="1307.9" y="61" width="0.2" height="15.0" fill="rgb(88,88,212)" rx="2" ry="2" />
+<text  x="1310.94" y="71.5" ></text>
+</g>
+<g >
+<title>aten::ne (111,105 ns, 0.01%)</title><rect x="10.6" y="157" width="0.1" height="15.0" fill="rgb(88,88,212)" rx="2" ry="2" />
+<text  x="13.60" y="167.5" ></text>
+</g>
+<g >
+<title>ampere_bf16_s16816gemm_bf16_128x64_ldg8_f2f_stages_32x6_tn (81,343,193 ns, 4.79%)</title><rect x="906.8" y="61" width="75.8" height="15.0" fill="rgb(109,109,229)" rx="2" ry="2" />
+<text  x="909.81" y="71.5" >ampere_b..</text>
+</g>
+<g >
+<title>torch/utils/_contextlib.py(120):_decorate_context (1,696,550,340 ns, 100.00%)</title><rect x="10.0" y="221" width="1580.0" height="15.0" fill="rgb(87,87,211)" rx="2" ry="2" />
+<text  x="13.00" y="231.5" >torch/utils/_contextlib.py(120):_decorate_context</text>
+</g>
+<g >
+<title>void_at::native::vectorized_elementwise_kernel&lt;4,_at::native::bfloat16_copy_kernel_cuda(at::TensorIteratorBase&amp;)::{lambda(float)#1},_std::array&lt;char*,_2ul&gt;,_false&gt;(int,_at::native::bfloat16_copy_kernel_cuda(at::TensorIteratorBase&amp;)::{lambda(float)#1},_std::array&lt;char*,_2ul&gt;) (278,762,270 ns, 16.43%)</title><rect x="167.3" y="61" width="259.6" height="15.0" fill="rgb(114,114,233)" rx="2" ry="2" />
+<text  x="170.34" y="71.5" >void_at::native::vectorized_elemen..</text>
+</g>
+<g >
+<title>copy (151,932 ns, 0.01%)</title><rect x="11.3" y="125" width="0.2" height="15.0" fill="rgb(136,136,251)" rx="2" ry="2" />
+<text  x="14.32" y="135.5" ></text>
+</g>
+<g >
+<title>void_cutlass::Kernel2&lt;cutlass_80_tensorop_bf16_s16816gemm_relu_bf16_128x128_32x4_tn_align8&gt;(cutlass_80_tensorop_bf16_s16816gemm_relu_bf16_128x128_32x4_tn_align8::Params) (29,442,295 ns, 1.74%)</title><rect x="1308.1" y="61" width="27.4" height="15.0" fill="rgb(104,104,225)" rx="2" ry="2" />
+<text  x="1311.13" y="71.5" >v..</text>
+</g>
+<g >
+<title>void_at::native::_scatter_gather_elementwise_kernel&lt;128,_8,_at::native::_cuda_scatter_gather_internal_kernel&lt;false,_at::native::OpaqueType&lt;4&gt;,_long&gt;::operator()&lt;at::native::TensorAssign&gt;(at::TensorIterator&amp;,_long,_long,_long,_at::native::TensorAssign_const&amp;)::{lambda(int)#1}&gt;(int,_at::native::_cuda_scatter_gather_internal_kernel&lt;false,_at::native::OpaqueType&lt;4&gt;,_long&gt;::operator()&lt;at::native::TensorAssign&gt;(at::TensorIterator&amp;,_long,_long,_long,_at::native::TensorAssign_const&amp;)::{lambda(int)#1}) (416,004 ns, 0.02%)</title><rect x="159.3" y="61" width="0.4" height="15.0" fill="rgb(95,95,217)" rx="2" ry="2" />
+<text  x="162.33" y="71.5" ></text>
+</g>
+<g >
+<title>void_at::native::(anonymous_namespace)::vectorized_layer_norm_kernel&lt;float,_float,_false&gt;(int,_float,_float_const*,_float_const*,_float_const*,_float*,_float*,_float*) (82,046,350 ns, 4.84%)</title><rect x="1513.6" y="61" width="76.4" height="15.0" fill="rgb(123,123,241)" rx="2" ry="2" />
+<text  x="1516.59" y="71.5" >void_at:..</text>
+</g>
+<g >
+<title>&lt;built-in_method_isfinite_of_type_object&gt; (430,306 ns, 0.03%)</title><rect x="10.3" y="173" width="0.4" height="15.0" fill="rgb(91,91,214)" rx="2" ry="2" />
+<text  x="13.30" y="183.5" ></text>
+</g>
+<g >
+<title>void_at::native::(anonymous_namespace)::indexSelectSmallIndex&lt;float,_long,_unsigned_int,_2,_2,_-2&gt;(at::cuda::detail::TensorInfo&lt;float,_unsigned_int&gt;,_at::cuda::detail::TensorInfo&lt;float_const,_unsigned_int&gt;,_at::cuda::detail::TensorInfo&lt;long_const,_unsigned_int&gt;,_int,_int,_unsigned_int,_long) (296,031 ns, 0.02%)</title><rect x="159.1" y="61" width="0.2" height="15.0" fill="rgb(105,105,226)" rx="2" ry="2" />
+<text  x="162.06" y="71.5" ></text>
+</g>
+<g >
+<title>void_(anonymous_namespace)::elementwise_kernel_with_index&lt;int,_at::native::arange_cuda_out(c10::Scalar_const&amp;,_c10::Scalar_const&amp;,_c10::Scalar_const&amp;,_at::Tensor&amp;)::{lambda()#1}::operator()()_const::{lambda()#4}::operator()()_const::{lambda(long)#1}&gt;(int,_at::native::arange_cuda_out(c10::Scalar_const&amp;,_c10::Scalar_const&amp;,_c10::Scalar_const&amp;,_at::Tensor&amp;)::{lambda()#1}::operator()()_const::{lambda()#4}::operator()()_const::{lambda(long)#1},_function_traits&lt;at::native::arange_cuda_out(c10::Scalar_const&amp;,_c10::Scalar_const&amp;,_c10::Scalar_const&amp;,_at::Tensor&amp;)::{lambda()#1}::operator()()_const::{lambda()#4}::operator()()_const::{lambda(long)#1}&gt;::result_type*) (180,062 ns, 0.01%)</title><rect x="427.9" y="61" width="0.2" height="15.0" fill="rgb(82,82,207)" rx="2" ry="2" />
+<text  x="430.93" y="71.5" ></text>
+</g>
+<g >
+<title>all (1,696,550,340 ns, 100%)</title><rect x="10.0" y="285" width="1580.0" height="15.0" fill="rgb(90,90,213)" rx="2" ry="2" />
+<text  x="13.00" y="295.5" ></text>
+</g>
+<g >
+<title>cudaGraphLaunch (1,694,482,688 ns, 99.88%)</title><rect x="11.9" y="93" width="1578.1" height="15.0" fill="rgb(113,113,233)" rx="2" ry="2" />
+<text  x="14.93" y="103.5" >cudaGraphLaunch</text>
+</g>
+<g >
+<title>void_at::native::elementwise_kernel&lt;128,_2,_at::native::gpu_kernel_impl_nocast&lt;at::native::(anonymous_namespace)::masked_fill_kernel(at::TensorIterator&amp;,_c10::Scalar_const&amp;)::{lambda()#1}::operator()()_const::{lambda()#7}::operator()()_const::{lambda(float,_bool)#1}&gt;(at::TensorIteratorBase&amp;,_at::native::(anonymous_namespace)::masked_fill_kernel(at::TensorIterator&amp;,_c10::Scalar_const&amp;)::{lambda()#1}::operator()()_const::{lambda()#7}::operator()()_const::{lambda(float,_bool)#1}_const&amp;)::{lambda(int)#1}&gt;(int,_at::native::gpu_kernel_impl_nocast&lt;at::native::(anonymous_namespace)::masked_fill_kernel(at::TensorIterator&amp;,_c10::Scalar_const&amp;)::{lambda()#1}::operator()()_const::{lambda()#7}::operator()()_const::{lambda(float,_bool)#1}&gt;(at::TensorIteratorBase&amp;,_at::native::(anonymous_namespace)::masked_fill_kernel(at::TensorIterator&amp;,_c10::Scalar_const&amp;)::{lambda()#1}::operator()()_const::{lambda()#7}::operator()()_const::{lambda(float,_bool)#1}_const&amp;)::{lambda(int)#1}) (436,576 ns, 0.03%)</title><rect x="428.1" y="61" width="0.4" height="15.0" fill="rgb(134,134,250)" rx="2" ry="2" />
+<text  x="431.10" y="71.5" ></text>
+</g>
+<g >
+<title>aten::masked_fill (115,296 ns, 0.01%)</title><rect x="10.8" y="157" width="0.1" height="15.0" fill="rgb(92,92,215)" rx="2" ry="2" />
+<text  x="13.81" y="167.5" ></text>
+</g>
+<g >
+<title>julia/router/engine.py(195):_predict (1,696,550,340 ns, 100.00%)</title><rect x="10.0" y="253" width="1580.0" height="15.0" fill="rgb(109,109,229)" rx="2" ry="2" />
+<text  x="13.00" y="263.5" >julia/router/engine.py(195):_predict</text>
+</g>
+<g >
+<title>bmm_outer_product_kernel (278,985 ns, 0.02%)</title><rect x="1307.7" y="61" width="0.2" height="15.0" fill="rgb(87,87,211)" rx="2" ry="2" />
+<text  x="1310.68" y="71.5" ></text>
+</g>
+<g >
+<title>julia/router/engine.py(172):__batches (1,696,486,590 ns, 100.00%)</title><rect x="10.1" y="189" width="1579.9" height="15.0" fill="rgb(83,83,207)" rx="2" ry="2" />
+<text  x="13.06" y="199.5" >julia/router/engine.py(172):__batches</text>
+</g>
+<g >
+<title>void_at::native::unrolled_elementwise_kernel&lt;at::native::direct_copy_kernel_cuda(at::TensorIteratorBase&amp;)::{lambda()#3}::operator()()_const::{lambda()#11}::operator()()_const::{lambda(bool)#1},_std::array&lt;char*,_2ul&gt;,_4,_TrivialOffsetCalculator&lt;1,_unsigned_int&gt;,_TrivialOffsetCalculator&lt;1,_unsigned_int&gt;,_at::native::memory::LoadWithCast&lt;1&gt;,_at::native::memory::StoreWithCast&lt;1&gt;_&gt;(int,_at::native::direct_copy_kernel_cuda(at::TensorIteratorBase&amp;)::{lambda()#3}::operator()()_const::{lambda()#11}::operator()()_const::{lambda(bool)#1},_std::array&lt;char*,_2ul&gt;,_TrivialOffsetCalculator&lt;1,_unsigned_int&gt;,_TrivialOffsetCalculator&lt;1,_unsigned_int&gt;,_at::native::memory::LoadWithCast&lt;1&gt;,_at::native::memory::StoreWithCast&lt;1&gt;) (451,299 ns, 0.03%)</title><rect x="166.5" y="61" width="0.4" height="15.0" fill="rgb(110,110,230)" rx="2" ry="2" />
+<text  x="169.51" y="71.5" ></text>
+</g>
+<g >
+<title>void_at::native::vectorized_elementwise_kernel&lt;4,_at::native::AUnaryFunctor&lt;float,_float,_bool,_at::native::(anonymous_namespace)::CompareEqFunctor&lt;float&gt;_&gt;,_std::array&lt;char*,_2ul&gt;,_false&gt;(int,_at::native::AUnaryFunctor&lt;float,_float,_bool,_at::native::(anonymous_namespace)::CompareEqFunctor&lt;float&gt;_&gt;,_std::array&lt;char*,_2ul&gt;) (111,105 ns, 0.01%)</title><rect x="10.6" y="125" width="0.1" height="15.0" fill="rgb(105,105,226)" rx="2" ry="2" />
+<text  x="13.60" y="135.5" ></text>
+</g>
+<g >
+<title>void_at::native::vectorized_elementwise_kernel&lt;4,_at::native::compare_scalar_kernel&lt;long&gt;(at::TensorIteratorBase&amp;,_at::native::(anonymous_namespace)::OpType,_long)::{lambda(long)#1},_std::array&lt;char*,_2ul&gt;,_false&gt;(int,_at::native::compare_scalar_kernel&lt;long&gt;(at::TensorIteratorBase&amp;,_at::native::(anonymous_namespace)::OpType,_long)::{lambda(long)#1},_std::array&lt;char*,_2ul&gt;) (178,497 ns, 0.01%)</title><rect x="906.0" y="61" width="0.2" height="15.0" fill="rgb(104,104,225)" rx="2" ry="2" />
+<text  x="909.01" y="71.5" ></text>
+</g>
+<g >
+<title>copy (111,420 ns, 0.01%)</title><rect x="10.7" y="141" width="0.1" height="15.0" fill="rgb(136,136,251)" rx="2" ry="2" />
+<text  x="13.71" y="151.5" ></text>
+</g>
+<g >
+<title>elementwise (115,296 ns, 0.01%)</title><rect x="10.8" y="141" width="0.1" height="15.0" fill="rgb(136,136,252)" rx="2" ry="2" />
+<text  x="13.81" y="151.5" ></text>
+</g>
+<g >
+<title>void_at::native::vectorized_elementwise_kernel&lt;4,_at::native::BinaryFunctor&lt;bool,_bool,_bool,_at::native::BitwiseOrFunctor&lt;bool&gt;_&gt;,_std::array&lt;char*,_3ul&gt;,_false&gt;(int,_at::native::BinaryFunctor&lt;bool,_bool,_bool,_at::native::BitwiseOrFunctor&lt;bool&gt;_&gt;,_std::array&lt;char*,_3ul&gt;) (115,647 ns, 0.01%)</title><rect x="11.2" y="141" width="0.1" height="15.0" fill="rgb(91,91,214)" rx="2" ry="2" />
+<text  x="14.22" y="151.5" ></text>
+</g>
+<g >
+<title>void_at::native::vectorized_elementwise_kernel&lt;4,_at::native::(anonymous_namespace)::masked_fill_kernel(at::TensorIterator&amp;,_c10::Scalar_const&amp;)::{lambda()#1}::operator()()_const::{lambda()#7}::operator()()_const::{lambda(float,_bool)#1},_std::array&lt;char*,_3ul&gt;,_false&gt;(int,_at::native::(anonymous_namespace)::masked_fill_kernel(at::TensorIterator&amp;,_c10::Scalar_const&amp;)::{lambda()#1}::operator()()_const::{lambda()#7}::operator()()_const::{lambda(float,_bool)#1},_std::array&lt;char*,_3ul&gt;) (115,296 ns, 0.01%)</title><rect x="10.8" y="125" width="0.1" height="15.0" fill="rgb(117,117,236)" rx="2" ry="2" />
+<text  x="13.81" y="135.5" ></text>
+</g>
+<g >
+<title>torch/utils/_contextlib.py(120):_decorate_context (1,694,939,898 ns, 99.91%)</title><rect x="11.5" y="157" width="1578.5" height="15.0" fill="rgb(87,87,211)" rx="2" ry="2" />
+<text  x="14.50" y="167.5" >torch/utils/_contextlib.py(120):_decorate_context</text>
+</g>
+<g >
+<title>Memcpy_DtoD_(Device_-&gt;_Device) (111,420 ns, 0.01%)</title><rect x="10.7" y="125" width="0.1" height="15.0" fill="rgb(136,136,252)" rx="2" ry="2" />
+<text  x="13.71" y="135.5" ></text>
+</g>
+<g >
+<title>void_at::native::vectorized_elementwise_kernel&lt;2,_at::native::AbsFunctor&lt;long&gt;,_std::array&lt;char*,_2ul&gt;,_false&gt;(int,_at::native::AbsFunctor&lt;long&gt;,_std::array&lt;char*,_2ul&gt;) (188,449 ns, 0.01%)</title><rect x="894.4" y="61" width="0.2" height="15.0" fill="rgb(90,90,213)" rx="2" ry="2" />
+<text  x="897.38" y="71.5" ></text>
+</g>
+<g >
+<title>&lt;built-in_method_all_of_Tensor_object&gt; (263,075 ns, 0.02%)</title><rect x="10.1" y="173" width="0.2" height="15.0" fill="rgb(129,129,246)" rx="2" ry="2" />
+<text  x="13.06" y="183.5" ></text>
+</g>
+<g >
+<title>aten::bitwise_or (115,647 ns, 0.01%)</title><rect x="11.2" y="173" width="0.1" height="15.0" fill="rgb(139,139,254)" rx="2" ry="2" />
+<text  x="14.22" y="183.5" ></text>
+</g>
+<g >
+<title>elementwise (111,105 ns, 0.01%)</title><rect x="10.6" y="141" width="0.1" height="15.0" fill="rgb(136,136,252)" rx="2" ry="2" />
+<text  x="13.60" y="151.5" ></text>
+</g>
+<g >
+<title>void_at::native::vectorized_elementwise_kernel&lt;2,_at::native::FillFunctor&lt;long&gt;,_std::array&lt;char*,_1ul&gt;,_false&gt;(int,_at::native::FillFunctor&lt;long&gt;,_std::array&lt;char*,_1ul&gt;) (4,056,710 ns, 0.24%)</title><rect x="894.6" y="61" width="3.7" height="15.0" fill="rgb(93,93,216)" rx="2" ry="2" />
+<text  x="897.56" y="71.5" ></text>
+</g>
+<g >
+<title>reduce (263,075 ns, 0.02%)</title><rect x="10.1" y="141" width="0.2" height="15.0" fill="rgb(111,111,230)" rx="2" ry="2" />
+<text  x="13.06" y="151.5" ></text>
 </g>
 </g>
 </svg>

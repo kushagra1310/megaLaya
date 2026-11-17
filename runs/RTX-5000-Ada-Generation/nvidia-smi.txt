@@ -1,0 +1,60 @@
+
+==============NVSMI LOG==============
+
+Timestamp                                 : Tue Nov 17 12:12:07 2026
+Driver Version                            : 560.35.05
+CUDA Version                              : 12.6
+
+Attached GPUs                             : 3
+GPU 00000000:31:00.0
+    Product Name                          : NVIDIA RTX 5000 Ada Generation
+    Product Brand                         : NVIDIA RTX
+    Product Architecture                  : Ada Lovelace
+    Display Mode                          : Disabled
+    Display Active                        : Disabled
+    Persistence Mode                      : Disabled
+    Addressing Mode                       : None
+    MIG Mode
+        Current                           : N/A
+        Pending                           : N/A
+    Accounting Mode                       : Disabled
+    Accounting Mode Buffer Size           : 4000
+    Driver Model
+        Current                           : N/A
+        Pending                           : N/A
+    Serial Number                         : 1321524023194
+    GPU UUID                              : GPU-e6f19cf0-2b80-0e0f-15da-cf55341db392
+    Minor Number                          : 0
+    VBIOS Version                         : 95.02.5E.00.01
+    MultiGPU Board                        : No
+    Board ID                              : 0x3100
+    Board Part Number                     : 900-5G132-1740-000
+    GPU Part Number                       : 26B2-850-A1
+    FRU Part Number                       : N/A
+    Module ID                             : 1
+    Inforom Version
+        Image Version                     : G132.0550.00.02
+        OEM Object                        : 2.1
+        ECC Object                        : 6.16
+        Power Management Object           : N/A
+    Inforom BBX Object Flush
+        Latest Timestamp                  : 2026/10/21 07:20:22.389
+        Latest Duration                   : 100341 us
+    GPU Operation Mode
+        Current                           : N/A
+        Pending                           : N/A
+    GPU C2C Mode                          : N/A
+    GPU Virtualization Mode
+        Virtualization Mode               : None
+        Host VGPU Mode                    : N/A
+        vGPU Heterogeneous Mode           : N/A
+    GPU Reset Status
+        Reset Required                    : No
+        Drain and Reset Recommended       : No
+    GSP Firmware Version                  : 560.35.05
+    IBMNPU
+        Relaxed Ordering Mode             : N/A
+    PCI
+        Bus                               : 0x31
+        Device                            : 0x00
+        Domain                            : 0x0000
