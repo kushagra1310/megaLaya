@@ -15,7 +15,7 @@
       "metric": "case exact accuracy",
       "score": 0.3795749704840614,
       "reference_same_cases": null,
-      "median_ms": 180.26973100131727,
+      "median_ms": 115.50252650158654,
       "detail": {
         "field_accuracy": 0.39807046979865773,
         "case_exact_accuracy": 0.3795749704840614,
@@ -36,7 +36,7 @@
       "metric": "macro-F1",
       "score": 0.4876721231721825,
       "reference_same_cases": null,
-      "median_ms": 38.39959499964607,
+      "median_ms": 30.576784500226495,
       "detail": {
         "field_accuracy": 0.4984375,
         "case_exact_accuracy": 0.4984375,
@@ -57,13 +57,13 @@
       "metric": "nDCG@10",
       "score": 0.18656954164618514,
       "reference_same_cases": null,
-      "median_ms": 4409.236013001646,
+      "median_ms": 3076.1039380013244,
       "detail": {
         "field_accuracy": null,
         "case_exact_accuracy": null,
         "custom_metrics": {
           "ndcg_at_10": 0.18656954164618514,
-          "mrr": 0.2684634114215327,
+          "mrr": 0.2684694239275452,
           "recall_at_10": 0.24709856864984622,
           "candidate_recall": 0.5445170600851817,
           "scorable_candidate_recall": 0.5445170600851817,
@@ -86,7 +86,7 @@
       "metric": "accuracy",
       "score": 0.1356382978723404,
       "field_accuracy": 0.1356382978723404,
-      "median_ms": 40.03749850016902,
+      "median_ms": 34.55681699961133,
       "chance": 0.11087694718844986
     }
   ]

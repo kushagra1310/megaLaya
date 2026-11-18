@@ -1,7 +1,7 @@
 gpu: NVIDIA GeForce RTX 4070 Laptop GPU (sm_89), sm_89 kernels
-model: 22 layers, hidden 384, intermediate 1152 (347 ms to open)
-weights: 288.3 MB f16, 4553.7 KB f32 (207 ms to prepare)
-uploaded in 35 ms
-2000 requests, 293 tokens on average (123–607); the first took 2.4 ms (wall, loading the kernels)
-  per request, wall (parse, tokenize, upload, run, download): mean 2.814, p50 2.916, p90 3.619, p99 4.395, max 4.802 ms
-  per request, GPU (embed to logits):                         mean 2.685, p50 2.783, p90 3.475, p99 4.192, max 4.366 ms
+model: 22 layers, hidden 384, intermediate 1152 (356 ms to open)
+weights: 288.3 MB f16, 4553.7 KB f32 (210 ms to prepare)
+uploaded in 34 ms
+2000 requests, 293 tokens on average (123–607); the first took 2.8 ms (wall, loading the kernels)
+  per request, wall (parse, tokenize, upload, run, download): mean 3.434, p50 3.555, p90 4.423, p99 5.363, max 5.805 ms
+  per request, GPU (embed to logits):                         mean 3.321, p50 3.447, p90 4.299, p99 5.200, max 5.405 ms

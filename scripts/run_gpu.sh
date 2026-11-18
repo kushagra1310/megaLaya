@@ -46,7 +46,7 @@ backends=hf,graphs,hf-bf16,graphs-bf16,compile,compile-graphs,fused,mega  # step
 "${py[@]}" megalaya.checks.check --backends "reference,${backends#hf,}"  # no timing unless this passes
 bench=(--backends "$backends" --batch 1,5)
 if [[ $quick == 1 ]]; then
-  bench+=(--iters 50 --out "$(uv run --no-sync python -c 'from megalaya.core.runs import run_dir; print(run_dir("smoke"))')")
+  bench+=(--iters 50 --energy-s 0.5 --energy-repeats 1 --energy-warmup-s 0.2 --out "$(uv run --no-sync python -c 'from megalaya.core.runs import run_dir; print(run_dir("smoke"))')")
 fi
 "${py[@]}" megalaya.forward.bench "${bench[@]}"
 if [[ $eval == 1 ]]; then

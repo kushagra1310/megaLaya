@@ -30,7 +30,7 @@ launch, `--mega`; path 2 of the C API, which needs a library built from julia-cu
 
 ```sh
 git submodule update --init   # kernels/julia-cuda, kernels/julia-rs
-uv sync          # Python 3.14, torch cu132, nvcc 13.2 (kernels group)
+uv sync          # Python 3.14+, torch 2.15 cu132, nvcc 13.2 (kernels group)
 make help        # every target, grouped as below
 make all         # the full protocol on GPU 0 -> runs/<gpu>/
 ```

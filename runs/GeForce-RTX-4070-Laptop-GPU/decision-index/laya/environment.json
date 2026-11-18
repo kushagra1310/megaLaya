@@ -7,7 +7,7 @@
     "weights_sha256": "891102d372688fc2a094dac56a384bc537b87c63f21f9f3dac0be2b7cbc8d86c",
     "runtime": "rl_agent_api.RLAgent, max_len 8192, head_max_len 8187, 48-token option clip lifted, no truncation"
   },
-  "loaded_seconds": 12.932097773998976,
+  "loaded_seconds": 12.74051714000052,
   "frozen_corpus_sha256": null,
   "rows_path": [
     "/home/ritvik/.cache/megalaya/decision-index/suite-0.3-partial/selected-rows.jsonl.gz",

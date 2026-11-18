@@ -10,7 +10,7 @@ dependencies = [
     "numpy>=2.5.2",
     "nvidia-ml-py>=13.580",
     "pyarrow>=26.0.0",
-    "torch>=2.14.0",
+    "torch>=2.15.0",
     "transformers[torch]==5.0.*",
 ]
 

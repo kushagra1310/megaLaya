@@ -1,11 +1,11 @@
 gpu: NVIDIA GeForce RTX 4070 Laptop GPU (sm_89), sm_89 kernels
-model: 22 layers, hidden 384, intermediate 1152 (364 ms to open)
-weights: 288.3 MB f16, 4553.7 KB f32 (209 ms to prepare)
-uploaded in 34 ms
-2000 requests, 293 tokens on average (123–607); the first took 1.0 ms (wall, loading the kernels)
-  per request, wall (parse, tokenize, upload, run, download): mean 1.932, p50 2.065, p90 2.884, p99 4.113, max 4.265 ms
-  per request, GPU (embed to logits):                         mean 1.914, p50 2.049, p90 2.857, p99 4.091, max 4.188 ms
+model: 22 layers, hidden 384, intermediate 1152 (342 ms to open)
+weights: 288.3 MB f16, 4553.7 KB f32 (218 ms to prepare)
+uploaded in 35 ms
+2000 requests, 293 tokens on average (123–607); the first took 1.3 ms (wall, loading the kernels)
+  per request, wall (parse, tokenize, upload, run, download): mean 2.414, p50 2.583, p90 3.602, p99 5.141, max 5.235 ms
+  per request, GPU (embed to logits):                         mean 2.395, p50 2.564, p90 3.578, p99 5.116, max 5.210 ms
   batches: 705 after the first, 2.8 requests and 830 rows each on average (largest 1024 rows)
-  per batch, wall:                                           mean 5.472, p50 5.815, p90 6.248, p99 6.381, max 6.495 ms
-  per batch, GPU:                                            mean 5.421, p50 5.762, p90 6.199, p99 6.321, max 6.448 ms
-  throughput: 522 requests/s on the GPU, 517 requests/s wall; 6.53 µs per row on the GPU
+  per batch, wall:                                           mean 6.836, p50 7.266, p90 7.812, p99 7.947, max 8.084 ms
+  per batch, GPU:                                            mean 6.782, p50 7.212, p90 7.762, p99 7.902, max 8.041 ms
+  throughput: 417 requests/s on the GPU, 414 requests/s wall; 8.17 µs per row on the GPU
