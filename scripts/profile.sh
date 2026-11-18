@@ -20,7 +20,7 @@ out="$dir/${backend}_N${n}_B${b}"
 # the venv's interpreter, not uv run: under ncu application replay a (snap) uv parent hangs the capture
 py=$(uv run python -c "import sys; print(sys.executable)")
 bench=("$py" -m megalaya.forward.bench --backends "$backend" --seq "$n" --batch "$b"
-       --iters 20 --warmup 5 --out "$dir/bench")
+       --iters 20 --warmup 5 --energy-s 0 --out "$dir/bench")
 case "$tool" in
   nsys) # node: trace each kernel inside a CUDA graph, not the graph as one block. REGISTER_ONLY=0:
         # torch pushes unregistered NVTX strings, which --nvtx-capture otherwise never matches

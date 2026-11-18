@@ -15,7 +15,7 @@
       "metric": "case exact accuracy",
       "score": 0.37367178276269186,
       "reference_same_cases": null,
-      "median_ms": 45.30589000569307,
+      "median_ms": 33.089479499722074,
       "detail": {
         "field_accuracy": 0.4198825503355705,
         "case_exact_accuracy": 0.37367178276269186,
@@ -36,7 +36,7 @@
       "metric": "macro-F1",
       "score": 0.28637228982986007,
       "reference_same_cases": null,
-      "median_ms": 10.467899999639485,
+      "median_ms": 18.91228849945037,
       "detail": {
         "field_accuracy": 0.3225,
         "case_exact_accuracy": 0.3225,
@@ -57,7 +57,7 @@
       "metric": "nDCG@10",
       "score": 0.0911256716818484,
       "reference_same_cases": null,
-      "median_ms": 462.3767619996215,
+      "median_ms": 317.635221999808,
       "detail": {
         "field_accuracy": null,
         "case_exact_accuracy": null,
@@ -86,7 +86,7 @@
       "metric": "accuracy",
       "score": 0.14652593085106383,
       "field_accuracy": 0.14652593085106383,
-      "median_ms": 11.983607000729535,
+      "median_ms": 18.1152175009629,
       "chance": 0.11087694718844986
     }
   ]

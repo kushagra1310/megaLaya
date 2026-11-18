@@ -88,7 +88,7 @@ fi
 step "forward latency"
 bench=(--backends "$backends" --batch 1,5)
 if [[ $quick == 1 ]]; then
-  bench+=(--iters 50 --out "$(uv run --no-sync python -c 'from megalaya.core.runs import run_dir; print(run_dir("smoke"))')")
+  bench+=(--iters 50 --energy-s 0.5 --energy-repeats 1 --energy-warmup-s 0.2 --out "$(uv run --no-sync python -c 'from megalaya.core.runs import run_dir; print(run_dir("smoke"))')")
 fi
 "${py[@]}" megalaya.forward.bench "${bench[@]}"
 [[ $quick == 1 ]] && { echo "quick run done"; exit 0; }

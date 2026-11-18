@@ -1,1 +1,1 @@
-{"time": "2026-11-17T07:46:52.245059+00:00", "event": "complete", "engine": "megalaya.e2e.decision_index:JuliaEngine", "completed": 17233, "counts": {"ok": 12104}, "elapsed_seconds": 226.4}
+{"time": "2026-11-18T10:48:34.757467+00:00", "event": "complete", "engine": "megalaya.e2e.decision_index:JuliaEngine", "completed": 17233, "counts": {"ok": 17225, "unsupported": 8}, "elapsed_seconds": 657.1}

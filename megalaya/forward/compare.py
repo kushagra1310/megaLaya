@@ -48,6 +48,15 @@ SHORT = {"hf": "step 1", "graphs": "step 2", "hf-bf16": "bf16", "graphs-bf16": "
          "mega": "step 4", "mega-head": "step 4 + head",
          "unfused-batch": "per-step, one pass", "fused-batch": "step 3, one pass"}
 SURFACE, INK, INK2, GRID = "#fcfcfb", "#0b0b0b", "#52514e", "#e4e3df"
+# bar order in latency_wall and latency_diff: the PyTorch options, then julia-cuda's kernels, then
+# the batch-as-one-pass variants
+PLOT_ORDER = ["hf", "hf-bf16", "graphs", "graphs-bf16", "compile", "compile-graphs", "unfused", "fused",
+              "mega-head", "mega", "unfused-batch", "fused-batch"]
+
+
+def shown(step, batch):
+    """A batch-as-one-pass backend at B = 1 is one row concatenated: the same work as the plain one."""
+    return not (step.endswith("-batch") and batch == 1)
 
 
 def one_clock(env, which, measured_mhz=None):
@@ -350,7 +359,7 @@ def roofline(gpus, batch):
 
 
 def grouped(gpus, name, parts, ylabel, label, layers=((None, 1, None),), log=True, note="", vertical=False,
-            by_batch=False):
+            by_batch=False, order=LADDER):
     """runs/<name>.png: one panel per GPU that has data, a group of bars per (N, B), one bar per step.
     parts(g) -> {(backend, N, B): (part, ...)}: each bar stacks its parts bottom to top, styled by
     layers = ((legend label or None, alpha, hatch or None), ...) in the same order; label(*parts) goes
@@ -381,7 +390,7 @@ def grouped(gpus, name, parts, ylabel, label, layers=((None, 1, None),), log=Tru
         if not d:
             ax.set_visible(False)
             continue
-        steps = [s for s in LADDER if any(k[0] == s for k in d)]
+        steps = [s for s in order if any(k[0] == s for k in d)]
         cfgs = sorted({(n, b) for _, n, b in d}, key=lambda k: (k[1], k[0]))
         width = 0.76 / len(steps)
         ax.set_facecolor(SURFACE)
@@ -414,7 +423,7 @@ def grouped(gpus, name, parts, ylabel, label, layers=((None, 1, None),), log=Tru
         at = f" · B = {batch}" if batch else ""
         ax.set_title(f"{env.get('gpu', g)}{at}\n{clock_label(env)}{note}", loc="left", fontsize=9, color=INK)
     present = {s for g in names for s, _, _ in data[g]}
-    handles = [Patch(color=COLORS[s], label=NAMES[s]) for s in LADDER if s in present]
+    handles = [Patch(color=COLORS[s], label=NAMES[s]) for s in order if s in present]
     handles += [Patch(facecolor=INK2, alpha=a, hatch=h, edgecolor=INK2, linewidth=0, label=l) for l, a, h in layers if l]
     axes[0][-1].legend(handles=handles, frameon=False, loc="upper left", bbox_to_anchor=(1, 1),
                        labelcolor=INK, fontsize=8)
@@ -427,96 +436,93 @@ def grouped(gpus, name, parts, ylabel, label, layers=((None, 1, None),), log=Tru
 
 def latency_wall(gpus):
     """runs/latency_wall.png: bench's median wall time per forward (call + synchronize) of every
-    step for every (N, B). One row per GPU, one panel per B, linear y."""
+    step for every (N, B), in PLOT_ORDER (batch-as-one-pass only at B > 1). One row per GPU, one panel
+    per B, linear y."""
     return grouped(
         gpus,
         "latency_wall",
-        lambda g: {k: (w["median"],) for k, w in gpus[g]["wall"].items()},
+        lambda g: {k: (w["median"],) for k, w in gpus[g]["wall"].items() if shown(k[0], k[2])},
         "wall time per forward, ms",
         lambda ms: f"{ms:.1f} ms",
         log=False,
         vertical=True,
         by_batch=True,
+        order=PLOT_ORDER,
     )
 
 
 def energy(gpus):
-    """runs/energy.png: board energy per forward (NVML, over bench's back-to-back loop) of every step."""
+    """runs/energy.png: board energy per forward (NVML, over bench's back-to-back loop) of every step,
+    in PLOT_ORDER (batch-as-one-pass only at B > 1)."""
     return grouped(
         gpus,
         "energy",
-        lambda g: {k: (mj,) for k, mj in gpus[g]["mj"].items()},
+        lambda g: {k: (mj,) for k, mj in gpus[g]["mj"].items() if shown(k[0], k[2])},
         "board energy per forward, mJ (log)",
         lambda mj: f"{mj:.0f}",
         vertical=True,
+        order=PLOT_ORDER,
     )
 
 
 def latency_diff(gpus):
-    """runs/latency_diff.png: step 2 (CUDA graphs) and step 3 (julia-cuda's layer kernel) minus step 1
-    (HF), median wall ms per forward, for every (N, B) on every GPU. Below zero: faster than HF.
-    Medians of the latest run, no error bars (see bench/*.json for CIs). Step 3's wall includes its
-    host copies (inputs up, logits down; megalaya/core/backends/fused.py)."""
-    diffs = ("graphs", "fused")
+    """runs/latency_diff.png: every step and baseline minus step 1 (HF), median wall ms per forward,
+    for every (N, B) on every GPU that benched HF, in PLOT_ORDER (batch-as-one-pass only at B > 1).
+    Below zero: faster than HF. Each bar is labelled
+    with that difference and the speedup HF wall / step wall. One row per GPU, one panel per B, each
+    with its own y scale. Medians of the latest run, no error bars (see bench/*.json for CIs). The
+    julia-cuda steps' wall includes their host copies (inputs up, logits down;
+    megalaya/core/backends/fused.py)."""
     names = [g for g in gpus if any(s == "hf" for s, _, _ in gpus[g]["wall"])]
     if not names:
         print("skip latency_diff.png: no bench data")
         return None
-    fig, axes = plt.subplots(
-        1,
-        len(names),
-        figsize=(6 * len(names), 4.8),
-        squeeze=False,
-        sharey=True,
-        facecolor=SURFACE,
+    batches = sorted({b for g in names for s, _, b in gpus[g]["wall"] if s == "hf"})
+    present = [s for s in PLOT_ORDER if s != "hf" and any(k[0] == s for g in names for k in gpus[g]["wall"])]
+    # wide enough that each bar fits its rotated label
+    bars = max(
+        sum((s, n, b) in gpus[g]["wall"] for s in present for n in {k[1] for k in gpus[g]["wall"] if k[2] == b})
+        for g in names for b in batches
     )
-    for ax, g in zip(axes[0], names):
+    fig, axes = plt.subplots(len(names), len(batches), figsize=(max(7, 0.26 * bars) * len(batches), 5.5 * len(names)),
+                             squeeze=False, facecolor=SURFACE)
+    for row, g in zip(axes, names):
         wall = gpus[g]["wall"]
-        have = {s: {(n, b) for t, n, b in wall if t == s} for s in ("hf", *diffs)}
-        cfgs = sorted(have["hf"] & (have["graphs"] | have["fused"]), key=lambda k: (k[1], k[0]))
-        ax.set_facecolor(SURFACE)
-        for j, (n, b) in enumerate(cfgs):
-            for step, offset in zip(diffs, (-0.2, 0.2)):
-                if (n, b) not in have[step]:
-                    continue
-                diff = wall[step, n, b]["median"] - wall["hf", n, b]["median"]
-                ax.bar(
-                    j + offset,
-                    diff,
-                    0.38,
-                    color=COLORS[step],
-                    zorder=2,
-                )
-                ax.annotate(
-                    f"{diff:+.1f}",
-                    (j + offset, diff),
-                    xytext=(0, 3 if diff >= 0 else -10),
-                    textcoords="offset points",
-                    ha="center",
-                    fontsize=8,
-                    color=INK,
-                )
-        ax.axhline(0, color=INK, linewidth=0.8)
-        ax.set_xticks(
-            range(len(cfgs)), [f"N={n}\nB={b}" for n, b in cfgs], fontsize=8, color=INK2
-        )
-        ax.grid(True, axis="y", color=GRID, linewidth=0.6, zorder=0)
-        for side in ("top", "right"):
-            ax.spines[side].set_visible(False)
-        ax.tick_params(colors=INK2)
-        ax.set_ylabel(
-            "backend − HF, wall ms per forward (below 0: faster)", color=INK2
-        )
         env = gpus[g]["env"]
-        ax.set_title(
-            f"{env.get('gpu', g)}\n{clock_label(env)}",
-            loc="left",
-            fontsize=9,
-            color=INK,
-        )
-    present = {s for g in names for s, _, _ in gpus[g]["wall"]}
+        for ax, batch in zip(row, batches):
+            ns = sorted(n for s, n, b in wall if s == "hf" and b == batch)
+            steps = [s for s in present if shown(s, batch) and any((s, n, batch) in wall for n in ns)]
+            if not steps:
+                ax.set_visible(False)
+                continue
+            ax.set_facecolor(SURFACE)
+            width = 0.84 / len(steps)
+            lo = hi = 0.0
+            for j, n in enumerate(ns):
+                hf = wall["hf", n, batch]["median"]
+                for i, step in enumerate(steps):
+                    if (step, n, batch) not in wall:
+                        continue
+                    ms = wall[step, n, batch]["median"]
+                    diff = ms - hf
+                    x = j + (i - (len(steps) - 1) / 2) * width
+                    ax.bar(x, diff, width * 0.92, color=COLORS[step], zorder=2)
+                    ax.annotate(f"{diff:+.1f} ms  {hf / ms:.2f}×", (x, diff), xytext=(0, -3 if diff < 0 else 3),
+                                textcoords="offset points", ha="center", va="top" if diff < 0 else "bottom",
+                                rotation=90, fontsize=6.5, color=INK)
+                    lo, hi = min(lo, diff), max(hi, diff)
+            # room under the lowest bar for its label, and above zero for a slower step's
+            ax.set_ylim(lo * 1.6 - 0.5, hi - lo * (0.6 if hi > 0 else 0.15) + 0.5)
+            ax.axhline(0, color=INK, linewidth=0.8)
+            ax.set_xticks(range(len(ns)), [f"N={n}" for n in ns], fontsize=8, color=INK2)
+            ax.grid(True, axis="y", color=GRID, linewidth=0.6, zorder=0)
+            for side in ("top", "right"):
+                ax.spines[side].set_visible(False)
+            ax.tick_params(colors=INK2)
+            ax.set_ylabel("step − HF, wall ms per forward\n(below 0: faster; label: ms, speedup)", color=INK2, fontsize=8)
+            ax.set_title(f"{env.get('gpu', g)} · B = {batch}\n{clock_label(env)}", loc="left", fontsize=9, color=INK)
     axes[0][-1].legend(
-        handles=[Patch(color=COLORS[s], label=NAMES[s]) for s in diffs if s in present],
+        handles=[Patch(color=COLORS[s], label=NAMES[s]) for s in present],
         frameon=False,
         loc="upper left",
         bbox_to_anchor=(1, 1),

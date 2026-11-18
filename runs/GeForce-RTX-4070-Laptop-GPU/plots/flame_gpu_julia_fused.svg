@@ -432,384 +432,368 @@
 <text id="matched" x="1490.00" y="317" > </text>
 <g id="frames">
 <g >
-<title>all (482,348,100 ns, 100%)</title><rect x="10.0" y="285" width="1580.0" height="15.0" fill="rgb(90,90,213)" rx="2" ry="2" />
-<text  x="13.00" y="295.5" ></text>
-</g>
-<g >
-<title>norm_add (816,391 ns, 0.17%)</title><rect x="162.5" y="93" width="2.7" height="15.0" fill="rgb(89,89,213)" rx="2" ry="2" />
-<text  x="165.53" y="103.5" ></text>
-</g>
-<g >
-<title>norm (816,391 ns, 0.17%)</title><rect x="162.5" y="109" width="2.7" height="15.0" fill="rgb(128,128,245)" rx="2" ry="2" />
-<text  x="165.53" y="119.5" ></text>
-</g>
-<g >
-<title>aten::all (193,567 ns, 0.04%)</title><rect x="10.2" y="157" width="0.7" height="15.0" fill="rgb(137,137,253)" rx="2" ry="2" />
-<text  x="13.22" y="167.5" ></text>
-</g>
-<g >
-<title>Memcpy DtoH (Device -&gt; Pageable) (377,188 ns, 0.08%)</title><rect x="17.0" y="125" width="1.2" height="15.0" fill="rgb(83,83,207)" rx="2" ry="2" />
-<text  x="20.01" y="135.5" ></text>
-</g>
-<g >
-<title>aten::abs (80,294 ns, 0.02%)</title><rect x="10.9" y="157" width="0.2" height="15.0" fill="rgb(101,101,222)" rx="2" ry="2" />
-<text  x="13.85" y="167.5" ></text>
-</g>
-<g >
-<title>megalaya/core/backends/fused.py(32):___init (826,719 ns, 0.17%)</title><rect x="14.2" y="125" width="2.7" height="15.0" fill="rgb(95,95,217)" rx="2" ry="2" />
-<text  x="17.22" y="135.5" ></text>
-</g>
-<g >
-<title>Memcpy_DtoH_(Device_-&gt;_Pageable) (354,139 ns, 0.07%)</title><rect x="14.2" y="61" width="1.2" height="15.0" fill="rgb(109,109,229)" rx="2" ry="2" />
-<text  x="17.22" y="71.5" ></text>
-</g>
-<g >
-<title>copy (1,017,738 ns, 0.21%)</title><rect x="35.4" y="109" width="3.3" height="15.0" fill="rgb(136,136,251)" rx="2" ry="2" />
-<text  x="38.40" y="119.5" ></text>
-</g>
-<g >
-<title>copy (377,188 ns, 0.08%)</title><rect x="17.0" y="109" width="1.2" height="15.0" fill="rgb(136,136,251)" rx="2" ry="2" />
-<text  x="20.01" y="119.5" ></text>
-</g>
-<g >
-<title>&lt;built-in_method_sum_of_Tensor_object&gt; (472,580 ns, 0.10%)</title><rect x="15.4" y="109" width="1.5" height="15.0" fill="rgb(92,92,215)" rx="2" ry="2" />
-<text  x="18.38" y="119.5" ></text>
-</g>
-<g >
-<title>aten::copy (354,139 ns, 0.07%)</title><rect x="14.2" y="93" width="1.2" height="15.0" fill="rgb(90,90,213)" rx="2" ry="2" />
-<text  x="17.22" y="103.5" ></text>
-</g>
-<g >
-<title>Memcpy_HtoD_(Pinned_-&gt;_Device) (135,841 ns, 0.03%)</title><rect x="13.7" y="109" width="0.5" height="15.0" fill="rgb(117,117,235)" rx="2" ry="2" />
-<text  x="16.74" y="119.5" ></text>
-</g>
-<g >
-<title>&lt;built-in_method_cpu_of_Tensor_object&gt; (354,139 ns, 0.07%)</title><rect x="14.2" y="109" width="1.2" height="15.0" fill="rgb(133,133,249)" rx="2" ry="2" />
-<text  x="17.22" y="119.5" ></text>
-</g>
-<g >
-<title>elementwise (53,021 ns, 0.01%)</title><rect x="38.7" y="109" width="0.2" height="15.0" fill="rgb(136,136,252)" rx="2" ry="2" />
-<text  x="41.74" y="119.5" ></text>
-</g>
-<g >
-<title>void_at::native::reduce_kernel&lt;512,_1,_at::native::ReduceOp&lt;long,_at::native::func_wrapper_t&lt;long,_at::native::sum_functor&lt;long,_long,_long&gt;::operator()(at::TensorIterator&amp;)::{lambda(long,_long)#1}&gt;,_unsigned_int,_long,_4,_4&gt;_&gt;(at::native::ReduceOp&lt;long,_at::native::func_wrapper_t&lt;long,_at::native::sum_functor&lt;long,_long,_long&gt;::operator()(at::TensorIterator&amp;)::{lambda(long,_long)#1}&gt;,_unsigned_int,_long,_4,_4&gt;) (349,222 ns, 0.07%)</title><rect x="15.8" y="61" width="1.1" height="15.0" fill="rgb(139,139,254)" rx="2" ry="2" />
-<text  x="18.78" y="71.5" ></text>
-</g>
-<g >
-<title>Memcpy_DtoH_(Device_-&gt;_Pageable) (377,188 ns, 0.08%)</title><rect x="17.0" y="93" width="1.2" height="15.0" fill="rgb(109,109,229)" rx="2" ry="2" />
-<text  x="20.01" y="103.5" ></text>
-</g>
-<g >
-<title>torch/utils/_contextlib.py(120):_decorate_context (482,348,100 ns, 100.00%)</title><rect x="10.0" y="221" width="1580.0" height="15.0" fill="rgb(87,87,211)" rx="2" ry="2" />
-<text  x="13.00" y="231.5" >torch/utils/_contextlib.py(120):_decorate_context</text>
-</g>
-<g >
-<title>aten::ne (85,057 ns, 0.02%)</title><rect x="11.7" y="157" width="0.3" height="15.0" fill="rgb(88,88,212)" rx="2" ry="2" />
-<text  x="14.71" y="167.5" ></text>
-</g>
-<g >
-<title>copy (66,628 ns, 0.01%)</title><rect x="12.6" y="157" width="0.2" height="15.0" fill="rgb(136,136,251)" rx="2" ry="2" />
-<text  x="15.59" y="167.5" ></text>
-</g>
-<g >
-<title>copy (86,400 ns, 0.02%)</title><rect x="12.0" y="141" width="0.3" height="15.0" fill="rgb(136,136,251)" rx="2" ry="2" />
-<text  x="14.99" y="151.5" ></text>
-</g>
-<g >
-<title>attention (2,438,177 ns, 0.51%)</title><rect x="19.7" y="93" width="8.0" height="15.0" fill="rgb(97,97,219)" rx="2" ry="2" />
-<text  x="22.74" y="103.5" ></text>
-</g>
-<g >
-<title>copy (455,944 ns, 0.09%)</title><rect x="18.2" y="109" width="1.5" height="15.0" fill="rgb(136,136,251)" rx="2" ry="2" />
-<text  x="21.25" y="119.5" ></text>
-</g>
-<g >
-<title>megalaya/e2e/eval_typed.py(39):_forward (481,059,730 ns, 99.73%)</title><rect x="14.2" y="173" width="1575.8" height="15.0" fill="rgb(121,121,239)" rx="2" ry="2" />
-<text  x="17.22" y="183.5" >megalaya/e2e/eval_typed.py(39):_forward</text>
-</g>
-<g >
-<title>copy (135,841 ns, 0.03%)</title><rect x="13.7" y="125" width="0.5" height="15.0" fill="rgb(136,136,251)" rx="2" ry="2" />
-<text  x="16.74" y="135.5" ></text>
-</g>
-<g >
-<title>julia/router/engine.py(195):_predict (482,348,100 ns, 100.00%)</title><rect x="10.0" y="253" width="1580.0" height="15.0" fill="rgb(109,109,229)" rx="2" ry="2" />
-<text  x="13.00" y="263.5" >julia/router/engine.py(195):_predict</text>
-</g>
-<g >
-<title>void_at::native::vectorized_elementwise_kernel&lt;4,_at::native::bitwise_not_kernel_cuda(at::TensorIteratorBase&amp;)::{lambda(bool)#1},_std::array&lt;char*,_2ul&gt;,_false&gt;(int,_at::native::bitwise_not_kernel_cuda(at::TensorIteratorBase&amp;)::{lambda(bool)#1},_std::array&lt;char*,_2ul&gt;) (187,140 ns, 0.04%)</title><rect x="12.8" y="141" width="0.6" height="15.0" fill="rgb(88,88,212)" rx="2" ry="2" />
-<text  x="15.81" y="151.5" ></text>
-</g>
-<g >
-<title>attention (4,781,299 ns, 0.99%)</title><rect x="19.7" y="109" width="15.7" height="15.0" fill="rgb(97,97,219)" rx="2" ry="2" />
-<text  x="22.74" y="119.5" ></text>
-</g>
-<g >
-<title>&lt;built-in_method_cpu_of_Tensor_object&gt; (66,111 ns, 0.01%)</title><rect x="10.0" y="189" width="0.2" height="15.0" fill="rgb(133,133,249)" rx="2" ry="2" />
-<text  x="13.00" y="199.5" ></text>
-</g>
-<g >
-<title>void_at::native::vectorized_elementwise_kernel&lt;4,_at::native::BinaryFunctor&lt;bool,_bool,_bool,_at::native::binary_internal::MulFunctor&lt;bool&gt;_&gt;,_std::array&lt;char*,_3ul&gt;,_false&gt;(int,_at::native::BinaryFunctor&lt;bool,_bool,_bool,_at::native::binary_internal::MulFunctor&lt;bool&gt;_&gt;,_std::array&lt;char*,_3ul&gt;) (98,818 ns, 0.02%)</title><rect x="11.4" y="125" width="0.3" height="15.0" fill="rgb(92,92,215)" rx="2" ry="2" />
-<text  x="14.38" y="135.5" ></text>
-</g>
-<g >
-<title>aten::bitwise_not (187,140 ns, 0.04%)</title><rect x="12.8" y="173" width="0.6" height="15.0" fill="rgb(111,111,231)" rx="2" ry="2" />
-<text  x="15.81" y="183.5" ></text>
-</g>
-<g >
-<title>embed (767,332 ns, 0.16%)</title><rect x="165.2" y="93" width="2.5" height="15.0" fill="rgb(104,104,225)" rx="2" ry="2" />
-<text  x="168.21" y="103.5" ></text>
-</g>
-<g >
-<title>aten::bitwise_or (96,321 ns, 0.02%)</title><rect x="13.4" y="173" width="0.3" height="15.0" fill="rgb(139,139,254)" rx="2" ry="2" />
-<text  x="16.42" y="183.5" ></text>
-</g>
-<g >
-<title>aten::copy (135,841 ns, 0.03%)</title><rect x="13.7" y="141" width="0.5" height="15.0" fill="rgb(90,90,213)" rx="2" ry="2" />
-<text  x="16.74" y="151.5" ></text>
-</g>
-<g >
-<title>aten::eq (82,270 ns, 0.02%)</title><rect x="11.1" y="157" width="0.3" height="15.0" fill="rgb(125,125,242)" rx="2" ry="2" />
-<text  x="14.11" y="167.5" ></text>
-</g>
-<g >
-<title>Memcpy HtoD (Pageable -&gt; Device) (455,944 ns, 0.09%)</title><rect x="18.2" y="125" width="1.5" height="15.0" fill="rgb(83,83,207)" rx="2" ry="2" />
-<text  x="21.25" y="135.5" ></text>
-</g>
-<g >
-<title>aten::masked_fill (99,267 ns, 0.02%)</title><rect x="12.3" y="157" width="0.3" height="15.0" fill="rgb(92,92,215)" rx="2" ry="2" />
-<text  x="15.27" y="167.5" ></text>
-</g>
-<g >
-<title>layer (433,514,089 ns, 89.88%)</title><rect x="170.0" y="125" width="1420.0" height="15.0" fill="rgb(96,96,218)" rx="2" ry="2" />
-<text  x="172.96" y="135.5" >layer</text>
-</g>
-<g >
-<title>layer (433,514,089 ns, 89.88%)</title><rect x="170.0" y="109" width="1420.0" height="15.0" fill="rgb(96,96,218)" rx="2" ry="2" />
-<text  x="172.96" y="119.5" >layer</text>
-</g>
-<g >
-<title>megalaya/core/julia_cuda.py(131):_run (480,207,828 ns, 99.56%)</title><rect x="17.0" y="141" width="1573.0" height="15.0" fill="rgb(104,104,225)" rx="2" ry="2" />
-<text  x="20.01" y="151.5" >megalaya/core/julia_cuda.py(131):_run</text>
-</g>
-<g >
-<title>score (636,255 ns, 0.13%)</title><rect x="167.7" y="93" width="2.1" height="15.0" fill="rgb(104,104,225)" rx="2" ry="2" />
-<text  x="170.72" y="103.5" ></text>
-</g>
-<g >
-<title>torch/utils/_contextlib.py(120):_decorate_context (482,348,100 ns, 100.00%)</title><rect x="10.0" y="269" width="1580.0" height="15.0" fill="rgb(87,87,211)" rx="2" ry="2" />
-<text  x="13.00" y="279.5" >torch/utils/_contextlib.py(120):_decorate_context</text>
-</g>
-<g >
-<title>void_at::native::unrolled_elementwise_kernel&lt;at::native::direct_copy_kernel_cuda(at::TensorIteratorBase&amp;)::{lambda()#3}::operator()()_const::{lambda()#4}::operator()()_const::{lambda(long)#1},_std::array&lt;char*,_2ul&gt;,_4,_TrivialOffsetCalculator&lt;1,_unsigned_int&gt;,_TrivialOffsetCalculator&lt;1,_unsigned_int&gt;,_at::native::memory::LoadWithCast&lt;1&gt;,_at::native::memory::StoreWithCast&lt;1&gt;_&gt;(int,_at::native::direct_copy_kernel_cuda(at::TensorIteratorBase&amp;)::{lambda()#3}::operator()()_const::{lambda()#4}::operator()()_const::{lambda(long)#1},_std::array&lt;char*,_2ul&gt;,_TrivialOffsetCalculator&lt;1,_unsigned_int&gt;,_TrivialOffsetCalculator&lt;1,_unsigned_int&gt;,_at::native::memory::LoadWithCast&lt;1&gt;,_at::native::memory::StoreWithCast&lt;1&gt;) (123,358 ns, 0.03%)</title><rect x="15.4" y="61" width="0.4" height="15.0" fill="rgb(102,102,223)" rx="2" ry="2" />
-<text  x="18.38" y="71.5" ></text>
-</g>
-<g >
-<title>&lt;built-in_method_isfinite_of_type_object&gt; (346,439 ns, 0.07%)</title><rect x="10.9" y="173" width="1.1" height="15.0" fill="rgb(91,91,214)" rx="2" ry="2" />
-<text  x="13.85" y="183.5" ></text>
-</g>
-<g >
-<title>gather_rows (939,207 ns, 0.19%)</title><rect x="35.6" y="93" width="3.1" height="15.0" fill="rgb(113,113,232)" rx="2" ry="2" />
-<text  x="38.61" y="103.5" ></text>
-</g>
-<g >
-<title>megalaya/core/backends/fused.py(71):___call (480,233,011 ns, 99.56%)</title><rect x="16.9" y="157" width="1573.1" height="15.0" fill="rgb(137,137,253)" rx="2" ry="2" />
-<text  x="19.93" y="167.5" >megalaya/core/backends/fused.py(71):___call</text>
-</g>
-<g >
-<title>&lt;built-in_method_all_of_Tensor_object&gt; (193,567 ns, 0.04%)</title><rect x="10.2" y="173" width="0.7" height="15.0" fill="rgb(129,129,246)" rx="2" ry="2" />
-<text  x="13.22" y="183.5" ></text>
-</g>
-<g >
-<title>reduce (193,567 ns, 0.04%)</title><rect x="10.2" y="141" width="0.7" height="15.0" fill="rgb(111,111,230)" rx="2" ry="2" />
-<text  x="13.22" y="151.5" ></text>
-</g>
-<g >
-<title>copy (123,358 ns, 0.03%)</title><rect x="15.4" y="77" width="0.4" height="15.0" fill="rgb(136,136,251)" rx="2" ry="2" />
-<text  x="18.38" y="87.5" ></text>
-</g>
-<g >
-<title>copy (354,139 ns, 0.07%)</title><rect x="14.2" y="77" width="1.2" height="15.0" fill="rgb(136,136,251)" rx="2" ry="2" />
-<text  x="17.22" y="87.5" ></text>
-</g>
-<g >
-<title>julia/router/engine.py(184):_logits (482,348,100 ns, 100.00%)</title><rect x="10.0" y="205" width="1580.0" height="15.0" fill="rgb(94,94,217)" rx="2" ry="2" />
-<text  x="13.00" y="215.5" >julia/router/engine.py(184):_logits</text>
-</g>
-<g >
-<title>copy (66,111 ns, 0.01%)</title><rect x="10.0" y="157" width="0.2" height="15.0" fill="rgb(136,136,251)" rx="2" ry="2" />
-<text  x="13.00" y="167.5" ></text>
-</g>
-<g >
-<title>julia/router/engine.py(127):__pack (146,497 ns, 0.03%)</title><rect x="13.7" y="173" width="0.5" height="15.0" fill="rgb(125,125,242)" rx="2" ry="2" />
-<text  x="16.74" y="183.5" ></text>
-</g>
-<g >
-<title>aten::sum (349,222 ns, 0.07%)</title><rect x="15.8" y="93" width="1.1" height="15.0" fill="rgb(100,100,222)" rx="2" ry="2" />
-<text  x="18.78" y="103.5" ></text>
-</g>
-<g >
-<title>aten::mul (98,818 ns, 0.02%)</title><rect x="11.4" y="157" width="0.3" height="15.0" fill="rgb(95,95,217)" rx="2" ry="2" />
-<text  x="14.38" y="167.5" ></text>
-</g>
-<g >
-<title>other (1,403,587 ns, 0.29%)</title><rect x="165.2" y="109" width="4.6" height="15.0" fill="rgb(117,117,236)" rx="2" ry="2" />
-<text  x="168.21" y="119.5" ></text>
-</g>
-<g >
-<title>elementwise (99,267 ns, 0.02%)</title><rect x="12.3" y="141" width="0.3" height="15.0" fill="rgb(136,136,252)" rx="2" ry="2" />
-<text  x="15.27" y="151.5" ></text>
-</g>
-<g >
-<title>void_at::native::vectorized_elementwise_kernel&lt;4,_at::native::AUnaryFunctor&lt;float,_float,_bool,_at::native::(anonymous_namespace)::CompareEqFunctor&lt;float&gt;_&gt;,_std::array&lt;char*,_2ul&gt;,_false&gt;(int,_at::native::AUnaryFunctor&lt;float,_float,_bool,_at::native::(anonymous_namespace)::CompareEqFunctor&lt;float&gt;_&gt;,_std::array&lt;char*,_2ul&gt;) (85,057 ns, 0.02%)</title><rect x="11.7" y="125" width="0.3" height="15.0" fill="rgb(105,105,226)" rx="2" ry="2" />
-<text  x="14.71" y="135.5" ></text>
-</g>
-<g >
-<title>megalaya/core/backends/fused.py(59):_host (826,719 ns, 0.17%)</title><rect x="14.2" y="141" width="2.7" height="15.0" fill="rgb(100,100,222)" rx="2" ry="2" />
-<text  x="17.22" y="151.5" ></text>
-</g>
-<g >
-<title>Memcpy_DtoH_(Device_-&gt;_Pageable) (66,111 ns, 0.01%)</title><rect x="10.0" y="141" width="0.2" height="15.0" fill="rgb(109,109,229)" rx="2" ry="2" />
-<text  x="13.00" y="151.5" ></text>
-</g>
-<g >
-<title>gemm_32_lnbias (6,998,794 ns, 1.45%)</title><rect x="105.8" y="93" width="22.9" height="15.0" fill="rgb(96,96,218)" rx="2" ry="2" />
-<text  x="108.80" y="103.5" >g..</text>
-</g>
-<g >
-<title>reduce (48,416 ns, 0.01%)</title><rect x="169.8" y="109" width="0.2" height="15.0" fill="rgb(111,111,230)" rx="2" ry="2" />
-<text  x="172.80" y="119.5" ></text>
-</g>
-<g >
-<title>void_at::native::reduce_kernel&lt;512,_1,_at::native::ReduceOp&lt;bool,_at::native::func_wrapper_t&lt;bool,_at::native::and_kernel_cuda(at::TensorIterator&amp;)::{lambda()#1}::operator()()_const::{lambda()#12}::operator()()_const::{lambda(bool,_bool)#1}&gt;,_unsigned_int,_bool,_4,_4&gt;_&gt;(at::native::ReduceOp&lt;bool,_at::native::func_wrapper_t&lt;bool,_at::native::and_kernel_cuda(at::TensorIterator&amp;)::{lambda()#1}::operator()()_const::{lambda()#12}::operator()()_const::{lambda(bool,_bool)#1}&gt;,_unsigned_int,_bool,_4,_4&gt;) (193,567 ns, 0.04%)</title><rect x="10.2" y="125" width="0.7" height="15.0" fill="rgb(80,80,205)" rx="2" ry="2" />
-<text  x="13.22" y="135.5" ></text>
-</g>
-<g >
-<title>gemm (37,740,155 ns, 7.82%)</title><rect x="38.9" y="109" width="123.6" height="15.0" fill="rgb(118,118,237)" rx="2" ry="2" />
-<text  x="41.91" y="119.5" >gemm</text>
-</g>
-<g >
-<title>void_at::native::vectorized_elementwise_kernel&lt;4,_at::native::(anonymous_namespace)::masked_fill_kernel(at::TensorIterator&amp;,_c10::Scalar_const&amp;)::{lambda()#1}::operator()()_const::{lambda()#7}::operator()()_const::{lambda(float,_bool)#1},_std::array&lt;char*,_3ul&gt;,_false&gt;(int,_at::native::(anonymous_namespace)::masked_fill_kernel(at::TensorIterator&amp;,_c10::Scalar_const&amp;)::{lambda()#1}::operator()()_const::{lambda()#7}::operator()()_const::{lambda(float,_bool)#1},_std::array&lt;char*,_3ul&gt;) (99,267 ns, 0.02%)</title><rect x="12.3" y="125" width="0.3" height="15.0" fill="rgb(117,117,236)" rx="2" ry="2" />
-<text  x="15.27" y="135.5" ></text>
-</g>
-<g >
-<title>megalaya/core/backends/fused.py(68):_prepare (826,719 ns, 0.17%)</title><rect x="14.2" y="157" width="2.7" height="15.0" fill="rgb(136,136,251)" rx="2" ry="2" />
-<text  x="17.22" y="167.5" ></text>
-</g>
-<g >
-<title>elementwise (85,057 ns, 0.02%)</title><rect x="11.7" y="141" width="0.3" height="15.0" fill="rgb(136,136,252)" rx="2" ry="2" />
-<text  x="14.71" y="151.5" ></text>
-</g>
-<g >
-<title>julia/router/engine.py(172):__batches (482,281,989 ns, 99.99%)</title><rect x="10.2" y="189" width="1579.8" height="15.0" fill="rgb(83,83,207)" rx="2" ry="2" />
-<text  x="13.22" y="199.5" >julia/router/engine.py(172):__batches</text>
-</g>
-<g >
-<title>gemm_32_lnbiasgelu (2,567,397 ns, 0.53%)</title><rect x="128.7" y="93" width="8.4" height="15.0" fill="rgb(130,130,247)" rx="2" ry="2" />
-<text  x="131.72" y="103.5" ></text>
-</g>
-<g >
-<title>gemm_32_biasresstats (20,420,512 ns, 4.23%)</title><rect x="38.9" y="93" width="66.9" height="15.0" fill="rgb(114,114,233)" rx="2" ry="2" />
-<text  x="41.91" y="103.5" >gemm_32..</text>
-</g>
-<g >
-<title>&lt;built-in_method_masked_fill_of_Tensor_object&gt; (185,667 ns, 0.04%)</title><rect x="12.0" y="173" width="0.6" height="15.0" fill="rgb(84,84,208)" rx="2" ry="2" />
-<text  x="14.99" y="183.5" ></text>
-</g>
-<g >
-<title>reduce (349,222 ns, 0.07%)</title><rect x="15.8" y="77" width="1.1" height="15.0" fill="rgb(111,111,230)" rx="2" ry="2" />
-<text  x="18.78" y="87.5" ></text>
-</g>
-<g >
-<title>elementwise (187,140 ns, 0.04%)</title><rect x="12.8" y="157" width="0.6" height="15.0" fill="rgb(136,136,252)" rx="2" ry="2" />
-<text  x="15.81" y="167.5" ></text>
-</g>
-<g >
-<title>elementwise (82,270 ns, 0.02%)</title><rect x="11.1" y="141" width="0.3" height="15.0" fill="rgb(136,136,252)" rx="2" ry="2" />
-<text  x="14.11" y="151.5" ></text>
-</g>
-<g >
-<title>aten::_local_scalar_dense (66,628 ns, 0.01%)</title><rect x="12.6" y="173" width="0.2" height="15.0" fill="rgb(111,111,231)" rx="2" ry="2" />
-<text  x="15.59" y="183.5" ></text>
-</g>
-<g >
-<title>cuLaunchKernel (45,860,607 ns, 9.51%)</title><rect x="19.7" y="125" width="150.3" height="15.0" fill="rgb(120,120,238)" rx="2" ry="2" />
-<text  x="22.74" y="135.5" >cuLaunchKernel</text>
-</g>
-<g >
-<title>gemm_32_lnbiasrelu (7,753,452 ns, 1.61%)</title><rect x="137.1" y="93" width="25.4" height="15.0" fill="rgb(105,105,226)" rx="2" ry="2" />
-<text  x="140.13" y="103.5" >g..</text>
-</g>
-<g >
-<title>Memcpy_DtoH_(Device_-&gt;_Pinned) (66,628 ns, 0.01%)</title><rect x="12.6" y="141" width="0.2" height="15.0" fill="rgb(117,117,235)" rx="2" ry="2" />
-<text  x="15.59" y="151.5" ></text>
-</g>
-<g >
-<title>julia/typed.py(6):_predict_typed (482,348,100 ns, 100.00%)</title><rect x="10.0" y="237" width="1580.0" height="15.0" fill="rgb(84,84,208)" rx="2" ry="2" />
-<text  x="13.00" y="247.5" >julia/typed.py(6):_predict_typed</text>
-</g>
-<g >
-<title>attention_rows (2,343,122 ns, 0.49%)</title><rect x="27.7" y="93" width="7.7" height="15.0" fill="rgb(123,123,241)" rx="2" ry="2" />
-<text  x="30.73" y="103.5" ></text>
-</g>
-<g >
-<title>void_at::native::vectorized_elementwise_kernel&lt;4,_at::native::BinaryFunctor&lt;float,_float,_bool,_at::native::(anonymous_namespace)::CompareEqFunctor&lt;float&gt;_&gt;,_std::array&lt;char*,_3ul&gt;,_false&gt;(int,_at::native::BinaryFunctor&lt;float,_float,_bool,_at::native::(anonymous_namespace)::CompareEqFunctor&lt;float&gt;_&gt;,_std::array&lt;char*,_3ul&gt;) (82,270 ns, 0.02%)</title><rect x="11.1" y="125" width="0.3" height="15.0" fill="rgb(124,124,242)" rx="2" ry="2" />
-<text  x="14.11" y="135.5" ></text>
-</g>
-<g >
-<title>Memcpy_DtoD_(Device_-&gt;_Device) (86,400 ns, 0.02%)</title><rect x="12.0" y="125" width="0.3" height="15.0" fill="rgb(136,136,252)" rx="2" ry="2" />
-<text  x="14.99" y="135.5" ></text>
-</g>
-<g >
-<title>aten::copy (66,111 ns, 0.01%)</title><rect x="10.0" y="173" width="0.2" height="15.0" fill="rgb(90,90,213)" rx="2" ry="2" />
-<text  x="13.00" y="183.5" ></text>
-</g>
-<g >
-<title>aten::copy (86,400 ns, 0.02%)</title><rect x="12.0" y="157" width="0.3" height="15.0" fill="rgb(90,90,213)" rx="2" ry="2" />
-<text  x="14.99" y="167.5" ></text>
-</g>
-<g >
-<title>elementwise (96,321 ns, 0.02%)</title><rect x="13.4" y="157" width="0.3" height="15.0" fill="rgb(136,136,252)" rx="2" ry="2" />
-<text  x="16.42" y="167.5" ></text>
-</g>
-<g >
-<title>void_at::native::vectorized_elementwise_kernel&lt;4,_at::native::AbsFunctor&lt;float&gt;,_std::array&lt;char*,_2ul&gt;,_false&gt;(int,_at::native::AbsFunctor&lt;float&gt;,_std::array&lt;char*,_2ul&gt;) (80,294 ns, 0.02%)</title><rect x="10.9" y="125" width="0.2" height="15.0" fill="rgb(113,113,232)" rx="2" ry="2" />
-<text  x="13.85" y="135.5" ></text>
-</g>
-<g >
-<title>layer (433,514,089 ns, 89.88%)</title><rect x="170.0" y="93" width="1420.0" height="15.0" fill="rgb(96,96,218)" rx="2" ry="2" />
-<text  x="172.96" y="103.5" >layer</text>
-</g>
-<g >
-<title>void_at::native::vectorized_elementwise_kernel&lt;4,_at::native::BinaryFunctor&lt;bool,_bool,_bool,_at::native::BitwiseOrFunctor&lt;bool&gt;_&gt;,_std::array&lt;char*,_3ul&gt;,_false&gt;(int,_at::native::BinaryFunctor&lt;bool,_bool,_bool,_at::native::BitwiseOrFunctor&lt;bool&gt;_&gt;,_std::array&lt;char*,_3ul&gt;) (96,321 ns, 0.02%)</title><rect x="13.4" y="141" width="0.3" height="15.0" fill="rgb(91,91,214)" rx="2" ry="2" />
-<text  x="16.42" y="151.5" ></text>
-</g>
-<g >
-<title>void_at::native::reduce_kernel&lt;512,_1,_at::native::ReduceOp&lt;long,_at::native::func_wrapper_t&lt;long,_at::native::sum_functor&lt;long,_long,_long&gt;::operator()(at::TensorIterator&amp;)::{lambda(long,_long)#1}&gt;,_unsigned_int,_long,_4,_4&gt;_&gt;(at::native::ReduceOp&lt;long,_at::native::func_wrapper_t&lt;long,_at::native::sum_functor&lt;long,_long,_long&gt;::operator()(at::TensorIterator&amp;)::{lambda(long,_long)#1}&gt;,_unsigned_int,_long,_4,_4&gt;) (32,960 ns, 0.01%)</title><rect x="169.9" y="93" width="0.1" height="15.0" fill="rgb(139,139,254)" rx="2" ry="2" />
-<text  x="172.85" y="103.5" ></text>
-</g>
-<g >
-<title>aten::copy (123,358 ns, 0.03%)</title><rect x="15.4" y="93" width="0.4" height="15.0" fill="rgb(90,90,213)" rx="2" ry="2" />
-<text  x="18.38" y="103.5" ></text>
-</g>
-<g >
-<title>elementwise (98,818 ns, 0.02%)</title><rect x="11.4" y="141" width="0.3" height="15.0" fill="rgb(136,136,252)" rx="2" ry="2" />
-<text  x="14.38" y="151.5" ></text>
-</g>
-<g >
-<title>Memcpy_HtoD_(Pageable_-&gt;_Device) (455,944 ns, 0.09%)</title><rect x="18.2" y="93" width="1.5" height="15.0" fill="rgb(109,109,229)" rx="2" ry="2" />
-<text  x="21.25" y="103.5" ></text>
-</g>
-<g >
-<title>elementwise (80,294 ns, 0.02%)</title><rect x="10.9" y="141" width="0.2" height="15.0" fill="rgb(136,136,252)" rx="2" ry="2" />
+<title>elementwise (101,667 ns, 0.02%)</title><rect x="10.9" y="141" width="0.2" height="15.0" fill="rgb(136,136,252)" rx="2" ry="2" />
 <text  x="13.85" y="151.5" ></text>
 </g>
 <g >
-<title>&lt;built-in_method_to_of_Tensor_object&gt; (135,841 ns, 0.03%)</title><rect x="13.7" y="157" width="0.5" height="15.0" fill="rgb(136,136,251)" rx="2" ry="2" />
-<text  x="16.74" y="167.5" ></text>
+<title>megalaya/e2e/eval_typed.py(39):_forward (585,948,483 ns, 99.73%)</title><rect x="14.2" y="173" width="1575.8" height="15.0" fill="rgb(121,121,239)" rx="2" ry="2" />
+<text  x="17.22" y="183.5" >megalaya/e2e/eval_typed.py(39):_forward</text>
 </g>
 <g >
-<title>Memcpy_DtoH_(Device_-&gt;_Pageable) (39,489 ns, 0.01%)</title><rect x="35.4" y="93" width="0.2" height="15.0" fill="rgb(109,109,229)" rx="2" ry="2" />
-<text  x="38.42" y="103.5" ></text>
+<title>void_at::native::vectorized_elementwise_kernel&lt;2,_at::native::converting_copy_kernel_cuda&lt;bool,_long&gt;(at::TensorIteratorBase&amp;)::{lambda(bool)#1},_std::array&lt;char*,_2ul&gt;,_false&gt;(int,_at::native::converting_copy_kernel_cuda&lt;bool,_long&gt;(at::TensorIteratorBase&amp;)::{lambda(bool)#1},_std::array&lt;char*,_2ul&gt;) (111,070 ns, 0.02%)</title><rect x="15.3" y="61" width="0.3" height="15.0" fill="rgb(116,116,235)" rx="2" ry="2" />
+<text  x="18.33" y="71.5" ></text>
+</g>
+<g >
+<title>copy (573,813 ns, 0.10%)</title><rect x="18.0" y="109" width="1.6" height="15.0" fill="rgb(136,136,251)" rx="2" ry="2" />
+<text  x="21.04" y="119.5" ></text>
+</g>
+<g >
+<title>all (587,518,859 ns, 100%)</title><rect x="10.0" y="285" width="1580.0" height="15.0" fill="rgb(90,90,213)" rx="2" ry="2" />
+<text  x="13.00" y="295.5" ></text>
+</g>
+<g >
+<title>aten::bitwise_or (119,937 ns, 0.02%)</title><rect x="13.5" y="173" width="0.3" height="15.0" fill="rgb(139,139,254)" rx="2" ry="2" />
+<text  x="16.48" y="183.5" ></text>
+</g>
+<g >
+<title>&lt;built-in_method_cpu_of_Tensor_object&gt; (76,605 ns, 0.01%)</title><rect x="10.0" y="189" width="0.2" height="15.0" fill="rgb(133,133,249)" rx="2" ry="2" />
+<text  x="13.00" y="199.5" ></text>
+</g>
+<g >
+<title>void_at::native::reduce_kernel&lt;512,_1,_at::native::ReduceOp&lt;long,_at::native::func_wrapper_t&lt;long,_at::native::sum_functor&lt;long,_long,_long&gt;::operator()(at::TensorIterator&amp;)::{lambda(long,_long)#1}&gt;,_unsigned_int,_long,_4,_4&gt;_&gt;(at::native::ReduceOp&lt;long,_at::native::func_wrapper_t&lt;long,_at::native::sum_functor&lt;long,_long,_long&gt;::operator()(at::TensorIterator&amp;)::{lambda(long,_long)#1}&gt;,_unsigned_int,_long,_4,_4&gt;) (437,567 ns, 0.07%)</title><rect x="15.6" y="61" width="1.2" height="15.0" fill="rgb(139,139,254)" rx="2" ry="2" />
+<text  x="18.63" y="71.5" ></text>
+</g>
+<g >
+<title>layer (529,105,760 ns, 90.06%)</title><rect x="167.1" y="93" width="1422.9" height="15.0" fill="rgb(96,96,218)" rx="2" ry="2" />
+<text  x="170.09" y="103.5" >layer</text>
+</g>
+<g >
+<title>&lt;built-in_method_cpu_of_Tensor_object&gt; (410,207 ns, 0.07%)</title><rect x="14.2" y="109" width="1.1" height="15.0" fill="rgb(133,133,249)" rx="2" ry="2" />
+<text  x="17.22" y="119.5" ></text>
+</g>
+<g >
+<title>aten::bitwise_not (234,847 ns, 0.04%)</title><rect x="12.8" y="173" width="0.7" height="15.0" fill="rgb(111,111,231)" rx="2" ry="2" />
+<text  x="15.85" y="183.5" ></text>
+</g>
+<g >
+<title>&lt;built-in_method_sum_of_Tensor_object&gt; (548,637 ns, 0.09%)</title><rect x="15.3" y="109" width="1.5" height="15.0" fill="rgb(92,92,215)" rx="2" ry="2" />
+<text  x="18.33" y="119.5" ></text>
+</g>
+<g >
+<title>&lt;built-in_method_isfinite_of_type_object&gt; (435,429 ns, 0.07%)</title><rect x="10.9" y="173" width="1.1" height="15.0" fill="rgb(91,91,214)" rx="2" ry="2" />
+<text  x="13.85" y="183.5" ></text>
+</g>
+<g >
+<title>layer (529,105,760 ns, 90.06%)</title><rect x="167.1" y="109" width="1422.9" height="15.0" fill="rgb(96,96,218)" rx="2" ry="2" />
+<text  x="170.09" y="119.5" >layer</text>
+</g>
+<g >
+<title>julia/router/engine.py(127):__pack (156,064 ns, 0.03%)</title><rect x="13.8" y="173" width="0.4" height="15.0" fill="rgb(125,125,242)" rx="2" ry="2" />
+<text  x="16.80" y="183.5" ></text>
+</g>
+<g >
+<title>julia/router/engine.py(195):_predict (587,518,859 ns, 100.00%)</title><rect x="10.0" y="253" width="1580.0" height="15.0" fill="rgb(109,109,229)" rx="2" ry="2" />
+<text  x="13.00" y="263.5" >julia/router/engine.py(195):_predict</text>
+</g>
+<g >
+<title>Memcpy HtoD (Pageable -&gt; Device) (573,813 ns, 0.10%)</title><rect x="18.0" y="125" width="1.6" height="15.0" fill="rgb(83,83,207)" rx="2" ry="2" />
+<text  x="21.04" y="135.5" ></text>
+</g>
+<g >
+<title>copy (428,258 ns, 0.07%)</title><rect x="16.9" y="109" width="1.1" height="15.0" fill="rgb(136,136,251)" rx="2" ry="2" />
+<text  x="19.89" y="119.5" ></text>
+</g>
+<g >
+<title>aten::copy (107,586 ns, 0.02%)</title><rect x="12.0" y="157" width="0.3" height="15.0" fill="rgb(90,90,213)" rx="2" ry="2" />
+<text  x="15.02" y="167.5" ></text>
+</g>
+<g >
+<title>aten::masked_fill (123,490 ns, 0.02%)</title><rect x="12.3" y="157" width="0.3" height="15.0" fill="rgb(92,92,215)" rx="2" ry="2" />
+<text  x="15.31" y="167.5" ></text>
+</g>
+<g >
+<title>julia/typed.py(6):_predict_typed (587,518,859 ns, 100.00%)</title><rect x="10.0" y="237" width="1580.0" height="15.0" fill="rgb(84,84,208)" rx="2" ry="2" />
+<text  x="13.00" y="247.5" >julia/typed.py(6):_predict_typed</text>
+</g>
+<g >
+<title>Memcpy_DtoH_(Device_-&gt;_Pageable) (410,207 ns, 0.07%)</title><rect x="14.2" y="61" width="1.1" height="15.0" fill="rgb(109,109,229)" rx="2" ry="2" />
+<text  x="17.22" y="71.5" ></text>
+</g>
+<g >
+<title>norm_add (1,003,448 ns, 0.17%)</title><rect x="159.7" y="93" width="2.7" height="15.0" fill="rgb(89,89,213)" rx="2" ry="2" />
+<text  x="162.73" y="103.5" ></text>
+</g>
+<g >
+<title>copy (111,070 ns, 0.02%)</title><rect x="15.3" y="77" width="0.3" height="15.0" fill="rgb(136,136,251)" rx="2" ry="2" />
+<text  x="18.33" y="87.5" ></text>
+</g>
+<g >
+<title>aten::sum (437,567 ns, 0.07%)</title><rect x="15.6" y="93" width="1.2" height="15.0" fill="rgb(100,100,222)" rx="2" ry="2" />
+<text  x="18.63" y="103.5" ></text>
+</g>
+<g >
+<title>&lt;built-in_method_all_of_Tensor_object&gt; (239,650 ns, 0.04%)</title><rect x="10.2" y="173" width="0.7" height="15.0" fill="rgb(129,129,246)" rx="2" ry="2" />
+<text  x="13.21" y="183.5" ></text>
+</g>
+<g >
+<title>elementwise (119,937 ns, 0.02%)</title><rect x="13.5" y="157" width="0.3" height="15.0" fill="rgb(136,136,252)" rx="2" ry="2" />
+<text  x="16.48" y="167.5" ></text>
+</g>
+<g >
+<title>norm (1,003,448 ns, 0.17%)</title><rect x="159.7" y="109" width="2.7" height="15.0" fill="rgb(128,128,245)" rx="2" ry="2" />
+<text  x="162.73" y="119.5" ></text>
+</g>
+<g >
+<title>copy (410,207 ns, 0.07%)</title><rect x="14.2" y="77" width="1.1" height="15.0" fill="rgb(136,136,251)" rx="2" ry="2" />
+<text  x="17.22" y="87.5" ></text>
+</g>
+<g >
+<title>Memcpy_DtoH_(Device_-&gt;_Pageable) (428,258 ns, 0.07%)</title><rect x="16.9" y="93" width="1.1" height="15.0" fill="rgb(109,109,229)" rx="2" ry="2" />
+<text  x="19.89" y="103.5" ></text>
+</g>
+<g >
+<title>aten::all (239,650 ns, 0.04%)</title><rect x="10.2" y="157" width="0.7" height="15.0" fill="rgb(137,137,253)" rx="2" ry="2" />
+<text  x="13.21" y="167.5" ></text>
+</g>
+<g >
+<title>aten::copy (76,605 ns, 0.01%)</title><rect x="10.0" y="173" width="0.2" height="15.0" fill="rgb(90,90,213)" rx="2" ry="2" />
+<text  x="13.00" y="183.5" ></text>
+</g>
+<g >
+<title>attention (3,047,179 ns, 0.52%)</title><rect x="19.6" y="93" width="8.2" height="15.0" fill="rgb(97,97,219)" rx="2" ry="2" />
+<text  x="22.58" y="103.5" ></text>
+</g>
+<g >
+<title>Memcpy_DtoH_(Device_-&gt;_Pinned) (76,768 ns, 0.01%)</title><rect x="12.6" y="141" width="0.2" height="15.0" fill="rgb(117,117,235)" rx="2" ry="2" />
+<text  x="15.64" y="151.5" ></text>
+</g>
+<g >
+<title>gemm_32_lnbiasgelu (3,041,796 ns, 0.52%)</title><rect x="126.6" y="93" width="8.2" height="15.0" fill="rgb(130,130,247)" rx="2" ry="2" />
+<text  x="129.62" y="103.5" ></text>
+</g>
+<g >
+<title>copy (1,172,251 ns, 0.20%)</title><rect x="35.6" y="109" width="3.2" height="15.0" fill="rgb(136,136,251)" rx="2" ry="2" />
+<text  x="38.64" y="119.5" ></text>
+</g>
+<g >
+<title>copy (76,605 ns, 0.01%)</title><rect x="10.0" y="157" width="0.2" height="15.0" fill="rgb(136,136,251)" rx="2" ry="2" />
+<text  x="13.00" y="167.5" ></text>
+</g>
+<g >
+<title>void_at::native::vectorized_elementwise_kernel&lt;4,_at::native::(anonymous_namespace)::masked_fill_kernel(at::TensorIterator&amp;,_c10::Scalar_const&amp;)::{lambda()#1}::operator()()_const::{lambda()#7}::operator()()_const::{lambda(float,_bool)#1},_std::array&lt;char*,_3ul&gt;,_false&gt;(int,_at::native::(anonymous_namespace)::masked_fill_kernel(at::TensorIterator&amp;,_c10::Scalar_const&amp;)::{lambda()#1}::operator()()_const::{lambda()#7}::operator()()_const::{lambda(float,_bool)#1},_std::array&lt;char*,_3ul&gt;) (123,490 ns, 0.02%)</title><rect x="12.3" y="125" width="0.3" height="15.0" fill="rgb(117,117,236)" rx="2" ry="2" />
+<text  x="15.31" y="135.5" ></text>
+</g>
+<g >
+<title>other (1,731,103 ns, 0.29%)</title><rect x="162.4" y="109" width="4.7" height="15.0" fill="rgb(117,117,236)" rx="2" ry="2" />
+<text  x="165.43" y="119.5" ></text>
+</g>
+<g >
+<title>cuLaunchKernel (54,850,734 ns, 9.34%)</title><rect x="19.6" y="125" width="147.5" height="15.0" fill="rgb(120,120,238)" rx="2" ry="2" />
+<text  x="22.58" y="135.5" >cuLaunchKernel</text>
+</g>
+<g >
+<title>elementwise (123,490 ns, 0.02%)</title><rect x="12.3" y="141" width="0.3" height="15.0" fill="rgb(136,136,252)" rx="2" ry="2" />
+<text  x="15.31" y="151.5" ></text>
+</g>
+<g >
+<title>elementwise (107,587 ns, 0.02%)</title><rect x="11.7" y="141" width="0.3" height="15.0" fill="rgb(136,136,252)" rx="2" ry="2" />
+<text  x="14.73" y="151.5" ></text>
+</g>
+<g >
+<title>aten::copy (156,064 ns, 0.03%)</title><rect x="13.8" y="141" width="0.4" height="15.0" fill="rgb(90,90,213)" rx="2" ry="2" />
+<text  x="16.80" y="151.5" ></text>
+</g>
+<g >
+<title>Memcpy_DtoD_(Device_-&gt;_Device) (107,586 ns, 0.02%)</title><rect x="12.0" y="125" width="0.3" height="15.0" fill="rgb(136,136,252)" rx="2" ry="2" />
+<text  x="15.02" y="135.5" ></text>
+</g>
+<g >
+<title>copy (107,586 ns, 0.02%)</title><rect x="12.0" y="141" width="0.3" height="15.0" fill="rgb(136,136,251)" rx="2" ry="2" />
+<text  x="15.02" y="151.5" ></text>
+</g>
+<g >
+<title>copy (76,768 ns, 0.01%)</title><rect x="12.6" y="157" width="0.2" height="15.0" fill="rgb(136,136,251)" rx="2" ry="2" />
+<text  x="15.64" y="167.5" ></text>
+</g>
+<g >
+<title>attention_rows (2,926,435 ns, 0.50%)</title><rect x="27.8" y="93" width="7.8" height="15.0" fill="rgb(123,123,241)" rx="2" ry="2" />
+<text  x="30.77" y="103.5" ></text>
+</g>
+<g >
+<title>megalaya/core/julia_cuda.py(131):_run (584,958,565 ns, 99.56%)</title><rect x="16.9" y="141" width="1573.1" height="15.0" fill="rgb(104,104,225)" rx="2" ry="2" />
+<text  x="19.89" y="151.5" >megalaya/core/julia_cuda.py(131):_run</text>
+</g>
+<g >
+<title>julia/router/engine.py(172):__batches (587,442,254 ns, 99.99%)</title><rect x="10.2" y="189" width="1579.8" height="15.0" fill="rgb(83,83,207)" rx="2" ry="2" />
+<text  x="13.21" y="199.5" >julia/router/engine.py(172):__batches</text>
+</g>
+<g >
+<title>megalaya/core/backends/fused.py(71):___call (584,989,639 ns, 99.57%)</title><rect x="16.8" y="157" width="1573.2" height="15.0" fill="rgb(137,137,253)" rx="2" ry="2" />
+<text  x="19.80" y="167.5" >megalaya/core/backends/fused.py(71):___call</text>
+</g>
+<g >
+<title>megalaya/core/backends/fused.py(68):_prepare (958,844 ns, 0.16%)</title><rect x="14.2" y="157" width="2.6" height="15.0" fill="rgb(136,136,251)" rx="2" ry="2" />
+<text  x="17.22" y="167.5" ></text>
+</g>
+<g >
+<title>copy (156,064 ns, 0.03%)</title><rect x="13.8" y="125" width="0.4" height="15.0" fill="rgb(136,136,251)" rx="2" ry="2" />
+<text  x="16.80" y="135.5" ></text>
+</g>
+<g >
+<title>void_at::native::vectorized_elementwise_kernel&lt;4,_at::native::BinaryFunctor&lt;bool,_bool,_bool,_at::native::binary_internal::MulFunctor&lt;bool&gt;_&gt;,_std::array&lt;char*,_3ul&gt;,_false&gt;(int,_at::native::BinaryFunctor&lt;bool,_bool,_bool,_at::native::binary_internal::MulFunctor&lt;bool&gt;_&gt;,_std::array&lt;char*,_3ul&gt;) (122,050 ns, 0.02%)</title><rect x="11.4" y="125" width="0.3" height="15.0" fill="rgb(92,92,215)" rx="2" ry="2" />
+<text  x="14.40" y="135.5" ></text>
+</g>
+<g >
+<title>aten::_local_scalar_dense (76,768 ns, 0.01%)</title><rect x="12.6" y="173" width="0.2" height="15.0" fill="rgb(111,111,231)" rx="2" ry="2" />
+<text  x="15.64" y="183.5" ></text>
+</g>
+<g >
+<title>Memcpy_DtoH_(Device_-&gt;_Pageable) (76,605 ns, 0.01%)</title><rect x="10.0" y="141" width="0.2" height="15.0" fill="rgb(109,109,229)" rx="2" ry="2" />
+<text  x="13.00" y="151.5" ></text>
+</g>
+<g >
+<title>reduce (437,567 ns, 0.07%)</title><rect x="15.6" y="77" width="1.2" height="15.0" fill="rgb(111,111,230)" rx="2" ry="2" />
+<text  x="18.63" y="87.5" ></text>
+</g>
+<g >
+<title>torch/utils/_contextlib.py(154):_inference_mode (587,518,859 ns, 100.00%)</title><rect x="10.0" y="269" width="1580.0" height="15.0" fill="rgb(95,95,218)" rx="2" ry="2" />
+<text  x="13.00" y="279.5" >torch/utils/_contextlib.py(154):_inference_mode</text>
+</g>
+<g >
+<title>layer (529,105,760 ns, 90.06%)</title><rect x="167.1" y="125" width="1422.9" height="15.0" fill="rgb(96,96,218)" rx="2" ry="2" />
+<text  x="170.09" y="135.5" >layer</text>
+</g>
+<g >
+<title>gather_rows (1,172,251 ns, 0.20%)</title><rect x="35.6" y="93" width="3.2" height="15.0" fill="rgb(113,113,232)" rx="2" ry="2" />
+<text  x="38.64" y="103.5" ></text>
+</g>
+<g >
+<title>void_at::native::vectorized_elementwise_kernel&lt;4,_at::native::BinaryFunctor&lt;bool,_bool,_bool,_at::native::BitwiseOrFunctor&lt;bool&gt;_&gt;,_std::array&lt;char*,_3ul&gt;,_false&gt;(int,_at::native::BinaryFunctor&lt;bool,_bool,_bool,_at::native::BitwiseOrFunctor&lt;bool&gt;_&gt;,_std::array&lt;char*,_3ul&gt;) (119,937 ns, 0.02%)</title><rect x="13.5" y="141" width="0.3" height="15.0" fill="rgb(91,91,214)" rx="2" ry="2" />
+<text  x="16.48" y="151.5" ></text>
+</g>
+<g >
+<title>Memcpy_HtoD_(Pinned_-&gt;_Device) (156,064 ns, 0.03%)</title><rect x="13.8" y="109" width="0.4" height="15.0" fill="rgb(117,117,235)" rx="2" ry="2" />
+<text  x="16.80" y="119.5" ></text>
+</g>
+<g >
+<title>void_at::native::vectorized_elementwise_kernel&lt;4,_at::native::bitwise_not_kernel_cuda(at::TensorIteratorBase&amp;)::{lambda(bool)#1},_std::array&lt;char*,_2ul&gt;,_false&gt;(int,_at::native::bitwise_not_kernel_cuda(at::TensorIteratorBase&amp;)::{lambda(bool)#1},_std::array&lt;char*,_2ul&gt;) (234,847 ns, 0.04%)</title><rect x="12.8" y="141" width="0.7" height="15.0" fill="rgb(88,88,212)" rx="2" ry="2" />
+<text  x="15.85" y="151.5" ></text>
+</g>
+<g >
+<title>aten::mul (122,050 ns, 0.02%)</title><rect x="11.4" y="157" width="0.3" height="15.0" fill="rgb(95,95,217)" rx="2" ry="2" />
+<text  x="14.40" y="167.5" ></text>
+</g>
+<g >
+<title>void_at::native::vectorized_elementwise_kernel&lt;4,_at::native::BinaryFunctor&lt;float,_float,_bool,_at::native::(anonymous_namespace)::CompareEqFunctor&lt;float&gt;_&gt;,_std::array&lt;char*,_3ul&gt;,_false&gt;(int,_at::native::BinaryFunctor&lt;float,_float,_bool,_at::native::(anonymous_namespace)::CompareEqFunctor&lt;float&gt;_&gt;,_std::array&lt;char*,_3ul&gt;) (104,125 ns, 0.02%)</title><rect x="11.1" y="125" width="0.3" height="15.0" fill="rgb(124,124,242)" rx="2" ry="2" />
+<text  x="14.12" y="135.5" ></text>
+</g>
+<g >
+<title>gemm (44,970,318 ns, 7.65%)</title><rect x="38.8" y="109" width="120.9" height="15.0" fill="rgb(118,118,237)" rx="2" ry="2" />
+<text  x="41.80" y="119.5" >gemm</text>
+</g>
+<g >
+<title>&lt;built-in_method_masked_fill_of_Tensor_object&gt; (231,076 ns, 0.04%)</title><rect x="12.0" y="173" width="0.6" height="15.0" fill="rgb(84,84,208)" rx="2" ry="2" />
+<text  x="15.02" y="183.5" ></text>
+</g>
+<g >
+<title>void_at::native::vectorized_elementwise_kernel&lt;4,_at::native::AbsFunctor&lt;float&gt;,_std::array&lt;char*,_2ul&gt;,_false&gt;(int,_at::native::AbsFunctor&lt;float&gt;,_std::array&lt;char*,_2ul&gt;) (101,667 ns, 0.02%)</title><rect x="10.9" y="125" width="0.2" height="15.0" fill="rgb(113,113,232)" rx="2" ry="2" />
+<text  x="13.85" y="135.5" ></text>
+</g>
+<g >
+<title>Memcpy DtoH (Device -&gt; Pageable) (428,258 ns, 0.07%)</title><rect x="16.9" y="125" width="1.1" height="15.0" fill="rgb(83,83,207)" rx="2" ry="2" />
+<text  x="19.89" y="135.5" ></text>
+</g>
+<g >
+<title>elementwise (104,125 ns, 0.02%)</title><rect x="11.1" y="141" width="0.3" height="15.0" fill="rgb(136,136,252)" rx="2" ry="2" />
+<text  x="14.12" y="151.5" ></text>
+</g>
+<g >
+<title>aten::eq (104,125 ns, 0.02%)</title><rect x="11.1" y="157" width="0.3" height="15.0" fill="rgb(125,125,242)" rx="2" ry="2" />
+<text  x="14.12" y="167.5" ></text>
+</g>
+<g >
+<title>megalaya/core/backends/fused.py(32):___init (958,844 ns, 0.16%)</title><rect x="14.2" y="125" width="2.6" height="15.0" fill="rgb(95,95,217)" rx="2" ry="2" />
+<text  x="17.22" y="135.5" ></text>
+</g>
+<g >
+<title>Memcpy_HtoD_(Pageable_-&gt;_Device) (573,813 ns, 0.10%)</title><rect x="18.0" y="93" width="1.6" height="15.0" fill="rgb(109,109,229)" rx="2" ry="2" />
+<text  x="21.04" y="103.5" ></text>
+</g>
+<g >
+<title>gemm_32_lnbias (8,621,672 ns, 1.47%)</title><rect x="103.4" y="93" width="23.2" height="15.0" fill="rgb(96,96,218)" rx="2" ry="2" />
+<text  x="106.44" y="103.5" >g..</text>
+</g>
+<g >
+<title>reduce (239,650 ns, 0.04%)</title><rect x="10.2" y="141" width="0.7" height="15.0" fill="rgb(111,111,230)" rx="2" ry="2" />
+<text  x="13.21" y="151.5" ></text>
+</g>
+<g >
+<title>aten::copy (410,207 ns, 0.07%)</title><rect x="14.2" y="93" width="1.1" height="15.0" fill="rgb(90,90,213)" rx="2" ry="2" />
+<text  x="17.22" y="103.5" ></text>
+</g>
+<g >
+<title>megalaya/core/backends/fused.py(59):_host (958,844 ns, 0.16%)</title><rect x="14.2" y="141" width="2.6" height="15.0" fill="rgb(100,100,222)" rx="2" ry="2" />
+<text  x="17.22" y="151.5" ></text>
+</g>
+<g >
+<title>aten::copy (111,070 ns, 0.02%)</title><rect x="15.3" y="93" width="0.3" height="15.0" fill="rgb(90,90,213)" rx="2" ry="2" />
+<text  x="18.33" y="103.5" ></text>
+</g>
+<g >
+<title>elementwise (122,050 ns, 0.02%)</title><rect x="11.4" y="141" width="0.3" height="15.0" fill="rgb(136,136,252)" rx="2" ry="2" />
+<text  x="14.40" y="151.5" ></text>
+</g>
+<g >
+<title>&lt;built-in_method_to_of_Tensor_object&gt; (156,064 ns, 0.03%)</title><rect x="13.8" y="157" width="0.4" height="15.0" fill="rgb(136,136,251)" rx="2" ry="2" />
+<text  x="16.80" y="167.5" ></text>
+</g>
+<g >
+<title>elementwise (234,847 ns, 0.04%)</title><rect x="12.8" y="157" width="0.7" height="15.0" fill="rgb(136,136,252)" rx="2" ry="2" />
+<text  x="15.85" y="167.5" ></text>
+</g>
+<g >
+<title>void_at::native::vectorized_elementwise_kernel&lt;4,_at::native::AUnaryFunctor&lt;float,_float,_bool,_at::native::(anonymous_namespace)::CompareEqFunctor&lt;float&gt;_&gt;,_std::array&lt;char*,_2ul&gt;,_false&gt;(int,_at::native::AUnaryFunctor&lt;float,_float,_bool,_at::native::(anonymous_namespace)::CompareEqFunctor&lt;float&gt;_&gt;,_std::array&lt;char*,_2ul&gt;) (107,587 ns, 0.02%)</title><rect x="11.7" y="125" width="0.3" height="15.0" fill="rgb(105,105,226)" rx="2" ry="2" />
+<text  x="14.73" y="135.5" ></text>
+</g>
+<g >
+<title>attention (5,973,614 ns, 1.02%)</title><rect x="19.6" y="109" width="16.0" height="15.0" fill="rgb(97,97,219)" rx="2" ry="2" />
+<text  x="22.58" y="119.5" ></text>
+</g>
+<g >
+<title>void_at::native::reduce_kernel&lt;512,_1,_at::native::ReduceOp&lt;bool,_at::native::func_wrapper_t&lt;bool,_at::native::and_kernel_cuda(at::TensorIterator&amp;)::{lambda()#1}::operator()()_const::{lambda()#12}::operator()()_const::{lambda(bool,_bool)#1}&gt;,_unsigned_int,_bool,_4,_4&gt;_&gt;(at::native::ReduceOp&lt;bool,_at::native::func_wrapper_t&lt;bool,_at::native::and_kernel_cuda(at::TensorIterator&amp;)::{lambda()#1}::operator()()_const::{lambda()#12}::operator()()_const::{lambda(bool,_bool)#1}&gt;,_unsigned_int,_bool,_4,_4&gt;) (239,650 ns, 0.04%)</title><rect x="10.2" y="125" width="0.7" height="15.0" fill="rgb(80,80,205)" rx="2" ry="2" />
+<text  x="13.21" y="135.5" ></text>
+</g>
+<g >
+<title>julia/router/engine.py(184):_logits (587,518,859 ns, 100.00%)</title><rect x="10.0" y="205" width="1580.0" height="15.0" fill="rgb(94,94,217)" rx="2" ry="2" />
+<text  x="13.00" y="215.5" >julia/router/engine.py(184):_logits</text>
+</g>
+<g >
+<title>gemm_32_biasresstats (24,036,629 ns, 4.09%)</title><rect x="38.8" y="93" width="64.6" height="15.0" fill="rgb(114,114,233)" rx="2" ry="2" />
+<text  x="41.80" y="103.5" >gemm_32..</text>
+</g>
+<g >
+<title>aten::abs (101,667 ns, 0.02%)</title><rect x="10.9" y="157" width="0.2" height="15.0" fill="rgb(101,101,222)" rx="2" ry="2" />
+<text  x="13.85" y="167.5" ></text>
+</g>
+<g >
+<title>score (784,735 ns, 0.13%)</title><rect x="165.0" y="93" width="2.1" height="15.0" fill="rgb(104,104,225)" rx="2" ry="2" />
+<text  x="167.98" y="103.5" ></text>
+</g>
+<g >
+<title>torch/utils/_contextlib.py(154):_inference_mode (587,518,859 ns, 100.00%)</title><rect x="10.0" y="221" width="1580.0" height="15.0" fill="rgb(95,95,218)" rx="2" ry="2" />
+<text  x="13.00" y="231.5" >torch/utils/_contextlib.py(154):_inference_mode</text>
+</g>
+<g >
+<title>aten::ne (107,587 ns, 0.02%)</title><rect x="11.7" y="157" width="0.3" height="15.0" fill="rgb(88,88,212)" rx="2" ry="2" />
+<text  x="14.73" y="167.5" ></text>
+</g>
+<g >
+<title>embed (946,368 ns, 0.16%)</title><rect x="162.4" y="93" width="2.6" height="15.0" fill="rgb(104,104,225)" rx="2" ry="2" />
+<text  x="165.43" y="103.5" ></text>
+</g>
+<g >
+<title>gemm_32_lnbiasrelu (9,270,221 ns, 1.58%)</title><rect x="134.8" y="93" width="24.9" height="15.0" fill="rgb(105,105,226)" rx="2" ry="2" />
+<text  x="137.80" y="103.5" >g..</text>
 </g>
 </g>
 </svg>

@@ -7,6 +7,13 @@ Per iteration it records GPU time (CUDA events around the forward) and host wall
 (call + synchronize). Inputs cycle through real typed-decision questions. Writes
 runs/<gpu>/bench/<time>.json with the environment report, raw samples and summaries.
 Lock clocks first for publishable numbers (scripts/lock_clocks.sh).
+
+Energy: after the timed loop, forwards run back to back for --energy-warmup-s (unmeasured, so power
+and clocks settle), then --energy-repeats loops of at least --energy-s each. Each loop reads NVML's
+board energy counter before and after (it updates only every ~100 ms on some boards, so a loop must
+be long against that) and samples board power alongside as a cross-check. The result is the median
+over the repeats. Board idle power is measured at the start and end of the invocation.
+--energy-s 0 runs a single loop of --iters forwards instead (scripts/profile.sh: a short capture).
 """
 
 import argparse
@@ -87,6 +94,79 @@ class Energy:
                     throttle=[name for bit, name in THROTTLE.items() if reasons & bit])
 
 
+class Power:
+    """Board power (nvmlDeviceGetPowerUsage, W) sampled in a background thread while a loop runs."""
+
+    def __init__(self, every_s=0.01):
+        try:
+            import pynvml
+
+            self.nvml, self.handle = pynvml, nvml_handle()
+            self.nvml.nvmlDeviceGetPowerUsage(self.handle)
+        except Exception:
+            self.nvml = None
+        self.every_s, self.samples = every_s, []
+
+    def __enter__(self):
+        if self.nvml:
+            self.stop = threading.Event()
+            self.thread = threading.Thread(target=self.sample, daemon=True)
+            self.thread.start()
+        return self
+
+    def sample(self):
+        while not self.stop.is_set():
+            self.samples.append(self.nvml.nvmlDeviceGetPowerUsage(self.handle) / 1e3)
+            self.stop.wait(self.every_s)
+
+    def __exit__(self, *exc):
+        if self.nvml:
+            self.stop.set()
+            self.thread.join()
+
+    def mean(self):
+        return float(np.mean(self.samples)) if self.samples else None
+
+
+def idle(seconds=3.0, settle_s=1.0):
+    """Board power with the GPU idle (at whatever clocks are locked): energy counter and sampled."""
+    torch.cuda.synchronize()
+    time.sleep(settle_s)
+    energy = Energy()
+    with Power() as power:
+        e0, t0 = energy.read(), time.perf_counter()
+        time.sleep(seconds)
+        e1, s = energy.read(), time.perf_counter() - t0
+    return dict(seconds=s, watts=None if e0 is None else (e1 - e0) / 1e3 / s, sampled_watts=power.mean(),
+                **energy.state())
+
+
+def energy_loop(backend, batches, label, iters=None, seconds=None):
+    """Forwards back to back (no sync between them): exactly `iters`, or until `seconds` have
+    passed. Energy and time cover the same span, from before the first call to after the last
+    forward finishes on the GPU."""
+    energy = Energy()
+    with Power() as power:
+        e0 = energy.read()
+        torch.cuda.nvtx.range_push(label)  # scripts/profile.sh captures this range
+        t0 = time.perf_counter()
+        i = 0
+        while (i < iters) if iters else (time.perf_counter() - t0 < seconds):
+            torch.cuda.nvtx.range_push("forward")  # counted by compare.export_timeline
+            backend(batches[i % len(batches)])
+            torch.cuda.nvtx.range_pop()
+            i += 1
+        state = energy.state()  # sampled while queued work still runs
+        torch.cuda.synchronize()
+        loop_s = time.perf_counter() - t0
+        e1 = energy.read()  # before the range closes: nsys writes its report at range_pop
+        torch.cuda.nvtx.range_pop()
+    mj = None if e0 is None else (e1 - e0) / i
+    ms = loop_s * 1e3 / i
+    return dict(iters=i, seconds=loop_s, loop_ms_per_iter=ms, mj_per_iter=mj,
+                watts=None if mj is None else mj / ms, sampled_watts=power.mean(), **state)
+
+
 class Clocks:
     """SM and memory clocks sampled via NVML in a background thread while a loop runs, so each
     result says what clock it actually ran at (a lock is a request; power/thermal caps win)."""
@@ -138,7 +218,7 @@ class Clocks:
         )
 
 
-def run(backend, batches, iters, warmup, label):
+def run(backend, batches, iters, warmup, label, energy_s=3.0, energy_repeats=3, energy_warmup_s=1.0):
     for b in batches:
         backend.prepare(b)
     for i in range(warmup):
@@ -164,29 +244,25 @@ def run(backend, batches, iters, warmup, label):
         gpu = [s.elapsed_time(e) for s, e in events]
         own_ms = list(own) if own is not None else None
 
-        energy = Energy()  # back-to-back loop, as a throughput-style energy figure
-        e0 = energy.read()
-        torch.cuda.nvtx.range_push(label)  # scripts/profile.sh captures this range
-        t0 = time.perf_counter()
-        for i in range(iters):
-            torch.cuda.nvtx.range_push("forward")  # counted by compare.export_timeline
-            backend(batches[i % len(batches)])
-            torch.cuda.nvtx.range_pop()
-        state = energy.state()  # sampled while queued work still runs
-        torch.cuda.synchronize()
-        loop_s = time.perf_counter() - t0
-        e1 = energy.read()  # before the range closes: nsys writes its report at range_pop
-        torch.cuda.nvtx.range_pop()
-    mj = None if e0 is None else (e1 - e0) / iters
+        # back-to-back loops, as a throughput-style energy figure
+        if energy_s:
+            energy_loop(backend, batches, f"{label}:energy-warmup", seconds=energy_warmup_s)
+            reps = [energy_loop(backend, batches, label, seconds=energy_s) for _ in range(energy_repeats)]
+        else:
+            reps = [energy_loop(backend, batches, label, iters=iters)]
+    mid = lambda k: None if reps[0][k] is None else float(np.median([r[k] for r in reps]))  # noqa: E731
     return dict(
         gpu_ms=gpu,
         own_gpu_ms=own_ms,
         wall_ms=wall,
-        loop_ms_per_iter=loop_s * 1e3 / iters,
-        mj_per_iter=mj,
-        watts=None if mj is None else mj / (loop_s * 1e3 / iters),
+        loop_ms_per_iter=mid("loop_ms_per_iter"),
+        mj_per_iter=mid("mj_per_iter"),
+        watts=mid("watts"),
+        sampled_watts=mid("sampled_watts"),
+        energy_repeats=reps,
         clocks=clocks.summary(),
-        **state,
+        temp_c=reps[-1].get("temp_c"),
+        throttle=sorted({t for r in reps for t in r.get("throttle", [])}),
     )
 
 
@@ -201,6 +277,10 @@ def main():
     )
     ap.add_argument("--iters", type=int, default=200)
     ap.add_argument("--warmup", type=int, default=20)
+    ap.add_argument("--energy-s", type=float, default=3.0,
+                    help="seconds per energy loop; 0: one loop of --iters forwards (short captures)")
+    ap.add_argument("--energy-repeats", type=int, default=3, help="energy loops per shape (median reported)")
+    ap.add_argument("--energy-warmup-s", type=float, default=1.0, help="unmeasured back-to-back run first")
     ap.add_argument(
         "--inputs", type=int, default=16, help="distinct input batches to cycle through"
     )
@@ -221,6 +301,10 @@ def main():
     )
     out.mkdir(parents=True, exist_ok=True)
     path = out / f"{datetime.now():%Y%m%d-%H%M%S}.json"
+    if args.energy_s:
+        record["idle_start"] = idle()
+        print(f"idle board power: {record['idle_start']['watts']} W (counter), "
+              f"{record['idle_start']['sampled_watts']} W (sampled)", flush=True)
     print(
         f"{'backend':15s} {'step':>4s} {'N':>5s} {'B':>3s} {'gpu ms (95% CI)':>22s} "
         f"{'p95':>7s} {'wall ms':>8s} {'mJ':>7s} {'W':>5s} {'SM MHz (min-max)':>17s} "
@@ -239,7 +323,8 @@ def main():
             for n in map(int, args.seq.split(",")):
                 batches = inputs.fixed_batches(engine.tokenizer, n, b, args.inputs)
                 try:
-                    r = run(backend, batches, args.iters, args.warmup, f"{name}:N{n}:B{b}")
+                    r = run(backend, batches, args.iters, args.warmup, f"{name}:N{n}:B{b}",
+                            args.energy_s, args.energy_repeats, args.energy_warmup_s)
                 except (RuntimeError, torch.AcceleratorError) as e:  # e.g. OOM during graph capture
                     record["failed"].append(dict(backend=name, seq=n, batch=b, error=str(e)[:500]))
                     print(f"{name:15s} {STEPS.get(name, '-'):>4} {n:5d} {b:3d}  FAILED: "
@@ -286,6 +371,8 @@ def main():
         torch._dynamo.reset()
         torch.cuda.empty_cache()
 
+    if args.energy_s:  # each backend was released after its shapes
+        record["idle_end"] = idle()
     path.write_text(json.dumps(record))
     print("wrote", path)
     if record["failed"]:

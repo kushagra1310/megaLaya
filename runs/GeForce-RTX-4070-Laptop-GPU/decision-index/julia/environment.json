@@ -7,7 +7,7 @@
     "weights_sha256": "df853bf7fe424420011f3d0c47a05d7341aa9eefa7fb9f203ea4aada4ad95b72",
     "runtime": "julia FastEngine (model repo), strict_encoding, max_length 8192, head_length 8187, board guard lifts: ['sequence', 'validate_row']"
   },
-  "loaded_seconds": 4.979683821002254,
+  "loaded_seconds": 4.742821115998595,
   "frozen_corpus_sha256": null,
   "rows_path": [
     "/home/ritvik/.cache/megalaya/decision-index/suite-0.3-partial/selected-rows.jsonl.gz",
