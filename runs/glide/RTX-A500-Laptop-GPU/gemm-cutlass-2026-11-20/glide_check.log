@@ -1,0 +1,19 @@
+Fetching 25 files:   0%|          | 0/25 [00:00<?, ?it/s]Fetching 25 files:   4%|▍         | 1/25 [00:00<00:07,  3.17it/s]Fetching 25 files: 100%|██████████| 25/25 [00:01<00:00, 19.47it/s]Fetching 25 files: 100%|██████████| 25/25 [00:01<00:00, 18.32it/s]
+W1120 20:20:31.543000 596516 .venv/lib/python3.14/site-packages/torch/_inductor/utils.py:1806] [1/0_1] Not enough SMs to use max_autotune_gemm mode
+gpu: NVIDIA RTX A500 Laptop GPU (sm_86), sm_80 kernels
+60 questions, 189-262 tokens (mean 234)
+reference fp32 vs GLiDE fp32, one at a time: max |dlogit| 5.25e-06, same answer 100.0%
+reference fp32 vs GLiDE fp32, left-padded batch of 16: max |dlogit| 6.14e-06, same answer 100.0%
+reference bf16 vs fp32: max |dlogit| 0.035, mean 0.0084, same answer 98.3%
+  largest |value| per tensor: qkv 23, attn_out 31, wi 100, geglu 9548, mlp_out 42752, stream 42952
+reference f16 vs fp32: max |dlogit| 0.020, mean 0.0021, same answer 100.0%
+  largest |value| per tensor: qkv 22, attn_out 31, wi 100, geglu 9524, mlp_out 43456, stream 43648
+  non-finite logits in 0 questions; f16-stored tensors over 65504: none
+engine: libglide_cuda-sm_80.so (sm_80) on NVIDIA RTX A500 Laptop GPU
+engine per-step        vs fp32: max |dlogit| 0.0161, mean 0.0017, same answer 100.0%, GPU 29.157 ms per question ok
+engine layer           vs fp32: max |dlogit| 0.0173, mean 0.0016, same answer 100.0%, GPU 36.041 ms per question ok
+engine mega            vs fp32: max |dlogit| 0.0082, mean 0.0015, same answer 100.0%, GPU 34.653 ms per question ok
+engine per-step-batch  vs fp32: max |dlogit| 0.0163, mean 0.0018, same answer 100.0%, GPU 26.280 ms per question ok
+engine layer-batch     vs fp32: max |dlogit| 0.0207, mean 0.0016, same answer 100.0%, GPU 35.927 ms per question ok
+engine mega-batch      vs fp32: max |dlogit| 0.0148, mean 0.0017, same answer 100.0%, GPU 34.428 ms per question ok
+wrote /home/kushagra-agrawal/Desktop/megaLaya/runs/glide/RTX-A500-Laptop-GPU/glide_check.json

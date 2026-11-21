@@ -1,4 +1,4 @@
-"""Stepwise latency of the Julia-1 forward at fixed shapes.
+"""Stepwise latency of the Julia-1 (or GLiDE-0.4B: MEGALAYA_MODEL=glide) forward at fixed shapes.
 
 uv run python -m megalaya.forward.bench [--backends hf,graphs] [--seq 128,512,1024] [--batch 1]
                                 [--iters 200] [--warmup 20] [--dtype bf16]
@@ -20,7 +20,7 @@ from pathlib import Path
 import numpy as np
 import torch
 
-from megalaya.core import inputs, julia
+from megalaya.core import model
 from megalaya.core.backends import BACKENDS, STEPS
 from megalaya.core.runs import nvml_handle, run_dir
 
@@ -209,13 +209,14 @@ def main():
     args = ap.parse_args()
 
     info = env.report()
-    engine = julia.load_engine()
+    engine = model.load_engine()
     args.dtype, dtype = dtype_arg(args.dtype)
     out = args.out or run_dir("bench")
     record = dict(
         env=info,
         args={k: str(v) for k, v in vars(args).items()},
-        julia_revision=julia.REVISION,
+        model=model.NAME,
+        **model.revision(),
         runs=[],
         failed=[],
     )
@@ -237,7 +238,7 @@ def main():
             backend.pad_to_shape = True
         for b in map(int, args.batch.split(",")):
             for n in map(int, args.seq.split(",")):
-                batches = inputs.fixed_batches(engine.tokenizer, n, b, args.inputs)
+                batches = model.fixed_batches(engine, n, b, args.inputs)
                 try:
                     r = run(backend, batches, args.iters, args.warmup, f"{name}:N{n}:B{b}")
                 except (RuntimeError, torch.AcceleratorError) as e:  # e.g. OOM during graph capture

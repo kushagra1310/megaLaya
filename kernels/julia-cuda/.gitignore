@@ -1,0 +1,17 @@
+target/
+ptx/
+ptx-glide/
+*.ncu-rep
+*.nsys-rep
+.direnv
+dist/
+# From building the kernels directly (cargo oxide build in kernels/) rather than with make.
+kernels/*.ptx
+kernels/*.ll
+# The 2000 typed-decisions requests, labels and julia-rs f32 output (README: Run).
+data/
+__pycache__/
+# cargo oxide
+.oxide-artifacts/
+# The Julia-1 checkpoint (tests default to ./model; JULIA_MODEL overrides)
+/model

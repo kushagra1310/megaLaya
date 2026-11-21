@@ -11,12 +11,13 @@ runs/<gpu>/check.json and exits non-zero if any backend fails.
 """
 
 import argparse
+import gc
 import json
 import sys
 
 import torch
 
-from megalaya.core import inputs, julia
+from megalaya.core import model
 from megalaya.core.backends import BACKENDS
 from megalaya.core.runs import run_dir
 from megalaya.forward.bench import DTYPES, dtype_arg
@@ -46,6 +47,22 @@ class FP32:
             return self.model(**batch)
         finally:
             torch.backends.cuda.matmul.allow_tf32, torch.backends.cudnn.allow_tf32 = tf32
+
+
+class GlideFP32:
+    """GLiDE's FP32 forward: megalaya/checks/glide_reference.py in fp32, which reproduces GLiDE's
+    network run in fp32 to 6e-6 (checks/glide_check.py), without a second fp32 copy of HF's model."""
+
+    def __init__(self, engine):
+        from megalaya.core.backends.glide import Reference
+
+        self.ref = Reference(engine, torch.float32)
+
+    def prepare(self, batch):
+        pass
+
+    def __call__(self, batch):
+        return self.ref(batch)
 
 
 def outputs(backend, batches):
@@ -85,14 +102,17 @@ def main():
     ap.add_argument("--dtype", choices=["auto", *DTYPES], default="auto")
     args = ap.parse_args()
 
-    engine = julia.load_engine()
+    engine = model.load_engine()
     args.dtype, dtype = dtype_arg(args.dtype)
-    step1, fp32 = BACKENDS["hf"](engine, dtype), FP32(engine)
+    step1, fp32 = BACKENDS["hf"](engine, dtype), (GlideFP32 if model.GLIDE else FP32)(engine)
     shapes = {}
     for n in map(int, args.seq.split(",")):
-        batches = inputs.fixed_batches(engine.tokenizer, n, args.batch, args.inputs)
+        batches = model.fixed_batches(engine, n, args.batch, args.inputs)
         ref, base = outputs(fp32, batches), outputs(step1, batches)
         shapes[n] = batches, ref, base, distance(base, ref, batches)
+    del fp32  # GLiDE's fp32 weights: the room is needed for the kernels' own copy on a 4 GB GPU
+    gc.collect()
+    torch.cuda.empty_cache()
     rows, ok = [], True
     print(f"{'':16s} {'vs step 1':>27s}   {'vs FP32 (step 1 in brackets)':>40s}")
     print(f"{'backend':16s} {'N':>5s} {'dlogit':>7s} {'dprob':>6s} {'top-1':>7s}   "
@@ -115,7 +135,7 @@ def main():
                   f"{vs32[1]:6.3f} ({base_prob:5.3f}) {vs32[2]:7.1%} ({base_top1:6.1%})  "
                   f"{'ok' if passed else 'FAIL'}")
     path = run_dir() / "check.json"
-    path.write_text(json.dumps(dict(dtype=args.dtype, julia_revision=julia.REVISION,
+    path.write_text(json.dumps(dict(dtype=args.dtype, model=model.NAME, **model.revision(),
                                     rule="vs FP32, no worse than step 1 by more than the margins",
                                     prob_margin=PROB_MARGIN, top1_margin=TOP1_MARGIN,
                                     questions_per_n=args.batch * args.inputs,

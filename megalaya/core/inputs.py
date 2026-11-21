@@ -109,3 +109,53 @@ def fixed_batches(tokenizer, n, batch, count, device="cuda"):
             }
         )
     return out
+
+
+GLIDE_OPTIONS = 255  # GLiDE's readout width: logits [B, 255], the first n_options real
+
+
+@cache
+def glide_prompts(engine):
+    """[(token ids, n_options)] for every typed-decisions question, as GLiDE's runtime builds them
+    (its prompt rendering and tokenizer: [CLS] ... "Answer: (" [SEP])."""
+    out = []
+    for case in cases():
+        entries, _ = engine._prepare(
+            {"state": json.loads(case["state"]), "questions": json.loads(case["questions"])}
+        )
+        ids = engine.tokenizer([e[3] for e in entries])["input_ids"]
+        out += [(x, len(e[2])) for x, e in zip(ids, entries)]
+    return out
+
+
+def glide_fixed_batches(engine, n, batch, count, device="cuda"):
+    """`count` GLiDE batches of shape [batch, n]: input_ids and padding (left-padded, as GLiDE's
+    runtime pads: the readout row is always n - 2), and marker_mask [batch, 255], each question's
+    options (so megalaya.checks.check compares only real options).
+
+    A prompt longer than n keeps its first and last tokens ([CLS] + head + tail + [SEP], the tail
+    holding the question, the options and the readout token), as GLiDE truncates at its own limit.
+    Longest prompts first, so at small n every row is full.
+    """
+    rows = []
+    for ids, k in sorted(glide_prompts(engine), key=lambda e: -len(e[0])):
+        if len(ids) > n:
+            core, keep = ids[1:-1], n - 2
+            head = keep // 2
+            ids = ids[:1] + core[:head] + core[len(core) - (keep - head):] + ids[-1:]
+        rows.append((ids, k))
+    need = batch * count
+    if len(rows) < need:
+        raise ValueError(f"only {len(rows)} questions, asked for {need}")
+    out = []
+    for start in range(0, need, batch):
+        group = rows[start : start + batch]
+        ids = torch.full((batch, n), engine.pad_id, dtype=torch.long)
+        padding = torch.zeros_like(ids)
+        markers = torch.zeros((batch, GLIDE_OPTIONS), dtype=torch.bool)
+        for i, (x, k) in enumerate(group):
+            ids[i, n - len(x) :] = torch.tensor(x)
+            padding[i, n - len(x) :] = 1
+            markers[i, :k] = True
+        out.append({k: v.to(device) for k, v in dict(input_ids=ids, padding=padding, marker_mask=markers).items()})
+    return out

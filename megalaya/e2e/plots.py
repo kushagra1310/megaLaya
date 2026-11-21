@@ -29,7 +29,13 @@ NAMES = {"julia": "Julia-1", "laya": "Laya (base)", "julia-graphs": "Julia-1 · 
          "julia-unfused": "Julia-1 · julia-cuda per-step", "julia-fused": "Julia-1 · julia-cuda layer kernel",
          "julia-mega": "Julia-1 · julia-cuda megakernel",
          "julia-mega-head": "Julia-1 · julia-cuda megakernel incl. head"}
-FLAME_COLORS = {"julia": "blue", "laya": "orange"}  # flamegraph.pl palettes, matching MODELS
+# GLiDE-0.4B (MEGALAYA_MODEL=glide: runs/glide/<gpu>/): its runtime and its backends, the same slots
+MODELS |= {"glide": "#2a78d6", "glide-graphs": "#1baf7a", "glide-unfused": "#eda100",
+           "glide-fused": "#e87ba4", "glide-mega": "#e34948"}
+NAMES |= {"glide": "GLiDE-0.4B", "glide-graphs": "GLiDE-0.4B · CUDA graphs",
+          "glide-unfused": "GLiDE-0.4B · julia-cuda per-step", "glide-fused": "GLiDE-0.4B · julia-cuda layer kernel",
+          "glide-mega": "GLiDE-0.4B · julia-cuda megakernel"}
+FLAME_COLORS = {"julia": "blue", "laya": "orange", "glide": "blue"}  # flamegraph.pl palettes, matching MODELS
 BACKEND_NAMES = {
     "hf": "HF eager",
     "graphs": "CUDA graphs",
@@ -42,6 +48,9 @@ BACKEND_NAMES = {
     "graphs-bf16": "BF16 weights + CUDA graphs (baseline)",
     "compile": "torch.compile (baseline)",
     "compile-graphs": "torch.compile + CUDA graphs (baseline)",
+    "unfused-batch": "julia-cuda per-step kernels, batch as one pass",
+    "fused-batch": "julia-cuda layer kernel, batch as one pass",
+    "mega-batch": "julia-cuda megakernel, batch as one pass",
 }
 SURFACE, INK, INK2, GRID = "#fcfcfb", "#0b0b0b", "#52514e", "#e4e3df"
 BLUES = LinearSegmentedColormap.from_list(
