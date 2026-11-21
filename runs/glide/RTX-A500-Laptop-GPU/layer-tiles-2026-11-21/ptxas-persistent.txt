@@ -1,0 +1,41 @@
+ptxas info    : Compile time = 31.566 ms
+ptxas info    : Compiling entry function 'model_pre' for 'sm_80'
+ptxas info    : Function properties for model_pre
+    368 bytes stack frame, 252 bytes spill stores, 528 bytes spill loads
+ptxas info    : Used 255 registers, used 1 barriers, 368 bytes cumulative stack size, 128 bytes smem, 500 bytes cmem[0], 8 bytes cmem[2]
+--
+    0 bytes stack frame, 0 bytes spill stores, 8 bytes spill loads
+ptxas info    : Compiling entry function 'model_head_pre' for 'sm_80'
+ptxas info    : Function properties for model_head_pre
+    488 bytes stack frame, 264 bytes spill stores, 524 bytes spill loads
+ptxas info    : Used 255 registers, used 1 barriers, 488 bytes cumulative stack size, 128 bytes smem, 544 bytes cmem[0], 8 bytes cmem[2]
+--
+    0 bytes stack frame, 92 bytes spill stores, 200 bytes spill loads
+ptxas info    : Compiling entry function 'model_head' for 'sm_80'
+ptxas info    : Function properties for model_head
+    464 bytes stack frame, 256 bytes spill stores, 280 bytes spill loads
+ptxas info    : Used 255 registers, used 1 barriers, 464 bytes cumulative stack size, 128 bytes smem, 544 bytes cmem[0], 8 bytes cmem[2]
+--
+    0 bytes stack frame, 68 bytes spill stores, 128 bytes spill loads
+ptxas info    : Compiling entry function 'model_batch_pre' for 'sm_80'
+ptxas info    : Function properties for model_batch_pre
+    368 bytes stack frame, 252 bytes spill stores, 528 bytes spill loads
+ptxas info    : Used 255 registers, used 1 barriers, 368 bytes cumulative stack size, 128 bytes smem, 528 bytes cmem[0], 8 bytes cmem[2]
+--
+    0 bytes stack frame, 0 bytes spill stores, 8 bytes spill loads
+ptxas info    : Compiling entry function 'model_batch' for 'sm_80'
+ptxas info    : Function properties for model_batch
+    328 bytes stack frame, 252 bytes spill stores, 280 bytes spill loads
+ptxas info    : Used 255 registers, used 1 barriers, 328 bytes cumulative stack size, 128 bytes smem, 528 bytes cmem[0], 8 bytes cmem[2]
+--
+    0 bytes stack frame, 56 bytes spill stores, 108 bytes spill loads
+ptxas info    : Compiling entry function 'model' for 'sm_80'
+ptxas info    : Function properties for model
+    328 bytes stack frame, 252 bytes spill stores, 280 bytes spill loads
+ptxas info    : Used 255 registers, used 1 barriers, 328 bytes cumulative stack size, 128 bytes smem, 500 bytes cmem[0], 8 bytes cmem[2]
+--
+    0 bytes stack frame, 56 bytes spill stores, 108 bytes spill loads
+ptxas info    : Compiling entry function 'layer' for 'sm_80'
+ptxas info    : Function properties for layer
+    184 bytes stack frame, 200 bytes spill stores, 144 bytes spill loads
+ptxas info    : Used 255 registers, used 1 barriers, 184 bytes cumulative stack size, 128 bytes smem, 536 bytes cmem[0], 8 bytes cmem[2]

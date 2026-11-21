@@ -12,3 +12,7 @@ runs/*/smoke/
 /results/
 /profiles/
 /plots/
+
+# GLiDE results sit one level deeper (runs/glide/<gpu>/)
+runs/**/profiles/
+runs/**/smoke/

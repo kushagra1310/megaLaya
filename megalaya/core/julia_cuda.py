@@ -9,6 +9,10 @@ Where the library comes from (first found): $JULIA_CUDA_LIB, else
 kernels/julia-cuda/dist/libjulia_cuda-sm_<tier>.so for this GPU's tier, which
 `scripts/julia_cuda.py fetch` downloads from julia-cuda's CI or `scripts/julia_cuda.py build`
 builds.
+
+GLiDE-0.4B runs on a build with the `glide` feature (`make dist MODEL=glide`):
+libglide_cuda-sm_<tier>.so, or $GLIDE_CUDA_LIB. Its requests are token ids with one marker, the
+readout row (the token before [SEP]), and each marker gives 255 logits (`glide_engine`).
 """
 
 import ctypes
@@ -36,12 +40,13 @@ def tier(capability):
     raise RuntimeError(f"julia-cuda needs sm_75 or newer, this GPU is sm_{major}{minor}")
 
 
-def library_path():
-    if os.environ.get("JULIA_CUDA_LIB"):
-        return Path(os.environ["JULIA_CUDA_LIB"])
+def library_path(model="julia"):
+    env, name = {"julia": ("JULIA_CUDA_LIB", "libjulia_cuda"), "glide": ("GLIDE_CUDA_LIB", "libglide_cuda")}[model]
+    if os.environ.get(env):
+        return Path(os.environ[env])
     import torch
 
-    return DIST / f"libjulia_cuda-{tier(torch.cuda.get_device_capability(0))}.so"
+    return DIST / f"{name}-{tier(torch.cuda.get_device_capability(0))}.so"
 
 
 class Engine:
@@ -86,6 +91,12 @@ class Engine:
             self.paths = lib.julia_cuda_paths()
         else:
             self.paths = 2
+        # Logits per marker: 1 (Julia-1), 255 (GLiDE-0.4B); libraries without the function are Julia's.
+        if hasattr(lib, "julia_cuda_logits_per_marker"):
+            lib.julia_cuda_logits_per_marker.restype = c.c_size_t
+            self.logits_per_marker = lib.julia_cuda_logits_per_marker()
+        else:
+            self.logits_per_marker = 1
         name = ctypes.create_string_buffer(256)
         lib.julia_cuda_device(self.handle, name, len(name))
         self.device = name.value.decode()
@@ -129,7 +140,7 @@ class Engine:
             raise RuntimeError(f"julia-cuda: {self.err.value.decode()}")
 
     def run(self, ids, lens, markers, n_markers, qtypes, path):
-        """Logits (concatenated, one per marker) and per-sequence GPU ms, for host arrays.
+        """Logits (concatenated, `logits_per_marker` per marker) and per-sequence GPU ms, for host arrays.
 
         `path`: 0 per-step kernels, 1 layer kernel, 2 megakernel, 3 megakernel with the head
         in-kernel (mega-head; needs a library from opt/capi-more) (2 needs opt/capi-mega or later; with an older one this raises instead of running the layer
@@ -140,7 +151,7 @@ class Engine:
                 f"julia-cuda: this library takes paths 0..{self.paths - 1}, not {path} "
                 "(the megakernel needs a library from opt/capi-mega or later)")
         b = len(lens)
-        logits = np.empty(int(n_markers.sum()), dtype=np.float32)
+        logits = np.empty(int(n_markers.sum()) * self.logits_per_marker, dtype=np.float32)
         gpu_ms = np.empty(b, dtype=np.float32)
         if self.lib.julia_cuda_run(self.handle, b, ids, lens, markers, n_markers, qtypes,
                                    int(path), logits, gpu_ms, self.err, len(self.err)):
@@ -159,3 +170,25 @@ def engine():
     from megalaya.core import julia
 
     return Engine(julia.checkpoint())
+
+
+@cache
+def glide_engine(max_length=MAX_LENGTH):
+    """GLiDE-0.4B on julia-cuda (a `glide` build), on the pinned checkpoint."""
+    from megalaya.core import glide
+
+    e = Engine(glide.checkpoint(), max_length=max_length, lib=library_path("glide"))
+    if e.logits_per_marker == 1:
+        raise RuntimeError(f"{e.path} is a Julia-1 build, not GLiDE's")
+    return e
+
+
+def glide_logits(engine, seqs, path=0):
+    """[len(seqs), 255] logits and per-sequence GPU ms for GLiDE token-id lists ([CLS] ... "(" [SEP])."""
+    lens = np.array([len(s) for s in seqs], dtype=np.uintp)
+    ids = np.ascontiguousarray(np.concatenate([np.asarray(s, dtype=np.uint32) for s in seqs]))
+    markers = np.array([len(s) - 2 for s in seqs], dtype=np.uint32)
+    n_markers = np.ones(len(seqs), dtype=np.uintp)
+    qtypes = np.zeros(len(seqs), dtype=np.uint32)
+    logits, ms = engine.run(ids, lens, markers, n_markers, qtypes, path)
+    return logits.reshape(len(seqs), engine.logits_per_marker), ms

@@ -1,0 +1,16 @@
+{
+  "gpu": "NVIDIA RTX A500 Laptop GPU",
+  "cases": 400,
+  "questions": 2000,
+  "julia_revision": "a85b127321d580d65176c89ced8273f305745d85",
+  "laya_revision": "7b928d828b7b0e022f929d9bd2e44165aa270148",
+  "glide_revision": "6bda7ab91aeb36dcad6d27828a8871e548c7fc71",
+  "protocol": {
+    "max_length": 1024,
+    "head_length": 512,
+    "strict_encoding": true
+  },
+  "backend": "unfused",
+  "dataset": "typed",
+  "dataset_revision": "c76749ec58bd8c3d2ea706b31c333a9059c38f90"
+}

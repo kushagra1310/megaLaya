@@ -1,7 +1,8 @@
 """Inference loop to run under a profiler:
-uv run python -m megalaya.e2e.profile_run [julia|laya] [hf|graphs|fused|mega] [plain|torch] [n_cases]
+uv run python -m megalaya.e2e.profile_run [julia|laya|glide] [hf|graphs|fused|mega] [plain|torch] [n_cases]
 
-Defaults: both models (Julia-1 then Laya, each in its own profile), hf, torch mode, 50 cases.
+Defaults: both models (Julia-1 then Laya, each in its own profile), hf, torch mode, 50 cases;
+with MEGALAYA_MODEL=glide, GLiDE-0.4B on its backends (megalaya/core/backends/glide.py).
 The backend (megalaya.core.backends) applies to whichever models run.
 Arguments can come in any order. Pick one model for py-spy / nsys / ncu, or both end up in one profile.
 
@@ -25,7 +26,9 @@ from megalaya.core.inputs import cases
 from megalaya.core.runs import run_dir
 
 args = sys.argv[1:]
-models = [a for a in args if a in LOADERS] or list(LOADERS)
+from megalaya.core.model import GLIDE  # noqa: E402
+
+models = [a for a in args if a in LOADERS] or (["glide"] if GLIDE else ["julia", "laya"])
 backend = next((a for a in args if a in BACKENDS), "hf")
 mode = "plain" if "plain" in args else "torch"
 n = next((int(a) for a in args if a.isdigit()), 50)

@@ -11,17 +11,25 @@ uv run python -m megalaya.e2e.julia_cuda_cli [--repeat 3] [--skip-check] [--skip
   per-step-batch-2048), alternated --repeat times so clock drift hits all alike. Per run: accuracy against the labels, the
   latency percentiles julia-cuda reports (wall: parse to result; GPU: embed to logits), and
   agreement with the first per-step run, and the clocks and throttling NVML saw during it (a
-  laptop GPU can slow down mid-run even with its SM clock locked).
+  laptop GPU can slow down mid-run even with its SM clock locked; MEGALAYA_COOL=<C> waits for the GPU
+  to cool to C before each run).
 - `--check`: every step against julia-rs, with limits derived from emulating the kernels.
 - `--time`: every kernel's GPU time, the GEMM configuration sweep, and the layer kernel's
   per-phase profile (its own timestamps), on a 72- and a 363-token request.
 
 Writes runs/<gpu>/julia-cuda/ (or runs/<gpu>/<--out>/): requests.jsonl, labels.jsonl, <mode>-<i>.jsonl and .log,
 check.log, time.log, and summary.json.
+
+With MEGALAYA_MODEL=glide: julia-cuda's GLiDE build (glide-cuda-<tier>) on GLiDE's prompts of the
+same questions, as token ids (its own rendering and tokenizer), into runs/glide/<gpu>/; a question's
+answer is the arg max of its options' logits. Its modes are the per-step kernels, the layer kernel,
+the megakernel and the two -batch modes (no head in the megakernel, no preload); no --check / --time
+(megalaya.checks.glide_check checks it against the reference instead).
 """
 
 import argparse
 import json
+import os
 import re
 import subprocess
 import sys
@@ -29,6 +37,7 @@ import time
 
 from megalaya.core import inputs, julia
 from megalaya.core.julia_cuda import DIST, tier
+from megalaya.core.model import GLIDE
 from megalaya.core.runs import run_dir
 from megalaya.forward.bench import Clocks, Energy
 
@@ -44,9 +53,29 @@ MODES = {
     # the batches' own times (the latency) are in summary.json's batch_wall / batch_gpu.
     "per-step-batch": ["--batch-concat", "--batch-rows", "{rows}"],
     "layer-batch": ["--layer-fused", "--batch-concat", "--batch-rows", "{rows}"],
+    "mega-batch": ["--mega", "--batch-concat", "--batch-rows", "{rows}"],
 }
 BATCH_ROWS = 4096
 PROTOCOL = ["--max-length", "1024", "--head-length", "512"]
+GLIDE_MODES = ["per-step", "layer", "mega", "per-step-batch", "layer-batch", "mega-batch"]
+GLIDE_PROTOCOL = ["--max-length", "1024"]  # GLiDE's prompts here are 186-669 tokens
+
+
+def glide_requests_and_labels():
+    """GLiDE requests ({"ids": [...]}, one question each) and labels (option keys in GLiDE's order,
+    the gold key), in the questions' order."""
+    from megalaya.core import glide
+
+    engine = glide.load_engine(device="cpu")  # only its prompt rendering and tokenizer
+    rows, labels = [], []
+    for case in inputs.cases():
+        qs, gold = json.loads(case["questions"]), json.loads(case["gold"])
+        entries, _ = engine._prepare({"state": json.loads(case["state"]), "questions": qs})
+        ids = engine.tokenizer([e[3] for e in entries])["input_ids"]
+        for (qid, kind, keys, _), x in zip(entries, ids):
+            rows.append({"ids": x})
+            labels.append(dict(type=kind, keys=keys, gold=str(gold[qid]["label"])))
+    return rows, labels
 
 
 def requests_and_labels():
@@ -90,6 +119,25 @@ def batch_stats(log):
     return out
 
 
+def cool():
+    """With MEGALAYA_COOL=<C>, waits (at most 10 min) until the GPU is at or below C before a run,
+    so every mode starts from the same temperature (a laptop GPU heats up over consecutive runs and
+    throttles its clock, lock or not)."""
+    target = os.environ.get("MEGALAYA_COOL")
+    if not target:
+        return None
+    import pynvml
+
+    from megalaya.core.runs import nvml_handle
+
+    h, t0 = nvml_handle(), time.perf_counter()
+    while (t := pynvml.nvmlDeviceGetTemperature(h, pynvml.NVML_TEMPERATURE_GPU)) > int(target):
+        if time.perf_counter() - t0 > 600:
+            break
+        time.sleep(2)
+    return dict(start_temp_c=t, cooled_s=round(time.perf_counter() - t0, 1))
+
+
 def argmax(p):
     return max(range(len(p)), key=p.__getitem__)
 
@@ -110,13 +158,22 @@ def main():
 
     import torch
 
-    binary = DIST / f"julia-cuda-{tier(torch.cuda.get_device_capability(0))}"
+    name_ = "glide-cuda" if GLIDE else "julia-cuda"
+    binary = DIST / f"{name_}-{tier(torch.cuda.get_device_capability(0))}"
     if not binary.exists():
-        sys.exit(f"no {binary}: scripts/julia_cuda.py fetch (or build)")
-    model = julia.checkpoint()
+        sys.exit(f"no {binary}: scripts/julia_cuda.py fetch (or build; `make dist MODEL=glide` for GLiDE)")
+    if GLIDE:
+        from megalaya.core import glide
+
+        model, protocol = glide.checkpoint(), GLIDE_PROTOCOL
+        rows, labels = glide_requests_and_labels()
+        if args.out == "julia-cuda":
+            args.out = "glide-cuda"
+    else:
+        model, protocol = julia.checkpoint(), PROTOCOL
+        rows, labels = requests_and_labels()
     out = run_dir(args.out)
     out.mkdir(parents=True, exist_ok=True)
-    rows, labels = requests_and_labels()
     req = out / "requests.jsonl"
     req.write_text("".join(json.dumps(r) + "\n" for r in rows))
     (out / "labels.jsonl").write_text("".join(json.dumps(l) + "\n" for l in labels))
@@ -125,6 +182,8 @@ def main():
     modes = {}
     for m, fl in MODES.items():
         if args.modes and m not in args.modes.split(","):
+            continue
+        if GLIDE and m not in GLIDE_MODES:
             continue
         if "{rows}" not in " ".join(fl):
             modes[m] = fl
@@ -139,9 +198,10 @@ def main():
     for i in range(args.repeat):
         for mode, flags in modes.items():
             name = f"{mode}-{i + 1}"
+            cooled = cool()
             t = time.perf_counter()
             with req.open() as stdin, (out / f"{name}.jsonl").open("w") as stdout, Clocks() as clocks:
-                p = subprocess.run([str(binary), str(model), *PROTOCOL, *flags], stdin=stdin,
+                p = subprocess.run([str(binary), str(model), *protocol, *flags], stdin=stdin,
                                    stdout=stdout, stderr=subprocess.PIPE, text=True)
             state = Energy().state()
             log = p.stderr
@@ -149,14 +209,17 @@ def main():
             if p.returncode:
                 sys.exit(f"{name} failed:\n{log[-2000:]}")
             results = [json.loads(l) for l in (out / f"{name}.jsonl").open()]
-            pred = [argmax(r["probabilities"]) for r in results]
+            if GLIDE:  # the readout's logits; a question's options are the first len(keys)
+                pred = [argmax(r["logits"][: len(l["keys"])]) for r, l in zip(results, labels)]
+            else:
+                pred = [argmax(r["probabilities"]) for r in results]
             correct = sum(l["keys"][k] == l["gold"] for l, k in zip(labels, pred))
             first = first or pred
             if i and not args.keep_results:
                 (out / f"{name}.jsonl").unlink()  # round 1's are kept, for scoring
             run = dict(mode=mode, run=i + 1, correct=correct, same_as_first_per_step=sum(a == b for a, b in zip(pred, first)),
                        wall=latency(log, "wall"), gpu=latency(log, "GPU"), seconds=time.perf_counter() - t,
-                       clocks=clocks.summary(), **batch_stats(log), **state)
+                       clocks=clocks.summary(), **batch_stats(log), **state, **(cooled or {}))
             summary["runs"].append(run)
             c = run["clocks"] or {}
             print(f"{name:12s} {correct}/{len(rows)} correct; GPU {run['gpu']}; wall {run['wall']}; "
@@ -173,7 +236,7 @@ def main():
             print(f"GPU mean: per-step {a:.3f} ms, {mode} {b:.3f} ms ({(a / b - 1) * 100:+.1f}%)")
 
     for flag, skip in (("--check", args.skip_check), ("--time", args.skip_time)):
-        if skip:
+        if skip or GLIDE:
             continue
         p = subprocess.run([str(binary), str(model), flag], capture_output=True, text=True)
         (out / f"{flag[2:]}.log").write_text(p.stdout + p.stderr)
