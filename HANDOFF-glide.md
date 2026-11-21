@@ -17,8 +17,10 @@ they are 4% behind (table below).
 
 ## Repository layout on this branch
 
-- `kernels/julia-cuda/` is **vendored** on this branch: plain files, not a submodule. (On
-  `main` it is a submodule pointing at github.com/arnu515/julia-cuda.) The kernels are Rust
+- `kernels/julia-cuda/` is a submodule: github.com/arnu515/julia-cuda, branch `glide`.
+  megaLaya's `glide` branch pins it at the commit with all this work. The repo is private, so
+  your GitHub account needs access to it. Commit kernel changes there, on its `glide` branch,
+  and push that first. Then commit the new submodule pointer in megaLaya. The kernels are Rust
   compiled to PTX with cuda-oxide, under `kernels/julia-cuda/kernels/src/`. The host side is
   `kernels/julia-cuda/src/`.
   - `kernels/src/gemm.rs`: the tensor-core GEMM main loop, tiles and rasterization.
@@ -49,7 +51,8 @@ You need an NVIDIA GPU (sm_75 or newer), nix with flakes, and uv.
 
 ```sh
 git clone git@github.com:kushagra1310/megaLaya.git && cd megaLaya && git checkout glide
-git submodule update --init kernels/julia-rs
+git submodule update --init          # kernels/julia-cuda (needs access) and kernels/julia-rs
+git -C kernels/julia-cuda switch glide  # the submodule checks out detached; switch before committing
 cd kernels/julia-cuda
 nix develop -c make dist MODEL=glide ARCH=80   # ARCH: 75 (Turing), 80 (Ampere), 89 (Ada), 120 (Blackwell)
 # -> dist/glide-cuda-sm_80, dist/libglide_cuda-sm_80.so; Julia-1: drop MODEL=glide
