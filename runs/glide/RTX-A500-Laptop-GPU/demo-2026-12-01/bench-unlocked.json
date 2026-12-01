@@ -1,0 +1,43 @@
+{
+  "host": {
+    "render_ms": 0.06504278124452867,
+    "tokenize_ms": 1.1680237812470295
+  },
+  "rows": [
+    {
+      "backend": "engine per-step batched",
+      "wall_ms": 89.70017650017326,
+      "gpu_ms": 87.37024307250977
+    },
+    {
+      "backend": "engine per-step",
+      "wall_ms": 147.67556949982463,
+      "gpu_ms": 145.73004913330078
+    },
+    {
+      "backend": "engine layer batched",
+      "wall_ms": 111.8230104993927,
+      "gpu_ms": 109.64019012451172
+    },
+    {
+      "backend": "engine layer",
+      "wall_ms": 148.08408950011653,
+      "gpu_ms": 145.84832000732422
+    },
+    {
+      "backend": "engine mega batched",
+      "wall_ms": 121.0323844998129,
+      "gpu_ms": 118.97549057006836
+    },
+    {
+      "backend": "engine mega",
+      "wall_ms": 151.02732700006527,
+      "gpu_ms": 148.91320037841797
+    },
+    {
+      "backend": "GLiDE runtime bf16",
+      "wall_ms": 176.66396750018976,
+      "gpu_ms": null
+    }
+  ]
+}
