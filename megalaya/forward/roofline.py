@@ -1,4 +1,4 @@
-"""Work and traffic of one Julia-1 forward, and the hardware floor it implies.
+"""Work and traffic of one Julia-1 (or GLiDE-0.4B: MEGALAYA_MODEL=glide) forward, and the hardware floor it implies.
 
 uv run python -m megalaya.forward.roofline [--batch 1] [--tflops X --gbps Y] [--save]
 
@@ -12,12 +12,30 @@ import json
 
 import torch
 
-from megalaya.core.julia import encoder_config, head_config
+from megalaya.core.model import GLIDE
 
 SEQ_LENS = (128, 512, 1024)
 
 
 def shapes():
+    if GLIDE:  # Ettin-400M (ModernBERT's older config keys) and a 255-way readout on one row
+        from megalaya.core.glide import encoder_config
+
+        enc = encoder_config()
+        every = enc["global_attn_every_n_layers"]
+        return dict(
+            d=enc["hidden_size"],
+            ff=enc["intermediate_size"],
+            vocab=enc["vocab_size"],
+            layer_types=["full_attention" if i % every == 0 else "sliding_attention"
+                         for i in range(enc["num_hidden_layers"])],
+            window=enc["local_attention"],
+            head_layers=0,
+            head_ff=0,
+            readout=255,
+        )
+    from megalaya.core.julia import encoder_config, head_config
+
     enc, head = encoder_config(), head_config()
     d, ff = enc["hidden_size"], enc["intermediate_size"]
     return dict(
@@ -51,6 +69,10 @@ def work(n, batch=1):
         flops += proj + dense_attn
         useful += proj + dense_attn
         weights += 4 * d * d + 2 * d * s["head_ff"]
+    if s.get("readout"):  # GLiDE: one row per question through the readout
+        flops += 2 * batch * d * s["readout"]
+        useful += 2 * batch * d * s["readout"]
+        weights += d * s["readout"]
     return flops, useful, 2 * weights, 2 * t * d
 
 

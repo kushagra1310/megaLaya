@@ -1,0 +1,227 @@
+Fetching 25 files:   0%|          | 0/25 [00:00<?, ?it/s]Fetching 25 files: 100%|██████████| 25/25 [00:00<00:00, 1811.11it/s]
+
+== GPU: NVIDIA L40S, 575.57.08, 375 MHz, 2520 MHz, 350.00 W  (09:50:03)
+engine /scratch/kushagra/megaLaya/kernels/julia-cuda/dist/libglide_cuda-sm_89.so, cli /scratch/kushagra/megaLaya/kernels/julia-cuda/dist/glide-cuda-sm_89, results /scratch/kushagra/megaLaya/runs/glide/L40S/diag-2026-12-03
+   GPU 1: 0 other compute processes, max utilization 0% over 10 s
+
+== 1. latency, one process per backend (100 iterations, N 128/256/512/1024, B 1)  (09:50:13)
+   GPU 1: 0 other compute processes, max utilization 0% over 10 s
+compile-graphs     -   128   1    2.563 (2.554-2.574)   2.718    2.587   470.3 264.8  2520 (2520-2520)  9001 (9001-9001)  -
+compile-graphs     -   256   1    2.873 (2.868-2.882)   2.965    2.894   788.5 342.9  2505 (2370-2520)  9001 (9001-9001)  sw_power_cap
+compile-graphs     -   512   1    4.126 (4.114-4.136)   4.254    4.150  1301.1 367.5  2460 (2325-2505)  9001 (9001-9001)  sw_power_cap
+compile-graphs     -  1024   1    7.185 (7.175-7.195)   7.286    7.205  2174.9 315.9  2205 (1125-2490)  9001 (9001-9001)  sw_power_cap
+   GPU 1: 0 other compute processes, max utilization 0% over 10 s
+unfused            -   128   1    1.742 (1.740-1.745)   1.809    1.756   676.0 388.7  2520 (2415-2520)  9001 (9001-9001)  sw_power_cap
+unfused            -   256   1    2.123 (2.120-2.126)   2.148    2.136   683.0 322.9  2355 (2310-2460)  9001 (9001-9001)  sw_power_cap
+unfused            -   512   1    3.470 (3.463-3.480)   3.538    3.484   911.2 263.4  2160 (1065-2505)  9001 (9001-9001)  sw_power_cap
+unfused            -  1024   1    6.209 (6.204-6.215)   6.263    6.222  1916.6 311.8   1830 (907-2340)  9001 (9001-9001)  sw_power_cap
+   GPU 1: 0 other compute processes, max utilization 0% over 10 s
+fused              3   128   1    1.882 (1.878-1.909)   2.014    1.900   647.8 353.9  2520 (2520-2520)  9001 (9001-9001)  -
+fused              3   256   1    2.471 (2.468-2.475)   2.526    2.483   994.9 406.8  2295 (2265-2460)  9001 (9001-9001)  sw_power_cap
+fused              3   512   1    4.067 (4.042-4.082)   4.134    4.079  1555.9 384.6  2100 (1050-2490)  9001 (9001-9001)  sw_power_cap
+fused              3  1024   1    6.452 (6.445-6.455)   6.483    6.464  1954.5 303.9   1995 (990-2205)  9001 (9001-9001)  sw_power_cap
+   GPU 1: 0 other compute processes, max utilization 0% over 10 s
+mega               4   128   1    1.875 (1.861-1.893)   2.020    1.890   596.2 320.9  2520 (1260-2520)  9001 (9001-9001)  -
+mega               4   256   1    2.474 (2.472-2.477)   2.485    2.487  1020.9 414.1  2295 (2280-2370)  9001 (9001-9001)  sw_power_cap
+mega               4   512   1    4.109 (4.105-4.114)   4.189    4.121  1246.1 306.7  2115 (2100-2265)  9001 (9001-9001)  sw_power_cap
+mega               4  1024   1    6.428 (6.425-6.431)   6.462    6.440  1984.6 309.2  2010 (1005-2100)  9001 (9001-9001)  sw_power_cap
+
+== 2. every GEMM configuration and the layer kernel's plans (glide-cuda --sweep)  (09:53:20)
+   GPU 1: 0 other compute processes, max utilization 0% over 10 s
+   exit 0 (75 lines)
+
+== 3. end-to-end requests per path (GPU latency on stderr)  (09:54:35)
+-- req_short per-step
+model: 28 layers, hidden 1024, intermediate 2624, max length 1024 (3264 ms to load)
+40 requests, 222 tokens on average (150–295); the first took 2.4 ms (wall, loading the kernels)
+  per request, wall (parse, tokenize, upload, run, download): mean 2.402, p50 2.443, p90 2.654, p99 2.844, max 2.844 ms
+  per request, GPU (embed to logits):                         mean 2.352, p50 2.394, p90 2.602, p99 2.796, max 2.796 ms
+-- req_short --layer-fused
+model: 28 layers, hidden 1024, intermediate 2624, max length 1024 (3565 ms to load)
+40 requests, 222 tokens on average (150–295); the first took 2.4 ms (wall, loading the kernels)
+  per request, wall (parse, tokenize, upload, run, download): mean 2.345, p50 2.379, p90 2.510, p99 4.161, max 4.161 ms
+  per request, GPU (embed to logits):                         mean 2.252, p50 2.329, p90 2.455, p99 2.472, max 2.472 ms
+-- req_short --mega
+model: 28 layers, hidden 1024, intermediate 2624, max length 1024 (3382 ms to load)
+40 requests, 222 tokens on average (150–295); the first took 2.3 ms (wall, loading the kernels)
+  per request, wall (parse, tokenize, upload, run, download): mean 2.340, p50 2.397, p90 2.560, p99 2.581, max 2.581 ms
+  per request, GPU (embed to logits):                         mean 2.290, p50 2.347, p90 2.508, p99 2.523, max 2.523 ms
+-- req_370x120 per-step
+model: 28 layers, hidden 1024, intermediate 2624, max length 1024 (3509 ms to load)
+120 requests, 370 tokens on average (370–370); the first took 3.1 ms (wall, loading the kernels)
+  per request, wall (parse, tokenize, upload, run, download): mean 3.096, p50 3.115, p90 3.126, p99 3.132, max 3.137 ms
+  per request, GPU (embed to logits):                         mean 3.045, p50 3.065, p90 3.075, p99 3.081, max 3.084 ms
+-- req_370x120 --layer-fused
+model: 28 layers, hidden 1024, intermediate 2624, max length 1024 (3428 ms to load)
+120 requests, 370 tokens on average (370–370); the first took 3.1 ms (wall, loading the kernels)
+  per request, wall (parse, tokenize, upload, run, download): mean 2.855, p50 2.853, p90 2.863, p99 2.889, max 3.877 ms
+  per request, GPU (embed to logits):                         mean 2.794, p50 2.800, p90 2.810, p99 2.834, max 2.839 ms
+-- req_370x120 --mega
+model: 28 layers, hidden 1024, intermediate 2624, max length 1024 (3504 ms to load)
+120 requests, 370 tokens on average (370–370); the first took 3.2 ms (wall, loading the kernels)
+  per request, wall (parse, tokenize, upload, run, download): mean 2.922, p50 2.925, p90 2.935, p99 2.942, max 3.533 ms
+  per request, GPU (embed to logits):                         mean 2.860, p50 2.872, p90 2.881, p99 2.886, max 2.888 ms
+
+== 4. nsys timelines (launch gaps), if nsys exists  (09:54:58)
+WARNING: Device-side CUDA Event completion trace is currently enabled.
+         This may increase runtime overhead and the likelihood of false
+         dependencies across CUDA Streams. If you wish to avoid this, please
+         disable the feature with --cuda-event-trace=false.
+WARNING: CPU IP/backtrace sampling not supported, disabling.
+Try the 'nsys status --environment' command to learn more.
+
+WARNING: CPU context switch tracing not supported, disabling.
+Try the 'nsys status --environment' command to learn more.
+
+Fetching 25 files:   0%|          | 0/25 [00:00<?, ?it/s]Fetching 25 files: 100%|██████████| 25/25 [00:00<00:00, 2308.77it/s]
+backend         step     N   B        gpu ms (95% CI)     p95  wall ms      mJ     W  SM MHz (min-max) mem MHz (min-max)  throttle
+/scratch/kushagra/megaLaya/.venv/lib/python3.14/site-packages/torch/_dynamo/variables/functions.py:2762: UserWarning: Dynamo detected a call to a `functools.lru_cache`-wrapped function at 'modeling_modernbert.py:742'. Dynamo ignores the cache wrapper and directly traces the wrapped function. Silent incorrectness is only a *potential* risk, not something we have observed. Enable TORCH_LOGS=+dynamo for a DEBUG stack trace.
+
+This call originates from:
+  File "/scratch/kushagra/megaLaya/.venv/lib/python3.14/site-packages/transformers/models/modernbert/modeling_modernbert.py", line 742, in _maybe_set_compile
+    self.config.reference_compile = is_triton_available()
+                                    ~~~~~~~~~~~~~~~~~~~^^
+
+  torch._dynamo.utils.warn_once(msg)
+Capture range started in the application.
+Capture range ended in the application.
+Generating '/tmp/nsys-report-73b7.qdstrm'
+[1/1] [0%                          ] compile-graphs_N128_B1.nsys-repProcessing events...
+[1/1] [0%                          ] compile-graphs_N128_B1.nsys-rep[1/1] [11%                         ] compile-graphs_N128_B1.nsys-rep[1/1] [===22%                      ] compile-graphs_N128_B1.nsys-rep[1/1] [======35%                   ] compile-graphs_N128_B1.nsys-rep[1/1] [==========49%               ] compile-graphs_N128_B1.nsys-rep[1/1] [==================75%       ] compile-graphs_N128_B1.nsys-rep[1/1] [========================100%] compile-graphs_N128_B1.nsys-rep[1/1] [========================100%] compile-graphs_N128_B1.nsys-rep
+compile-graphs     -   128   1    2.231 (2.222-2.244)   2.355    2.248  6893.6 3488.0  2520 (2520-2520)  9001 (9001-9001)  -
+wrote /scratch/kushagra/megaLaya/runs/glide/L40S/profiles/bench/20261203-095522.json
+Generated:
+	/scratch/kushagra/megaLaya/runs/glide/L40S/profiles/compile-graphs_N128_B1.nsys-rep
+wrote /scratch/kushagra/megaLaya/runs/glide/L40S/timeline.json compile-graphs_N128_B1 {'forwards': 20, 'kernels': 321.0, 'copies': 0.0, 'math_ms': 1.7055406499999999, 'elementwise_ms': 0.04787985, 'copy_ms': 0.005328}
+WARNING: Device-side CUDA Event completion trace is currently enabled.
+         This may increase runtime overhead and the likelihood of false
+         dependencies across CUDA Streams. If you wish to avoid this, please
+         disable the feature with --cuda-event-trace=false.
+WARNING: CPU IP/backtrace sampling not supported, disabling.
+Try the 'nsys status --environment' command to learn more.
+
+WARNING: CPU context switch tracing not supported, disabling.
+Try the 'nsys status --environment' command to learn more.
+
+Fetching 25 files:   0%|          | 0/25 [00:00<?, ?it/s]Fetching 25 files: 100%|██████████| 25/25 [00:00<00:00, 2021.62it/s]
+backend         step     N   B        gpu ms (95% CI)     p95  wall ms      mJ     W  SM MHz (min-max) mem MHz (min-max)  throttle
+/scratch/kushagra/megaLaya/.venv/lib/python3.14/site-packages/torch/_dynamo/variables/functions.py:2762: UserWarning: Dynamo detected a call to a `functools.lru_cache`-wrapped function at 'modeling_modernbert.py:742'. Dynamo ignores the cache wrapper and directly traces the wrapped function. Silent incorrectness is only a *potential* risk, not something we have observed. Enable TORCH_LOGS=+dynamo for a DEBUG stack trace.
+
+This call originates from:
+  File "/scratch/kushagra/megaLaya/.venv/lib/python3.14/site-packages/transformers/models/modernbert/modeling_modernbert.py", line 742, in _maybe_set_compile
+    self.config.reference_compile = is_triton_available()
+                                    ~~~~~~~~~~~~~~~~~~~^^
+
+  torch._dynamo.utils.warn_once(msg)
+Capture range started in the application.
+Capture range ended in the application.
+Generating '/tmp/nsys-report-06cc.qdstrm'
+[1/1] [0%                          ] compile-graphs_N1024_B1.nsys-repProcessing events...
+[1/1] [0%                          ] compile-graphs_N1024_B1.nsys-rep[1/1] [=15%                        ] compile-graphs_N1024_B1.nsys-rep[1/1] [=====31%                    ] compile-graphs_N1024_B1.nsys-rep[1/1] [========40%                 ] compile-graphs_N1024_B1.nsys-rep[1/1] [===========50%              ] compile-graphs_N1024_B1.nsys-rep[1/1] [==================76%       ] compile-graphs_N1024_B1.nsys-rep[1/1] [==================77%       ] compile-graphs_N1024_B1.nsys-rep[1/1] [========================100%] compile-graphs_N1024_B1.nsys-rep[1/1] [========================100%] compile-graphs_N1024_B1.nsys-rep
+compile-graphs     -  1024   1    7.037 (6.942-7.156)   7.214    7.056  7170.0 1043.6  2445 (1222-2520)  9001 (9001-9001)  -
+wrote /scratch/kushagra/megaLaya/runs/glide/L40S/profiles/bench/20261203-095610.json
+Generated:
+	/scratch/kushagra/megaLaya/runs/glide/L40S/profiles/compile-graphs_N1024_B1.nsys-rep
+wrote /scratch/kushagra/megaLaya/runs/glide/L40S/timeline.json compile-graphs_N1024_B1 {'forwards': 20, 'kernels': 321.0, 'copies': 0.0, 'math_ms': 6.67725375, 'elementwise_ms': 0.05178025, 'copy_ms': 0.0061024}
+WARNING: Device-side CUDA Event completion trace is currently enabled.
+         This may increase runtime overhead and the likelihood of false
+         dependencies across CUDA Streams. If you wish to avoid this, please
+         disable the feature with --cuda-event-trace=false.
+WARNING: CPU IP/backtrace sampling not supported, disabling.
+Try the 'nsys status --environment' command to learn more.
+
+WARNING: CPU context switch tracing not supported, disabling.
+Try the 'nsys status --environment' command to learn more.
+
+Fetching 25 files:   0%|          | 0/25 [00:00<?, ?it/s]Fetching 25 files: 100%|██████████| 25/25 [00:00<00:00, 2582.19it/s]
+backend         step     N   B        gpu ms (95% CI)     p95  wall ms      mJ     W  SM MHz (min-max) mem MHz (min-max)  throttle
+gpu: NVIDIA L40S (sm_89), sm_89 kernels
+julia-cuda: GEMM table: 36 entries and 9 plans from /home/manas/.cache/julia-cuda/gemm-glide-NVIDIA-L40S-142sm-f21c2d8cf0d37709.txt
+Capture range started in the application.
+Capture range ended in the application.
+Generating '/tmp/nsys-report-1a75.qdstrm'
+[1/1] [0%                          ] unfused_N128_B1.nsys-repProcessing events...
+[1/1] [0%                          ] unfused_N128_B1.nsys-rep[1/1] [14%                         ] unfused_N128_B1.nsys-rep[1/1] [====28%                     ] unfused_N128_B1.nsys-rep[1/1] [========41%                 ] unfused_N128_B1.nsys-rep[1/1] [============55%             ] unfused_N128_B1.nsys-rep[1/1] [=====================86%    ] unfused_N128_B1.nsys-rep[1/1] [========================100%] unfused_N128_B1.nsys-rep[1/1] [========================100%] unfused_N128_B1.nsys-rep
+unfused            -   128   1    1.903 (1.894-1.907)   2.000    1.941  6773.9 3743.2  2520 (2520-2520)  9001 (9001-9001)  -
+wrote /scratch/kushagra/megaLaya/runs/glide/L40S/profiles/bench/20261203-095703.json
+Generated:
+	/scratch/kushagra/megaLaya/runs/glide/L40S/profiles/unfused_N128_B1.nsys-rep
+wrote /scratch/kushagra/megaLaya/runs/glide/L40S/timeline.json unfused_N128_B1 {'forwards': 20, 'kernels': 142.0, 'copies': 4.0, 'math_ms': 1.55979095, 'elementwise_ms': 0.0, 'copy_ms': 0.0022271500000000002}
+WARNING: Device-side CUDA Event completion trace is currently enabled.
+         This may increase runtime overhead and the likelihood of false
+         dependencies across CUDA Streams. If you wish to avoid this, please
+         disable the feature with --cuda-event-trace=false.
+WARNING: CPU IP/backtrace sampling not supported, disabling.
+Try the 'nsys status --environment' command to learn more.
+
+WARNING: CPU context switch tracing not supported, disabling.
+Try the 'nsys status --environment' command to learn more.
+
+Fetching 25 files:   0%|          | 0/25 [00:00<?, ?it/s]Fetching 25 files: 100%|██████████| 25/25 [00:00<00:00, 2407.64it/s]
+backend         step     N   B        gpu ms (95% CI)     p95  wall ms      mJ     W  SM MHz (min-max) mem MHz (min-max)  throttle
+gpu: NVIDIA L40S (sm_89), sm_89 kernels
+julia-cuda: GEMM table: 36 entries and 9 plans from /home/manas/.cache/julia-cuda/gemm-glide-NVIDIA-L40S-142sm-f21c2d8cf0d37709.txt
+Capture range started in the application.
+Capture range ended in the application.
+Generating '/tmp/nsys-report-ec4f.qdstrm'
+[1/1] [0%                          ] unfused_N1024_B1.nsys-repProcessing events...
+[1/1] [0%                          ] unfused_N1024_B1.nsys-rep[1/1] [====27%                     ] unfused_N1024_B1.nsys-rep[1/1] [============54%             ] unfused_N1024_B1.nsys-rep[1/1] [=====================86%    ] unfused_N1024_B1.nsys-rep[1/1] [========================100%] unfused_N1024_B1.nsys-rep[1/1] [========================100%] unfused_N1024_B1.nsys-rep
+unfused            -  1024   1    5.628 (5.592-5.694)   6.164    5.655  6075.1 1062.6  2520 (1095-2520)  9001 (9001-9001)  -
+wrote /scratch/kushagra/megaLaya/runs/glide/L40S/profiles/bench/20261203-095744.json
+Generated:
+	/scratch/kushagra/megaLaya/runs/glide/L40S/profiles/unfused_N1024_B1.nsys-rep
+wrote /scratch/kushagra/megaLaya/runs/glide/L40S/timeline.json unfused_N1024_B1 {'forwards': 20, 'kernels': 142.0, 'copies': 4.0, 'math_ms': 5.39095155, 'elementwise_ms': 0.0, 'copy_ms': 0.00249595}
+WARNING: Device-side CUDA Event completion trace is currently enabled.
+         This may increase runtime overhead and the likelihood of false
+         dependencies across CUDA Streams. If you wish to avoid this, please
+         disable the feature with --cuda-event-trace=false.
+WARNING: CPU IP/backtrace sampling not supported, disabling.
+Try the 'nsys status --environment' command to learn more.
+
+WARNING: CPU context switch tracing not supported, disabling.
+Try the 'nsys status --environment' command to learn more.
+
+Fetching 25 files:   0%|          | 0/25 [00:00<?, ?it/s]Fetching 25 files: 100%|██████████| 25/25 [00:00<00:00, 2665.83it/s]
+backend         step     N   B        gpu ms (95% CI)     p95  wall ms      mJ     W  SM MHz (min-max) mem MHz (min-max)  throttle
+gpu: NVIDIA L40S (sm_89), sm_89 kernels
+julia-cuda: GEMM table: 36 entries and 9 plans from /home/manas/.cache/julia-cuda/gemm-glide-NVIDIA-L40S-142sm-f21c2d8cf0d37709.txt
+Capture range started in the application.
+Capture range ended in the application.
+Generating '/tmp/nsys-report-112e.qdstrm'
+[1/1] [0%                          ] mega_N128_B1.nsys-repProcessing events...
+[1/1] [0%                          ] mega_N128_B1.nsys-rep[1/1] [=========43%                ] mega_N128_B1.nsys-rep[1/1] [=====================86%    ] mega_N128_B1.nsys-rep[1/1] [======================92%   ] mega_N128_B1.nsys-rep[1/1] [========================100%] mega_N128_B1.nsys-rep[1/1] [========================100%] mega_N128_B1.nsys-rep
+mega               4   128   1    1.789 (1.788-1.793)   1.818    1.801  4275.3 2246.0  2520 (2520-2520)  9001 (9001-9001)  -
+wrote /scratch/kushagra/megaLaya/runs/glide/L40S/profiles/bench/20261203-095824.json
+Generated:
+	/scratch/kushagra/megaLaya/runs/glide/L40S/profiles/mega_N128_B1.nsys-rep
+wrote /scratch/kushagra/megaLaya/runs/glide/L40S/timeline.json mega_N128_B1 {'forwards': 20, 'kernels': 2.0, 'copies': 4.0, 'math_ms': 1.7160589499999999, 'elementwise_ms': 0.0, 'copy_ms': 0.0022095500000000002}
+WARNING: Device-side CUDA Event completion trace is currently enabled.
+         This may increase runtime overhead and the likelihood of false
+         dependencies across CUDA Streams. If you wish to avoid this, please
+         disable the feature with --cuda-event-trace=false.
+WARNING: CPU IP/backtrace sampling not supported, disabling.
+Try the 'nsys status --environment' command to learn more.
+
+WARNING: CPU context switch tracing not supported, disabling.
+Try the 'nsys status --environment' command to learn more.
+
+Fetching 25 files:   0%|          | 0/25 [00:00<?, ?it/s]Fetching 25 files: 100%|██████████| 25/25 [00:00<00:00, 2497.14it/s]
+backend         step     N   B        gpu ms (95% CI)     p95  wall ms      mJ     W  SM MHz (min-max) mem MHz (min-max)  throttle
+gpu: NVIDIA L40S (sm_89), sm_89 kernels
+julia-cuda: GEMM table: 36 entries and 9 plans from /home/manas/.cache/julia-cuda/gemm-glide-NVIDIA-L40S-142sm-f21c2d8cf0d37709.txt
+Capture range started in the application.
+Capture range ended in the application.
+Generating '/tmp/nsys-report-2969.qdstrm'
+[1/1] [0%                          ] mega_N1024_B1.nsys-repProcessing events...
+[1/1] [0%                          ] mega_N1024_B1.nsys-rep[1/1] [=========43%                ] mega_N1024_B1.nsys-rep[1/1] [=====================87%    ] mega_N1024_B1.nsys-rep[1/1] [======================92%   ] mega_N1024_B1.nsys-rep[1/1] [=======================93%  ] mega_N1024_B1.nsys-rep[1/1] [========================100%] mega_N1024_B1.nsys-rep[1/1] [========================100%] mega_N1024_B1.nsys-rep
+mega               4  1024   1    6.305 (5.913-6.427)   6.483    6.325  8036.0 1286.8   2280 (990-2520)  9001 (9001-9001)  sw_power_cap
+wrote /scratch/kushagra/megaLaya/runs/glide/L40S/profiles/bench/20261203-095904.json
+Generated:
+	/scratch/kushagra/megaLaya/runs/glide/L40S/profiles/mega_N1024_B1.nsys-rep
+wrote /scratch/kushagra/megaLaya/runs/glide/L40S/timeline.json mega_N1024_B1 {'forwards': 20, 'kernels': 2.0, 'copies': 4.0, 'math_ms': 6.0607732, 'elementwise_ms': 0.0, 'copy_ms': 0.0025551999999999997}
+
+== 5. engine per-kernel GPU time (torch profiler flame data)  (09:59:21)
+   GPU 1: 0 other compute processes, max utilization 0% over 10 s
+
+== done: tar czf ~/diag.tar.gz /scratch/kushagra/megaLaya/runs/glide/L40S/diag-2026-12-03  (10:00:33)
+EXIT 0

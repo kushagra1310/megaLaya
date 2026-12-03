@@ -10,6 +10,7 @@ runs/<gpu>/
   plots/              megalaya.e2e.plots
   profiles/           nsys / ncu / torch.profiler output (git-ignored, large)
 runs/summary.md, runs/roofline.png megalaya.forward.compare, across all GPUs
+runs/glide/...      the same for GLiDE-0.4B (MEGALAYA_MODEL=glide, megalaya/core/model.py)
 
 <gpu> is the device name of the first visible CUDA device ("RTX-A500-Laptop-GPU"). Set
 MEGALAYA_RUN=runs/<gpu> to point the harness at a collected run on a machine without that GPU.
@@ -19,7 +20,10 @@ import os
 import re
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[2] / "runs"  # works from any directory
+RUNS = Path(__file__).resolve().parents[2] / "runs"  # works from any directory
+# Julia-1's results are runs/<gpu>/; another model's (MEGALAYA_MODEL, megalaya.core.model) are
+# runs/<model>/<gpu>/, laid out the same.
+ROOT = RUNS / "glide" if os.environ.get("MEGALAYA_MODEL") == "glide" else RUNS
 
 
 def slug(name: str) -> str:

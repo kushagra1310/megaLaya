@@ -10,7 +10,7 @@ import os
 
 import torch
 
-from .fused import Fused
+from .fused import Fused, _Batched
 
 
 class Mega(Fused):
@@ -22,6 +22,11 @@ class Mega(Fused):
         super().__init__(engine, dtype)
         if self.PRELOAD or os.environ.get("MEGALAYA_MEGA_PRELOAD") == "1":
             self.jc.configure(preload=True)
+
+
+class MegaBatch(_Batched, Mega):
+    """The megakernel on a batch's rows concatenated: one launch for the encoder per batch, then
+    the head's launches per request (the head inside the megakernel is per request)."""
 
 
 class MegaHead(Mega):

@@ -34,19 +34,22 @@ from megalaya.core.runs import ROOT
 COLORS = dict(zip(["hf", "graphs", *BASELINES, "fused", "mega"],
                   ["#2a78d6", "#eb6834", "#1baf7a", "#eda100", "#e87ba4", "#008300", "#6250d6",
                    "#e34948"])) | {"unfused": "#8a8984", "mega-head": "#9c2a24",
-                                  "unfused-batch": "#52514e", "fused-batch": "#004d00"}
+                                  "unfused-batch": "#52514e", "fused-batch": "#004d00",
+                                  "mega-batch": "#6b1a17"}
 NAMES = {"hf": "1 HF runtime", "graphs": "2 CUDA graphs", "hf-bf16": "BF16 weights",
          "graphs-bf16": "BF16 weights + graphs", "compile": "torch.compile",
          "compile-graphs": "torch.compile + graphs", "unfused": "julia-cuda per-step kernels",
          "fused": "3 layer-fused",
          "mega": "4 megakernel", "mega-head": "4 megakernel incl. head",
          "unfused-batch": "julia-cuda per-step kernels, batch as one pass",
-         "fused-batch": "3 layer-fused, batch as one pass"}
+         "fused-batch": "3 layer-fused, batch as one pass",
+         "mega-batch": "4 megakernel, batch as one pass"}
 SHORT = {"hf": "step 1", "graphs": "step 2", "hf-bf16": "bf16", "graphs-bf16": "bf16+graphs",
          "compile": "compile", "compile-graphs": "compile+graphs", "unfused": "per-step kernels",
          "fused": "step 3",
          "mega": "step 4", "mega-head": "step 4 + head",
-         "unfused-batch": "per-step, one pass", "fused-batch": "step 3, one pass"}
+         "unfused-batch": "per-step, one pass", "fused-batch": "step 3, one pass",
+         "mega-batch": "step 4, one pass"}
 SURFACE, INK, INK2, GRID = "#fcfcfb", "#0b0b0b", "#52514e", "#e4e3df"
 # bar order in latency_wall and latency_diff: the PyTorch options, then julia-cuda's kernels, then
 # the batch-as-one-pass variants

@@ -1,6 +1,7 @@
-[submodule "kernels/julia-cuda"]
-	path = kernels/julia-cuda
-	url = https://github.com/arnu515/julia-cuda
 [submodule "kernels/julia-rs"]
 	path = kernels/julia-rs
 	url = https://github.com/arnu515/julia-rs
+[submodule "kernels/julia-cuda"]
+	path = kernels/julia-cuda
+	url = https://github.com/arnu515/julia-cuda
+	branch = glide

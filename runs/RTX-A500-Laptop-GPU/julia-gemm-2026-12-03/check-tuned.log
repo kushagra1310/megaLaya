@@ -1,0 +1,20 @@
+gpu: NVIDIA RTX A500 Laptop GPU (sm_86), sm_80 kernels
+julia-cuda: GEMM table: 36 entries and 9 plans from /home/kushagra-agrawal/Desktop/megaLaya/runs/RTX-A500-Laptop-GPU/julia-gemm-2026-12-03/cache/gemm-julia-NVIDIA-RTX-A500-Laptop-GPU-16sm-1cb3010abf87880b.txt
+                                   vs step 1               vs FP32 (step 1 in brackets)
+backend              N  dlogit  dprob   top-1    dlogit           dprob             top-1
+hf                 128   0.000  0.000  100.0%     1.018  0.222 (0.222)   97.0% ( 97.0%)  ok
+hf                 512   0.000  0.000  100.0%     1.566  0.312 (0.312)   98.0% ( 98.0%)  ok
+hf                1024   0.000  0.000  100.0%     1.569  0.257 (0.257)   99.0% ( 99.0%)  ok
+unfused            128   0.967  0.217   97.0%     0.247  0.027 (0.222)  100.0% ( 97.0%)  ok
+unfused            512   1.644  0.338   98.0%     0.199  0.031 (0.312)  100.0% ( 98.0%)  ok
+unfused           1024   1.378  0.220   99.0%     0.212  0.050 (0.257)  100.0% ( 99.0%)  ok
+fused              128   1.024  0.218   97.0%     0.172  0.030 (0.222)  100.0% ( 97.0%)  ok
+fused              512   1.570  0.341   98.0%     0.226  0.046 (0.312)  100.0% ( 98.0%)  ok
+fused             1024   1.468  0.232   99.0%     0.264  0.050 (0.257)  100.0% ( 99.0%)  ok
+mega               128   0.967  0.207   97.0%     0.289  0.045 (0.222)  100.0% ( 97.0%)  ok
+mega               512   1.615  0.370   98.0%     0.247  0.058 (0.312)  100.0% ( 98.0%)  ok
+mega              1024   1.466  0.208   99.0%     0.207  0.050 (0.257)  100.0% ( 99.0%)  ok
+unfused-batch      128   0.990  0.218   98.0%     0.231  0.044 (0.222)   99.0% ( 97.0%)  ok
+unfused-batch      512   1.578  0.391   98.0%     0.307  0.079 (0.312)  100.0% ( 98.0%)  ok
+unfused-batch     1024   1.279  0.185   99.0%     0.310  0.072 (0.257)  100.0% ( 99.0%)  ok
+wrote /home/kushagra-agrawal/Desktop/megaLaya/runs/RTX-A500-Laptop-GPU/julia-gemm-2026-12-03/check-tuned/check.json

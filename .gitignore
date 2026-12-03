@@ -12,3 +12,12 @@ runs/*/smoke/
 /results/
 /profiles/
 /plots/
+
+# GLiDE results sit one level deeper (runs/glide/<gpu>/)
+runs/**/profiles/
+runs/**/smoke/
+
+# server result archives (extracted into runs/) and locally built engine binaries
+/*.tar.gz
+/libjulia_cuda-*.so
+/julia-cuda-sm_*

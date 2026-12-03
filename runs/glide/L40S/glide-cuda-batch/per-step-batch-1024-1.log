@@ -1,0 +1,9 @@
+gpu: NVIDIA L40S (sm_89), sm_89 kernels
+model: 28 layers, hidden 1024, intermediate 2624, max length 1024 (2931 ms to load)
+2000 requests, 355 tokens on average (186–669); the first took 1.5 ms (wall, loading the kernels)
+  per request, wall (parse, tokenize, upload, run, download): mean 2.581, p50 2.700, p90 3.392, p99 4.602, max 5.079 ms
+  per request, GPU (embed to logits):                         mean 2.567, p50 2.683, p90 3.375, p99 4.585, max 5.060 ms
+  batches: 860 after the first, 2.3 requests and 827 rows each on average (largest 1024 rows)
+  per batch, wall:                                           mean 5.995, p50 5.969, p90 6.775, p99 6.834, max 6.882 ms
+  per batch, GPU:                                            mean 5.962, p50 5.932, p90 6.742, p99 6.801, max 6.856 ms
+  throughput: 389 requests/s on the GPU, 387 requests/s wall; 7.21 µs per row on the GPU

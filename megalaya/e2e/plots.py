@@ -38,10 +38,16 @@ NAMES = {"julia": "Julia-1", "laya": "Laya (base)", "ettin": "Ettin", "julia-gra
          "julia-unfused": "Julia-1 · julia-cuda per-step", "julia-fused": "Julia-1 · julia-cuda layer kernel",
          "julia-mega": "Julia-1 · julia-cuda megakernel",
          "julia-mega-head": "Julia-1 · julia-cuda megakernel incl. head"}
+# GLiDE-0.4B (MEGALAYA_MODEL=glide: runs/glide/<gpu>/): its runtime and its backends, the same slots
+MODELS |= {"glide": "#2a78d6", "glide-graphs": "#1baf7a", "glide-unfused": "#eda100",
+           "glide-fused": "#e87ba4", "glide-mega": "#e34948"}
+NAMES |= {"glide": "GLiDE-0.4B", "glide-graphs": "GLiDE-0.4B · CUDA graphs",
+          "glide-unfused": "GLiDE-0.4B · julia-cuda per-step", "glide-fused": "GLiDE-0.4B · julia-cuda layer kernel",
+          "glide-mega": "GLiDE-0.4B · julia-cuda megakernel"}
 # each model on its own runtime: the confusion matrices skip the other backends, whose predictions
-# match Julia-1's own up to a few rounding flips
-OWN_RUNTIME = ("julia", "laya", "ettin")
-FLAME_COLORS = {"julia": "blue", "laya": "orange", "ettin": "green"}  # flamegraph.pl palettes, matching MODELS
+# match the model's own up to a few rounding flips
+OWN_RUNTIME = ("julia", "laya", "ettin", "glide")
+FLAME_COLORS = {"julia": "blue", "laya": "orange", "ettin": "green", "glide": "blue"}  # flamegraph.pl palettes, matching MODELS
 BACKEND_NAMES = {
     "hf": "HF eager",
     "graphs": "CUDA graphs",
@@ -54,6 +60,9 @@ BACKEND_NAMES = {
     "graphs-bf16": "BF16 weights + CUDA graphs (baseline)",
     "compile": "torch.compile (baseline)",
     "compile-graphs": "torch.compile + CUDA graphs (baseline)",
+    "unfused-batch": "julia-cuda per-step kernels, batch as one pass",
+    "fused-batch": "julia-cuda layer kernel, batch as one pass",
+    "mega-batch": "julia-cuda megakernel, batch as one pass",
 }
 SURFACE, INK, INK2, GRID = "#fcfcfb", "#0b0b0b", "#52514e", "#e4e3df"
 # confusion-matrix shades in each model's hue
@@ -63,6 +72,7 @@ CMAPS = {
         "julia": ["#fcfcfb", "#cde2fb", "#6da7ec", "#2a78d6", "#184f95", "#0d366b"],
         "laya": ["#fcfcfb", "#fbdcc9", "#f4a576", "#eb6834", "#b4461a", "#6e2709"],
         "ettin": ["#fcfcfb", "#c9eedd", "#71d1a8", "#1baf7a", "#117a52", "#094a31"],
+        "glide": ["#fcfcfb", "#cde2fb", "#6da7ec", "#2a78d6", "#184f95", "#0d366b"],
     }.items()
 }
 

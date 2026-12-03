@@ -1,9 +1,10 @@
 """Zero-shot typed-decisions test split, same inputs and scoring for every model.
 
-Run from the repo root: uv run python -m megalaya.e2e.eval_typed [julia] [laya] [--backend hf,fused]
+Run from the repo root: uv run python -m megalaya.e2e.eval_typed [julia] [laya] [glide] [--backend hf,fused]
                                                                      [--data jevbench]
 Default: Julia-1 only, on its own runtime (hf). Laya (the proposal's original model) is kept as
-a comparison point. --backend runs the model's forward through megalaya.core.backends instead
+a comparison point; GLiDE-0.4B (megalaya/core/glide.py) is the larger model the kernels are being
+ported to, on its own runtime only for now. --backend runs the model's forward through megalaya.core.backends instead
 (e.g. fused: step 3); the results are named <model>-<backend> unless the backend is hf.
 Writes per-question predictions + per-case latency to runs/<gpu>/eval/<name>.jsonl,
 and the GPU / protocol used to runs/<gpu>/eval/<name>.meta.json.
@@ -22,6 +23,7 @@ from types import SimpleNamespace
 
 import torch
 
+from megalaya.core import glide as glide_ckpt
 from megalaya.core import inputs, jevbench
 from megalaya.core import julia as julia_ckpt
 from megalaya.core import laya as laya_ckpt
@@ -65,6 +67,26 @@ def load_julia(backend="hf", data="typed"):
     if backend != "hf":  # hf is the engine's own eager forward
         engine.forward = backend_forward(engine.model, backend)
     return lambda state, qs: engine.predict(state=state, questions=qs)
+
+
+def load_glide(backend="hf", data="typed"):
+    """GLiDE's own runtime (pinned revision, bf16, 7,999-token prompts; same request format).
+    With another backend (megalaya/core/backends/glide.py) only its network call changes: the
+    runtime still renders, tokenizes and micro-batches the questions (left-padded), and each
+    micro-batch's forward runs on the backend (julia-cuda: each row's real tokens, unpadded)."""
+    model = glide_ckpt.load_engine()
+    if backend != "hf":
+        from megalaya.core.backends import glide as glide_backends
+
+        b = glide_backends.BACKENDS[backend](model)
+
+        def network(input_ids, padding, pixel_values=None, image_grid_thw=None):
+            batch = dict(input_ids=input_ids, padding=padding)
+            b.prepare(batch)
+            return b(batch)
+
+        model.network = network
+    return lambda state, qs: model.decide(state=state, questions=qs)
 
 
 def probs(answer):
@@ -135,6 +157,7 @@ def evaluate(name, decide, backend="hf", data="typed"):
         questions=stats["all"][1],
         julia_revision=julia_ckpt.REVISION,
         laya_revision=laya_ckpt.REVISION,
+        glide_revision=glide_ckpt.REVISION,
         protocol=julia_ckpt.PROTOCOL,
         backend=backend,
         dataset=data,
@@ -147,13 +170,15 @@ def evaluate(name, decide, backend="hf", data="typed"):
             print(f"{key:28s} {c:5d}/{n:<5d} {c / n:.4f}")
 
 
-LOADERS = {"julia": load_julia, "laya": load_laya}
+LOADERS = {"julia": load_julia, "laya": load_laya, "glide": load_glide}
 
 if __name__ == "__main__":
     import argparse
 
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    ap.add_argument("models", nargs="*", default=["julia"], choices=list(LOADERS))
+    from megalaya.core.model import NAME as MODEL
+
+    ap.add_argument("models", nargs="*", default=[MODEL], choices=list(LOADERS))
     ap.add_argument("--backend", default="hf", help="comma list of megalaya.core.backends names")
     ap.add_argument("--data", default="typed", choices=list(DATA), help="typed-decisions test or JevBench public")
     args = ap.parse_args()

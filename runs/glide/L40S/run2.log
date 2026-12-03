@@ -1,0 +1,274 @@
+
+== GPU NVIDIA L40S, 2445 MHz, 9001 MHz, engine /scratch/kushagra/megaLaya/kernels/julia-cuda/dist/libglide_cuda-sm_89.so, results /scratch/kushagra/megaLaya/runs/glide/L40S  (03:15:13)
+
+== environment, roofline peaks  (03:15:13)
+wrote /scratch/kushagra/megaLaya/runs/glide/L40S/env.json
+host                               pkgpu2
+python                             3.14.8
+torch                              2.14.1+cu126
+torch_cuda                         12.6
+cuda_home                          /usr
+nvcc                               Cuda compilation tools, release 12.0, V12.0.140
+gpu                                NVIDIA L40S
+compute_capability                 8.9
+sms                                142
+vram_gib                           44.39
+l2_mib                             96.0
+smem_per_block_optin_kib           99
+smem_per_sm_kib                    100
+features:
+  bf16 tensor cores                True
+  cp.async (LDGSTS)                True
+  mbarrier (arrive/wait)           True
+  fp8 tensor cores                 True
+  TMA + mbarrier expect_tx         False
+  thread-block clusters / DSMEM    False
+wgmma                              False
+uuid                               GPU-4dc32c12-52e7-d133-d641-ac04543af1de
+locked_sm_mhz                      None
+locked_mem_mhz                     None
+clocks_locked                      False
+nvidia_smi:
+  driver                           575.57.08
+  sm_clock                         2445 MHz
+  sm_clock_max                     2520 MHz
+  mem_clock                        9001 MHz
+  mem_clock_max                    9001 MHz
+  power_limit                      350.00 W
+  persistence                      Enabled
+
+NOTE: nvcc older than 12.8 (proposal requirement). `uv sync --group kernels` installs CUDA 13.2 into the venv.
+GPU NVIDIA L40S: measured BF16 GEMM 238.8 TFLOP/s, copy 646 GB/s
+using 238.8 TFLOP/s, 646 GB/s, batch 1
+
+    N   GFLOP  useful weights MB  FLOP/B t_compute ms t_dram ms  bound
+Fetching 25 files:   0%|          | 0/25 [00:00<?, ?it/s]Fetching 25 files: 100%|██████████| 25/25 [00:00<00:00, 2467.41it/s]
+  128    89.7    89.7      686.8     131        0.376     1.064  memory
+  512   381.4   367.0      686.8     534        1.537     1.065  compute
+ 1024   823.0   755.5      686.8    1097        3.163     1.066  compute
+
+ridge point 370 FLOP/B. 'useful' skips masked keys in sliding-window layers; weight traffic assumes each weight is read from DRAM once (the megakernel ideal).
+wrote /scratch/kushagra/megaLaya/runs/glide/L40S/roofline.json
+
+== correctness (timing results are only meaningful if this passes)  (03:15:17)
+Fetching 25 files:   0%|          | 0/25 [00:00<?, ?it/s]Fetching 25 files: 100%|██████████| 25/25 [00:00<00:00, 1965.69it/s]
+gpu: NVIDIA L40S (sm_89), sm_89 kernels
+                                   vs step 1               vs FP32 (step 1 in brackets)
+backend              N  dlogit  dprob   top-1    dlogit           dprob             top-1
+hf                 128   0.000  0.000  100.0%     0.053  0.013 (0.013)  100.0% (100.0%)  ok
+hf                 512   0.000  0.000  100.0%     0.068  0.017 (0.017)  100.0% (100.0%)  ok
+hf                1024   0.000  0.000  100.0%     0.080  0.025 (0.025)  100.0% (100.0%)  ok
+reference          128   0.055  0.015   99.0%     0.041  0.010 (0.013)   99.0% (100.0%)  ok
+reference          512   0.078  0.018  100.0%     0.036  0.009 (0.017)  100.0% (100.0%)  ok
+reference         1024   0.094  0.029  100.0%     0.044  0.011 (0.025)  100.0% (100.0%)  ok
+graphs             128   0.000  0.000  100.0%     0.053  0.013 (0.013)  100.0% (100.0%)  ok
+graphs             512   0.000  0.000  100.0%     0.068  0.017 (0.017)  100.0% (100.0%)  ok
+graphs            1024   0.000  0.000  100.0%     0.080  0.025 (0.025)  100.0% (100.0%)  ok
+unfused            128   0.053  0.013  100.0%     0.007  0.001 (0.013)  100.0% (100.0%)  ok
+unfused            512   0.069  0.018  100.0%     0.009  0.002 (0.017)  100.0% (100.0%)  ok
+unfused           1024   0.080  0.024  100.0%     0.008  0.002 (0.025)  100.0% (100.0%)  ok
+fused              128   0.052  0.013  100.0%     0.005  0.001 (0.013)  100.0% (100.0%)  ok
+fused              512   0.070  0.017  100.0%     0.009  0.002 (0.017)  100.0% (100.0%)  ok
+fused             1024   0.081  0.025  100.0%     0.009  0.003 (0.025)  100.0% (100.0%)  ok
+mega               128   0.053  0.013  100.0%     0.006  0.001 (0.013)  100.0% (100.0%)  ok
+mega               512   0.069  0.016  100.0%     0.009  0.002 (0.017)  100.0% (100.0%)  ok
+mega              1024   0.079  0.024  100.0%     0.009  0.003 (0.025)  100.0% (100.0%)  ok
+unfused-batch      128   0.055  0.013  100.0%     0.006  0.001 (0.013)  100.0% (100.0%)  ok
+unfused-batch      512   0.069  0.016  100.0%     0.009  0.002 (0.017)  100.0% (100.0%)  ok
+unfused-batch     1024   0.076  0.022  100.0%     0.010  0.002 (0.025)  100.0% (100.0%)  ok
+fused-batch        128   0.054  0.013  100.0%     0.005  0.001 (0.013)  100.0% (100.0%)  ok
+fused-batch        512   0.070  0.017  100.0%     0.009  0.002 (0.017)  100.0% (100.0%)  ok
+fused-batch       1024   0.075  0.023  100.0%     0.010  0.002 (0.025)  100.0% (100.0%)  ok
+mega-batch         128   0.053  0.013  100.0%     0.007  0.001 (0.013)  100.0% (100.0%)  ok
+mega-batch         512   0.069  0.017  100.0%     0.011  0.001 (0.017)  100.0% (100.0%)  ok
+mega-batch        1024   0.078  0.023  100.0%     0.010  0.002 (0.025)  100.0% (100.0%)  ok
+wrote /scratch/kushagra/megaLaya/runs/glide/L40S/check.json
+Fetching 25 files:   0%|          | 0/25 [00:00<?, ?it/s]Fetching 25 files: 100%|██████████| 25/25 [00:00<00:00, 1797.48it/s]
+gpu: NVIDIA L40S (sm_89), sm_89 kernels
+60 questions, 189-262 tokens (mean 234)
+reference fp32 vs GLiDE fp32, one at a time: max |dlogit| 3.76e-06, same answer 100.0%
+reference fp32 vs GLiDE fp32, left-padded batch of 16: max |dlogit| 7.33e-06, same answer 100.0%
+reference bf16 vs fp32: max |dlogit| 0.029, mean 0.0077, same answer 98.3%
+  largest |value| per tensor: qkv 23, attn_out 31, wi 100, geglu 9548, mlp_out 42752, stream 42920
+reference f16 vs fp32: max |dlogit| 0.011, mean 0.0019, same answer 100.0%
+  largest |value| per tensor: qkv 22, attn_out 31, wi 100, geglu 9524, mlp_out 43424, stream 43616
+  non-finite logits in 0 questions; f16-stored tensors over 65504: none
+engine: libglide_cuda-sm_89.so (sm_89) on NVIDIA L40S
+engine per-step        vs fp32: max |dlogit| 0.0157, mean 0.0016, same answer 100.0%, GPU 2.447 ms per question ok
+engine layer           vs fp32: max |dlogit| 0.0319, mean 0.0018, same answer 100.0%, GPU 2.326 ms per question ok
+engine mega            vs fp32: max |dlogit| 0.0161, mean 0.0016, same answer 100.0%, GPU 2.336 ms per question ok
+engine per-step-batch  vs fp32: max |dlogit| 0.0158, mean 0.0017, same answer 100.0%, GPU 1.436 ms per question ok
+engine layer-batch     vs fp32: max |dlogit| 0.0158, mean 0.0017, same answer 100.0%, GPU 1.517 ms per question ok
+engine mega-batch      vs fp32: max |dlogit| 0.0173, mean 0.0017, same answer 100.0%, GPU 1.528 ms per question ok
+wrote /scratch/kushagra/megaLaya/runs/glide/L40S/glide_check.json
+
+== forward latency, one shape per process, cooled to 70 C first  (03:16:34)
+hf                 1   128   1 17.367 (17.136-17.432)  18.069   17.393  2135.3 119.0  2520 (2520-2520)  9001 (9001-9001)  -
+hf                 1   512   1 15.467 (15.411-15.525)  16.331   15.487  2498.4 162.4  2520 (1260-2520)  9001 (9001-9001)  -
+hf                 1  1024   1 15.618 (15.604-15.641)  16.085   15.638  3419.0 214.7  2520 (1260-2520)  9001 (9001-9001)  -
+hf                 1   128   5 14.538 (14.513-14.553)  14.763   14.556  2547.5 174.8  2520 (1260-2520)  9001 (9001-9001)  -
+hf                 1   512   5 21.049 (21.033-21.060)  21.164   21.070  6100.9 306.9  2430 (1222-2520)  9001 (9001-9001)  sw_power_cap
+hf                 1  1024   5 38.480 (38.399-38.579)  39.196   38.503 11936.1 319.0  2160 (1042-2355)  9001 (9001-9001)  sw_power_cap
+graphs             2   128   1    2.933 (2.933-2.933)   2.941    2.946   732.5 251.8  2520 (2520-2520)  9001 (9001-9001)  -
+graphs             2   512   1    4.820 (4.819-4.821)   4.832    4.834  1597.1 332.6  2505 (1245-2520)  9001 (9001-9001)  sw_power_cap
+graphs             2  1024   1    7.824 (7.822-7.826)   7.840    7.836  2602.9 333.1  2355 (1177-2385)  9001 (9001-9001)  sw_power_cap
+graphs             2   128   5    4.747 (4.744-4.749)   4.772    4.763  1568.3 331.4  2415 (2400-2460)  9001 (9001-9001)  sw_power_cap
+graphs             2   512   5 15.539 (15.517-15.564)  15.626   15.563  5198.3 332.9  2130 (1050-2205)  9001 (9001-9001)  sw_power_cap
+graphs             2  1024   5 33.063 (33.045-33.093)  33.272   33.078 11103.3 333.6  2070 (1027-2400)  9001 (9001-9001)  sw_power_cap
+compile            -   128   1    2.918 (2.907-2.958)   7.435    2.936   662.7 208.4  2520 (2520-2520)  9001 (9001-9001)  -
+compile            -   512   1    4.243 (4.242-4.247)   5.471    4.262  1277.8 341.6  2505 (1207-2520)  9001 (9001-9001)  sw_power_cap
+compile            -  1024   1    7.166 (7.158-7.177)   7.284    7.186  2309.5 338.9  2325 (1147-2400)  9001 (9001-9001)  sw_power_cap
+compile            -   128   5    3.920 (3.917-3.923)   4.010    3.937  1169.7 339.5  2430 (2310-2460)  9001 (9001-9001)  sw_power_cap
+compile            -   512   5 14.940 (14.923-14.954)  15.042   14.965  4630.7 316.9  2160 (1080-2250)  9001 (9001-9001)  sw_power_cap
+compile            -  1024   5 30.131 (30.113-30.160)  30.303   30.170 10275.7 343.8  2085 (1027-2160)  9001 (9001-9001)  sw_power_cap
+compile-graphs     -   128   1    2.236 (2.234-2.241)   2.287    2.255   581.1 328.5  2520 (2520-2520)  9001 (9001-9001)  -
+compile-graphs     -   512   1    3.972 (3.968-3.975)   4.012    3.989  1332.9 378.8  2370 (1237-2520)  9001 (9001-9001)  sw_power_cap
+compile-graphs     -  1024   1    7.026 (7.016-7.035)   7.135    7.045  2158.2 321.6  2235 (1125-2430)  9001 (9001-9001)  sw_power_cap
+compile-graphs     -   128   5    3.649 (3.644-3.653)   3.688    3.666  1184.7 367.4  2370 (1185-2520)  9001 (9001-9001)  sw_power_cap
+compile-graphs     -   512   5 14.516 (14.504-14.527)  14.640   14.545  4632.6 328.0  2130 (1057-2415)  9001 (9001-9001)  sw_power_cap
+compile-graphs     -  1024   5 30.517 (30.497-30.536)  30.701   30.547 10008.6 330.9  2085 (1035-2370)  9001 (9001-9001)  sw_power_cap
+unfused            -   128   1    1.752 (1.751-1.754)   1.862    1.766   669.5 373.8  2460 (1215-2520)  9001 (9001-9001)  sw_power_cap
+unfused            -   512   1    4.301 (4.293-4.306)   4.326    4.314  1627.6 329.1  2220 (1260-2445)  9001 (9001-9001)  sw_power_cap
+unfused            -  1024   1    5.953 (5.949-5.957)   5.980    5.967  1955.7 268.6  2070 (1035-2505)  9001 (9001-9001)  sw_power_cap
+unfused            -   128   5    8.566 (8.564-8.567)   8.581    8.578  2911.0 338.0  2430 (2415-2475)  9001 (9001-9001)  sw_power_cap
+unfused            -   512   5 21.545 (21.536-21.554)  21.590   21.559  7253.3 335.8  2205 (1252-2505)  9001 (9001-9001)  sw_power_cap
+unfused            -  1024   5 29.900 (29.890-29.916)  29.990   29.915  9427.8 310.0  2040 (1020-2205)  9001 (9001-9001)  sw_power_cap
+fused              3   128   1    1.909 (1.908-1.910)   1.967    1.925   605.0 307.0  2520 (2520-2520)  9001 (9001-9001)  -
+fused              3   512   1    3.952 (3.944-3.960)   3.996    3.965  1385.1 307.5  2130 (1065-2520)  9001 (9001-9001)  sw_power_cap
+fused              3  1024   1    6.436 (6.432-6.439)   6.471    6.449  2027.9 313.8  2040 (1020-2280)  9001 (9001-9001)  sw_power_cap
+fused              3   128   5    9.254 (9.252-9.255)   9.266    9.267  2899.3 312.3  2520 (1260-2520)  9001 (9001-9001)  -
+fused              3   512   5 19.732 (19.700-19.780)  20.223   19.744  6234.9 304.9  2100 (1050-2505)  9001 (9001-9001)  sw_power_cap
+fused              3  1024   5 32.193 (32.178-32.210)  32.342   32.206 10483.0 323.0   1995 (990-2505)  9001 (9001-9001)  sw_power_cap
+mega               4   128   1    1.917 (1.916-1.918)   2.066    1.929   620.7 316.5  2520 (1260-2520)  9001 (9001-9001)  -
+mega               4   512   1    3.984 (3.973-4.002)   4.098    3.997  1241.4 303.6  2175 (1072-2520)  9001 (9001-9001)  sw_power_cap
+mega               4  1024   1    6.418 (6.414-6.421)   6.468    6.431  2068.7 320.4  2040 (1020-2055)  9001 (9001-9001)  sw_power_cap
+mega               4   128   5    9.329 (9.328-9.330)   9.363    9.342  2990.6 319.1  2520 (2520-2520)  9001 (9001-9001)  -
+mega               4   512   5 20.230 (20.220-20.242)  20.375   20.247  6347.2 311.4  2130 (1065-2325)  9001 (9001-9001)  sw_power_cap
+mega               4  1024   5 31.825 (31.815-31.831)  31.941   31.838 10594.1 330.1   1995 (990-2280)  9001 (9001-9001)  sw_power_cap
+unfused-batch      -   128   1    1.772 (1.770-1.773)   1.813    1.787   666.0 362.9  2475 (2430-2520)  9001 (9001-9001)  sw_power_cap
+unfused-batch      -   512   1    4.349 (4.344-4.353)   4.378    4.365  1329.7 301.4  2205 (1110-2250)  9001 (9001-9001)  sw_power_cap
+unfused-batch      -  1024   1    6.032 (6.027-6.037)   6.089    6.049  1846.4 303.1  2070 (1035-2145)  9001 (9001-9001)  sw_power_cap
+unfused-batch      -   128   5    4.464 (4.457-4.471)   4.525    4.477  1522.6 320.5  1050 (1050-2220)  9001 (9001-9001)  sw_power_cap
+unfused-batch      -   512   5 13.610 (13.604-13.618)  13.773   13.626  4815.0 335.1  2085 (1042-2505)  9001 (9001-9001)  sw_power_cap
+unfused-batch      -  1024   5 24.210 (24.198-24.221)  24.397   24.224  8096.9 331.2   1875 (930-2010)  9001 (9001-9001)  sw_power_cap
+fused-batch        -   128   1    1.912 (1.911-1.913)   1.945    1.925   771.9 319.2  2520 (2520-2520)  9001 (9001-9001)  -
+fused-batch        -   512   1    3.855 (3.851-3.857)   3.882    3.868  1273.9 323.4  2145 (1065-2205)  9001 (9001-9001)  sw_power_cap
+fused-batch        -  1024   1    6.458 (6.455-6.460)   6.477    6.469  2171.6 332.3  2040 (1012-2055)  9001 (9001-9001)  sw_power_cap
+fused-batch        -   128   5    4.649 (4.647-4.651)   4.732    4.663  1328.3 282.7  2205 (1102-2415)  9001 (9001-9001)  sw_power_cap
+fused-batch        -   512   5 14.176 (14.169-14.182)  14.241   14.191  4543.9 318.6  2025 (1005-2505)  9001 (9001-9001)  sw_power_cap
+fused-batch        -  1024   5 28.161 (28.148-28.183)  28.360   28.175  9611.0 337.9   1695 (832-2475)  9001 (9001-9001)  sw_power_cap
+mega-batch         -   128   1    1.934 (1.932-1.936)   1.977    1.948   509.7 259.0  2520 (1260-2520)  9001 (9001-9001)  -
+mega-batch         -   512   1    3.976 (3.968-3.981)   4.036    3.989  1249.2 309.6  2175 (1087-2520)  9001 (9001-9001)  sw_power_cap
+mega-batch         -  1024   1    6.436 (6.430-6.438)   6.460    6.449  2055.3 317.5  2040 (1020-2205)  9001 (9001-9001)  sw_power_cap
+mega-batch         -   128   5    4.676 (4.671-4.683)   4.762    4.692  1346.4 283.3  2220 (1102-2385)  9001 (9000-9001)  sw_power_cap
+mega-batch         -   512   5 14.285 (14.278-14.293)  14.346   14.301  4535.9 308.6  2025 (1012-2340)  9001 (9001-9001)  sw_power_cap
+mega-batch         -  1024   5 28.248 (28.229-28.264)  28.460   28.265  9673.7 338.2   1680 (825-1845)  9001 (9001-9001)  sw_power_cap
+
+== glide-cuda CLI: batch sweep and default  (03:48:33)
+Fetching 25 files:   0%|          | 0/25 [00:00<?, ?it/s]Fetching 25 files: 100%|██████████| 25/25 [00:00<00:00, 2784.40it/s]
+per-step-1   1116/2000 correct; GPU {'mean': 3.267, 'p50': 2.999, 'p90': 4.028, 'p99': 4.454, 'max': 5.751}; wall {'mean': 3.342, 'p50': 3.074, 'p90': 4.106, 'p99': 4.544, 'max': 6.247}; SM 2250.0 MHz (1087.0-2520.0), 54 C, throttle sw_power_cap
+layer-1      1116/2000 correct; GPU {'mean': 2.961, 'p50': 2.776, 'p90': 3.523, 'p99': 4.738, 'max': 4.927}; wall {'mean': 3.037, 'p50': 2.851, 'p90': 3.601, 'p99': 4.822, 'max': 5.42}; SM 2250.0 MHz (1087.0-2520.0), 57 C, throttle sw_power_cap
+mega-1       1116/2000 correct; GPU {'mean': 3.057, 'p50': 2.876, 'p90': 3.719, 'p99': 4.826, 'max': 5.01}; wall {'mean': 3.131, 'p50': 2.941, 'p90': 3.792, 'p99': 4.916, 'max': 6.749}; SM 2265.0 MHz (1080.0-2520.0), 63 C, throttle sw_power_cap
+per-step-batch-1024-1 1116/2000 correct; GPU {'mean': 2.567, 'p50': 2.683, 'p90': 3.375, 'p99': 4.585, 'max': 5.06}; wall {'mean': 2.581, 'p50': 2.7, 'p90': 3.392, 'p99': 4.602, 'max': 5.079}; SM 2100.0 MHz (1035.0-2520.0), 58 C, throttle sw_power_cap
+per-step-batch-2048-1 1117/2000 correct; GPU {'mean': 1.773, 'p50': 1.854, 'p90': 2.337, 'p99': 3.156, 'max': 3.186}; wall {'mean': 1.784, 'p50': 1.863, 'p90': 2.348, 'p99': 3.169, 'max': 3.201}; SM 2085.0 MHz (1020.0-2520.0), 57 C, throttle sw_power_cap
+per-step-batch-4096-1 1117/2000 correct; GPU {'mean': 1.579, 'p50': 1.625, 'p90': 1.952, 'p99': 2.554, 'max': 2.813}; wall {'mean': 1.587, 'p50': 1.633, 'p90': 1.961, 'p99': 2.564, 'max': 2.824}; SM 2025.0 MHz (975.0-2520.0), 60 C, throttle sw_power_cap
+per-step-batch-8192-1 1117/2000 correct; GPU {'mean': 1.575, 'p50': 1.664, 'p90': 1.895, 'p99': 2.626, 'max': 3.638}; wall {'mean': 1.582, 'p50': 1.671, 'p90': 1.903, 'p99': 2.634, 'max': 3.661}; SM 1950.0 MHz (877.0-2520.0), 59 C, throttle sw_power_cap
+layer-batch-1024-1 1116/2000 correct; GPU {'mean': 2.508, 'p50': 2.728, 'p90': 3.114, 'p99': 4.975, 'max': 5.162}; wall {'mean': 2.523, 'p50': 2.742, 'p90': 3.13, 'p99': 4.992, 'max': 5.18}; SM 2115.0 MHz (1035.0-2520.0), 57 C, throttle sw_power_cap
+layer-batch-2048-1 1116/2000 correct; GPU {'mean': 2.0, 'p50': 2.068, 'p90': 2.586, 'p99': 3.594, 'max': 3.668}; wall {'mean': 2.009, 'p50': 2.078, 'p90': 2.596, 'p99': 3.605, 'max': 3.679}; SM 2085.0 MHz (1035.0-2520.0), 63 C, throttle sw_power_cap
+layer-batch-4096-1 1117/2000 correct; GPU {'mean': 1.852, 'p50': 1.935, 'p90': 2.232, 'p99': 2.937, 'max': 3.354}; wall {'mean': 1.86, 'p50': 1.943, 'p90': 2.342, 'p99': 2.945, 'max': 3.363}; SM 1770.0 MHz (840.0-2520.0), 60 C, throttle sw_power_cap
+layer-batch-8192-1 1117/2000 correct; GPU {'mean': 1.841, 'p50': 1.894, 'p90': 2.277, 'p99': 2.869, 'max': 3.342}; wall {'mean': 1.848, 'p50': 1.901, 'p90': 2.285, 'p99': 2.877, 'max': 3.358}; SM 1665.0 MHz (847.0-2520.0), 62 C, throttle sw_power_cap
+per-step-2   1117/2000 correct; GPU {'mean': 3.308, 'p50': 3.032, 'p90': 4.098, 'p99': 4.51, 'max': 5.147}; wall {'mean': 3.37, 'p50': 3.09, 'p90': 4.16, 'p99': 4.573, 'max': 5.238}; SM 2190.0 MHz (1050.0-2520.0), 63 C, throttle sw_power_cap
+layer-2      1117/2000 correct; GPU {'mean': 3.016, 'p50': 2.81, 'p90': 3.644, 'p99': 4.846, 'max': 5.113}; wall {'mean': 3.079, 'p50': 2.872, 'p90': 3.708, 'p99': 4.923, 'max': 6.372}; SM 2220.0 MHz (1042.0-2520.0), 59 C, throttle sw_power_cap
+mega-2       1117/2000 correct; GPU {'mean': 3.058, 'p50': 2.872, 'p90': 3.728, 'p99': 4.853, 'max': 5.075}; wall {'mean': 3.135, 'p50': 2.947, 'p90': 3.804, 'p99': 4.925, 'max': 6.147}; SM 2265.0 MHz (1065.0-2520.0), 59 C, throttle sw_power_cap
+per-step-batch-1024-2 1116/2000 correct; GPU {'mean': 2.578, 'p50': 2.687, 'p90': 3.388, 'p99': 4.647, 'max': 5.092}; wall {'mean': 2.592, 'p50': 2.703, 'p90': 3.402, 'p99': 4.664, 'max': 5.11}; SM 2100.0 MHz (1027.0-2520.0), 63 C, throttle sw_power_cap
+per-step-batch-2048-2 1116/2000 correct; GPU {'mean': 1.775, 'p50': 1.856, 'p90': 2.341, 'p99': 3.155, 'max': 3.19}; wall {'mean': 1.785, 'p50': 1.866, 'p90': 2.353, 'p99': 3.167, 'max': 3.207}; SM 2085.0 MHz (1027.0-2520.0), 58 C, throttle sw_power_cap
+per-step-batch-4096-2 1116/2000 correct; GPU {'mean': 1.606, 'p50': 1.644, 'p90': 1.994, 'p99': 2.619, 'max': 2.843}; wall {'mean': 1.613, 'p50': 1.65, 'p90': 2.001, 'p99': 2.628, 'max': 2.852}; SM 1995.0 MHz (922.0-2520.0), 67 C, throttle sw_power_cap
+per-step-batch-8192-2 1117/2000 correct; GPU {'mean': 1.586, 'p50': 1.666, 'p90': 1.933, 'p99': 2.672, 'max': 3.668}; wall {'mean': 1.595, 'p50': 1.673, 'p90': 1.94, 'p99': 2.681, 'max': 3.685}; SM 2025.0 MHz (810.0-2520.0), 61 C, throttle sw_power_cap
+layer-batch-1024-2 1115/2000 correct; GPU {'mean': 2.518, 'p50': 2.733, 'p90': 3.141, 'p99': 4.94, 'max': 5.162}; wall {'mean': 2.532, 'p50': 2.746, 'p90': 3.156, 'p99': 4.956, 'max': 5.179}; SM 2100.0 MHz (1027.0-2520.0), 60 C, throttle sw_power_cap
+layer-batch-2048-2 1117/2000 correct; GPU {'mean': 2.007, 'p50': 2.08, 'p90': 2.596, 'p99': 3.59, 'max': 3.672}; wall {'mean': 2.018, 'p50': 2.09, 'p90': 2.607, 'p99': 3.602, 'max': 3.685}; SM 2085.0 MHz (1027.0-2520.0), 67 C, throttle sw_power_cap
+layer-batch-4096-2 1117/2000 correct; GPU {'mean': 1.869, 'p50': 1.958, 'p90': 2.259, 'p99': 2.951, 'max': 3.41}; wall {'mean': 1.876, 'p50': 1.965, 'p90': 2.266, 'p99': 2.96, 'max': 3.419}; SM 1770.0 MHz (847.0-2520.0), 67 C, throttle sw_power_cap
+layer-batch-8192-2 1117/2000 correct; GPU {'mean': 1.831, 'p50': 1.884, 'p90': 2.227, 'p99': 2.886, 'max': 3.396}; wall {'mean': 1.838, 'p50': 1.891, 'p90': 2.233, 'p99': 2.893, 'max': 3.41}; SM 1635.0 MHz (787.0-2520.0), 63 C, throttle sw_power_cap
+per-step-3   1117/2000 correct; GPU {'mean': 3.324, 'p50': 3.043, 'p90': 4.119, 'p99': 4.536, 'max': 4.942}; wall {'mean': 3.394, 'p50': 3.108, 'p90': 4.184, 'p99': 4.613, 'max': 7.488}; SM 2190.0 MHz (1065.0-2520.0), 67 C, throttle sw_power_cap
+layer-3      1116/2000 correct; GPU {'mean': 3.005, 'p50': 2.816, 'p90': 3.586, 'p99': 4.827, 'max': 5.031}; wall {'mean': 3.069, 'p50': 2.878, 'p90': 3.649, 'p99': 4.892, 'max': 6.157}; SM 2205.0 MHz (1050.0-2520.0), 63 C, throttle sw_power_cap
+mega-3       1117/2000 correct; GPU {'mean': 3.044, 'p50': 2.875, 'p90': 3.636, 'p99': 4.787, 'max': 5.037}; wall {'mean': 3.124, 'p50': 2.951, 'p90': 3.715, 'p99': 4.881, 'max': 7.166}; SM 2265.0 MHz (1072.0-2520.0), 63 C, throttle sw_power_cap
+per-step-batch-1024-3 1116/2000 correct; GPU {'mean': 2.569, 'p50': 2.678, 'p90': 3.385, 'p99': 4.566, 'max': 5.098}; wall {'mean': 2.585, 'p50': 2.694, 'p90': 3.401, 'p99': 4.582, 'max': 5.118}; SM 2085.0 MHz (1027.0-2520.0), 63 C, throttle sw_power_cap
+per-step-batch-2048-3 1117/2000 correct; GPU {'mean': 1.779, 'p50': 1.858, 'p90': 2.341, 'p99': 3.155, 'max': 3.25}; wall {'mean': 1.788, 'p50': 1.867, 'p90': 2.351, 'p99': 3.166, 'max': 3.266}; SM 2085.0 MHz (1020.0-2520.0), 58 C, throttle sw_power_cap
+per-step-batch-4096-3 1117/2000 correct; GPU {'mean': 1.605, 'p50': 1.638, 'p90': 1.997, 'p99': 2.607, 'max': 2.82}; wall {'mean': 1.612, 'p50': 1.645, 'p90': 2.005, 'p99': 2.616, 'max': 2.829}; SM 1980.0 MHz (937.0-2520.0), 63 C, throttle sw_power_cap
+per-step-batch-8192-3 1115/2000 correct; GPU {'mean': 1.587, 'p50': 1.674, 'p90': 1.94, 'p99': 2.616, 'max': 3.644}; wall {'mean': 1.594, 'p50': 1.681, 'p90': 1.946, 'p99': 2.624, 'max': 3.661}; SM 1770.0 MHz (930.0-2520.0), 62 C, throttle sw_power_cap
+layer-batch-1024-3 1116/2000 correct; GPU {'mean': 2.497, 'p50': 2.712, 'p90': 3.111, 'p99': 4.918, 'max': 5.135}; wall {'mean': 2.513, 'p50': 2.728, 'p90': 3.129, 'p99': 4.937, 'max': 5.157}; SM 2115.0 MHz (1027.0-2520.0), 58 C, throttle sw_power_cap
+layer-batch-2048-3 1117/2000 correct; GPU {'mean': 2.01, 'p50': 2.084, 'p90': 2.597, 'p99': 3.626, 'max': 3.681}; wall {'mean': 2.019, 'p50': 2.093, 'p90': 2.607, 'p99': 3.638, 'max': 3.692}; SM 2085.0 MHz (1027.0-2520.0), 61 C, throttle sw_power_cap
+layer-batch-4096-3 1116/2000 correct; GPU {'mean': 1.858, 'p50': 1.951, 'p90': 2.247, 'p99': 2.959, 'max': 3.361}; wall {'mean': 1.865, 'p50': 1.957, 'p90': 2.255, 'p99': 2.967, 'max': 3.371}; SM 1755.0 MHz (847.0-2520.0), 61 C, throttle sw_power_cap
+layer-batch-8192-3 1117/2000 correct; GPU {'mean': 1.845, 'p50': 1.924, 'p90': 2.242, 'p99': 2.898, 'max': 3.455}; wall {'mean': 1.854, 'p50': 1.932, 'p90': 2.25, 'p99': 2.907, 'max': 3.471}; SM 2400.0 MHz (780.0-2520.0), 59 C, throttle sw_power_cap
+GPU mean: per-step 3.300 ms, layer 2.994 ms (+10.2%)
+GPU mean: per-step 3.300 ms, mega 3.053 ms (+8.1%)
+GPU mean: per-step 3.300 ms, per-step-batch-1024 2.571 ms (+28.3%)
+GPU mean: per-step 3.300 ms, per-step-batch-2048 1.776 ms (+85.8%)
+GPU mean: per-step 3.300 ms, per-step-batch-4096 1.597 ms (+106.7%)
+GPU mean: per-step 3.300 ms, per-step-batch-8192 1.583 ms (+108.5%)
+GPU mean: per-step 3.300 ms, layer-batch-1024 2.508 ms (+31.6%)
+GPU mean: per-step 3.300 ms, layer-batch-2048 2.006 ms (+64.5%)
+GPU mean: per-step 3.300 ms, layer-batch-4096 1.860 ms (+77.4%)
+GPU mean: per-step 3.300 ms, layer-batch-8192 1.839 ms (+79.4%)
+wrote /scratch/kushagra/megaLaya/runs/glide/L40S/glide-cuda-batch/summary.json
+Fetching 25 files:   0%|          | 0/25 [00:00<?, ?it/s]Fetching 25 files: 100%|██████████| 25/25 [00:00<00:00, 2498.75it/s]
+per-step-1   1117/2000 correct; GPU {'mean': 3.287, 'p50': 3.014, 'p90': 4.062, 'p99': 4.494, 'max': 4.948}; wall {'mean': 3.365, 'p50': 3.091, 'p90': 4.142, 'p99': 4.576, 'max': 6.447}; SM 2220.0 MHz (1050.0-2520.0), 59 C, throttle sw_power_cap
+layer-1      1116/2000 correct; GPU {'mean': 2.993, 'p50': 2.796, 'p90': 3.574, 'p99': 4.814, 'max': 5.044}; wall {'mean': 3.073, 'p50': 2.873, 'p90': 3.657, 'p99': 4.909, 'max': 6.835}; SM 2235.0 MHz (1050.0-2520.0), 57 C, throttle sw_power_cap
+mega-1       1117/2000 correct; GPU {'mean': 3.071, 'p50': 2.878, 'p90': 3.777, 'p99': 4.838, 'max': 5.057}; wall {'mean': 3.149, 'p50': 2.952, 'p90': 3.857, 'p99': 4.922, 'max': 6.703}; SM 2235.0 MHz (1095.0-2520.0), 57 C, throttle -
+per-step-batch-1 1117/2000 correct; GPU {'mean': 1.602, 'p50': 1.646, 'p90': 2.001, 'p99': 2.595, 'max': 2.833}; wall {'mean': 1.61, 'p50': 1.653, 'p90': 2.009, 'p99': 2.604, 'max': 2.844}; SM 2010.0 MHz (922.0-2520.0), 60 C, throttle sw_power_cap
+layer-batch-1 1117/2000 correct; GPU {'mean': 1.847, 'p50': 1.939, 'p90': 2.237, 'p99': 2.938, 'max': 3.358}; wall {'mean': 1.856, 'p50': 1.947, 'p90': 2.245, 'p99': 2.947, 'max': 3.369}; SM 1815.0 MHz (862.0-2520.0), 58 C, throttle sw_power_cap
+mega-batch-1 1118/2000 correct; GPU {'mean': 1.888, 'p50': 1.972, 'p90': 2.295, 'p99': 2.988, 'max': 3.438}; wall {'mean': 1.895, 'p50': 1.979, 'p90': 2.302, 'p99': 2.996, 'max': 3.448}; SM 1755.0 MHz (847.0-2520.0), 62 C, throttle sw_power_cap
+per-step-2   1117/2000 correct; GPU {'mean': 3.305, 'p50': 3.037, 'p90': 4.07, 'p99': 4.512, 'max': 4.977}; wall {'mean': 3.366, 'p50': 3.099, 'p90': 4.132, 'p99': 4.579, 'max': 6.735}; SM 2205.0 MHz (1065.0-2520.0), 63 C, throttle sw_power_cap
+layer-2      1118/2000 correct; GPU {'mean': 3.016, 'p50': 2.816, 'p90': 3.638, 'p99': 4.84, 'max': 5.109}; wall {'mean': 3.082, 'p50': 2.878, 'p90': 3.701, 'p99': 4.916, 'max': 5.648}; SM 2220.0 MHz (1072.0-2520.0), 67 C, throttle sw_power_cap
+mega-2       1116/2000 correct; GPU {'mean': 3.057, 'p50': 2.871, 'p90': 3.725, 'p99': 4.841, 'max': 5.054}; wall {'mean': 3.135, 'p50': 2.945, 'p90': 3.807, 'p99': 4.927, 'max': 6.595}; SM 2265.0 MHz (1072.0-2520.0), 61 C, throttle sw_power_cap
+per-step-batch-2 1117/2000 correct; GPU {'mean': 1.602, 'p50': 1.638, 'p90': 1.999, 'p99': 2.609, 'max': 2.85}; wall {'mean': 1.611, 'p50': 1.646, 'p90': 2.008, 'p99': 2.619, 'max': 2.861}; SM 2040.0 MHz (990.0-2520.0), 61 C, throttle sw_power_cap
+layer-batch-2 1117/2000 correct; GPU {'mean': 1.829, 'p50': 1.921, 'p90': 2.219, 'p99': 2.865, 'max': 3.308}; wall {'mean': 1.838, 'p50': 1.929, 'p90': 2.228, 'p99': 2.874, 'max': 3.317}; SM 1830.0 MHz (885.0-2520.0), 59 C, throttle sw_power_cap
+mega-batch-2 1117/2000 correct; GPU {'mean': 1.868, 'p50': 1.959, 'p90': 2.257, 'p99': 2.995, 'max': 3.419}; wall {'mean': 1.876, 'p50': 1.967, 'p90': 2.264, 'p99': 3.004, 'max': 3.429}; SM 1785.0 MHz (855.0-2520.0), 59 C, throttle sw_power_cap
+per-step-3   1117/2000 correct; GPU {'mean': 3.309, 'p50': 3.036, 'p90': 4.089, 'p99': 4.517, 'max': 4.984}; wall {'mean': 3.382, 'p50': 3.104, 'p90': 4.158, 'p99': 4.609, 'max': 6.071}; SM 2205.0 MHz (1057.0-2520.0), 63 C, throttle sw_power_cap
+layer-3      1117/2000 correct; GPU {'mean': 3.019, 'p50': 2.814, 'p90': 3.647, 'p99': 4.866, 'max': 5.131}; wall {'mean': 3.088, 'p50': 2.878, 'p90': 3.712, 'p99': 4.939, 'max': 5.848}; SM 2220.0 MHz (1057.0-2520.0), 58 C, throttle -
+mega-3       1117/2000 correct; GPU {'mean': 3.071, 'p50': 2.876, 'p90': 3.763, 'p99': 4.852, 'max': 5.029}; wall {'mean': 3.142, 'p50': 2.943, 'p90': 3.83, 'p99': 4.94, 'max': 8.449}; SM 2220.0 MHz (1072.0-2520.0), 59 C, throttle sw_power_cap
+per-step-batch-3 1116/2000 correct; GPU {'mean': 1.591, 'p50': 1.631, 'p90': 1.966, 'p99': 2.599, 'max': 2.82}; wall {'mean': 1.599, 'p50': 1.638, 'p90': 1.973, 'p99': 2.608, 'max': 2.829}; SM 2040.0 MHz (922.0-2520.0), 68 C, throttle sw_power_cap
+layer-batch-3 1116/2000 correct; GPU {'mean': 1.862, 'p50': 1.95, 'p90': 2.26, 'p99': 2.918, 'max': 3.386}; wall {'mean': 1.871, 'p50': 1.959, 'p90': 2.268, 'p99': 2.928, 'max': 3.395}; SM 1755.0 MHz (855.0-2520.0), 58 C, throttle sw_power_cap
+mega-batch-3 1115/2000 correct; GPU {'mean': 1.874, 'p50': 1.976, 'p90': 2.278, 'p99': 2.957, 'max': 3.393}; wall {'mean': 1.881, 'p50': 1.983, 'p90': 2.286, 'p99': 2.965, 'max': 3.402}; SM 1755.0 MHz (855.0-2520.0), 59 C, throttle sw_power_cap
+GPU mean: per-step 3.300 ms, layer 3.009 ms (+9.7%)
+GPU mean: per-step 3.300 ms, mega 3.066 ms (+7.6%)
+GPU mean: per-step 3.300 ms, per-step-batch 1.598 ms (+106.5%)
+GPU mean: per-step 3.300 ms, layer-batch 1.846 ms (+78.8%)
+GPU mean: per-step 3.300 ms, mega-batch 1.877 ms (+75.9%)
+wrote /scratch/kushagra/megaLaya/runs/glide/L40S/glide-cuda/summary.json
+
+== plots, report, compare  (03:55:59)
+skip cpu flame graphs: no runs/<gpu>/profiles/<model>_<backend>_cpu.folded
+skip gpu flame graphs: no runs/<gpu>/profiles/<model>_<backend>_gpu.folded
+skip result plots: run megalaya/e2e/eval_typed.py first (runs/<gpu>/eval/)
+wrote []
+no eval/*.jsonl in /scratch/kushagra/megaLaya/runs/glide/L40S: run python -m megalaya.e2e.eval_typed first
+FAILED: report
+# Step ladder across GPUs
+
+GPU time per forward, median ms (95% CI in runs/<gpu>/bench/). Floor: roofline at the GPU's measured peaks (B = 1 only). SM / memory clock: the lock recorded in env.json, and the median clock bench measured across the steps in that row. W: average board power during step 1 (a laptop GPU well below its rated power was power-limited). Baselines: megalaya/core/backends/baselines.py. Generated by `python -m megalaya.forward.compare`.
+
+| GPU | cc | SM clock | memory clock | check | N | B | W | step 1 | step 2 | compile | compile+graphs | per-step kernels | step 3 | step 4 | per-step, one pass | step 3, one pass | step 4, one pass | floor | best / floor | best baseline / floor |
+| --- | --- | --- | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| L40S | 8.9 | SM not locked, ran at 2520 MHz | mem not locked, ran at 9001 MHz | pass | 128 | 1 | 119 | 17.37 | 2.93 | 2.92 | 2.24 | 1.75 | 1.91 | 1.92 | 1.77 | 1.91 | 1.93 | 1.06 | 1.6× | 2.1× |
+| L40S | 8.9 | SM not locked, ran at 2212 MHz | mem not locked, ran at 9001 MHz | pass | 512 | 1 | 162 | 15.47 | 4.82 | 4.24 | 3.97 | 4.30 | 3.95 | 3.98 | 4.35 | 3.86 | 3.98 | 1.54 | 2.5× | 2.6× |
+| L40S | 8.9 | SM not locked, ran at 2070 MHz | mem not locked, ran at 9001 MHz | pass | 1024 | 1 | 215 | 15.62 | 7.82 | 7.17 | 7.03 | 5.95 | 6.44 | 6.42 | 6.03 | 6.46 | 6.44 | 3.16 | 1.9× | 2.2× |
+| L40S | 8.9 | SM not locked, ran at 2422 MHz | mem not locked, ran at 9001 MHz | pass | 128 | 5 | 175 | 14.54 | 4.75 | 3.92 | 3.65 | 8.57 | 9.25 | 9.33 | 4.46 | 4.65 | 4.68 |  |  |  |
+| L40S | 8.9 | SM not locked, ran at 2130 MHz | mem not locked, ran at 9001 MHz | pass | 512 | 5 | 307 | 21.05 | 15.54 | 14.94 | 14.52 | 21.55 | 19.73 | 20.23 | 13.61 | 14.18 | 14.29 |  |  |  |
+| L40S | 8.9 | SM not locked, ran at 2018 MHz | mem not locked, ran at 9001 MHz | pass | 1024 | 5 | 319 | 38.48 | 33.06 | 30.13 | 30.52 | 29.90 | 32.19 | 31.82 | 24.21 | 28.16 | 28.25 |  |  |  |
+| L40S-run1-contended | 8.9 | SM not locked, ran at 2400 MHz | mem not locked, ran at 9001 MHz | pass | 128 | 1 | 125 | 16.83 | 2.93 | 3.01 | 1.89 | 6.44 | 6.59 | 6.61 | 6.43 | 6.59 | 6.60 | 1.06 | 1.8× | 1.8× |
+| L40S-run1-contended | 8.9 | SM not locked, ran at 2280 MHz | mem not locked, ran at 9001 MHz | pass | 512 | 1 | 160 | 15.48 | 4.83 | 4.15 | 5.99 | 13.73 | 10.80 | 10.80 | 13.76 | 10.74 | 10.78 | 1.56 | 2.7× | 2.7× |
+| L40S-run1-contended | 8.9 | SM not locked, ran at 2198 MHz | mem not locked, ran at 9001 MHz | pass | 1024 | 1 | 222 | 17.01 | 7.90 | 7.17 | 14.24 | 15.21 | 15.66 | 15.77 | 15.25 | 15.73 | 15.73 | 3.21 | 2.2× | 2.2× |
+| L40S-run1-contended | 8.9 | SM not locked, ran at 2362 MHz | mem not locked, ran at 9001 MHz | pass | 128 | 5 | 173 | 15.89 | 4.79 | 3.99 | 3.71 | 23.15 | 24.17 | 24.23 | 13.77 | 14.04 | 14.05 |  |  |  |
+| L40S-run1-contended | 8.9 | SM not locked, ran at 2182 MHz | mem not locked, ran at 9001 MHz | pass | 512 | 5 | 303 | 22.16 | 15.82 | 15.00 | 31.65 | 50.39 | 44.91 | 46.31 | 32.77 | 33.68 | 33.61 |  |  |  |
+| L40S-run1-contended | 8.9 | SM not locked, ran at 2138 MHz | mem not locked, ran at 9001 MHz | pass | 1024 | 5 | 316 | 39.89 | 33.30 | 64.43 | 63.78 | 67.45 | 72.68 | 73.18 | 55.32 | 64.35 | 64.26 |  |  |  |
+| RTX-A500-Laptop-GPU | 8.6 | SM locked at 600 MHz, ran at 600 MHz | mem locked at 6001 MHz, ran at 6001 MHz | pass | 128 | 1 | 19 | 24.61 | 19.15 |  | 16.12 | 32.79 | 20.70 | 20.67 | 32.81 | 20.73 |  | 9.28 | 1.7× | 1.7× |
+| RTX-A500-Laptop-GPU | 8.6 | SM locked at 600 MHz, ran at 600 MHz | mem locked at 6001 MHz, ran at 6001 MHz | pass | 512 | 1 | 20 | 81.25 | 74.12 |  | 64.50 | 58.86 | 78.55 | 78.00 | 59.07 | 78.63 |  | 37.95 | 1.6× | 1.7× |
+| RTX-A500-Laptop-GPU | 8.6 | SM locked at 600 MHz, ran at 600 MHz | mem locked at 6001 MHz, ran at 6001 MHz | pass | 1024 | 1 | 22 | 162.95 | 156.71 |  | 138.26 | 119.62 | 159.52 | 157.67 | 119.96 | 159.69 |  | 78.12 | 1.5× | 1.8× |
+| RTX-A500-Laptop-GPU | 8.6 | SM locked at 600 MHz, ran at 600 MHz | mem locked at 6001 MHz, ran at 6001 MHz | pass | 128 | 5 | 22 | 91.89 | 86.42 |  | 74.20 | 163.62 | 103.55 | 103.17 | 72.19 | 95.47 |  |  |  |  |
+| RTX-A500-Laptop-GPU | 8.6 | SM locked at 600 MHz, ran at 600 MHz | mem locked at 6001 MHz, ran at 6001 MHz | pass | 512 | 5 | 23 | 333.69 | 329.05 |  | 283.54 | 293.31 | 392.59 | 389.76 | 292.18 | 385.03 |  |  |  |  |
+| RTX-A500-Laptop-GPU | 8.6 | SM locked at 600 MHz, ran at 600 MHz | mem locked at 6001 MHz, ran at 6001 MHz | pass | 1024 | 5 | 23 | 749.22 | 746.59 |  | 656.00 | 596.14 | 797.82 | 788.49 | 602.52 | 790.31 |  |  |  |  |
+
+wrote /scratch/kushagra/megaLaya/runs/glide/summary.md /scratch/kushagra/megaLaya/runs/glide/roofline.png /scratch/kushagra/megaLaya/runs/glide/latency_wall.png /scratch/kushagra/megaLaya/runs/glide/latency_diff.png /scratch/kushagra/megaLaya/runs/glide/energy.png
+
+== done with 1 failed steps: results in /scratch/kushagra/megaLaya/runs/glide/L40S (send that directory back)  (03:56:07)
+EXIT 0
