@@ -27,7 +27,8 @@ comma := ,
 each_backend_seq = for b in $(subst $(comma), ,$(BACKENDS)); do for n in $(subst $(comma), ,$(SEQ)); do $(1) || exit 1; done; done
 
 .PHONY: help env roofline check bench test eval trial profile plots report flame ncu nsys \
-        kernel-roofline compare forward e2e all lock unlock julia-cuda cli sweep
+        kernel-roofline compare forward e2e all lock unlock julia-cuda cli sweep \
+        demo-serve demo-triage demo-check demo-bench
 
 # LIST ALL TARGETS.
 help:
@@ -111,3 +112,21 @@ lock:  ## lock GPU clocks (sudo) to SM_CLOCK / MEM_CLOCK MHz, default both max (
 	scripts/lock_clocks.sh $(GPU) "$(SM_CLOCK)" "$(MEM_CLOCK)"
 unlock:  ## reset GPU clocks
 	scripts/lock_clocks.sh reset $(GPU)
+
+# -------------------------------
+# GLiDE-0.4B demo (megalaya/demo): GLiDE's HTTP server on julia-cuda, and a ticket-triage client
+# -------------------------------
+
+PORT     ?= 8000
+DEMO_BACKEND ?= engine
+DEMO_PATH    ?= per-step
+DEMO_OUT     ?= runs/glide/demo
+
+demo-serve:  ## GLiDE's System One server on julia-cuda (DEMO_BACKEND=torch: GLiDE's own runtime) at http://127.0.0.1:$(PORT)
+	uv run --group demo python -m megalaya.demo.serve --backend $(DEMO_BACKEND) --path $(DEMO_PATH) --port $(PORT)
+demo-triage:  ## triage every demo ticket on the server at PORT; ARGS e.g. "--concurrency 8" or "--compare http://127.0.0.1:8001"
+	uv run python -m megalaya.demo.triage --url http://127.0.0.1:$(PORT) $(ARGS) | cat
+demo-check:  ## the demo's engine against fp32 on the triage questions and prompts up to 7999 tokens -> DEMO_OUT/check.json
+	PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True uv run python -m megalaya.demo.check --out $(DEMO_OUT)/check.json | cat
+demo-bench:  ## the triage workload in-process: every engine path, batched or not, and GLiDE's runtime -> DEMO_OUT/bench.json
+	uv run python -m megalaya.demo.bench --torch --out $(DEMO_OUT)/bench.json | cat

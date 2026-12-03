@@ -3,5 +3,5 @@
 	url = https://github.com/arnu515/julia-rs
 [submodule "kernels/julia-cuda"]
 	path = kernels/julia-cuda
-	url = git@github.com:arnu515/julia-cuda.git
+	url = https://github.com/arnu515/julia-cuda
 	branch = glide

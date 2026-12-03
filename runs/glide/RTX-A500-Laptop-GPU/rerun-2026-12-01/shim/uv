@@ -1,0 +1,7 @@
+#!/usr/bin/env bash
+# stand-in for snap uv (exit 120 / ncu hangs): "uv run [--no-sync] python ..." -> the venv's python
+R="$(cd "$(dirname "$0")/../../../../.." && pwd)"
+[[ "$1" == run ]] || { echo "shim uv: only 'run' ($*)" >&2; exit 2; }
+shift; [[ "$1" == --no-sync ]] && shift
+[[ "$1" == python ]] && shift
+exec "$R/.venv/bin/python" "$@"

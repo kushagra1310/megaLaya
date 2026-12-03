@@ -1,0 +1,12 @@
+gpu: NVIDIA RTX A500 Laptop GPU (sm_86), sm_80 kernels
+252 questions, 139-7999 tokens
+GLiDE runtime bf16   vs fp32: same answer 252/252, max |dlogit| 0.1710; over 1024 tokens: 28/28, 0.1710
+GLiDE runtime fp32   vs fp32: same answer 252/252, max |dlogit| 0.1398; over 1024 tokens: 28/28, 0.1398
+per-step             vs fp32: same answer 252/252, max |dlogit| 0.0137; over 1024 tokens: 28/28, 0.0081
+per-step-batch       vs fp32: same answer 252/252, max |dlogit| 0.0124; over 1024 tokens: 28/28, 0.0069
+layer                vs fp32: same answer 252/252, max |dlogit| 0.0143; over 1024 tokens: 28/28, 0.0072
+layer-batch          vs fp32: same answer 251/252, max |dlogit| 0.0140; over 1024 tokens: 28/28, 0.0067
+mega                 vs fp32: same answer 252/252, max |dlogit| 0.0138; over 1024 tokens: 28/28, 0.0060
+mega-batch           vs fp32: same answer 251/252, max |dlogit| 0.0123; over 1024 tokens: 28/28, 0.0074
+served               vs fp32: same answer 252/252, max |dlogit| 0.0108; over 1024 tokens: 28/28, 0.0074
+wrote runs/glide/RTX-A500-Laptop-GPU/demo-2026-12-01/check.json

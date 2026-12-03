@@ -104,6 +104,12 @@ not flush stdout). Pipe through `| cat > file` instead.
 
 ## Measuring
 
+<<<<<<< HEAD
+=======
+- **The full suite on one GPU** (the same steps as Julia-1's: check, bench, CLI, eval, nsys,
+  ncu, plots, report, compare): `scripts/run_glide.sh --lock [--sm MHZ]`, results in
+  `runs/glide/<gpu>/`. About 2-3 hours on a laptop GPU.
+>>>>>>> 91e4713ab7315ac5b0f2a0f738665f51dd7511fb
 - **Lock clocks for any comparison.** From the repo root, `make lock SM_CLOCK=600` (needs
   sudo), and `make unlock` afterwards. 600 MHz is used on the A500 because it can't hold its
   boost clock under GEMM load.
@@ -149,6 +155,30 @@ batched 26.1 / 27.0 / 27.4.
 
 At m ≥ 256 our GEMMs match cuBLAS. At m = 128 they are about 19% slower.
 
+<<<<<<< HEAD
+=======
+## The demo: GLiDE's own HTTP API on the engine (2026-12-01)
+
+`megalaya/demo/` serves GLiDE-0.4B through GLiDE's own System One server (`POST /v1/systemone`)
+with the network replaced by the engine. The application is support-ticket triage (32 synthetic
+tickets, seven typed questions each). Start it with `make demo-serve`; the triage client is
+`make demo-triage`. `make demo-check` and `make demo-bench` check and time it. How to run it and
+the results: `megalaya/demo/README.md` and `runs/glide/RTX-A500-Laptop-GPU/demo-2026-12-01/`.
+
+- **Batching.** A micro-batch's questions are sorted longest first and run with `batch_concat`
+  (8192 rows), the full 7999-token context. GPU time per ticket is 87 ms, against 146 ms one
+  question at a time.
+- **Speed.** About 1.9× GLiDE's runtime (bf16 PyTorch), both over HTTP and in-process. 223 of
+  224 answers agree.
+- **GLiDE's runtime rounds RoPE's frequencies to bf16.** Its loader casts the buffers along with
+  the weights, so on long prompts its logits drift from an exact forward: 0.14 at 5000 tokens.
+  The engine is exact, within 0.014 of fp32 at every length up to 7999. Compare long prompts
+  against fp32 with exact frequencies (`demo/check.py: exact_rope_frequencies`), not against
+  GLiDE's runtime.
+- **Server dependencies.** fastapi and uvicorn are in an optional uv group, `demo`
+  (`uv run --group demo ...`).
+
+>>>>>>> 91e4713ab7315ac5b0f2a0f738665f51dd7511fb
 ## Open items, most promising first
 
 1. **qkv's 128×128 tile spills in the persistent kernels.** There `gemm_tile` is a real call,

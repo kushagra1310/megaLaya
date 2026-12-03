@@ -1,0 +1,75 @@
+{
+  "questions": 252,
+  "tokens": [
+    139,
+    7999
+  ],
+  "baseline": "fp32, exact RoPE frequencies",
+  "results": {
+    "GLiDE runtime bf16": {
+      "same": 252,
+      "max_dlogit": 0.17100989818572998,
+      "long_same": 28,
+      "long": 28,
+      "long_max_dlogit": 0.17100989818572998
+    },
+    "GLiDE runtime fp32": {
+      "same": 252,
+      "max_dlogit": 0.1398400068283081,
+      "long_same": 28,
+      "long": 28,
+      "long_max_dlogit": 0.1398400068283081
+    },
+    "per-step": {
+      "same": 252,
+      "max_dlogit": 0.013720035552978516,
+      "long_same": 28,
+      "long": 28,
+      "long_max_dlogit": 0.008102387189865112
+    },
+    "per-step-batch": {
+      "same": 252,
+      "max_dlogit": 0.012368440628051758,
+      "long_same": 28,
+      "long": 28,
+      "long_max_dlogit": 0.006918668746948242
+    },
+    "layer": {
+      "same": 252,
+      "max_dlogit": 0.01434326171875,
+      "long_same": 28,
+      "long": 28,
+      "long_max_dlogit": 0.007179975509643555
+    },
+    "layer-batch": {
+      "same": 251,
+      "max_dlogit": 0.01401364803314209,
+      "long_same": 28,
+      "long": 28,
+      "long_max_dlogit": 0.006689548492431641
+    },
+    "mega": {
+      "same": 252,
+      "max_dlogit": 0.01381993293762207,
+      "long_same": 28,
+      "long": 28,
+      "long_max_dlogit": 0.005997180938720703
+    },
+    "mega-batch": {
+      "same": 251,
+      "max_dlogit": 0.01229238510131836,
+      "long_same": 28,
+      "long": 28,
+      "long_max_dlogit": 0.007354944944381714
+    },
+    "served": {
+      "same": 252,
+      "max_dlogit": 0.010836362838745117,
+      "long_same": 28,
+      "long": 28,
+      "long_max_dlogit": 0.007432341575622559
+    }
+  },
+  "served_disagreements": [],
+  "passed": true
+}

@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ticket Triage</title>
+<style>
+:root {
+  --bg: #f6f7f9; --panel: #ffffff; --text: #1b1f24; --muted: #5b6573; --line: #dde1e6;
+  --accent: #2f6fdf; --bar: #cfdcf6; --top: #2f6fdf; --good: #1f8a4c; --warn: #b4541a;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #111418; --panel: #1a1e24; --text: #e6e9ed; --muted: #98a2ae; --line: #2c323a;
+    --accent: #6b9cff; --bar: #26354f; --top: #6b9cff; --good: #4cc27f; --warn: #f0965a;
+    color-scheme: dark;
+  }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--text);
+  font: 15px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif; }
+main { max-width: 1100px; margin: 0 auto; padding: 24px 16px 48px; }
+h1 { font-size: 22px; margin: 0 0 2px; }
+.sub { color: var(--muted); margin: 0 0 20px; }
+.grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; }
+@media (max-width: 800px) { .grid { grid-template-columns: minmax(0, 1fr); } }
+.panel { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 16px; min-width: 0; }
+label { display: block; font-weight: 600; margin: 0 0 6px; }
+select, textarea, button { font: inherit; color: inherit; }
+select, textarea { width: 100%; background: var(--bg); border: 1px solid var(--line); border-radius: 6px; padding: 8px; }
+textarea { min-height: 220px; resize: vertical; font-family: ui-monospace, Menlo, monospace; font-size: 13px; }
+details textarea { min-height: 260px; }
+details { margin-top: 12px; color: var(--muted); }
+.row { display: flex; gap: 8px; align-items: center; margin: 12px 0 0; flex-wrap: wrap; }
+button { background: var(--accent); color: #fff; border: 0; border-radius: 6px; padding: 9px 18px; font-weight: 600; cursor: pointer; }
+button:disabled { opacity: .6; cursor: default; }
+.meta { color: var(--muted); font-size: 13px; }
+.q { padding: 10px 0; border-bottom: 1px solid var(--line); }
+.q:last-child { border-bottom: 0; }
+.qh { display: flex; justify-content: space-between; gap: 8px; }
+.qname { font-weight: 600; }
+.ans { font-weight: 600; color: var(--accent); }
+.yes { color: var(--warn); } .no { color: var(--good); }
+.opt { display: grid; grid-template-columns: 110px minmax(0, 1fr) 46px; gap: 8px; align-items: center; font-size: 13px; margin-top: 4px; }
+.opt span:first-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--muted); }
+.track { background: var(--bg); border-radius: 3px; height: 10px; overflow: hidden; }
+.fill { background: var(--bar); height: 100%; }
+.opt.top .fill { background: var(--top); }
+.opt.top span:first-child { color: var(--text); font-weight: 600; }
+.num { text-align: right; font-variant-numeric: tabular-nums; }
+.lat { font-size: 28px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.err { color: var(--warn); white-space: pre-wrap; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Support ticket triage</h1>
+  <p class="sub">GLiDE-0.4B answers seven typed questions about each ticket, one forward pass each. <span id="backend"></span></p>
+  <div class="grid">
+    <section class="panel">
+      <label for="sample">Sample ticket</label>
+      <select id="sample"></select>
+      <div style="height:12px"></div>
+      <label for="state">Ticket (the request's state: text or JSON)</label>
+      <textarea id="state" spellcheck="false"></textarea>
+      <details><summary>Questions (System One JSON)</summary>
+        <textarea id="questions" spellcheck="false"></textarea>
+      </details>
+      <div class="row"><button id="go">Triage</button><span class="meta">or Ctrl+Enter</span></div>
+    </section>
+    <section class="panel">
+      <div class="qh"><div><div class="meta">server latency</div><div class="lat" id="lat">–</div></div>
+        <div style="text-align:right"><div class="meta">prompt tokens</div><div class="lat" id="tok">–</div></div></div>
+      <div id="out" class="meta" style="margin-top:8px">Pick a ticket and press Triage.</div>
+    </section>
+  </div>
+</main>
+<script>
+const QUESTIONS = /*QUESTIONS*/null;
+const TICKETS = /*TICKETS*/null;
+const $ = id => document.getElementById(id);
+$("questions").value = JSON.stringify(QUESTIONS, null, 2);
+TICKETS.forEach((t, i) => {
+  const o = document.createElement("option");
+  o.value = i; o.textContent = `${t.id} · ${t.subject}`;
+  $("sample").appendChild(o);
+});
+function load(i) { const t = { ...TICKETS[i] }; delete t.id; $("state").value = JSON.stringify(t, null, 2); }
+$("sample").onchange = e => load(e.target.value);
+load(0);
+fetch("/v1/engine").then(r => r.json()).then(e => { $("backend").textContent = "Backend: " + e.backend + "."; }).catch(() => {});
+
+function el(tag, cls, text) { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+function bars(probs, top) {
+  const box = el("div");
+  for (const [k, p] of Object.entries(probs)) {
+    const r = el("div", "opt" + (k === top ? " top" : ""));
+    r.appendChild(el("span", null, k));
+    const tr = el("div", "track"), f = el("div", "fill"); f.style.width = (p * 100).toFixed(1) + "%"; tr.appendChild(f);
+    r.appendChild(tr); r.appendChild(el("span", "num", (p * 100).toFixed(0) + "%"));
+    box.appendChild(r);
+  }
+  return box;
+}
+function render(res, qs) {
+  const out = $("out"); out.className = ""; out.textContent = "";
+  for (const [key, a] of Object.entries(res.answers)) {
+    const q = el("div", "q"), h = el("div", "qh");
+    h.appendChild(el("span", "qname", key));
+    if (a.type === "noul") {
+      const yes = a.noul >= 0.5;
+      h.appendChild(el("span", "ans " + (yes ? "yes" : "no"), `${yes ? "yes" : "no"} · P(yes) ${(a.noul * 100).toFixed(0)}%`));
+      q.appendChild(h);
+    } else {
+      const top = a.type === "score" ? String(a.score) : a.choice;
+      let label = top;
+      if (a.type === "score") { const c = qs[key] && qs[key].criteria; if (Array.isArray(c)) label = c[a.score].split(":")[0]; }
+      h.appendChild(el("span", "ans", label));
+      q.appendChild(h);
+      let probs = a.probabilities;
+      if (a.type === "score" && Array.isArray(qs[key] && qs[key].criteria)) {
+        probs = Object.fromEntries(Object.entries(probs).map(([k, p]) => [qs[key].criteria[+k].split(":")[0], p]));
+      }
+      q.appendChild(bars(probs, a.type === "score" ? (Array.isArray(qs[key] && qs[key].criteria) ? qs[key].criteria[a.score].split(":")[0] : top) : top));
+    }
+    out.appendChild(q);
+  }
+}
+async function go() {
+  let state = $("state").value, qs;
+  try { state = JSON.parse(state); } catch (e) { /* plain text state */ }
+  try { qs = JSON.parse($("questions").value); } catch (e) { $("out").className = "err"; $("out").textContent = "Questions are not valid JSON: " + e.message; return; }
+  $("go").disabled = true;
+  try {
+    const r = await fetch("/v1/systemone", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ state, questions: qs }) });
+    const res = await r.json();
+    if (!r.ok) throw new Error(res.error || r.statusText);
+    $("lat").textContent = res.latency_ms.toFixed(1) + " ms";
+    $("tok").textContent = res.usage.input_tokens;
+    render(res, qs);
+  } catch (e) { $("out").className = "err"; $("out").textContent = String(e.message || e); }
+  finally { $("go").disabled = false; }
+}
+$("go").onclick = go;
+document.addEventListener("keydown", e => { if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) go(); });
+</script>
+</body>
+</html>

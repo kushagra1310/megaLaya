@@ -1,0 +1,2798 @@
+{
+ "tickets": [
+  {
+   "id": "T-1001",
+   "channel": "email",
+   "customer_tier": "gold",
+   "account_age_months": 41,
+   "subject": "Charged twice for order #48213",
+   "body": "Hi, I placed order #48213 on Monday and my card statement shows two charges of $189.40. The second one is still pending. Please reverse it, I don't want to wait a week for my own money."
+  },
+  {
+   "id": "T-1002",
+   "channel": "chat",
+   "customer_tier": "free",
+   "account_age_months": 2,
+   "subject": "where is my package",
+   "body": "tracking says delivered yesterday but nothing at my door. checked with neighbours too. order 50771"
+  },
+  {
+   "id": "T-1003",
+   "channel": "email",
+   "customer_tier": "enterprise",
+   "account_age_months": 63,
+   "subject": "URGENT: API returning 500 for all requests since 09:40 UTC",
+   "body": "Our production integration has been failing since 09:40 UTC. Every call to /v2/orders returns HTTP 500 with body {\"error\":\"internal\"}. This is blocking our warehouse, around 300 orders an hour are stuck. Status page shows all green. We need an engineer on this now. Request IDs: 7f3a-91c2, 7f3a-91c9, 8b10-0021."
+  },
+  {
+   "id": "T-1004",
+   "channel": "email",
+   "customer_tier": "silver",
+   "account_age_months": 18,
+   "subject": "How do I change my delivery address?",
+   "body": "Hello, I'm moving next month. How can I update the default shipping address on my account? Thanks!"
+  },
+  {
+   "id": "T-1005",
+   "channel": "phone-transcript",
+   "customer_tier": "gold",
+   "account_age_months": 29,
+   "subject": "Cancel subscription",
+   "body": "Customer called to cancel the Pro plan. Says the price went up 40% at renewal without any warning and a competitor offered them the same features for half. Very annoyed, asked twice whether anyone actually reads feedback. Wants confirmation in writing today."
+  },
+  {
+   "id": "T-1006",
+   "channel": "chat",
+   "customer_tier": "free",
+   "account_age_months": 7,
+   "subject": "password reset email never arrives",
+   "body": "I've clicked 'forgot password' four times now. Nothing in inbox or spam. I can't log in to see my orders."
+  },
+  {
+   "id": "T-1007",
+   "channel": "email",
+   "customer_tier": "enterprise",
+   "account_age_months": 25,
+   "subject": "Quote for 400 additional seats",
+   "body": "We are rolling the platform out to our EMEA offices in Q1 and would like a quote for 400 more seats on the Enterprise plan, ideally with the same discount as our current contract. Could your sales team send something by Friday?"
+  },
+  {
+   "id": "T-1008",
+   "channel": "email",
+   "customer_tier": "silver",
+   "account_age_months": 11,
+   "subject": "Wrong size sent",
+   "body": "I ordered the trail jacket in M and received an XL. The tag and packing slip both say XL. I'd like the correct size sent, I have a trip on the 14th. Order #51902."
+  },
+  {
+   "id": "T-1009",
+   "channel": "social",
+   "customer_tier": "free",
+   "account_age_months": 0,
+   "subject": "public reply on social media",
+   "body": "@support third time I'm asking. You took my money 3 weeks ago and the order still says 'processing'. Nobody answers emails. Is this a scam?? Telling everyone I know to stay away."
+  },
+  {
+   "id": "T-1010",
+   "channel": "email",
+   "customer_tier": "gold",
+   "account_age_months": 52,
+   "subject": "Love the new app update",
+   "body": "Just wanted to say the new checkout flow in the app is so much faster. Small thing: the dark mode makes the price text hard to read. Otherwise great work!"
+  },
+  {
+   "id": "T-1011",
+   "channel": "email",
+   "customer_tier": "enterprise",
+   "account_age_months": 38,
+   "subject": "SSO login loop after your maintenance window",
+   "body": "Since last night's maintenance, users on our Okta SSO get redirected back to the login page in a loop. Local accounts still work. Around 1,200 of our staff can't access the dashboard. We've cleared caches and tried different browsers. SAML trace attached: the assertion is accepted, then /callback returns 302 to /login."
+  },
+  {
+   "id": "T-1012",
+   "channel": "chat",
+   "customer_tier": "silver",
+   "account_age_months": 9,
+   "subject": "discount code not working",
+   "body": "the code WINTER15 from your newsletter says invalid at checkout. it's not expired according to the email (valid till end of month)"
+  },
+  {
+   "id": "T-1013",
+   "channel": "email",
+   "customer_tier": "free",
+   "account_age_months": 4,
+   "subject": "Delete my account and data",
+   "body": "Under GDPR I request deletion of my account and all personal data you hold about me. Please confirm when this is done."
+  },
+  {
+   "id": "T-1014",
+   "channel": "email",
+   "customer_tier": "gold",
+   "account_age_months": 33,
+   "subject": "Item arrived broken",
+   "body": "The ceramic pour-over set from order #49120 arrived with the carafe shattered. The box looked fine from outside, so it must have been packed loosely. Photos attached. I'd like a replacement rather than a refund if possible, it was a gift."
+  },
+  {
+   "id": "T-1015",
+   "channel": "phone-transcript",
+   "customer_tier": "silver",
+   "account_age_months": 15,
+   "subject": "Invoice question",
+   "body": "Caller asked why their November invoice lists a 'platform fee' of $4.99 that wasn't there before. Not angry, just wants to understand what it covers and whether it's monthly."
+  },
+  {
+   "id": "T-1016",
+   "channel": "email",
+   "customer_tier": "enterprise",
+   "account_age_months": 71,
+   "subject": "Data export missing rows",
+   "body": "The nightly CSV export to our S3 bucket has been missing roughly 5% of rows since the 3rd. We reconcile against our ledger every morning and finance has flagged it. Rows missing seem to be orders with multi-currency line items. This affects our month-end close next week."
+  },
+  {
+   "id": "T-1017",
+   "channel": "chat",
+   "customer_tier": "free",
+   "account_age_months": 1,
+   "subject": "do you ship to Canada",
+   "body": "hi! do you ship to canada and how much is shipping usually? thinking of ordering the hiking boots"
+  },
+  {
+   "id": "T-1018",
+   "channel": "email",
+   "customer_tier": "gold",
+   "account_age_months": 47,
+   "subject": "Refund still not received",
+   "body": "I returned order #47788 on the 2nd, your warehouse confirmed receipt on the 6th, and you emailed that the refund was issued on the 8th. It's now the 24th and nothing on my card. My bank says no refund was ever initiated. This is the second time this year. If it's not sorted this week I'll file a chargeback and close my account."
+  },
+  {
+   "id": "T-1019",
+   "channel": "email",
+   "customer_tier": "silver",
+   "account_age_months": 20,
+   "subject": "App crashes on Android 15",
+   "body": "Since updating my phone to Android 15 the app crashes immediately on launch. I've reinstalled twice. Pixel 8. Version 6.12.1 of the app."
+  },
+  {
+   "id": "T-1020",
+   "channel": "email",
+   "customer_tier": "enterprise",
+   "account_age_months": 14,
+   "subject": "Security questionnaire for renewal",
+   "body": "Our procurement team needs your completed security questionnaire (attached, 86 questions) and a current SOC 2 Type II report before we can sign the renewal. The contract expires on the 31st."
+  },
+  {
+   "id": "T-1021",
+   "channel": "chat",
+   "customer_tier": "silver",
+   "account_age_months": 6,
+   "subject": "change payment method",
+   "body": "how do i switch my subscription from paypal to a credit card?"
+  },
+  {
+   "id": "T-1022",
+   "channel": "email",
+   "customer_tier": "free",
+   "account_age_months": 3,
+   "subject": "Package returned to sender",
+   "body": "The courier says my parcel was returned to you because the address was 'incomplete', but it's the same address I always use. Can you resend it? Order #52210. I needed it for my daughter's birthday which was yesterday, so pretty disappointed."
+  },
+  {
+   "id": "T-1023",
+   "channel": "email",
+   "customer_tier": "gold",
+   "account_age_months": 58,
+   "subject": "Upgrade to annual plan",
+   "body": "I'd like to move from monthly to the annual plan to get the 20% discount. Can the remaining days of this month be credited?"
+  },
+  {
+   "id": "T-1024",
+   "channel": "phone-transcript",
+   "customer_tier": "enterprise",
+   "account_age_months": 44,
+   "subject": "Possible account compromise",
+   "body": "IT admin reports three admin users received MFA push requests they didn't trigger, starting about 30 minutes ago, from IPs in a country where they have no staff. One user may have approved one. They want sessions revoked and an audit log for the last 48 hours immediately."
+  },
+  {
+   "id": "T-1025",
+   "channel": "email",
+   "customer_tier": "silver",
+   "account_age_months": 23,
+   "subject": "Feature request: bulk edit",
+   "body": "It would save me hours if I could edit prices for several products at once instead of one by one. Any plans for this?"
+  },
+  {
+   "id": "T-1026",
+   "channel": "chat",
+   "customer_tier": "free",
+   "account_age_months": 5,
+   "subject": "order shows cancelled",
+   "body": "my order 53001 suddenly shows cancelled but i never cancelled it and i was charged. what happened??"
+  },
+  {
+   "id": "T-1027",
+   "channel": "email",
+   "customer_tier": "gold",
+   "account_age_months": 36,
+   "subject": "Late delivery again",
+   "body": "This is the third order in a row that arrived 4+ days after the promised date. I pay for Gold specifically for the fast shipping. Honestly considering whether it's worth keeping the membership."
+  },
+  {
+   "id": "T-1028",
+   "channel": "email",
+   "customer_tier": "enterprise",
+   "account_age_months": 29,
+   "subject": "Webhook signatures failing verification",
+   "body": "After rotating our webhook secret yesterday, signature verification fails for about half the events we receive. It looks like some events are still signed with the old secret. Sample event IDs: evt_01HZX3, evt_01HZX9. Not urgent yet since we retry, but our queue is growing."
+  },
+  {
+   "id": "T-1029",
+   "channel": "social",
+   "customer_tier": "silver",
+   "account_age_months": 12,
+   "subject": "shoutout",
+   "body": "Huge thanks to Priya on your support team who sorted out my return in 5 minutes. Best support experience I've had all year!"
+  },
+  {
+   "id": "T-1030",
+   "channel": "email",
+   "customer_tier": "free",
+   "account_age_months": 0,
+   "subject": "Is this product waterproof?",
+   "body": "Before I buy: is the Ridge 40L backpack fully waterproof or just water resistant? Planning to use it for kayaking."
+  },
+  {
+   "id": "T-1031",
+   "channel": "email",
+   "customer_tier": "gold",
+   "account_age_months": 27,
+   "subject": "Re: Re: Re: Damaged order, still no resolution",
+   "body": "Customer: Following up AGAIN. I sent photos of the damaged tent two weeks ago.\nAgent (Mar 3): Thanks, we've escalated this to our returns team.\nCustomer (Mar 6): Any news? The trip is on the 20th.\nAgent (Mar 7): The returns team will contact you within 48 hours.\nCustomer (Mar 11): Nobody contacted me.\nAgent (Mar 12): Apologies, I've raised this again as high priority.\nCustomer (today): It's been 13 days. I now need to buy a tent elsewhere for my trip, so I want a full refund, not a replacement, and frankly some compensation for the hassle. I've been a customer for over two years and this has completely changed my view of your company."
+  },
+  {
+   "id": "T-1032",
+   "channel": "email",
+   "customer_tier": "enterprise",
+   "account_age_months": 52,
+   "subject": "Rate limits lower than contract",
+   "body": "Our contract specifies 1,000 requests/second on the Orders API, but we're being throttled with HTTP 429 at roughly 300 rps since this morning. During our flash sale tonight we expect 800 rps. Please confirm the limit for our account key ending 4f2a and raise it before 18:00 UTC."
+  }
+ ],
+ "results": {
+  "http://127.0.0.1:8001": {
+   "backend": "PyTorch 2.14.1+cu132 bf16 on NVIDIA RTX A500 Laptop GPU",
+   "responses": [
+    {
+     "model": "glide-0.4b",
+     "answers": {
+      "team": {
+       "type": "choice",
+       "choice": "billing",
+       "confidence": 0.9957937798784754,
+       "probabilities": {
+        "billing": 0.9970659884907399,
+        "shipping": 0.0004098114737413502,
+        "technical": 0.00021260739178356083,
+        "security": 0.0012722086122645287,
+        "sales": 0.00044311185556503195,
+        "general": 0.0005962721759056969
+       }
+      },
+      "intent": {
+       "type": "choice",
+       "choice": "refund",
+       "confidence": 0.9355422459908808,
+       "probabilities": {
+        "refund": 0.9559319585524219,
+        "replacement": 0.0011369073640698972,
+        "cancel": 0.019762387056065468,
+        "track": 0.0004522305049008663,
+        "fix": 0.020389712561541148,
+        "information": 0.0004665858421014594,
+        "purchase": 0.000411760560444363,
+        "feedback": 0.001448457558454836
+       }
+      },
+      "priority": {
+       "type": "score",
+       "score": 2,
+       "expected_level": 1.9324865036160115,
+       "confidence": 0.8418577545776151,
+       "probabilities": {
+        "0": 0.004429223518580138,
+        "1": 0.07078935708354428,
+        "2": 0.9126471116611594,
+        "3": 0.012134307736716154
+       }
+      },
+      "sentiment": {
+       "type": "score",
+       "score": 1,
+       "expected_level": 1.0360005065968771,
+       "confidence": 0.5917263795040051,
+       "probabilities": {
+        "0": 0.116672553177317,
+        "1": 0.735236071125059,
+        "2": 0.14350969162105381,
+        "3": 0.004581684076570208
+       }
+      },
+      "escalate": {
+       "type": "noul",
+       "noul": 0.8723473746782093,
+       "confidence": 0.7446947493564187
+      },
+      "churn_risk": {
+       "type": "noul",
+       "noul": 0.2560871165930079,
+       "confidence": 0.48782576681398415
+      },
+      "self_serve": {
+       "type": "noul",
+       "noul": 0.15354917288301603,
+       "confidence": 0.6929016542339679
+      }
+     },
+     "usage": {
+      "input_tokens": 1498,
+      "output_tokens": 0
+     },
+     "latency_ms": 171.07,
+     "client_ms": 173.8727239999207
+    },
+    {
+     "model": "glide-0.4b",
+     "answers": {
+      "team": {
+       "type": "choice",
+       "choice": "shipping",
+       "confidence": 0.9946269940821689,
+       "probabilities": {
+        "billing": 0.00036722655403755825,
+        "shipping": 0.9967237916059327,
+        "technical": 0.0002446256226527785,
+        "security": 0.0002815623657640341,
+        "sales": 0.00028599632784906393,
+        "general": 0.0020967975237637768
+       }
+      },
+      "intent": {
+       "type": "choice",
+       "choice": "track",
+       "confidence": 0.9886793723371273,
+       "probabilities": {
+        "refund": 0.0014460415834611276,
+        "replacement": 0.0004843632587847339,
+        "cancel": 0.00041429785012091805,
+        "track": 0.9923539825716371,
+        "fix": 0.0036746102345097827,
+        "information": 0.0008369046622545896,
+        "purchase": 0.00017270503854986986,
+        "feedback": 0.0006170948006819581
+       }
+      },
+      "priority": {
+       "type": "score",
+       "score": 1,
+       "expected_level": 1.081909446988676,
+       "confidence": 0.7145657803557477,
+       "probabilities": {
+        "0": 0.055709080903125124,
+        "1": 0.8218430302192322,
+        "2": 0.10727724986348454,
+        "3": 0.015170639014158247
+       }
+      },
+      "sentiment": {
+       "type": "score",
+       "score": 1,
+       "expected_level": 1.1251388333133507,
+       "confidence": 0.6951241255534644,
+       "probabilities": {
+        "0": 0.02140608819471029,
+        "1": 0.8352556758853275,
+        "2": 0.14013155033186314,
+        "3": 0.003206685588099013
+       }
+      },
+      "escalate": {
+       "type": "noul",
+       "noul": 0.6206216158802703,
+       "confidence": 0.24124323176054063
+      },
+      "churn_risk": {
+       "type": "noul",
+       "noul": 0.1475551828016634,
+       "confidence": 0.7048896343966732
+      },
+      "self_serve": {
+       "type": "noul",
+       "noul": 0.26170812692029033,
+       "confidence": 0.47658374615941934
+      }
+     },
+     "usage": {
+      "input_tokens": 1260,
+      "output_tokens": 0
+     },
+     "latency_ms": 155.08,
+     "client_ms": 157.40646699987337
+    },
+    {
+     "model": "glide-0.4b",
+     "answers": {
+      "team": {
+       "type": "choice",
+       "choice": "technical",
+       "confidence": 0.9978600326172441,
+       "probabilities": {
+        "billing": 8.603719459983824e-05,
+        "shipping": 0.00012715473086055712,
+        "technical": 0.9986450588997344,
+        "security": 0.00019088185913285885,
+        "sales": 0.00016584103318207085,
+        "general": 0.0007850262824903078
+       }
+      },
+      "intent": {
+       "type": "choice",
+       "choice": "fix",
+       "confidence": 0.9907116110274113,
+       "probabilities": {
+        "refund": 0.00046236046325453465,
+        "replacement": 0.0004921801511571466,
+        "cancel": 0.0006520327628018571,
+        "track": 0.0017793458226315656,
+        "fix": 0.9927357654239246,
+        "information": 0.0020241543965133207,
+        "purchase": 0.0004845496051789943,
+        "feedback": 0.0013696113745379818
+       }
+      },
+      "priority": {
+       "type": "score",
+       "score": 3,
+       "expected_level": 2.982467094103621,
+       "confidence": 0.9690245996500207,
+       "probabilities": {
+        "0": 0.0002268492788172395,
+        "1": 0.0009853883495642096,
+        "2": 0.01488158136079893,
+        "3": 0.9839061810108197
+       }
+      },
+      "sentiment": {
+       "type": "score",
+       "score": 1,
+       "expected_level": 1.0952675440230242,
+       "confidence": 0.5990322887794818,
+       "probabilities": {
+        "0": 0.07230210551092156,
+        "1": 0.762286142741231,
+        "2": 0.16325385396174916,
+        "3": 0.002157897786098317
+       }
+      },
+      "escalate": {
+       "type": "noul",
+       "noul": 0.9532750413739076,
+       "confidence": 0.9065500827478152
+      },
+      "churn_risk": {
+       "type": "noul",
+       "noul": 0.07921032410902437,
+       "confidence": 0.8415793517819512
+      },
+      "self_serve": {
+       "type": "noul",
+       "noul": 0.036220055864974746,
+       "confidence": 0.9275598882700505
+      }
+     },
+     "usage": {
+      "input_tokens": 1834,
+      "output_tokens": 0
+     },
+     "latency_ms": 222.76,
+     "client_ms": 225.41480999962005
+    },
+    {
+     "model": "glide-0.4b",
+     "answers": {
+      "team": {
+       "type": "choice",
+       "choice": "general",
+       "confidence": 0.3722465540679674,
+       "probabilities": {
+        "billing": 0.0023690315506047326,
+        "shipping": 0.30547142626774376,
+        "technical": 0.008871055121552819,
+        "security": 0.0021235861572979696,
+        "sales": 0.003446920567089531,
+        "general": 0.6777179803357112
+       }
+      },
+      "intent": {
+       "type": "choice",
+       "choice": "information",
+       "confidence": 0.9888397066472849,
+       "probabilities": {
+        "refund": 0.0003274709322316159,
+        "replacement": 0.000433828499947178,
+        "cancel": 0.00042710261246939774,
+        "track": 0.0014562017658342112,
+        "fix": 0.002110500800658371,
+        "information": 0.9915496433172701,
+        "purchase": 0.002709936669985177,
+        "feedback": 0.0009853154016039038
+       }
+      },
+      "priority": {
+       "type": "score",
+       "score": 0,
+       "expected_level": 0.10059245660920124,
+       "confidence": 0.8168370107804498,
+       "probabilities": {
+        "0": 0.9058281798718648,
+        "1": 0.08899116909141504,
+        "2": 0.003940665592374521,
+        "3": 0.0012399854443457192
+       }
+      },
+      "sentiment": {
+       "type": "score",
+       "score": 2,
+       "expected_level": 2.0311106725610455,
+       "confidence": 0.925964247870618,
+       "probabilities": {
+        "0": 0.0009331508687400675,
+        "1": 0.0023828842211968985,
+        "2": 0.9613241063903405,
+        "3": 0.03535985851972247
+       }
+      },
+      "escalate": {
+       "type": "noul",
+       "noul": 0.32359381534608794,
+       "confidence": 0.3528123693078241
+      },
+      "churn_risk": {
+       "type": "noul",
+       "noul": 0.016029147365901317,
+       "confidence": 0.9679417052681973
+      },
+      "self_serve": {
+       "type": "noul",
+       "noul": 0.43524128118715527,
+       "confidence": 0.12951743762568946
+      }
+     },
+     "usage": {
+      "input_tokens": 1316,
+      "output_tokens": 0
+     },
+     "latency_ms": 249.87,
+     "client_ms": 252.57899000007455
+    },
+    {
+     "model": "glide-0.4b",
+     "answers": {
+      "team": {
+       "type": "choice",
+       "choice": "billing",
+       "confidence": 0.8327557573729906,
+       "probabilities": {
+        "billing": 0.8951135121584772,
+        "shipping": 0.0004950732930829867,
+        "technical": 0.0006661939327327868,
+        "security": 0.0035455756819805077,
+        "sales": 0.06235775478548667,
+        "general": 0.037821890148239855
+       }
+      },
+      "intent": {
+       "type": "choice",
+       "choice": "cancel",
+       "confidence": 0.8725953366877389,
+       "probabilities": {
+        "refund": 0.050058463009051576,
+        "replacement": 0.0005023938438215579,
+        "cancel": 0.9226537996967905,
+        "track": 0.0002818174050900593,
+        "fix": 0.007044548692074143,
+        "information": 0.004272734765581499,
+        "purchase": 0.0017263409012210535,
+        "feedback": 0.01345990168636952
+       }
+      },
+      "priority": {
+       "type": "score",
+       "score": 2,
+       "expected_level": 1.529170414702991,
+       "confidence": 0.10188425447939142,
+       "probabilities": {
+        "0": 0.022460794011427095,
+        "1": 0.43385431626111215,
+        "2": 0.5357385707405036,
+        "3": 0.007946318986957204
+       }
+      },
+      "sentiment": {
+       "type": "score",
+       "score": 0,
+       "expected_level": 0.4547562357915964,
+       "confidence": 0.10833423000375242,
+       "probabilities": {
+        "0": 0.5513825788429553,
+        "1": 0.44304834883920285,
+        "2": 0.004999330001131975,
+        "3": 0.0005697423167098702
+       }
+      },
+      "escalate": {
+       "type": "noul",
+       "noul": 0.8469578427551038,
+       "confidence": 0.6939156855102075
+      },
+      "churn_risk": {
+       "type": "noul",
+       "noul": 0.9039745112122062,
+       "confidence": 0.8079490224244124
+      },
+      "self_serve": {
+       "type": "noul",
+       "noul": 0.126785173178859,
+       "confidence": 0.746429653642282
+      }
+     },
+     "usage": {
+      "input_tokens": 1477,
+      "output_tokens": 0
+     },
+     "latency_ms": 169.92,
+     "client_ms": 172.42608700007622
+    },
+    {
+     "model": "glide-0.4b",
+     "answers": {
+      "team": {
+       "type": "choice",
+       "choice": "technical",
+       "confidence": 0.7801238196314269,
+       "probabilities": {
+        "billing": 0.0028008468016081063,
+        "shipping": 0.0009679467540205576,
+        "technical": 0.8529251551889281,
+        "security": 0.07280133555750126,
+        "sales": 0.0021141900849580473,
+        "general": 0.06839052561298387
+       }
+      },
+      "intent": {
+       "type": "choice",
+       "choice": "fix",
+       "confidence": 0.6075428739294204,
+       "probabilities": {
+        "refund": 0.00673925461987245,
+        "replacement": 0.0014804177749073938,
+        "cancel": 0.011553770435001755,
+        "track": 0.12421473829560302,
+        "fix": 0.7317576122250234,
+        "information": 0.09826194571905171,
+        "purchase": 0.0040241927360585425,
+        "feedback": 0.021968068194481667
+       }
+      },
+      "priority": {
+       "type": "score",
+       "score": 1,
+       "expected_level": 1.3382616878136442,
+       "confidence": 0.404626707089105,
+       "probabilities": {
+        "0": 0.04048460631931194,
+        "1": 0.648303733439175,
+        "2": 0.24367702635007002,
+        "3": 0.06753463389144301
+       }
+      },
+      "sentiment": {
+       "type": "score",
+       "score": 1,
+       "expected_level": 1.0150868416072973,
+       "confidence": 0.8621384381258735,
+       "probabilities": {
+        "0": 0.03726672095584361,
+        "1": 0.9117504778836818,
+        "2": 0.04961203975780826,
+        "3": 0.0013707614026663584
+       }
+      },
+      "escalate": {
+       "type": "noul",
+       "noul": 0.6675812474744659,
+       "confidence": 0.3351624949489318
+      },
+      "churn_risk": {
+       "type": "noul",
+       "noul": 0.30033500120797163,
+       "confidence": 0.39932999758405674
+      },
+      "self_serve": {
+       "type": "noul",
+       "noul": 0.17953055559881986,
+       "confidence": 0.6409388888023603
+      }
+     },
+     "usage": {
+      "input_tokens": 1337,
+      "output_tokens": 0
+     },
+     "latency_ms": 167.85,
+     "client_ms": 170.2249979998669
+    },
+    {
+     "model": "glide-0.4b",
+     "answers": {
+      "team": {
+       "type": "choice",
+       "choice": "sales",
+       "confidence": 0.9753288310645508,
+       "probabilities": {
+        "billing": 0.011951920156773073,
+        "shipping": 7.990470419141252e-05,
+        "technical": 5.7553199400406623e-05,
+        "security": 0.00026612329782020594,
+        "sales": 0.9872807512213239,
+        "general": 0.00036374742049095134
+       }
+      },
+      "intent": {
+       "type": "choice",
+       "choice": "purchase",
+       "confidence": 0.9415356912331541,
+       "probabilities": {
+        "refund": 0.00048053473112913306,
+        "replacement": 0.0010744745249188566,
+        "cancel": 0.000368438758692447,
+        "track": 0.00037424082489637584,
+        "fix": 0.000398377284403041,
+        "information": 0.027711063230021843,
+        "purchase": 0.9692467544631759,
+        "feedback": 0.00034611618276246677
+       }
+      },
+      "priority": {
+       "type": "score",
+       "score": 1,
+       "expected_level": 0.8348865699591068,
+       "confidence": 0.11124175251073576,
+       "probabilities": {
+        "0": 0.3537377568179473,
+        "1": 0.46497950932868304,
+        "2": 0.17394114092968543,
+        "3": 0.007341592923684312
+       }
+      },
+      "sentiment": {
+       "type": "score",
+       "score": 2,
+       "expected_level": 2.1185102828737064,
+       "confidence": 0.7488702616419373,
+       "probabilities": {
+        "0": 0.0016584675318291411,
+        "1": 0.0019389449838346587,
+        "2": 0.8726364245631367,
+        "3": 0.12376616292119946
+       }
+      },
+      "escalate": {
+       "type": "noul",
+       "noul": 0.5207400457362243,
+       "confidence": 0.04148009147244869
+      },
+      "churn_risk": {
+       "type": "noul",
+       "noul": 0.047780066363570746,
+       "confidence": 0.9044398672728585
+      },
+      "self_serve": {
+       "type": "noul",
+       "noul": 0.08269734267503885,
+       "confidence": 0.8346053146499223
+      }
+     },
+     "usage": {
+      "input_tokens": 1484,
+      "output_tokens": 0
+     },
+     "latency_ms": 167.77,
+     "client_ms": 170.07281299993338
+    },
+    {
+     "model": "glide-0.4b",
+     "answers": {
+      "team": {
+       "type": "choice",
+       "choice": "shipping",
+       "confidence": 0.9585457687279499,
+       "probabilities": {
+        "billing": 0.00153823026393384,
+        "shipping": 0.9762879526469214,
+        "technical": 0.0005484728913952119,
+        "security": 0.0005233564890727059,
+        "sales": 0.0033598037897054154,
+        "general": 0.017742183918971456
+       }
+      },
+      "intent": {
+       "type": "choice",
+       "choice": "replacement",
+       "confidence": 0.9820430894719603,
+       "probabilities": {
+        "refund": 0.0044092726606856,
+        "replacement": 0.9876524257529792,
+        "cancel": 0.00024239924003928185,
+        "track": 0.00019477326121663616,
+        "fix": 0.005609336281018947,
+        "information": 0.0004123349972313236,
+        "purchase": 0.00025803264786771564,
+        "feedback": 0.001221425158961338
+       }
+      },
+      "priority": {
+       "type": "score",
+       "score": 1,
+       "expected_level": 1.1477032917109187,
+       "confidence": 0.5922907592179099,
+       "probabilities": {
+        "0": 0.0427188123138941,
+        "1": 0.7721436768551031,
+        "2": 0.17985291763719322,
+        "3": 0.005284593193809679
+       }
+      },
+      "sentiment": {
+       "type": "score",
+       "score": 1,
+       "expected_level": 1.0442105310298084,
+       "confidence": 0.7572617400718227,
+       "probabilities": {
+        "0": 0.05305697059320219,
+        "1": 0.8512934324208025,
+        "2": 0.09403169234897979,
+        "3": 0.001617904637015455
+       }
+      },
+      "escalate": {
+       "type": "noul",
+       "noul": 0.7120319889542166,
+       "confidence": 0.4240639779084332
+      },
+      "churn_risk": {
+       "type": "noul",
+       "noul": 0.0364937662290278,
+       "confidence": 0.9270124675419444
+      },
+      "self_serve": {
+       "type": "noul",
+       "noul": 0.2295352131664525,
+       "confidence": 0.5409295736670949
+      }
+     },
+     "usage": {
+      "input_tokens": 1442,
+      "output_tokens": 0
+     },
+     "latency_ms": 175.8,
+     "client_ms": 178.0369719999726
+    },
+    {
+     "model": "glide-0.4b",
+     "answers": {
+      "team": {
+       "type": "choice",
+       "choice": "security",
+       "confidence": 0.05666600161085178,
+       "probabilities": {
+        "billing": 0.2811823326950341,
+        "shipping": 0.2335640759596997,
+        "technical": 0.022458284804248805,
+        "security": 0.3378483343058859,
+        "sales": 0.022110101371035654,
+        "general": 0.10283687086409572
+       }
+      },
+      "intent": {
+       "type": "choice",
+       "choice": "refund",
+       "confidence": 0.07196887289326825,
+       "probabilities": {
+        "refund": 0.37843434492072087,
+        "replacement": 0.0035958938475826284,
+        "cancel": 0.08796474870089262,
+        "track": 0.14589943698214644,
+        "fix": 0.3064654720274526,
+        "information": 0.017838429603925975,
+        "purchase": 0.0028893818791222528,
+        "feedback": 0.05691229203815653
+       }
+      },
+      "priority": {
+       "type": "score",
+       "score": 2,
+       "expected_level": 1.9715875627911503,
+       "confidence": 0.7360548657652086,
+       "probabilities": {
+        "0": 0.014893409377234297,
+        "1": 0.08210098725543977,
+        "2": 0.8195302345662673,
+        "3": 0.0834753688010587
+       }
+      },
+      "sentiment": {
+       "type": "score",
+       "score": 1,
+       "expected_level": 0.5307768627450526,
+       "confidence": 0.00767603736938699,
+       "probabilities": {
+        "0": 0.4874383677557324,
+        "1": 0.4951144051251194,
+        "2": 0.016679223737511028,
+        "3": 0.0007680033816370833
+       }
+      },
+      "escalate": {
+       "type": "noul",
+       "noul": 0.7106283025898368,
+       "confidence": 0.42125660517967356
+      },
+      "churn_risk": {
+       "type": "noul",
+       "noul": 0.9059898203834277,
+       "confidence": 0.8119796407668554
+      },
+      "self_serve": {
+       "type": "noul",
+       "noul": 0.2078571585285878,
+       "confidence": 0.5842856829428245
+      }
+     },
+     "usage": {
+      "input_tokens": 1421,
+      "output_tokens": 0
+     },
+     "latency_ms": 178.55,
+     "client_ms": 180.52239300004658
+    },
+    {
+     "model": "glide-0.4b",
+     "answers": {
+      "team": {
+       "type": "choice",
+       "choice": "general",
+       "confidence": 0.9435155018584594,
+       "probabilities": {
+        "billing": 0.0010162278305674258,
+        "shipping": 0.000465263003994559,
+        "technical": 0.024717310217612688,
+        "security": 0.001389018755696294,
+        "sales": 0.00417936811605691,
+        "general": 0.9682328120760721
+       }
+      },
+      "intent": {
+       "type": "choice",
+       "choice": "feedback",
+       "confidence": 0.9920125093939404,
+       "probabilities": {
+        "refund": 0.00026384860604617967,
+        "replacement": 0.00026384860604617967,
+        "cancel": 0.0004086567152967042,
+        "track": 0.00019607563481523294,
+        "fix": 0.001817219703684027,
+        "information": 0.0005499077169075635,
+        "purchase": 0.002243966811631845,
+        "feedback": 0.9942564762055722
+       }
+      },
+      "priority": {
+       "type": "score",
+       "score": 0,
+       "expected_level": 0.08952714572695335,
+       "confidence": 0.8393108798798902,
+       "probabilities": {
+        "0": 0.9169696404293762,
+        "1": 0.0776587605494861,
+        "2": 0.004246411885945643,
+        "3": 0.0011251871351919864
+       }
+      },
+      "sentiment": {
+       "type": "score",
+       "score": 3,
+       "expected_level": 2.972388859537146,
+       "confidence": 0.953664264415887,
+       "probabilities": {
+        "0": 0.0006820894512527381,
+        "1": 0.0018253660284439485,
+        "2": 0.021914140052208115,
+        "3": 0.9755784044680952
+       }
+      },
+      "escalate": {
+       "type": "noul",
+       "noul": 0.11716746932535992,
+       "confidence": 0.7656650613492801
+      },
+      "churn_risk": {
+       "type": "noul",
+       "noul": 0.0209642408181275,
+       "confidence": 0.958071518363745
+      },
+      "self_serve": {
+       "type": "noul",
+       "noul": 0.3682352899519628,
+       "confidence": 0.2635294200960744
+      }
+     },
+     "usage": {
+      "input_tokens": 1379,
+      "output_tokens": 0
+     },
+     "latency_ms": 170.39,
+     "client_ms": 172.5436700003229
+    },
+    {
+     "model": "glide-0.4b",
+     "answers": {
+      "team": {
+       "type": "choice",
+       "choice": "technical",
+       "confidence": 0.9890350721736088,
+       "probabilities": {
+        "billing": 0.00013457316963461883,
+        "shipping": 0.00018977858742121354,
+        "technical": 0.9928730235242219,
+        "security": 0.002569140826585949,
+        "sales": 0.0003955325415229838,
+        "general": 0.0038379513506131956
+       }
+      },
+      "intent": {
+       "type": "choice",
+       "choice": "fix",
+       "confidence": 0.9195818623317015,
+       "probabilities": {
+        "refund": 0.0018014539459194877,
+        "replacement": 0.0028563128693883146,
+        "cancel": 0.0030168676362693847,
+        "track": 0.0005408945621904895,
+        "fix": 0.9478716346340195,
+        "information": 0.014305092188232421,
+        "purchase": 0.0013179718616622956,
+        "feedback": 0.028289772302318016
+       }
+      },
+      "priority": {
+       "type": "score",
+       "score": 3,
+       "expected_level": 2.6676105861264987,
+       "confidence": 0.4904748142848884,
+       "probabilities": {
+        "0": 0.004562982945453636,
+        "1": 0.0441462424348741,
+        "2": 0.2304079801673919,
+        "3": 0.7208827944522803
+       }
+      },
+      "sentiment": {
+       "type": "score",
+       "score": 1,
+       "expected_level": 1.1229608912048556,
+       "confidence": 0.6433980365157617,
+       "probabilities": {
+        "0": 0.04089541341837131,
+        "1": 0.7992503016852641,
+        "2": 0.1558522651695024,
+        "3": 0.004002019726862246
+       }
+      },
+      "escalate": {
+       "type": "noul",
+       "noul": 0.8955226768697631,
+       "confidence": 0.7910453537395261
+      },
+      "churn_risk": {
+       "type": "noul",
+       "noul": 0.2995148064537437,
+       "confidence": 0.40097038709251265
+      },
+      "self_serve": {
+       "type": "noul",
+       "noul": 0.08570927928078063,
+       "confidence": 0.8285814414384387
+      }
+     },
+     "usage": {
+      "input_tokens": 1673,
+      "output_tokens": 0
+     },
+     "latency_ms": 195.3,
+     "client_ms": 197.81004700007543
+    },
+    {
+     "model": "glide-0.4b",
+     "answers": {
+      "team": {
+       "type": "choice",
+       "choice": "billing",
+       "confidence": 0.4729171397662042,
+       "probabilities": {
+        "billing": 0.6900514679907879,
+        "shipping": 0.0015573975423309233,
+        "technical": 0.06994461300742423,
+        "security": 0.0033489309854851114,
+        "sales": 0.01796326224938832,
+        "general": 0.21713432822458367
+       }
+      },
+      "intent": {
+       "type": "choice",
+       "choice": "fix",
+       "confidence": 0.15027330257864904,
+       "probabilities": {
+        "refund": 0.2374084978792793,
+        "replacement": 0.04306674093393553,
+        "cancel": 0.010110073238305452,
+        "track": 0.0037778583581503937,
+        "fix": 0.39142044029853407,
+        "information": 0.24114713771988502,
+        "purchase": 0.013393670935739649,
+        "feedback": 0.059675580636170664
+       }
+      },
+      "priority": {
+       "type": "score",
+       "score": 1,
+       "expected_level": 0.966461444550043,
+       "confidence": 0.6249092799489279,
+       "probabilities": {
+        "0": 0.13864717159823048,
+        "1": 0.7635564515471583,
+        "2": 0.09048413756094867,
+        "3": 0.007312239293662432
+       }
+      },
+      "sentiment": {
+       "type": "score",
+       "score": 2,
+       "expected_level": 1.6812531761150709,
+       "confidence": 0.3298589891335989,
+       "probabilities": {
+        "0": 0.00625571654390972,
+        "1": 0.32337356170653364,
+        "2": 0.6532325508401325,
+        "3": 0.01713817090942405
+       }
+      },
+      "escalate": {
+       "type": "noul",
+       "noul": 0.31027625008867765,
+       "confidence": 0.3794474998226447
+      },
+      "churn_risk": {
+       "type": "noul",
+       "noul": 0.1242130083520534,
+       "confidence": 0.7515739832958932
+      },
+      "self_serve": {
+       "type": "noul",
+       "noul": 0.2958398615564072,
+       "confidence": 0.40832027688718564
+      }
+     },
+     "usage": {
+      "input_tokens": 1344,
+      "output_tokens": 0
+     },
+     "latency_ms": 167.83,
+     "client_ms": 170.13394500008872
+    },
+    {
+     "model": "glide-0.4b",
+     "answers": {
+      "team": {
+       "type": "choice",
+       "choice": "security",
+       "confidence": 0.9932230655599839,
+       "probabilities": {
+        "billing": 0.0011034962035441059,
+        "shipping": 0.00017055388456767173,
+        "technical": 0.0005012857437543398,
+        "security": 0.9954262190891245,
+        "sales": 0.0005952915498685328,
+        "general": 0.0022031535291406976
+       }
+      },
+      "intent": {
+       "type": "choice",
+       "choice": "cancel",
+       "confidence": 0.8084020541425339,
+       "probabilities": {
+        "refund": 0.019148941250648636,
+        "replacement": 0.0006893740113681854,
+        "cancel": 0.8838423210950405,
+        "track": 0.0009276541275276699,
+        "fix": 0.008698798623964535,
+        "information": 0.07544026695250655,
+        "purchase": 0.004125103774504627,
+        "feedback": 0.0071275401644393605
+       }
+      },
+      "priority": {
+       "type": "score",
+       "score": 2,
+       "expected_level": 1.27759177072995,
+       "confidence": 0.02395356433364504,
+       "probabilities": {
+        "0": 0.23731508082557343,
+        "1": 0.32883647415322814,
+        "2": 0.3527900384868732,
+        "3": 0.08105840653432518
+       }
+      },
+      "sentiment": {
+       "type": "score",
+       "score": 2,
+       "expected_level": 1.9452236047711078,
+       "confidence": 0.868673102685385,
+       "probabilities": {
+        "0": 0.023079834511795214,
+        "1": 0.03895459633604046,
+        "2": 0.9076276990214255,
+        "3": 0.03033787013073879
+       }
+      },
+      "escalate": {
+       "type": "noul",
+       "noul": 0.5791624065092988,
+       "confidence": 0.1583248130185977
+      },
+      "churn_risk": {
+       "type": "noul",
+       "noul": 0.37593554804551743,
+       "confidence": 0.24812890390896514
+      },
+      "self_serve": {
+       "type": "noul",
+       "noul": 0.15052763130295335,
+       "confidence": 0.6989447373940934
+      }
+     },
+     "usage": {
+      "input_tokens": 1316,
+      "output_tokens": 0
+     },
+     "latency_ms": 148.39,
+     "client_ms": 150.73070200014627
+    },
+    {
+     "model": "glide-0.4b",
+     "answers": {
+      "team": {
+       "type": "choice",
+       "choice": "shipping",
+       "confidence": 0.9573584918858516,
+       "probabilities": {
+        "billing": 0.007520025889361781,
+        "shipping": 0.9734542522970293,
+        "technical": 0.0009158532181798419,
+        "security": 0.0007022090204755364,
+        "sales": 0.0013118991637758614,
+        "general": 0.01609576041117771
+       }
+      },
+      "intent": {
+       "type": "choice",
+       "choice": "replacement",
+       "confidence": 0.9938255884212388,
+       "probabilities": {
+        "refund": 0.0012799515050826887,
+        "replacement": 0.9953278601384141,
+        "cancel": 0.0001652901591103023,
+        "track": 0.00014816514104027724,
+        "fix": 0.000996827234451821,
+        "information": 0.00017053703198653214,
+        "purchase": 0.00040909707273896874,
+        "feedback": 0.0015022717171753503
+       }
+      },
+      "priority": {
+       "type": "score",
+       "score": 1,
+       "expected_level": 1.084370190483583,
+       "confidence": 0.7639924987290649,
+       "probabilities": {
+        "0": 0.02977669921961341,
+        "1": 0.8634307368622139,
+        "2": 0.09943823813314902,
+        "3": 0.00735432578502363
+       }
+      },
+      "sentiment": {
+       "type": "score",
+       "score": 1,
+       "expected_level": 1.4068505533668336,
+       "confidence": 0.15362750508687179,
+       "probabilities": {
+        "0": 0.02173391549739191,
+        "1": 0.5605250684092875,
+        "2": 0.4068975633224157,
+        "3": 0.010843452770904927
+       }
+      },
+      "escalate": {
+       "type": "noul",
+       "noul": 0.6751223562960453,
+       "confidence": 0.35024471259209067
+      },
+      "churn_risk": {
+       "type": "noul",
+       "noul": 0.06278920859705135,
+       "confidence": 0.8744215828058973
+      },
+      "self_serve": {
+       "type": "noul",
+       "noul": 0.11047115389487247,
+       "confidence": 0.779057692210255
+      }
+     },
+     "usage": {
+      "input_tokens": 1498,
+      "output_tokens": 0
+     },
+     "latency_ms": 171.84,
+     "client_ms": 173.88169000014386
+    },
+    {
+     "model": "glide-0.4b",
+     "answers": {
+      "team": {
+       "type": "choice",
+       "choice": "billing",
+       "confidence": 0.9648850947853705,
+       "probabilities": {
+        "billing": 0.9805495545087541,
+        "shipping": 0.00021237816088323183,
+        "technical": 0.0006145365849623773,
+        "security": 0.0005094687231209544,
+        "sales": 0.0024496022988956577,
+        "general": 0.01566445972338357
+       }
+      },
+      "intent": {
+       "type": "choice",
+       "choice": "information",
+       "confidence": 0.9906428069042047,
+       "probabilities": {
+        "refund": 0.002146416331552978,
+        "replacement": 0.00022534862734263777,
+        "cancel": 0.0007050534798609232,
+        "track": 0.00027182233096618557,
+        "fix": 0.0009413699029129171,
+        "information": 0.9927892232357577,
+        "purchase": 0.0007743497600535749,
+        "feedback": 0.002146416331552978
+       }
+      },
+      "priority": {
+       "type": "score",
+       "score": 0,
+       "expected_level": 0.2809672500441811,
+       "confidence": 0.48504250497380946,
+       "probabilities": {
+        "0": 0.735172273563857,
+        "1": 0.2501297685900475,
+        "2": 0.013256392084153207,
+        "3": 0.001441565761942397
+       }
+      },
+      "sentiment": {
+       "type": "score",
+       "score": 2,
+       "expected_level": 1.9669899497475283,
+       "confidence": 0.9427349364824374,
+       "probabilities": {
+        "0": 0.006927915606350261,
+        "1": 0.023163788983661095,
+        "2": 0.9658987254660986,
+        "3": 0.004009569943890017
+       }
+      },
+      "escalate": {
+       "type": "noul",
+       "noul": 0.33807712415000585,
+       "confidence": 0.3238457516999883
+      },
+      "churn_risk": {
+       "type": "noul",
+       "noul": 0.016403032516163058,
+       "confidence": 0.9671939349676739
+      },
+      "self_serve": {
+       "type": "noul",
+       "noul": 0.373475848328445,
+       "confidence": 0.25304830334311
+      }
+     },
+     "usage": {
+      "input_tokens": 1428,
+      "output_tokens": 0
+     },
+     "latency_ms": 177.02,
+     "client_ms": 179.03961299998628
+    },
+    {
+     "model": "glide-0.4b",
+     "answers": {
+      "team": {
+       "type": "choice",
+       "choice": "technical",
+       "confidence": 0.40302727667958305,
+       "probabilities": {
+        "billing": 0.004151264653206431,
+        "shipping": 0.0024404025947248153,
+        "technical": 0.6873117841378396,
+        "security": 0.01803227167639758,
+        "sales": 0.0037797694795751492,
+        "general": 0.2842845074582565
+       }
+      },
+      "intent": {
+       "type": "choice",
+       "choice": "fix",
+       "confidence": 0.7767819727960709,
+       "probabilities": {
+        "refund": 0.005756835955183913,
+        "replacement": 0.05345839220040682,
+        "cancel": 0.004179014739267268,
+        "track": 0.0019132923669718592,
+        "fix": 0.8477412931758456,
+        "information": 0.014137424633210877,
+        "purchase": 0.0018544265493390354,
+        "feedback": 0.07095932037977473
+       }
+      },
+      "priority": {
+       "type": "score",
+       "score": 2,
+       "expected_level": 1.795802576341045,
+       "confidence": 0.42764980695159976,
+       "probabilities": {
+        "0": 0.01601654974837103,
+        "1": 0.24283265582074737,
+        "2": 0.6704824627723471,
+        "3": 0.07066833165853446
+       }
+      },
+      "sentiment": {
+       "type": "score",
+       "score": 1,
+       "expected_level": 1.3267159458885422,
+       "confidence": 0.3124644077712938,
+       "probabilities": {
+        "0": 0.017983753244171664,
+        "1": 0.6439324007167456,
+        "2": 0.3314679929454518,
+        "3": 0.0066158530936309854
+       }
+      },
+      "escalate": {
+       "type": "noul",
+       "noul": 0.823895879756849,
+       "confidence": 0.6477917595136979
+      },
+      "churn_risk": {
+       "type": "noul",
+       "noul": 0.06954174450582809,
+       "confidence": 0.8609165109883439
+      },
+      "self_serve": {
+       "type": "noul",
+       "noul": 0.10631886977575758,
+       "confidence": 0.7873622604484849
+      }
+     },
+     "usage": {
+      "input_tokens": 1575,
+      "output_tokens": 0
+     },
+     "latency_ms": 194.08,
+     "client_ms": 196.20716800000082
+    },
+    {
+     "model": "glide-0.4b",
+     "answers": {
+      "team": {
+       "type": "choice",
+       "choice": "sales",
+       "confidence": 0.04149944309364478,
+       "probabilities": {
+        "billing": 0.08453126327959617,
+        "shipping": 0.29217584227118126,
+        "technical": 0.0007299117230926966,
+        "security": 0.0012416216662715796,
+        "sales": 0.33367528536482605,
+        "general": 0.28764607569503214
+       }
+      },
+      "intent": {
+       "type": "choice",
+       "choice": "information",
+       "confidence": 0.9659042181608398,
+       "probabilities": {
+        "refund": 0.0002484181577229716,
+        "replacement": 0.0006343579887527937,
+        "cancel": 0.0002484181577229716,
+        "track": 0.0018071177398589111,
+        "fix": 0.0003091613924204474,
+        "information": 0.9810350297456547,
+        "purchase": 0.015130811584814897,
+        "feedback": 0.0005866852330522398
+       }
+      },
+      "priority": {
+       "type": "score",
+       "score": 0,
+       "expected_level": 0.03215469888457359,
+       "confidence": 0.9512274736140918,
+       "probabilities": {
+        "0": 0.9735045628509541,
+        "1": 0.02227708923686236,
+        "2": 0.002777434088839506,
+        "3": 0.001440913823344073
+       }
+      },
+      "sentiment": {
+       "type": "score",
+       "score": 2,
+       "expected_level": 2.0455544240491874,
+       "confidence": 0.9007163029118617,
+       "probabilities": {
+        "0": 0.00087927114227905,
+        "1": 0.001259497759456059,
+        "2": 0.9492887670050633,
+        "3": 0.048572464093201574
+       }
+      },
+      "escalate": {
+       "type": "noul",
+       "noul": 0.2620856794387872,
+       "confidence": 0.4758286411224256
+      },
+      "churn_risk": {
+       "type": "noul",
+       "noul": 0.02245705292941607,
+       "confidence": 0.9550858941411678
+      },
+      "self_serve": {
+       "type": "noul",
+       "noul": 0.5718263786094783,
+       "confidence": 0.14365275721895654
+      }
+     },
+     "usage": {
+      "input_tokens": 1288,
+      "output_tokens": 0
+     },
+     "latency_ms": 149.87,
+     "client_ms": 151.94254100015314
+    },
+    {
+     "model": "glide-0.4b",
+     "answers": {
+      "team": {
+       "type": "choice",
+       "choice": "billing",
+       "confidence": 0.9593834375173316,
+       "probabilities": {
+        "billing": 0.9771764869990908,
+        "shipping": 0.017793049481759228,
+        "technical": 0.00033296838864177507,
+        "security": 0.0020396786633610233,
+        "sales": 0.00046956069046989355,
+        "general": 0.0021882557766772764
+       }
+      },
+      "intent": {
+       "type": "choice",
+       "choice": "refund",
+       "confidence": 0.8420779536535171,
+       "probabilities": {
+        "refund": 0.8977003733931218,
+        "replacement": 0.0006375238140381884,
+        "cancel": 0.02323220535005136,
+        "track": 0.013845514989358584,
+        "fix": 0.055622419739604655,
+        "information": 0.0017329693989099112,
+        "purchase": 0.0004812282220471001,
+        "feedback": 0.006747765092868352
+       }
+      },
+      "priority": {
+       "type": "score",
+       "score": 2,
+       "expected_level": 1.974363129331091,
+       "confidence": 0.9223733268135874,
+       "probabilities": {
+        "0": 0.0030356055196287847,
+        "1": 0.03138557576547844,
+        "2": 0.9537589025790658,
+        "3": 0.011819916135826964
+       }
+      },
+      "sentiment": {
+       "type": "score",
+       "score": 1,
+       "expected_level": 0.622842672075462,
+       "confidence": 0.2171255200382985,
+       "probabilities": {
+        "0": 0.3870482424992691,
+        "1": 0.6041737625375676,
+        "2": 0.007665075351595443,
+        "3": 0.0011129196115678046
+       }
+      },
+      "escalate": {
+       "type": "noul",
+       "noul": 0.9329437130748804,
+       "confidence": 0.8658874261497609
+      },
+      "churn_risk": {
+       "type": "noul",
+       "noul": 0.983847165177859,
+       "confidence": 0.967694330355718
+      },
+      "self_serve": {
+       "type": "noul",
+       "noul": 0.08509904500702024,
+       "confidence": 0.8298019099859595
+      }
+     },
+     "usage": {
+      "input_tokens": 1701,
+      "output_tokens": 0
+     },
+     "latency_ms": 198.83,
+     "client_ms": 201.04482199985796
+    },
+    {
+     "model": "glide-0.4b",
+     "answers": {
+      "team": {
+       "type": "choice",
+       "choice": "technical",
+       "confidence": 0.9896642505035326,
+       "probabilities": {
+        "billing": 0.00016507765652984613,
+        "shipping": 0.00010658214568466484,
+        "technical": 0.9940482332095163,
+        "security": 0.0003387173584788518,
+        "sales": 0.0009574069238065402,
+        "general": 0.004383982705983745
+       }
+      },
+      "intent": {
+       "type": "choice",
+       "choice": "fix",
+       "confidence": 0.8765824446206926,
+       "probabilities": {
+        "refund": 0.016281489134291154,
+        "replacement": 0.018960778887672915,
+        "cancel": 0.00308922253222378,
+        "track": 0.0005988731047644919,
+        "fix": 0.9117988910487409,
+        "information": 0.01086701388233886,
+        "purchase": 0.0031872849819195694,
+        "feedback": 0.03521644642804831
+       }
+      },
+      "priority": {
+       "type": "score",
+       "score": 1,
+       "expected_level": 1.1764346949747586,
+       "confidence": 0.6728056445794577,
+       "probabilities": {
+        "0": 0.021435970477304944,
+        "1": 0.8106876793909282,
+        "2": 0.13788203481147054,
+        "3": 0.029994315320296408
+       }
+      },
+      "sentiment": {
+       "type": "score",
+       "score": 1,
+       "expected_level": 1.042830900881656,
+       "confidence": 0.8335846914100616,
+       "probabilities": {
+        "0": 0.027894985156132247,
+        "1": 0.9023562783533362,
+        "2": 0.06877158694327454,
+        "3": 0.0009771495472569668
+       }
+      },
+      "escalate": {
+       "type": "noul",
+       "noul": 0.6697448430478439,
+       "confidence": 0.33948968609568775
+      },
+      "churn_risk": {
+       "type": "noul",
+       "noul": 0.3326355033372793,
+       "confidence": 0.33472899332544137
+      },
+      "self_serve": {
+       "type": "noul",
+       "noul": 0.2557152108660971,
+       "confidence": 0.4885695782678058
+      }
+     },
+     "usage": {
+      "input_tokens": 1379,
+      "output_tokens": 0
+     },
+     "latency_ms": 168.41,
+     "client_ms": 170.5349130002105
+    },
+    {
+     "model": "glide-0.4b",
+     "answers": {
+      "team": {
+       "type": "choice",
+       "choice": "sales",
+       "confidence": 0.4269302851511047,
+       "probabilities": {
+        "billing": 0.0026379200880074062,
+        "shipping": 0.0006881425699123532,
+        "technical": 0.0005616455967305252,
+        "security": 0.2819883508925342,
+        "sales": 0.7089186360436389,
+        "general": 0.0052053048091765825
+       }
+      },
+      "intent": {
+       "type": "choice",
+       "choice": "information",
+       "confidence": 0.06354687572168172,
+       "probabilities": {
+        "refund": 0.008768110024539309,
+        "replacement": 0.119163473648163,
+        "cancel": 0.015509205929385065,
+        "track": 0.014683821045883142,
+        "fix": 0.012365017033698446,
+        "information": 0.4393005392693579,
+        "purchase": 0.3757536635476762,
+        "feedback": 0.014456169501296984
+       }
+      },
+      "priority": {
+       "type": "score",
+       "score": 1,
+       "expected_level": 1.3260894487244075,
+       "confidence": 0.15350652682182275,
+       "probabilities": {
+        "0": 0.11398981975126463,
+        "1": 0.4951492062812072,
+        "2": 0.3416426794593844,
+        "3": 0.049218294508143835
+       }
+      },
+      "sentiment": {
+       "type": "score",
+       "score": 2,
+       "expected_level": 2.002463610500979,
+       "confidence": 0.8901726937257954,
+       "probabilities": {
+        "0": 0.005526683341259938,
+        "1": 0.025755556188648925,
+        "2": 0.9294452270979433,
+        "3": 0.03927253337214784
+       }
+      },
+      "escalate": {
+       "type": "noul",
+       "noul": 0.7427950399544171,
+       "confidence": 0.4855900799088342
+      },
+      "churn_risk": {
+       "type": "noul",
+       "noul": 0.13432105377342907,
+       "confidence": 0.7313578924531419
+      },
+      "self_serve": {
+       "type": "noul",
+       "noul": 0.15405756269148546,
+       "confidence": 0.6918848746170291
+      }
+     },
+     "usage": {
+      "input_tokens": 1407,
+      "output_tokens": 0
+     },
+     "latency_ms": 174.63,
+     "client_ms": 176.7591849998098
+    },
+    {
+     "model": "glide-0.4b",
+     "answers": {
+      "team": {
+       "type": "choice",
+       "choice": "billing",
+       "confidence": 0.6886388678519082,
+       "probabilities": {
+        "billing": 0.836244852182184,
+        "shipping": 0.000280528895682983,
+        "technical": 0.009473066867245588,
+        "security": 0.0008915189867152485,
+        "sales": 0.005504048737896335,
+        "general": 0.14760598433027583
+       }
+      },
+      "intent": {
+       "type": "choice",
+       "choice": "information",
+       "confidence": 0.982062391187326,
+       "probabilities": {
+        "refund": 0.0007062504936831046,
+        "replacement": 0.00018568143336499405,
+        "cancel": 0.0025934679385453165,
+        "track": 0.00031095788390473613,
+        "fix": 0.004213726940031632,
+        "information": 0.9867356803441297,
+        "purchase": 0.004673289156803748,
+        "feedback": 0.0005809458095367016
+       }
+      },
+      "priority": {
+       "type": "score",
+       "score": 0,
+       "expected_level": 0.18887651068845845,
+       "confidence": 0.6502600236535816,
+       "probabilities": {
+        "0": 0.8210148356335286,
+        "1": 0.17075481197994705,
+        "2": 0.006569358451061407,
+        "3": 0.0016609939354628614
+       }
+      },
+      "sentiment": {
+       "type": "score",
+       "score": 2,
+       "expected_level": 2.00588067443277,
+       "confidence": 0.9615871826687488,
+       "probabilities": {
+        "0": 0.0012560873281723193,
+        "1": 0.006790343941616589,
+        "2": 0.9767703756994799,
+        "3": 0.015183193030731153
+       }
+      },
+      "escalate": {
+       "type": "noul",
+       "noul": 0.41531377531778807,
+       "confidence": 0.16937244936442386
+      },
+      "churn_risk": {
+       "type": "noul",
+       "noul": 0.03934250326425821,
+       "confidence": 0.9213149934714836
+      },
+      "self_serve": {
+       "type": "noul",
+       "noul": 0.4610167793123159,
+       "confidence": 0.07796644137536823
+      }
+     },
+     "usage": {
+      "input_tokens": 1232,
+      "output_tokens": 0
+     },
+     "latency_ms": 151.07,
+     "client_ms": 153.76397599993652
+    },
+    {
+     "model": "glide-0.4b",
+     "answers": {
+      "team": {
+       "type": "choice",
+       "choice": "shipping",
+       "confidence": 0.9719182946617014,
+       "probabilities": {
+        "billing": 0.005013752112981706,
+        "shipping": 0.9819381371122948,
+        "technical": 0.0007901980328345323,
+        "security": 0.0004573315355155572,
+        "sales": 0.0017807387557800638,
+        "general": 0.010019842450593347
+       }
+      },
+      "intent": {
+       "type": "choice",
+       "choice": "replacement",
+       "confidence": 0.7754110017035836,
+       "probabilities": {
+        "refund": 0.01886014026570663,
+        "replacement": 0.8570163223939983,
+        "cancel": 0.0008319000017270482,
+        "track": 0.02986010685487869,
+        "fix": 0.08160532069041469,
+        "information": 0.003139557807554551,
+        "purchase": 0.0007938045270677286,
+        "feedback": 0.007892847458652435
+       }
+      },
+      "priority": {
+       "type": "score",
+       "score": 1,
+       "expected_level": 1.221611891729938,
+       "confidence": 0.4604783581468038,
+       "probabilities": {
+        "0": 0.03970719790504939,
+        "1": 0.7065816242339059,
+        "2": 0.2461032660871021,
+        "3": 0.007607911773942606
+       }
+      },
+      "sentiment": {
+       "type": "score",
+       "score": 1,
+       "expected_level": 1.0140369299248144,
+       "confidence": 0.9343546666077593,
+       "probabilities": {
+        "0": 0.014899806235851642,
+        "1": 0.95853943932513,
+        "2": 0.024184772717370632,
+        "3": 0.002375981721647717
+       }
+      },
+      "escalate": {
+       "type": "noul",
+       "noul": 0.6693126946633093,
+       "confidence": 0.3386253893266187
+      },
+      "churn_risk": {
+       "type": "noul",
+       "noul": 0.14560063226034367,
+       "confidence": 0.7087987354793126
+      },
+      "self_serve": {
+       "type": "noul",
+       "noul": 0.20850106658992473,
+       "confidence": 0.5829978668201505
+      }
+     },
+     "usage": {
+      "input_tokens": 1519,
+      "output_tokens": 0
+     },
+     "latency_ms": 178.29,
+     "client_ms": 180.94783200012898
+    },
+    {
+     "model": "glide-0.4b",
+     "answers": {
+      "team": {
+       "type": "choice",
+       "choice": "billing",
+       "confidence": 0.18356909700595908,
+       "probabilities": {
+        "billing": 0.5870252746571312,
+        "shipping": 0.0005879095768588391,
+        "technical": 0.0006873359309853768,
+        "security": 0.0021171437154879186,
+        "sales": 0.4034561776511721,
+        "general": 0.006126158468364573
+       }
+      },
+      "intent": {
+       "type": "choice",
+       "choice": "purchase",
+       "confidence": 0.7019683676866694,
+       "probabilities": {
+        "refund": 0.05618529892904773,
+        "replacement": 0.0010784557294983837,
+        "cancel": 0.013502486960683251,
+        "track": 0.001300865923582321,
+        "fix": 0.002753933181834636,
+        "information": 0.1108682586898648,
+        "purchase": 0.8128366263765342,
+        "feedback": 0.0014740742089546556
+       }
+      },
+      "priority": {
+       "type": "score",
+       "score": 0,
+       "expected_level": 0.6487223820224615,
+       "confidence": 0.1453973492830153,
+       "probabilities": {
+        "0": 0.4998296302798707,
+        "1": 0.3544322809968554,
+        "2": 0.14292416514421533,
+        "3": 0.002813923579058479
+       }
+      },
+      "sentiment": {
+       "type": "score",
+       "score": 2,
+       "expected_level": 2.1575362415946717,
+       "confidence": 0.6436154074624509,
+       "probabilities": {
+        "0": 0.0032322033378488673,
+        "1": 0.008383697552987011,
+        "2": 0.8159997532858075,
+        "3": 0.1723843458233566
+       }
+      },
+      "escalate": {
+       "type": "noul",
+       "noul": 0.4591973827881601,
+       "confidence": 0.08160523442367984
+      },
+      "churn_risk": {
+       "type": "noul",
+       "noul": 0.13660839002621938,
+       "confidence": 0.7267832199475612
+      },
+      "self_serve": {
+       "type": "noul",
+       "noul": 0.26740816618822555,
+       "confidence": 0.4651836676235489
+      }
+     },
+     "usage": {
+      "input_tokens": 1337,
+      "output_tokens": 0
+     },
+     "latency_ms": 168.76,
+     "client_ms": 171.24829099975614
+    },
+    {
+     "model": "glide-0.4b",
+     "answers": {
+      "team": {
+       "type": "choice",
+       "choice": "security",
+       "confidence": 0.974324973788343,
+       "probabilities": {
+        "billing": 0.00016126130516582094,
+        "shipping": 0.00016638028848953677,
+        "technical": 0.012034418874649665,
+        "security": 0.9863593926629927,
+        "sales": 0.0003577738428061329,
+        "general": 0.0009207730258962306
+       }
+      },
+      "intent": {
+       "type": "choice",
+       "choice": "cancel",
+       "confidence": 0.1254410276658377,
+       "probabilities": {
+        "refund": 0.010241441231354642,
+        "replacement": 0.0016849819556891358,
+        "cancel": 0.5377425182337573,
+        "track": 0.0021300167743183505,
+        "fix": 0.4123014905679196,
+        "information": 0.016301972372777678,
+        "purchase": 0.0037971654529720127,
+        "feedback": 0.01580041341121131
+       }
+      },
+      "priority": {
+       "type": "score",
+       "score": 3,
+       "expected_level": 2.9553944114975024,
+       "confidence": 0.9310891737406943,
+       "probabilities": {
+        "0": 0.0014472761478724323,
+        "1": 0.004354656668775929,
+        "2": 0.03155444672132865,
+        "3": 0.962643620462023
+       }
+      },
+      "sentiment": {
+       "type": "score",
+       "score": 2,
+       "expected_level": 1.8031980330752628,
+       "confidence": 0.721831693857624,
+       "probabilities": {
+        "0": 0.05116482075006548,
+        "1": 0.1071586036056389,
+        "2": 0.8289902974632629,
+        "3": 0.012686278181032679
+       }
+      },
+      "escalate": {
+       "type": "noul",
+       "noul": 0.9246876936763765,
+       "confidence": 0.849375387352753
+      },
+      "churn_risk": {
+       "type": "noul",
+       "noul": 0.12336562437275558,
+       "confidence": 0.7532687512544889
+      },
+      "self_serve": {
+       "type": "noul",
+       "noul": 0.03934250326425821,
+       "confidence": 0.9213149934714836
+      }
+     },
+     "usage": {
+      "input_tokens": 1547,
+      "output_tokens": 0
+     },
+     "latency_ms": 176.06,
+     "client_ms": 178.77808100001857
+    },
+    {
+     "model": "glide-0.4b",
+     "answers": {
+      "team": {
+       "type": "choice",
+       "choice": "general",
+       "confidence": 0.8908142954997476,
+       "probabilities": {
+        "billing": 0.02909245112283677,
+        "shipping": 0.0005529919159721154,
+        "technical": 0.03387991899824189,
+        "security": 0.0017850797711234762,
+        "sales": 0.009995343693836289,
+        "general": 0.9246942144979894
+       }
+      },
+      "intent": {
+       "type": "choice",
+       "choice": "feedback",
+       "confidence": 0.3103209658694623,
+       "probabilities": {
+        "refund": 0.0012449124770534824,
+        "replacement": 0.0012844302411133082,
+        "cancel": 0.0013046570742502872,
+        "track": 0.0010483214100832307,
+        "fix": 0.005847067350206749,
+        "information": 0.33455966283387456,
+        "purchase": 0.009830319910081533,
+        "feedback": 0.6448806287033368
+       }
+      },
+      "priority": {
+       "type": "score",
+       "score": 0,
+       "expected_level": 0.21085502163706818,
+       "confidence": 0.6082233374816886,
+       "probabilities": {
+        "0": 0.7996454346953397,
+        "1": 0.19142209721365105,
+        "2": 0.007364479849610777,
+        "3": 0.001567988241398524
+       }
+      },
+      "sentiment": {
+       "type": "score",
+       "score": 2,
+       "expected_level": 2.0812696650531883,
+       "confidence": 0.7826578231988675,
+       "probabilities": {
+        "0": 0.0027242469801747804,
+        "1": 0.013727203931294077,
+        "2": 0.8831031861436993,
+        "3": 0.10044536294483186
+       }
+      },
+      "escalate": {
+       "type": "noul",
+       "noul": 0.4846239903396561,
+       "confidence": 0.03075201932068783
+      },
+      "churn_risk": {
+       "type": "noul",
+       "noul": 0.013325147705881429,
+       "confidence": 0.9733497045882371
+      },
+      "self_serve": {
+       "type": "noul",
+       "noul": 0.2583259885691872,
+       "confidence": 0.4833480228616256
+      }
+     },
+     "usage": {
+      "input_tokens": 1330,
+      "output_tokens": 0
+     },
+     "latency_ms": 167.34,
+     "client_ms": 169.48232000004282
+    },
+    {
+     "model": "glide-0.4b",
+     "answers": {
+      "team": {
+       "type": "choice",
+       "choice": "billing",
+       "confidence": 0.8858733905351729,
+       "probabilities": {
+        "billing": 0.9306508319704376,
+        "shipping": 0.01083475649394148,
+        "technical": 0.003985884164219848,
+        "security": 0.007217503811967241,
+        "sales": 0.002533582124168966,
+        "general": 0.044777441435264784
+       }
+      },
+      "intent": {
+       "type": "choice",
+       "choice": "information",
+       "confidence": 0.08302023958438454,
+       "probabilities": {
+        "refund": 0.4025609231307002,
+        "replacement": 0.004334457452294858,
+        "cancel": 0.02939013127922639,
+        "track": 0.04891971238920772,
+        "fix": 0.023249507458305976,
+        "information": 0.4855811627150847,
+        "purchase": 0.0012036353640281976,
+        "feedback": 0.004760470211151959
+       }
+      },
+      "priority": {
+       "type": "score",
+       "score": 2,
+       "expected_level": 1.6449442795836662,
+       "confidence": 0.3718481863346377,
+       "probabilities": {
+        "0": 0.06191644825570298,
+        "1": 0.26581939643819574,
+        "2": 0.6376675827728334,
+        "3": 0.034596572533267866
+       }
+      },
+      "sentiment": {
+       "type": "score",
+       "score": 1,
+       "expected_level": 1.0161619989049708,
+       "confidence": 0.67688930464674,
+       "probabilities": {
+        "0": 0.09840423933093916,
+        "1": 0.7885048625829839,
+        "2": 0.11161555793624388,
+        "3": 0.0014753401498330452
+       }
+      },
+      "escalate": {
+       "type": "noul",
+       "noul": 0.6996649987920285,
+       "confidence": 0.39932999758405696
+      },
+      "churn_risk": {
+       "type": "noul",
+       "noul": 0.23022675852832591,
+       "confidence": 0.5395464829433482
+      },
+      "self_serve": {
+       "type": "noul",
+       "noul": 0.20181322226037882,
+       "confidence": 0.5963735554792424
+      }
+     },
+     "usage": {
+      "input_tokens": 1274,
+      "output_tokens": 0
+     },
+     "latency_ms": 150.17,
+     "client_ms": 152.2256949997427
+    },
+    {
+     "model": "glide-0.4b",
+     "answers": {
+      "team": {
+       "type": "choice",
+       "choice": "shipping",
+       "confidence": 0.9395105909503534,
+       "probabilities": {
+        "billing": 0.014138341927300702,
+        "shipping": 0.9559996815456411,
+        "technical": 0.000405405523573844,
+        "security": 0.0006478361820558569,
+        "sales": 0.012319644226140796,
+        "general": 0.016489090595287692
+       }
+      },
+      "intent": {
+       "type": "choice",
+       "choice": "fix",
+       "confidence": 0.043196576319871505,
+       "probabilities": {
+        "refund": 0.1636257936775136,
+        "replacement": 0.018574707152625415,
+        "cancel": 0.20846466924265164,
+        "track": 0.02810263445540655,
+        "fix": 0.3056932275696536,
+        "information": 0.003629113214139098,
+        "purchase": 0.009413203438227939,
+        "feedback": 0.2624966512497821
+       }
+      },
+      "priority": {
+       "type": "score",
+       "score": 2,
+       "expected_level": 1.5144210407244147,
+       "confidence": 0.04989865689876116,
+       "probabilities": {
+        "0": 0.01177732992373103,
+        "1": 0.4667827708685436,
+        "2": 0.5166814277673047,
+        "3": 0.0047584714404205405
+       }
+      },
+      "sentiment": {
+       "type": "score",
+       "score": 1,
+       "expected_level": 0.96559182647059,
+       "confidence": 0.8654576994096049,
+       "probabilities": {
+        "0": 0.05692920762144685,
+        "1": 0.9223869070310518,
+        "2": 0.01884673660296579,
+        "3": 0.0018371487445355825
+       }
+      },
+      "escalate": {
+       "type": "noul",
+       "noul": 0.7472472485194995,
+       "confidence": 0.49449449703899906
+      },
+      "churn_risk": {
+       "type": "noul",
+       "noul": 0.9063219973254493,
+       "confidence": 0.8126439946508985
+      },
+      "self_serve": {
+       "type": "noul",
+       "noul": 0.15559099407709326,
+       "confidence": 0.6888180118458135
+      }
+     },
+     "usage": {
+      "input_tokens": 1400,
+      "output_tokens": 0
+     },
+     "latency_ms": 174.92,
+     "client_ms": 176.94017599978906
+    },
+    {
+     "model": "glide-0.4b",
+     "answers": {
+      "team": {
+       "type": "choice",
+       "choice": "technical",
+       "confidence": 0.5995519651019762,
+       "probabilities": {
+        "billing": 0.0005190035196934594,
+        "shipping": 0.0006163319293934506,
+        "technical": 0.7901955020888558,
+        "security": 0.19064353698687966,
+        "sales": 0.001151459635525716,
+        "general": 0.016874165839651876
+       }
+      },
+      "intent": {
+       "type": "choice",
+       "choice": "fix",
+       "confidence": 0.8307639195644139,
+       "probabilities": {
+        "refund": 0.0037572030016768164,
+        "replacement": 0.04649290861457259,
+        "cancel": 0.0030189974257796197,
+        "track": 0.001163927192612687,
+        "fix": 0.8772568281789864,
+        "information": 0.02493451337461144,
+        "purchase": 0.0024258325815230894,
+        "feedback": 0.04094978963023735
+       }
+      },
+      "priority": {
+       "type": "score",
+       "score": 1,
+       "expected_level": 1.6649404829094627,
+       "confidence": 0.2530738662453152,
+       "probabilities": {
+        "0": 0.040992825422611026,
+        "1": 0.5793081586850969,
+        "2": 0.053464723452510375,
+        "3": 0.3262342924397817
+       }
+      },
+      "sentiment": {
+       "type": "score",
+       "score": 2,
+       "expected_level": 1.664311883994667,
+       "confidence": 0.3465144360440865,
+       "probabilities": {
+        "0": 0.010114565221303003,
+        "1": 0.3196099947657792,
+        "2": 0.6661244308098657,
+        "3": 0.004151009203052055
+       }
+      },
+      "escalate": {
+       "type": "noul",
+       "noul": 0.6392857917672555,
+       "confidence": 0.27857158353451106
+      },
+      "churn_risk": {
+       "type": "noul",
+       "noul": 0.09807932347046003,
+       "confidence": 0.80384135305908
+      },
+      "self_serve": {
+       "type": "noul",
+       "noul": 0.1334152172639784,
+       "confidence": 0.7331695654720431
+      }
+     },
+     "usage": {
+      "input_tokens": 1603,
+      "output_tokens": 0
+     },
+     "latency_ms": 195.98,
+     "client_ms": 198.48927600014576
+    },
+    {
+     "model": "glide-0.4b",
+     "answers": {
+      "team": {
+       "type": "choice",
+       "choice": "general",
+       "confidence": 0.946584004307971,
+       "probabilities": {
+        "billing": 0.003976804260280836,
+        "shipping": 0.01893525298706806,
+        "technical": 0.005969890270479502,
+        "security": 0.0028868503025397656,
+        "sales": 0.0027119448845928902,
+        "general": 0.9655192572950391
+       }
+      },
+      "intent": {
+       "type": "choice",
+       "choice": "feedback",
+       "confidence": 0.9785643756835223,
+       "probabilities": {
+        "refund": 0.003632157355626786,
+        "replacement": 0.004051964335268337,
+        "cancel": 0.0007096483485218539,
+        "track": 0.00047272771321411476,
+        "fix": 0.005202825193996794,
+        "information": 0.0008168002423603988,
+        "purchase": 0.0013466759334926095,
+        "feedback": 0.9837672008775191
+       }
+      },
+      "priority": {
+       "type": "score",
+       "score": 0,
+       "expected_level": 0.07347874914556055,
+       "confidence": 0.8973970767908294,
+       "probabilities": {
+        "0": 0.9422021517109688,
+        "1": 0.044805074920139444,
+        "2": 0.010304645881254614,
+        "3": 0.002688127487637293
+       }
+      },
+      "sentiment": {
+       "type": "score",
+       "score": 3,
+       "expected_level": 2.9888889599425053,
+       "confidence": 0.9818118473463799,
+       "probabilities": {
+        "0": 0.0004401406372222316,
+        "1": 0.0006110747584193165,
+        "2": 0.0085684686289892,
+        "3": 0.9903803159753691
+       }
+      },
+      "escalate": {
+       "type": "noul",
+       "noul": 0.0596469429451214,
+       "confidence": 0.8807061141097572
+      },
+      "churn_risk": {
+       "type": "noul",
+       "noul": 0.007937994101407319,
+       "confidence": 0.9841240117971853
+      },
+      "self_serve": {
+       "type": "noul",
+       "noul": 0.22371607247291164,
+       "confidence": 0.5525678550541767
+      }
+     },
+     "usage": {
+      "input_tokens": 1330,
+      "output_tokens": 0
+     },
+     "latency_ms": 169.61,
+     "client_ms": 173.04103000014948
+    },
+    {
+     "model": "glide-0.4b",
+     "answers": {
+      "team": {
+       "type": "choice",
+       "choice": "general",
+       "confidence": 0.9076931641604554,
+       "probabilities": {
+        "billing": 0.001596477042802856,
+        "shipping": 0.0008027590706269416,
+        "technical": 0.0005782056679867266,
+        "security": 0.0009835609734989534,
+        "sales": 0.04417291654231459,
+        "general": 0.95186608070277
+       }
+      },
+      "intent": {
+       "type": "choice",
+       "choice": "information",
+       "confidence": 0.9919208960081235,
+       "probabilities": {
+        "refund": 0.00025990702115377717,
+        "replacement": 0.0009732455908175635,
+        "cancel": 0.00014130899635152454,
+        "track": 0.000248005012117129,
+        "fix": 0.00018144434292199286,
+        "information": 0.9948268253417254,
+        "purchase": 0.002905929333601944,
+        "feedback": 0.0004633343613107556
+       }
+      },
+      "priority": {
+       "type": "score",
+       "score": 0,
+       "expected_level": 0.03300585896808829,
+       "confidence": 0.9508692064721059,
+       "probabilities": {
+        "0": 0.9731824630190836,
+        "1": 0.022313256546977644,
+        "2": 0.0028202388807054024,
+        "3": 0.0016840415532332791
+       }
+      },
+      "sentiment": {
+       "type": "score",
+       "score": 2,
+       "expected_level": 2.0221454636615745,
+       "confidence": 0.947919374770077,
+       "probabilities": {
+        "0": 0.000758847878988703,
+        "1": 0.0013318195039435684,
+        "2": 0.9729143536935724,
+        "3": 0.024994978923495344
+       }
+      },
+      "escalate": {
+       "type": "noul",
+       "noul": 0.2889702304326297,
+       "confidence": 0.4220595391347406
+      },
+      "churn_risk": {
+       "type": "noul",
+       "noul": 0.04535258055430642,
+       "confidence": 0.9092948388913872
+      },
+      "self_serve": {
+       "type": "noul",
+       "noul": 0.646320705380466,
+       "confidence": 0.2926414107609321
+      }
+     },
+     "usage": {
+      "input_tokens": 1323,
+      "output_tokens": 0
+     },
+     "latency_ms": 169.11,
+     "client_ms": 171.75249100000656
+    },
+    {
+     "model": "glide-0.4b",
+     "answers": {
+      "team": {
+       "type": "choice",
+       "choice": "shipping",
+       "confidence": 0.18124762337858524,
+       "probabilities": {
+        "billing": 0.3983539415368448,
+        "shipping": 0.57960156491543,
+        "technical": 0.0007570817119463724,
+        "security": 0.001118894238355045,
+        "sales": 0.003726486789936371,
+        "general": 0.016442030807487393
+       }
+      },
+      "intent": {
+       "type": "choice",
+       "choice": "refund",
+       "confidence": 0.9626349108300111,
+       "probabilities": {
+        "refund": 0.9732636886111506,
+        "replacement": 0.00133229770745128,
+        "cancel": 0.005947665569062052,
+        "track": 0.0006195759734168375,
+        "fix": 0.01062877778113958,
+        "information": 0.00047504537710515673,
+        "purchase": 0.0006699213585647941,
+        "feedback": 0.007063027622109605
+       }
+      },
+      "priority": {
+       "type": "score",
+       "score": 2,
+       "expected_level": 1.988629752366791,
+       "confidence": 0.9478901783525492,
+       "probabilities": {
+        "0": 0.0013881998756827157,
+        "1": 0.019771823217870566,
+        "2": 0.9676620015704197,
+        "3": 0.011177975336027001
+       }
+      },
+      "sentiment": {
+       "type": "score",
+       "score": 0,
+       "expected_level": 0.42842595624762897,
+       "confidence": 0.16892495819398656,
+       "probabilities": {
+        "0": 0.5807100323045992,
+        "1": 0.4117850741106126,
+        "2": 0.005873798617348372,
+        "3": 0.001631094967439881
+       }
+      },
+      "escalate": {
+       "type": "noul",
+       "noul": 0.8413048148640399,
+       "confidence": 0.6826096297280797
+      },
+      "churn_risk": {
+       "type": "noul",
+       "noul": 0.9196425311777929,
+       "confidence": 0.8392850623555859
+      },
+      "self_serve": {
+       "type": "noul",
+       "noul": 0.03846619201832428,
+       "confidence": 0.9230676159633514
+      }
+     },
+     "usage": {
+      "input_tokens": 2310,
+      "output_tokens": 0
+     },
+     "latency_ms": 259.09,
+     "client_ms": 262.56683399969916
+    },
+    {
+     "model": "glide-0.4b",
+     "answers": {
+      "team": {
+       "type": "choice",
+       "choice": "technical",
+       "confidence": 0.7416411192718301,
+       "probabilities": {
+        "billing": 0.047520993554410654,
+        "shipping": 0.000691895321349775,
+        "technical": 0.8333297277404439,
+        "security": 0.0073232512959010496,
+        "sales": 0.09168860846861385,
+        "general": 0.019445523619280723
+       }
+      },
+      "intent": {
+       "type": "choice",
+       "choice": "fix",
+       "confidence": 0.6762431943324617,
+       "probabilities": {
+        "refund": 0.00357690066458435,
+        "replacement": 0.0010656225573849227,
+        "cancel": 0.004382510305389708,
+        "track": 0.001116762851685352,
+        "fix": 0.8158122064282989,
+        "information": 0.025343049267198697,
+        "purchase": 0.1395690120958372,
+        "feedback": 0.009133935829620873
+       }
+      },
+      "priority": {
+       "type": "score",
+       "score": 2,
+       "expected_level": 1.782648398653024,
+       "confidence": 0.10846079935583852,
+       "probabilities": {
+        "0": 0.019022195744415278,
+        "1": 0.3506080715859638,
+        "2": 0.4590688709418023,
+        "3": 0.1713008617278185
+       }
+      },
+      "sentiment": {
+       "type": "score",
+       "score": 1,
+       "expected_level": 1.2253404982472413,
+       "confidence": 0.44267868388699083,
+       "probabilities": {
+        "0": 0.04506753230272555,
+        "1": 0.6940451962438577,
+        "2": 0.2513665123568669,
+        "3": 0.009520759096549912
+       }
+      },
+      "escalate": {
+       "type": "noul",
+       "noul": 0.8558511469672594,
+       "confidence": 0.7117022939345188
+      },
+      "churn_risk": {
+       "type": "noul",
+       "noul": 0.12984343802049797,
+       "confidence": 0.7403131239590041
+      },
+      "self_serve": {
+       "type": "noul",
+       "noul": 0.1078126399606749,
+       "confidence": 0.7843747200786502
+      }
+     },
+     "usage": {
+      "input_tokens": 1603,
+      "output_tokens": 0
+     },
+     "latency_ms": 195.48,
+     "client_ms": 198.38392199972077
+    }
+   ],
+   "latency_ms": [
+    173.8727239999207,
+    157.40646699987337,
+    225.41480999962005,
+    252.57899000007455,
+    172.42608700007622,
+    170.2249979998669,
+    170.07281299993338,
+    178.0369719999726,
+    180.52239300004658,
+    172.5436700003229,
+    197.81004700007543,
+    170.13394500008872,
+    150.73070200014627,
+    173.88169000014386,
+    179.03961299998628,
+    196.20716800000082,
+    151.94254100015314,
+    201.04482199985796,
+    170.5349130002105,
+    176.7591849998098,
+    153.76397599993652,
+    180.94783200012898,
+    171.24829099975614,
+    178.77808100001857,
+    169.48232000004282,
+    152.2256949997427,
+    176.94017599978906,
+    198.48927600014576,
+    173.04103000014948,
+    171.75249100000656,
+    262.56683399969916,
+    198.38392199972077
+   ],
+   "wall_s": 5.813836878000075
+  }
+ }
+}
