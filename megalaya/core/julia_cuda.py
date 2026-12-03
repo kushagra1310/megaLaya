@@ -139,6 +139,24 @@ class Engine:
         if f(self.handle, rows, self.err, len(self.err)):
             raise RuntimeError(f"julia-cuda: {self.err.value.decode()}")
 
+    def tune(self, force=False, plans=None):
+        """This GPU's tuned tables (julia_cuda_tune): the per-step GEMMs' tile × split-K and, with
+        `plans`, the layer kernel's and megakernel's plans. Read from the cache ($JULIA_CUDA_TUNE_DIR,
+        else ~/.cache/julia-cuda), else measured (seconds to a minute on a big GPU, several minutes
+        on a laptop one) and cached. `force` always measures; `plans` defaults to
+        JULIA_CUDA_TUNE_PLANS (on unless "0"). Returns False for libraries without the function
+        (they keep their built-in rules)."""
+        if plans is None:
+            plans = os.environ.get("JULIA_CUDA_TUNE_PLANS", "1") != "0"
+        if not hasattr(self.lib, "julia_cuda_tune"):
+            return False
+        f = self.lib.julia_cuda_tune
+        f.argtypes = [ctypes.c_void_p, ctypes.c_int, ctypes.c_char_p, ctypes.c_size_t]
+        f.restype = ctypes.c_int
+        if f(self.handle, int(force) | int(plans) << 1, self.err, len(self.err)):
+            raise RuntimeError(f"julia-cuda: {self.err.value.decode()}")
+        return True
+
     def run(self, ids, lens, markers, n_markers, qtypes, path):
         """Logits (concatenated, `logits_per_marker` per marker) and per-sequence GPU ms, for host arrays.
 
@@ -169,7 +187,10 @@ def engine():
     """One Engine per process, on the pinned Julia-1 checkpoint (shared by both backends)."""
     from megalaya.core import julia
 
-    return Engine(julia.checkpoint())
+    e = Engine(julia.checkpoint())
+    if tuning():
+        e.tune()
+    return e
 
 
 @cache
@@ -180,7 +201,15 @@ def glide_engine(max_length=MAX_LENGTH):
     e = Engine(glide.checkpoint(), max_length=max_length, lib=library_path("glide"))
     if e.logits_per_marker == 1:
         raise RuntimeError(f"{e.path} is a Julia-1 build, not GLiDE's")
+    if tuning():
+        e.tune()
     return e
+
+
+def tuning():
+    """Whether engines load (or measure) their GEMM table: JULIA_CUDA_TUNE=0 keeps the built-in
+    rule, for A/B comparisons. Libraries built before the tuner ignore it."""
+    return os.environ.get("JULIA_CUDA_TUNE", "1") != "0"
 
 
 def glide_logits(engine, seqs, path=0):

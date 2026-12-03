@@ -1,0 +1,15 @@
+/home/kushagra-agrawal/.cache/huggingface/hub/models--SupersonicLabs--Julia-1/snapshots/a85b127321d580d65176c89ced8273f305745d85/julia/model.py:43: TracerWarning: Converting a tensor to a Python boolean might cause the trace to be incorrect. We can't record the data flow of Python values, so this value will be treated as a constant in the future. This means that the trace might not generalize to other inputs!
+/home/kushagra-agrawal/.cache/huggingface/hub/models--SupersonicLabs--Julia-1/snapshots/a85b127321d580d65176c89ced8273f305745d85/julia/model.py:60: TracerWarning: Converting a tensor to a Python boolean might cause the trace to be incorrect. We can't record the data flow of Python values, so this value will be treated as a constant in the future. This means that the trace might not generalize to other inputs!
+/home/kushagra-agrawal/.cache/huggingface/hub/models--SupersonicLabs--Julia-1/snapshots/a85b127321d580d65176c89ced8273f305745d85/julia/model.py:63: TracerWarning: Converting a tensor to a Python boolean might cause the trace to be incorrect. We can't record the data flow of Python values, so this value will be treated as a constant in the future. This means that the trace might not generalize to other inputs!
+                                   vs step 1               vs FP32 (step 1 in brackets)
+backend              N  dlogit  dprob   top-1    dlogit           dprob             top-1
+hf                 128   0.000  0.000  100.0%     1.018  0.222 (0.222)   97.0% ( 97.0%)  ok
+hf                 512   0.000  0.000  100.0%     1.566  0.312 (0.312)   98.0% ( 98.0%)  ok
+hf                1024   0.000  0.000  100.0%     1.569  0.257 (0.257)   99.0% ( 99.0%)  ok
+ort                128   1.327  0.171   96.0%     0.552  0.062 (0.222)   99.0% ( 97.0%)  ok
+ort                512   2.285  0.419   95.0%     1.767  0.325 (0.312)   97.0% ( 98.0%)  ok
+ort               1024   3.145  0.396   98.0%     2.333  0.251 (0.257)   99.0% ( 99.0%)  ok
+tensorrt           128   1.446  0.238   96.0%     1.089  0.198 (0.222)   99.0% ( 97.0%)  ok
+tensorrt           512   2.374  0.386   96.0%     1.812  0.293 (0.312)   98.0% ( 98.0%)  ok
+tensorrt          1024   3.363  0.464   96.0%     2.552  0.249 (0.257)   97.0% ( 99.0%)  ok
+wrote /home/kushagra-agrawal/Desktop/megaLaya/runs/RTX-A500-Laptop-GPU/vendor-2026-12-03/check.json

@@ -107,6 +107,8 @@ def load(path="per-step", max_len=None, batch=True, batch_rows=BATCH_ROWS, name=
     if batch:
         eng.set_batch_rows(max(batch_rows, max_len))
         eng.configure(batch_concat=True)
+    if julia_cuda.tuning():
+        eng.tune()  # this GPU's GEMM table (cached after the first load)
     if path == "auto":
         _calibrate(eng)
     load_s = time.perf_counter() - t

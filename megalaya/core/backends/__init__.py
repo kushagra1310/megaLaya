@@ -10,12 +10,15 @@ from .fused import Fused, FusedBatch, Unfused, UnfusedBatch
 from .graphs import Graphs
 from .hf import HF
 from .mega import Mega, MegaBatch, MegaHead
+from .onnx import ORT, TensorRT
 from .reference import ReferenceBackend
 
 BACKENDS = {"hf": HF, "graphs": Graphs, "fused": Fused, "mega": Mega, "mega-head": MegaHead, "reference": ReferenceBackend,
             "unfused": Unfused, "unfused-batch": UnfusedBatch, "fused-batch": FusedBatch, "mega-batch": MegaBatch,
             "hf-bf16": HFBF16, "graphs-bf16": GraphsBF16, "compile": Compiled,
-            "compile-graphs": CompiledGraphs}
+            "compile-graphs": CompiledGraphs, "ort": ORT, "tensorrt": TensorRT}
+# vendor runtimes (backends/onnx.py, optional dependencies): run by name, not in the default ladder
+VENDOR = ["ort", "tensorrt"]
 STEPS = {"hf": 1, "graphs": 2, "fused": 3, "mega": 4}  # proposal Table 1
 BASELINES = ["hf-bf16", "graphs-bf16", "compile", "compile-graphs"]  # backends/baselines.py
 # julia-cuda's per-step kernels: step 3's own reference point (same kernels, one launch per step)

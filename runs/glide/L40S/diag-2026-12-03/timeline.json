@@ -1,0 +1,98 @@
+{
+ "compile-graphs_N1024_B1": {
+  "copies": 0.0,
+  "copy_ms": 0.0061024,
+  "elementwise_ms": 0.05178025,
+  "forwards": 20,
+  "kernels": 321.0,
+  "math_ms": 6.67725375
+ },
+ "compile-graphs_N128_B1": {
+  "copies": 0.0,
+  "copy_ms": 0.005328,
+  "elementwise_ms": 0.04787985,
+  "forwards": 20,
+  "kernels": 321.0,
+  "math_ms": 1.7055406499999999
+ },
+ "compile-graphs_N512_B1": {
+  "copies": 0.0,
+  "copy_ms": 0.005472,
+  "elementwise_ms": 0.0481666,
+  "forwards": 20,
+  "kernels": 349.0,
+  "math_ms": 3.4038943500000003
+ },
+ "fused_N512_B1": {
+  "copies": 4.0,
+  "copy_ms": 0.0023888000000000004,
+  "elementwise_ms": 0.0,
+  "forwards": 20,
+  "kernels": 30.0,
+  "math_ms": 3.34460985
+ },
+ "graphs_N512_B1": {
+  "copies": 5.0,
+  "copy_ms": 0.43737784999999996,
+  "elementwise_ms": 0.82652395,
+  "forwards": 20,
+  "kernels": 941.0,
+  "math_ms": 3.5683787000000002
+ },
+ "hf_N512_B1": {
+  "copies": 3.0,
+  "copy_ms": 0.48563095,
+  "elementwise_ms": 0.847357,
+  "forwards": 20,
+  "kernels": 937.0,
+  "math_ms": 3.60729485
+ },
+ "mega_N1024_B1": {
+  "copies": 4.0,
+  "copy_ms": 0.0025551999999999997,
+  "elementwise_ms": 0.0,
+  "forwards": 20,
+  "kernels": 2.0,
+  "math_ms": 6.0607732
+ },
+ "mega_N128_B1": {
+  "copies": 4.0,
+  "copy_ms": 0.0022095500000000002,
+  "elementwise_ms": 0.0,
+  "forwards": 20,
+  "kernels": 2.0,
+  "math_ms": 1.7160589499999999
+ },
+ "mega_N512_B1": {
+  "copies": 4.0,
+  "copy_ms": 0.0025504,
+  "elementwise_ms": 0.0,
+  "forwards": 20,
+  "kernels": 2.0,
+  "math_ms": 3.4597553999999997
+ },
+ "unfused_N1024_B1": {
+  "copies": 4.0,
+  "copy_ms": 0.00249595,
+  "elementwise_ms": 0.0,
+  "forwards": 20,
+  "kernels": 142.0,
+  "math_ms": 5.39095155
+ },
+ "unfused_N128_B1": {
+  "copies": 4.0,
+  "copy_ms": 0.0022271500000000002,
+  "elementwise_ms": 0.0,
+  "forwards": 20,
+  "kernels": 142.0,
+  "math_ms": 1.55979095
+ },
+ "unfused_N512_B1": {
+  "copies": 4.0,
+  "copy_ms": 0.002304,
+  "elementwise_ms": 0.0,
+  "forwards": 20,
+  "kernels": 142.0,
+  "math_ms": 2.9548845499999996
+ }
+}

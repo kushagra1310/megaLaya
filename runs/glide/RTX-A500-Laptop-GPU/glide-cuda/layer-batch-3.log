@@ -1,9 +1,9 @@
 gpu: NVIDIA RTX A500 Laptop GPU (sm_86), sm_80 kernels
-model: 28 layers, hidden 1024, intermediate 2624, max length 1024 (1936 ms to load)
-2000 requests, 355 tokens on average (186–669); the first took 34.7 ms (wall, loading the kernels)
-  per request, wall (parse, tokenize, upload, run, download): mean 53.969, p50 55.802, p90 66.448, p99 86.118, max 94.415 ms
-  per request, GPU (embed to logits):                         mean 53.952, p50 55.783, p90 66.427, p99 86.090, max 94.389 ms
+model: 28 layers, hidden 1024, intermediate 2624, max length 1024 (2172 ms to load)
+2000 requests, 355 tokens on average (186–669); the first took 25.2 ms (wall, loading the kernels)
+  per request, wall (parse, tokenize, upload, run, download): mean 39.037, p50 40.003, p90 48.287, p99 62.766, max 68.722 ms
+  per request, GPU (embed to logits):                         mean 39.022, p50 39.988, p90 48.270, p99 62.749, max 68.703 ms
   batches: 182 after the first, 10.9 requests and 3889 rows each on average (largest 4091 rows)
-  per batch, wall:                                           mean 589.719, p50 591.254, p90 614.980, p99 617.301, max 618.296 ms
-  per batch, GPU:                                            mean 589.526, p50 591.039, p90 614.771, p99 617.116, max 618.119 ms
-  throughput: 18 requests/s on the GPU, 18 requests/s wall; 151.58 µs per row on the GPU
+  per batch, wall:                                           mean 426.549, p50 430.143, p90 440.262, p99 443.002, max 445.675 ms
+  per batch, GPU:                                            mean 426.379, p50 429.944, p90 440.099, p99 442.834, max 445.519 ms
+  throughput: 26 requests/s on the GPU, 26 requests/s wall; 109.63 µs per row on the GPU

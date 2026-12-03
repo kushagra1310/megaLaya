@@ -1,0 +1,1702 @@
+{
+  "binary": "glide-cuda-sm_89",
+  "gpu": "NVIDIA L40S",
+  "questions": 2000,
+  "batch_rows": [
+    1024,
+    2048,
+    4096,
+    8192
+  ],
+  "runs": [
+    {
+      "mode": "per-step",
+      "run": 1,
+      "correct": 1116,
+      "same_as_first_per_step": 2000,
+      "wall": {
+        "mean": 3.342,
+        "p50": 3.074,
+        "p90": 4.106,
+        "p99": 4.544,
+        "max": 6.247
+      },
+      "gpu": {
+        "mean": 3.267,
+        "p50": 2.999,
+        "p90": 4.028,
+        "p99": 4.454,
+        "max": 5.751
+      },
+      "seconds": 9.831891698064283,
+      "clocks": {
+        "sm_median": 2250.0,
+        "sm_min": 1087.0,
+        "sm_max": 2520.0,
+        "mem_median": 9001.0,
+        "mem_min": 9001.0,
+        "mem_max": 9001.0,
+        "samples": 945
+      },
+      "temp_c": 54,
+      "throttle": [
+        "sw_power_cap"
+      ],
+      "start_temp_c": 44,
+      "cooled_s": 0.0
+    },
+    {
+      "mode": "layer",
+      "run": 1,
+      "correct": 1116,
+      "same_as_first_per_step": 1999,
+      "wall": {
+        "mean": 3.037,
+        "p50": 2.851,
+        "p90": 3.601,
+        "p99": 4.822,
+        "max": 5.42
+      },
+      "gpu": {
+        "mean": 2.961,
+        "p50": 2.776,
+        "p90": 3.523,
+        "p99": 4.738,
+        "max": 4.927
+      },
+      "seconds": 9.054412257159129,
+      "clocks": {
+        "sm_median": 2250.0,
+        "sm_min": 1087.0,
+        "sm_max": 2520.0,
+        "mem_median": 9001.0,
+        "mem_min": 9001.0,
+        "mem_max": 9001.0,
+        "samples": 870
+      },
+      "temp_c": 57,
+      "throttle": [
+        "sw_power_cap"
+      ],
+      "start_temp_c": 51,
+      "cooled_s": 0.0
+    },
+    {
+      "mode": "mega",
+      "run": 1,
+      "correct": 1116,
+      "same_as_first_per_step": 2000,
+      "wall": {
+        "mean": 3.131,
+        "p50": 2.941,
+        "p90": 3.792,
+        "p99": 4.916,
+        "max": 6.749
+      },
+      "gpu": {
+        "mean": 3.057,
+        "p50": 2.876,
+        "p90": 3.719,
+        "p99": 4.826,
+        "max": 5.01
+      },
+      "seconds": 9.438977704150602,
+      "clocks": {
+        "sm_median": 2265.0,
+        "sm_min": 1080.0,
+        "sm_max": 2520.0,
+        "mem_median": 9001.0,
+        "mem_min": 9001.0,
+        "mem_max": 9001.0,
+        "samples": 909
+      },
+      "temp_c": 63,
+      "throttle": [
+        "sw_power_cap"
+      ],
+      "start_temp_c": 55,
+      "cooled_s": 0.0
+    },
+    {
+      "mode": "per-step-batch-1024",
+      "run": 1,
+      "correct": 1116,
+      "same_as_first_per_step": 2000,
+      "wall": {
+        "mean": 2.581,
+        "p50": 2.7,
+        "p90": 3.392,
+        "p99": 4.602,
+        "max": 5.079
+      },
+      "gpu": {
+        "mean": 2.567,
+        "p50": 2.683,
+        "p90": 3.375,
+        "p99": 4.585,
+        "max": 5.06
+      },
+      "seconds": 8.653813795885071,
+      "clocks": {
+        "sm_median": 2100.0,
+        "sm_min": 1035.0,
+        "sm_max": 2520.0,
+        "mem_median": 9001.0,
+        "mem_min": 9001.0,
+        "mem_max": 9001.0,
+        "samples": 831
+      },
+      "batch_wall": {
+        "mean": 5.995,
+        "p50": 5.969,
+        "p90": 6.775,
+        "p99": 6.834,
+        "max": 6.882
+      },
+      "batch_gpu": {
+        "mean": 5.962,
+        "p50": 5.932,
+        "p90": 6.742,
+        "p99": 6.801,
+        "max": 6.856
+      },
+      "batches": 860,
+      "requests_per_batch": 2.3,
+      "rows_per_batch": 827,
+      "gpu_requests_per_s": 389,
+      "wall_requests_per_s": 387,
+      "gpu_us_per_row": 7.21,
+      "temp_c": 58,
+      "throttle": [
+        "sw_power_cap"
+      ],
+      "start_temp_c": 58,
+      "cooled_s": 0.0
+    },
+    {
+      "mode": "per-step-batch-2048",
+      "run": 1,
+      "correct": 1117,
+      "same_as_first_per_step": 1999,
+      "wall": {
+        "mean": 1.784,
+        "p50": 1.863,
+        "p90": 2.348,
+        "p99": 3.169,
+        "max": 3.201
+      },
+      "gpu": {
+        "mean": 1.773,
+        "p50": 1.854,
+        "p90": 2.337,
+        "p99": 3.156,
+        "max": 3.186
+      },
+      "seconds": 6.786856282968074,
+      "clocks": {
+        "sm_median": 2085.0,
+        "sm_min": 1020.0,
+        "sm_max": 2520.0,
+        "mem_median": 9001.0,
+        "mem_min": 9001.0,
+        "mem_max": 9001.0,
+        "samples": 649
+      },
+      "batch_wall": {
+        "mean": 9.195,
+        "p50": 9.302,
+        "p90": 9.418,
+        "p99": 9.555,
+        "max": 11.545
+      },
+      "batch_gpu": {
+        "mean": 9.14,
+        "p50": 9.252,
+        "p90": 9.372,
+        "p99": 9.506,
+        "max": 9.558
+      },
+      "batches": 387,
+      "requests_per_batch": 5.1,
+      "rows_per_batch": 1834,
+      "gpu_requests_per_s": 563,
+      "wall_requests_per_s": 559,
+      "gpu_us_per_row": 4.98,
+      "temp_c": 57,
+      "throttle": [
+        "sw_power_cap"
+      ],
+      "start_temp_c": 56,
+      "cooled_s": 0.0
+    },
+    {
+      "mode": "per-step-batch-4096",
+      "run": 1,
+      "correct": 1117,
+      "same_as_first_per_step": 1999,
+      "wall": {
+        "mean": 1.587,
+        "p50": 1.633,
+        "p90": 1.961,
+        "p99": 2.564,
+        "max": 2.824
+      },
+      "gpu": {
+        "mean": 1.579,
+        "p50": 1.625,
+        "p90": 1.952,
+        "p99": 2.554,
+        "max": 2.813
+      },
+      "seconds": 6.32702485891059,
+      "clocks": {
+        "sm_median": 2025.0,
+        "sm_min": 975.0,
+        "sm_max": 2520.0,
+        "mem_median": 9001.0,
+        "mem_min": 9001.0,
+        "mem_max": 9001.0,
+        "samples": 602
+      },
+      "batch_wall": {
+        "mean": 17.354,
+        "p50": 17.328,
+        "p90": 17.966,
+        "p99": 18.342,
+        "max": 18.652
+      },
+      "batch_gpu": {
+        "mean": 17.264,
+        "p50": 17.238,
+        "p90": 17.884,
+        "p99": 18.264,
+        "max": 18.592
+      },
+      "batches": 182,
+      "requests_per_batch": 10.9,
+      "rows_per_batch": 3889,
+      "gpu_requests_per_s": 631,
+      "wall_requests_per_s": 628,
+      "gpu_us_per_row": 4.44,
+      "temp_c": 60,
+      "throttle": [
+        "sw_power_cap"
+      ],
+      "start_temp_c": 56,
+      "cooled_s": 0.0
+    },
+    {
+      "mode": "per-step-batch-8192",
+      "run": 1,
+      "correct": 1117,
+      "same_as_first_per_step": 1999,
+      "wall": {
+        "mean": 1.582,
+        "p50": 1.671,
+        "p90": 1.903,
+        "p99": 2.634,
+        "max": 3.661
+      },
+      "gpu": {
+        "mean": 1.575,
+        "p50": 1.664,
+        "p90": 1.895,
+        "p99": 2.626,
+        "max": 3.638
+      },
+      "seconds": 6.477008657995611,
+      "clocks": {
+        "sm_median": 1950.0,
+        "sm_min": 877.0,
+        "sm_max": 2520.0,
+        "mem_median": 9001.0,
+        "mem_min": 9001.0,
+        "mem_max": 9001.0,
+        "samples": 617
+      },
+      "batch_wall": {
+        "mean": 34.834,
+        "p50": 35.682,
+        "p90": 36.455,
+        "p99": 36.939,
+        "max": 37.382
+      },
+      "batch_gpu": {
+        "mean": 34.677,
+        "p50": 35.543,
+        "p90": 36.315,
+        "p99": 36.806,
+        "max": 37.276
+      },
+      "batches": 90,
+      "requests_per_batch": 21.9,
+      "rows_per_batch": 7825,
+      "gpu_requests_per_s": 631,
+      "wall_requests_per_s": 628,
+      "gpu_us_per_row": 4.43,
+      "temp_c": 59,
+      "throttle": [
+        "sw_power_cap"
+      ],
+      "start_temp_c": 57,
+      "cooled_s": 0.0
+    },
+    {
+      "mode": "layer-batch-1024",
+      "run": 1,
+      "correct": 1116,
+      "same_as_first_per_step": 2000,
+      "wall": {
+        "mean": 2.523,
+        "p50": 2.742,
+        "p90": 3.13,
+        "p99": 4.992,
+        "max": 5.18
+      },
+      "gpu": {
+        "mean": 2.508,
+        "p50": 2.728,
+        "p90": 3.114,
+        "p99": 4.975,
+        "max": 5.162
+      },
+      "seconds": 8.927554107038304,
+      "clocks": {
+        "sm_median": 2115.0,
+        "sm_min": 1035.0,
+        "sm_max": 2520.0,
+        "mem_median": 9001.0,
+        "mem_min": 9001.0,
+        "mem_max": 9001.0,
+        "samples": 858
+      },
+      "batch_wall": {
+        "mean": 5.86,
+        "p50": 6.046,
+        "p90": 6.276,
+        "p99": 6.368,
+        "max": 9.139
+      },
+      "batch_gpu": {
+        "mean": 5.824,
+        "p50": 6.012,
+        "p90": 6.239,
+        "p99": 6.333,
+        "max": 6.418
+      },
+      "batches": 860,
+      "requests_per_batch": 2.3,
+      "rows_per_batch": 827,
+      "gpu_requests_per_s": 398,
+      "wall_requests_per_s": 396,
+      "gpu_us_per_row": 7.05,
+      "temp_c": 57,
+      "throttle": [
+        "sw_power_cap"
+      ],
+      "start_temp_c": 57,
+      "cooled_s": 0.0
+    },
+    {
+      "mode": "layer-batch-2048",
+      "run": 1,
+      "correct": 1116,
+      "same_as_first_per_step": 2000,
+      "wall": {
+        "mean": 2.009,
+        "p50": 2.078,
+        "p90": 2.596,
+        "p99": 3.605,
+        "max": 3.679
+      },
+      "gpu": {
+        "mean": 2.0,
+        "p50": 2.068,
+        "p90": 2.586,
+        "p99": 3.594,
+        "max": 3.668
+      },
+      "seconds": 6.821447049966082,
+      "clocks": {
+        "sm_median": 2085.0,
+        "sm_min": 1035.0,
+        "sm_max": 2520.0,
+        "mem_median": 9001.0,
+        "mem_min": 9001.0,
+        "mem_max": 9001.0,
+        "samples": 650
+      },
+      "batch_wall": {
+        "mean": 10.353,
+        "p50": 10.355,
+        "p90": 10.767,
+        "p99": 10.936,
+        "max": 11.037
+      },
+      "batch_gpu": {
+        "mean": 10.307,
+        "p50": 10.306,
+        "p90": 10.724,
+        "p99": 10.894,
+        "max": 11.003
+      },
+      "batches": 387,
+      "requests_per_batch": 5.1,
+      "rows_per_batch": 1834,
+      "gpu_requests_per_s": 499,
+      "wall_requests_per_s": 497,
+      "gpu_us_per_row": 5.62,
+      "temp_c": 63,
+      "throttle": [
+        "sw_power_cap"
+      ],
+      "start_temp_c": 56,
+      "cooled_s": 0.0
+    },
+    {
+      "mode": "layer-batch-4096",
+      "run": 1,
+      "correct": 1117,
+      "same_as_first_per_step": 1999,
+      "wall": {
+        "mean": 1.86,
+        "p50": 1.943,
+        "p90": 2.342,
+        "p99": 2.945,
+        "max": 3.363
+      },
+      "gpu": {
+        "mean": 1.852,
+        "p50": 1.935,
+        "p90": 2.232,
+        "p99": 2.937,
+        "max": 3.354
+      },
+      "seconds": 6.815219717100263,
+      "clocks": {
+        "sm_median": 1770.0,
+        "sm_min": 840.0,
+        "sm_max": 2520.0,
+        "mem_median": 9001.0,
+        "mem_min": 9001.0,
+        "mem_max": 9001.0,
+        "samples": 649
+      },
+      "batch_wall": {
+        "mean": 20.344,
+        "p50": 20.147,
+        "p90": 21.335,
+        "p99": 21.625,
+        "max": 21.671
+      },
+      "batch_gpu": {
+        "mean": 20.256,
+        "p50": 20.072,
+        "p90": 21.26,
+        "p99": 21.553,
+        "max": 21.594
+      },
+      "batches": 182,
+      "requests_per_batch": 10.9,
+      "rows_per_batch": 3889,
+      "gpu_requests_per_s": 538,
+      "wall_requests_per_s": 536,
+      "gpu_us_per_row": 5.21,
+      "temp_c": 60,
+      "throttle": [
+        "sw_power_cap"
+      ],
+      "start_temp_c": 58,
+      "cooled_s": 0.0
+    },
+    {
+      "mode": "layer-batch-8192",
+      "run": 1,
+      "correct": 1117,
+      "same_as_first_per_step": 1998,
+      "wall": {
+        "mean": 1.848,
+        "p50": 1.901,
+        "p90": 2.285,
+        "p99": 2.877,
+        "max": 3.358
+      },
+      "gpu": {
+        "mean": 1.841,
+        "p50": 1.894,
+        "p90": 2.277,
+        "p99": 2.869,
+        "max": 3.342
+      },
+      "seconds": 6.844275675946847,
+      "clocks": {
+        "sm_median": 1665.0,
+        "sm_min": 847.0,
+        "sm_max": 2520.0,
+        "mem_median": 9001.0,
+        "mem_min": 9001.0,
+        "mem_max": 9001.0,
+        "samples": 655
+      },
+      "batch_wall": {
+        "mean": 40.68,
+        "p50": 41.059,
+        "p90": 43.342,
+        "p99": 44.37,
+        "max": 45.04
+      },
+      "batch_gpu": {
+        "mean": 40.523,
+        "p50": 40.874,
+        "p90": 43.204,
+        "p99": 44.232,
+        "max": 44.897
+      },
+      "batches": 90,
+      "requests_per_batch": 21.9,
+      "rows_per_batch": 7825,
+      "gpu_requests_per_s": 540,
+      "wall_requests_per_s": 538,
+      "gpu_us_per_row": 5.18,
+      "temp_c": 62,
+      "throttle": [
+        "sw_power_cap"
+      ],
+      "start_temp_c": 58,
+      "cooled_s": 0.0
+    },
+    {
+      "mode": "per-step",
+      "run": 2,
+      "correct": 1117,
+      "same_as_first_per_step": 1999,
+      "wall": {
+        "mean": 3.37,
+        "p50": 3.09,
+        "p90": 4.16,
+        "p99": 4.573,
+        "max": 5.238
+      },
+      "gpu": {
+        "mean": 3.308,
+        "p50": 3.032,
+        "p90": 4.098,
+        "p99": 4.51,
+        "max": 5.147
+      },
+      "seconds": 9.693651275942102,
+      "clocks": {
+        "sm_median": 2190.0,
+        "sm_min": 1050.0,
+        "sm_max": 2520.0,
+        "mem_median": 9001.0,
+        "mem_min": 9001.0,
+        "mem_max": 9001.0,
+        "samples": 933
+      },
+      "temp_c": 63,
+      "throttle": [
+        "sw_power_cap"
+      ],
+      "start_temp_c": 59,
+      "cooled_s": 0.0
+    },
+    {
+      "mode": "layer",
+      "run": 2,
+      "correct": 1117,
+      "same_as_first_per_step": 1999,
+      "wall": {
+        "mean": 3.079,
+        "p50": 2.872,
+        "p90": 3.708,
+        "p99": 4.923,
+        "max": 6.372
+      },
+      "gpu": {
+        "mean": 3.016,
+        "p50": 2.81,
+        "p90": 3.644,
+        "p99": 4.846,
+        "max": 5.113
+      },
+      "seconds": 9.19287877692841,
+      "clocks": {
+        "sm_median": 2220.0,
+        "sm_min": 1042.0,
+        "sm_max": 2520.0,
+        "mem_median": 9001.0,
+        "mem_min": 9001.0,
+        "mem_max": 9001.0,
+        "samples": 884
+      },
+      "temp_c": 59,
+      "throttle": [
+        "sw_power_cap"
+      ],
+      "start_temp_c": 60,
+      "cooled_s": 0.0
+    },
+    {
+      "mode": "mega",
+      "run": 2,
+      "correct": 1117,
+      "same_as_first_per_step": 1999,
+      "wall": {
+        "mean": 3.135,
+        "p50": 2.947,
+        "p90": 3.804,
+        "p99": 4.925,
+        "max": 6.147
+      },
+      "gpu": {
+        "mean": 3.058,
+        "p50": 2.872,
+        "p90": 3.728,
+        "p99": 4.853,
+        "max": 5.075
+      },
+      "seconds": 9.68155898200348,
+      "clocks": {
+        "sm_median": 2265.0,
+        "sm_min": 1065.0,
+        "sm_max": 2520.0,
+        "mem_median": 9001.0,
+        "mem_min": 9001.0,
+        "mem_max": 9001.0,
+        "samples": 932
+      },
+      "temp_c": 59,
+      "throttle": [
+        "sw_power_cap"
+      ],
+      "start_temp_c": 58,
+      "cooled_s": 0.0
+    },
+    {
+      "mode": "per-step-batch-1024",
+      "run": 2,
+      "correct": 1116,
+      "same_as_first_per_step": 1999,
+      "wall": {
+        "mean": 2.592,
+        "p50": 2.703,
+        "p90": 3.402,
+        "p99": 4.664,
+        "max": 5.11
+      },
+      "gpu": {
+        "mean": 2.578,
+        "p50": 2.687,
+        "p90": 3.388,
+        "p99": 4.647,
+        "max": 5.092
+      },
+      "seconds": 8.820431154919788,
+      "clocks": {
+        "sm_median": 2100.0,
+        "sm_min": 1027.0,
+        "sm_max": 2520.0,
+        "mem_median": 9001.0,
+        "mem_min": 9001.0,
+        "mem_max": 9001.0,
+        "samples": 847
+      },
+      "batch_wall": {
+        "mean": 6.019,
+        "p50": 6.005,
+        "p90": 6.793,
+        "p99": 6.876,
+        "max": 6.927
+      },
+      "batch_gpu": {
+        "mean": 5.988,
+        "p50": 5.969,
+        "p90": 6.761,
+        "p99": 6.847,
+        "max": 6.896
+      },
+      "batches": 860,
+      "requests_per_batch": 2.3,
+      "rows_per_batch": 827,
+      "gpu_requests_per_s": 388,
+      "wall_requests_per_s": 386,
+      "gpu_us_per_row": 7.24,
+      "temp_c": 63,
+      "throttle": [
+        "sw_power_cap"
+      ],
+      "start_temp_c": 58,
+      "cooled_s": 0.0
+    },
+    {
+      "mode": "per-step-batch-2048",
+      "run": 2,
+      "correct": 1116,
+      "same_as_first_per_step": 2000,
+      "wall": {
+        "mean": 1.785,
+        "p50": 1.866,
+        "p90": 2.353,
+        "p99": 3.167,
+        "max": 3.207
+      },
+      "gpu": {
+        "mean": 1.775,
+        "p50": 1.856,
+        "p90": 2.341,
+        "p99": 3.155,
+        "max": 3.19
+      },
+      "seconds": 7.44823469617404,
+      "clocks": {
+        "sm_median": 2085.0,
+        "sm_min": 1027.0,
+        "sm_max": 2520.0,
+        "mem_median": 9001.0,
+        "mem_min": 9001.0,
+        "mem_max": 9001.0,
+        "samples": 714
+      },
+      "batch_wall": {
+        "mean": 9.202,
+        "p50": 9.307,
+        "p90": 9.44,
+        "p99": 9.554,
+        "max": 9.608
+      },
+      "batch_gpu": {
+        "mean": 9.151,
+        "p50": 9.254,
+        "p90": 9.393,
+        "p99": 9.512,
+        "max": 9.571
+      },
+      "batches": 387,
+      "requests_per_batch": 5.1,
+      "rows_per_batch": 1834,
+      "gpu_requests_per_s": 562,
+      "wall_requests_per_s": 559,
+      "gpu_us_per_row": 4.99,
+      "temp_c": 58,
+      "throttle": [
+        "sw_power_cap"
+      ],
+      "start_temp_c": 60,
+      "cooled_s": 0.0
+    },
+    {
+      "mode": "per-step-batch-4096",
+      "run": 2,
+      "correct": 1116,
+      "same_as_first_per_step": 1998,
+      "wall": {
+        "mean": 1.613,
+        "p50": 1.65,
+        "p90": 2.001,
+        "p99": 2.628,
+        "max": 2.852
+      },
+      "gpu": {
+        "mean": 1.606,
+        "p50": 1.644,
+        "p90": 1.994,
+        "p99": 2.619,
+        "max": 2.843
+      },
+      "seconds": 6.287904462078586,
+      "clocks": {
+        "sm_median": 1995.0,
+        "sm_min": 922.0,
+        "sm_max": 2520.0,
+        "mem_median": 9001.0,
+        "mem_min": 9001.0,
+        "mem_max": 9001.0,
+        "samples": 599
+      },
+      "batch_wall": {
+        "mean": 17.638,
+        "p50": 17.629,
+        "p90": 18.265,
+        "p99": 18.896,
+        "max": 19.264
+      },
+      "batch_gpu": {
+        "mean": 17.559,
+        "p50": 17.54,
+        "p90": 18.192,
+        "p99": 18.842,
+        "max": 19.197
+      },
+      "batches": 182,
+      "requests_per_batch": 10.9,
+      "rows_per_batch": 3889,
+      "gpu_requests_per_s": 620,
+      "wall_requests_per_s": 618,
+      "gpu_us_per_row": 4.51,
+      "temp_c": 67,
+      "throttle": [
+        "sw_power_cap"
+      ],
+      "start_temp_c": 57,
+      "cooled_s": 0.0
+    },
+    {
+      "mode": "per-step-batch-8192",
+      "run": 2,
+      "correct": 1117,
+      "same_as_first_per_step": 1998,
+      "wall": {
+        "mean": 1.595,
+        "p50": 1.673,
+        "p90": 1.94,
+        "p99": 2.681,
+        "max": 3.685
+      },
+      "gpu": {
+        "mean": 1.586,
+        "p50": 1.666,
+        "p90": 1.933,
+        "p99": 2.672,
+        "max": 3.668
+      },
+      "seconds": 6.612229994032532,
+      "clocks": {
+        "sm_median": 2025.0,
+        "sm_min": 810.0,
+        "sm_max": 2520.0,
+        "mem_median": 9001.0,
+        "mem_min": 9001.0,
+        "mem_max": 9001.0,
+        "samples": 631
+      },
+      "batch_wall": {
+        "mean": 35.116,
+        "p50": 35.883,
+        "p90": 36.89,
+        "p99": 37.553,
+        "max": 38.249
+      },
+      "batch_gpu": {
+        "mean": 34.926,
+        "p50": 35.725,
+        "p90": 36.728,
+        "p99": 37.403,
+        "max": 37.445
+      },
+      "batches": 90,
+      "requests_per_batch": 21.9,
+      "rows_per_batch": 7825,
+      "gpu_requests_per_s": 626,
+      "wall_requests_per_s": 623,
+      "gpu_us_per_row": 4.46,
+      "temp_c": 61,
+      "throttle": [
+        "sw_power_cap"
+      ],
+      "start_temp_c": 61,
+      "cooled_s": 0.0
+    },
+    {
+      "mode": "layer-batch-1024",
+      "run": 2,
+      "correct": 1115,
+      "same_as_first_per_step": 1999,
+      "wall": {
+        "mean": 2.532,
+        "p50": 2.746,
+        "p90": 3.156,
+        "p99": 4.956,
+        "max": 5.179
+      },
+      "gpu": {
+        "mean": 2.518,
+        "p50": 2.733,
+        "p90": 3.141,
+        "p99": 4.94,
+        "max": 5.162
+      },
+      "seconds": 7.975315044866875,
+      "clocks": {
+        "sm_median": 2100.0,
+        "sm_min": 1027.0,
+        "sm_max": 2520.0,
+        "mem_median": 9001.0,
+        "mem_min": 9001.0,
+        "mem_max": 9001.0,
+        "samples": 764
+      },
+      "batch_wall": {
+        "mean": 5.88,
+        "p50": 6.076,
+        "p90": 6.312,
+        "p99": 6.394,
+        "max": 6.441
+      },
+      "batch_gpu": {
+        "mean": 5.849,
+        "p50": 6.044,
+        "p90": 6.282,
+        "p99": 6.356,
+        "max": 6.411
+      },
+      "batches": 860,
+      "requests_per_batch": 2.3,
+      "rows_per_batch": 827,
+      "gpu_requests_per_s": 397,
+      "wall_requests_per_s": 395,
+      "gpu_us_per_row": 7.08,
+      "temp_c": 60,
+      "throttle": [
+        "sw_power_cap"
+      ],
+      "start_temp_c": 58,
+      "cooled_s": 0.0
+    },
+    {
+      "mode": "layer-batch-2048",
+      "run": 2,
+      "correct": 1117,
+      "same_as_first_per_step": 1999,
+      "wall": {
+        "mean": 2.018,
+        "p50": 2.09,
+        "p90": 2.607,
+        "p99": 3.602,
+        "max": 3.685
+      },
+      "gpu": {
+        "mean": 2.007,
+        "p50": 2.08,
+        "p90": 2.596,
+        "p99": 3.59,
+        "max": 3.672
+      },
+      "seconds": 7.102524799993262,
+      "clocks": {
+        "sm_median": 2085.0,
+        "sm_min": 1027.0,
+        "sm_max": 2520.0,
+        "mem_median": 9001.0,
+        "mem_min": 9001.0,
+        "mem_max": 9001.0,
+        "samples": 680
+      },
+      "batch_wall": {
+        "mean": 10.402,
+        "p50": 10.42,
+        "p90": 10.802,
+        "p99": 11.024,
+        "max": 12.843
+      },
+      "batch_gpu": {
+        "mean": 10.347,
+        "p50": 10.38,
+        "p90": 10.757,
+        "p99": 10.97,
+        "max": 11.016
+      },
+      "batches": 387,
+      "requests_per_batch": 5.1,
+      "rows_per_batch": 1834,
+      "gpu_requests_per_s": 497,
+      "wall_requests_per_s": 495,
+      "gpu_us_per_row": 5.64,
+      "temp_c": 67,
+      "throttle": [
+        "sw_power_cap"
+      ],
+      "start_temp_c": 58,
+      "cooled_s": 0.0
+    },
+    {
+      "mode": "layer-batch-4096",
+      "run": 2,
+      "correct": 1117,
+      "same_as_first_per_step": 1998,
+      "wall": {
+        "mean": 1.876,
+        "p50": 1.965,
+        "p90": 2.266,
+        "p99": 2.96,
+        "max": 3.419
+      },
+      "gpu": {
+        "mean": 1.869,
+        "p50": 1.958,
+        "p90": 2.259,
+        "p99": 2.951,
+        "max": 3.41
+      },
+      "seconds": 6.696907036006451,
+      "clocks": {
+        "sm_median": 1770.0,
+        "sm_min": 847.0,
+        "sm_max": 2520.0,
+        "mem_median": 9001.0,
+        "mem_min": 9001.0,
+        "mem_max": 9001.0,
+        "samples": 639
+      },
+      "batch_wall": {
+        "mean": 20.517,
+        "p50": 20.309,
+        "p90": 21.547,
+        "p99": 21.706,
+        "max": 21.75
+      },
+      "batch_gpu": {
+        "mean": 20.439,
+        "p50": 20.232,
+        "p90": 21.477,
+        "p99": 21.637,
+        "max": 21.68
+      },
+      "batches": 182,
+      "requests_per_batch": 10.9,
+      "rows_per_batch": 3889,
+      "gpu_requests_per_s": 533,
+      "wall_requests_per_s": 531,
+      "gpu_us_per_row": 5.26,
+      "temp_c": 67,
+      "throttle": [
+        "sw_power_cap"
+      ],
+      "start_temp_c": 60,
+      "cooled_s": 0.0
+    },
+    {
+      "mode": "layer-batch-8192",
+      "run": 2,
+      "correct": 1117,
+      "same_as_first_per_step": 1999,
+      "wall": {
+        "mean": 1.838,
+        "p50": 1.891,
+        "p90": 2.233,
+        "p99": 2.893,
+        "max": 3.41
+      },
+      "gpu": {
+        "mean": 1.831,
+        "p50": 1.884,
+        "p90": 2.227,
+        "p99": 2.886,
+        "max": 3.396
+      },
+      "seconds": 6.26774627296254,
+      "clocks": {
+        "sm_median": 1635.0,
+        "sm_min": 787.0,
+        "sm_max": 2520.0,
+        "mem_median": 9001.0,
+        "mem_min": 9001.0,
+        "mem_max": 9001.0,
+        "samples": 597
+      },
+      "batch_wall": {
+        "mean": 40.449,
+        "p50": 40.954,
+        "p90": 42.435,
+        "p99": 42.975,
+        "max": 43.465
+      },
+      "batch_gpu": {
+        "mean": 40.309,
+        "p50": 40.821,
+        "p90": 42.308,
+        "p99": 42.846,
+        "max": 43.334
+      },
+      "batches": 90,
+      "requests_per_batch": 21.9,
+      "rows_per_batch": 7825,
+      "gpu_requests_per_s": 542,
+      "wall_requests_per_s": 541,
+      "gpu_us_per_row": 5.15,
+      "temp_c": 63,
+      "throttle": [
+        "sw_power_cap"
+      ],
+      "start_temp_c": 59,
+      "cooled_s": 0.0
+    },
+    {
+      "mode": "per-step",
+      "run": 3,
+      "correct": 1117,
+      "same_as_first_per_step": 1999,
+      "wall": {
+        "mean": 3.394,
+        "p50": 3.108,
+        "p90": 4.184,
+        "p99": 4.613,
+        "max": 7.488
+      },
+      "gpu": {
+        "mean": 3.324,
+        "p50": 3.043,
+        "p90": 4.119,
+        "p99": 4.536,
+        "max": 4.942
+      },
+      "seconds": 9.745512492954731,
+      "clocks": {
+        "sm_median": 2190.0,
+        "sm_min": 1065.0,
+        "sm_max": 2520.0,
+        "mem_median": 9001.0,
+        "mem_min": 9001.0,
+        "mem_max": 9001.0,
+        "samples": 938
+      },
+      "temp_c": 67,
+      "throttle": [
+        "sw_power_cap"
+      ],
+      "start_temp_c": 60,
+      "cooled_s": 0.0
+    },
+    {
+      "mode": "layer",
+      "run": 3,
+      "correct": 1116,
+      "same_as_first_per_step": 2000,
+      "wall": {
+        "mean": 3.069,
+        "p50": 2.878,
+        "p90": 3.649,
+        "p99": 4.892,
+        "max": 6.157
+      },
+      "gpu": {
+        "mean": 3.005,
+        "p50": 2.816,
+        "p90": 3.586,
+        "p99": 4.827,
+        "max": 5.031
+      },
+      "seconds": 8.70463857986033,
+      "clocks": {
+        "sm_median": 2205.0,
+        "sm_min": 1050.0,
+        "sm_max": 2520.0,
+        "mem_median": 9001.0,
+        "mem_min": 9001.0,
+        "mem_max": 9001.0,
+        "samples": 838
+      },
+      "temp_c": 63,
+      "throttle": [
+        "sw_power_cap"
+      ],
+      "start_temp_c": 61,
+      "cooled_s": 0.0
+    },
+    {
+      "mode": "mega",
+      "run": 3,
+      "correct": 1117,
+      "same_as_first_per_step": 1999,
+      "wall": {
+        "mean": 3.124,
+        "p50": 2.951,
+        "p90": 3.715,
+        "p99": 4.881,
+        "max": 7.166
+      },
+      "gpu": {
+        "mean": 3.044,
+        "p50": 2.875,
+        "p90": 3.636,
+        "p99": 4.787,
+        "max": 5.037
+      },
+      "seconds": 9.630149303935468,
+      "clocks": {
+        "sm_median": 2265.0,
+        "sm_min": 1072.0,
+        "sm_max": 2520.0,
+        "mem_median": 9001.0,
+        "mem_min": 9001.0,
+        "mem_max": 9001.0,
+        "samples": 928
+      },
+      "temp_c": 63,
+      "throttle": [
+        "sw_power_cap"
+      ],
+      "start_temp_c": 61,
+      "cooled_s": 0.0
+    },
+    {
+      "mode": "per-step-batch-1024",
+      "run": 3,
+      "correct": 1116,
+      "same_as_first_per_step": 2000,
+      "wall": {
+        "mean": 2.585,
+        "p50": 2.694,
+        "p90": 3.401,
+        "p99": 4.582,
+        "max": 5.118
+      },
+      "gpu": {
+        "mean": 2.569,
+        "p50": 2.678,
+        "p90": 3.385,
+        "p99": 4.566,
+        "max": 5.098
+      },
+      "seconds": 8.659584822133183,
+      "clocks": {
+        "sm_median": 2085.0,
+        "sm_min": 1027.0,
+        "sm_max": 2520.0,
+        "mem_median": 9001.0,
+        "mem_min": 9001.0,
+        "mem_max": 9001.0,
+        "samples": 832
+      },
+      "batch_wall": {
+        "mean": 6.003,
+        "p50": 5.957,
+        "p90": 6.794,
+        "p99": 6.857,
+        "max": 8.584
+      },
+      "batch_gpu": {
+        "mean": 5.966,
+        "p50": 5.921,
+        "p90": 6.761,
+        "p99": 6.824,
+        "max": 6.867
+      },
+      "batches": 860,
+      "requests_per_batch": 2.3,
+      "rows_per_batch": 827,
+      "gpu_requests_per_s": 389,
+      "wall_requests_per_s": 387,
+      "gpu_us_per_row": 7.22,
+      "temp_c": 63,
+      "throttle": [
+        "sw_power_cap"
+      ],
+      "start_temp_c": 61,
+      "cooled_s": 0.0
+    },
+    {
+      "mode": "per-step-batch-2048",
+      "run": 3,
+      "correct": 1117,
+      "same_as_first_per_step": 1999,
+      "wall": {
+        "mean": 1.788,
+        "p50": 1.867,
+        "p90": 2.351,
+        "p99": 3.166,
+        "max": 3.266
+      },
+      "gpu": {
+        "mean": 1.779,
+        "p50": 1.858,
+        "p90": 2.341,
+        "p99": 3.155,
+        "max": 3.25
+      },
+      "seconds": 6.683218814898282,
+      "clocks": {
+        "sm_median": 2085.0,
+        "sm_min": 1020.0,
+        "sm_max": 2520.0,
+        "mem_median": 9001.0,
+        "mem_min": 9001.0,
+        "mem_max": 9001.0,
+        "samples": 638
+      },
+      "batch_wall": {
+        "mean": 9.217,
+        "p50": 9.319,
+        "p90": 9.424,
+        "p99": 9.529,
+        "max": 9.58
+      },
+      "batch_gpu": {
+        "mean": 9.169,
+        "p50": 9.275,
+        "p90": 9.382,
+        "p99": 9.493,
+        "max": 9.546
+      },
+      "batches": 387,
+      "requests_per_batch": 5.1,
+      "rows_per_batch": 1834,
+      "gpu_requests_per_s": 561,
+      "wall_requests_per_s": 558,
+      "gpu_us_per_row": 5.0,
+      "temp_c": 58,
+      "throttle": [
+        "sw_power_cap"
+      ],
+      "start_temp_c": 60,
+      "cooled_s": 0.0
+    },
+    {
+      "mode": "per-step-batch-4096",
+      "run": 3,
+      "correct": 1117,
+      "same_as_first_per_step": 1998,
+      "wall": {
+        "mean": 1.612,
+        "p50": 1.645,
+        "p90": 2.005,
+        "p99": 2.616,
+        "max": 2.829
+      },
+      "gpu": {
+        "mean": 1.605,
+        "p50": 1.638,
+        "p90": 1.997,
+        "p99": 2.607,
+        "max": 2.82
+      },
+      "seconds": 6.054843238089234,
+      "clocks": {
+        "sm_median": 1980.0,
+        "sm_min": 937.0,
+        "sm_max": 2520.0,
+        "mem_median": 9001.0,
+        "mem_min": 9001.0,
+        "mem_max": 9001.0,
+        "samples": 576
+      },
+      "batch_wall": {
+        "mean": 17.624,
+        "p50": 17.617,
+        "p90": 18.259,
+        "p99": 18.877,
+        "max": 18.995
+      },
+      "batch_gpu": {
+        "mean": 17.547,
+        "p50": 17.537,
+        "p90": 18.179,
+        "p99": 18.806,
+        "max": 18.926
+      },
+      "batches": 182,
+      "requests_per_batch": 10.9,
+      "rows_per_batch": 3889,
+      "gpu_requests_per_s": 621,
+      "wall_requests_per_s": 618,
+      "gpu_us_per_row": 4.51,
+      "temp_c": 63,
+      "throttle": [
+        "sw_power_cap"
+      ],
+      "start_temp_c": 57,
+      "cooled_s": 0.0
+    },
+    {
+      "mode": "per-step-batch-8192",
+      "run": 3,
+      "correct": 1115,
+      "same_as_first_per_step": 1999,
+      "wall": {
+        "mean": 1.594,
+        "p50": 1.681,
+        "p90": 1.946,
+        "p99": 2.624,
+        "max": 3.661
+      },
+      "gpu": {
+        "mean": 1.587,
+        "p50": 1.674,
+        "p90": 1.94,
+        "p99": 2.616,
+        "max": 3.644
+      },
+      "seconds": 5.7656468390487134,
+      "clocks": {
+        "sm_median": 1770.0,
+        "sm_min": 930.0,
+        "sm_max": 2520.0,
+        "mem_median": 9001.0,
+        "mem_min": 9001.0,
+        "mem_max": 9001.0,
+        "samples": 547
+      },
+      "batch_wall": {
+        "mean": 35.095,
+        "p50": 35.911,
+        "p90": 36.843,
+        "p99": 37.347,
+        "max": 37.618
+      },
+      "batch_gpu": {
+        "mean": 34.954,
+        "p50": 35.772,
+        "p90": 36.713,
+        "p99": 37.22,
+        "max": 37.487
+      },
+      "batches": 90,
+      "requests_per_batch": 21.9,
+      "rows_per_batch": 7825,
+      "gpu_requests_per_s": 626,
+      "wall_requests_per_s": 623,
+      "gpu_us_per_row": 4.47,
+      "temp_c": 62,
+      "throttle": [
+        "sw_power_cap"
+      ],
+      "start_temp_c": 59,
+      "cooled_s": 0.0
+    },
+    {
+      "mode": "layer-batch-1024",
+      "run": 3,
+      "correct": 1116,
+      "same_as_first_per_step": 2000,
+      "wall": {
+        "mean": 2.513,
+        "p50": 2.728,
+        "p90": 3.129,
+        "p99": 4.937,
+        "max": 5.157
+      },
+      "gpu": {
+        "mean": 2.497,
+        "p50": 2.712,
+        "p90": 3.111,
+        "p99": 4.918,
+        "max": 5.135
+      },
+      "seconds": 8.620774507056922,
+      "clocks": {
+        "sm_median": 2115.0,
+        "sm_min": 1027.0,
+        "sm_max": 2520.0,
+        "mem_median": 9001.0,
+        "mem_min": 9001.0,
+        "mem_max": 9001.0,
+        "samples": 828
+      },
+      "batch_wall": {
+        "mean": 5.837,
+        "p50": 6.015,
+        "p90": 6.27,
+        "p99": 6.35,
+        "max": 8.642
+      },
+      "batch_gpu": {
+        "mean": 5.799,
+        "p50": 5.979,
+        "p90": 6.233,
+        "p99": 6.307,
+        "max": 6.386
+      },
+      "batches": 860,
+      "requests_per_batch": 2.3,
+      "rows_per_batch": 827,
+      "gpu_requests_per_s": 400,
+      "wall_requests_per_s": 398,
+      "gpu_us_per_row": 7.02,
+      "temp_c": 58,
+      "throttle": [
+        "sw_power_cap"
+      ],
+      "start_temp_c": 59,
+      "cooled_s": 0.0
+    },
+    {
+      "mode": "layer-batch-2048",
+      "run": 3,
+      "correct": 1117,
+      "same_as_first_per_step": 1999,
+      "wall": {
+        "mean": 2.019,
+        "p50": 2.093,
+        "p90": 2.607,
+        "p99": 3.638,
+        "max": 3.692
+      },
+      "gpu": {
+        "mean": 2.01,
+        "p50": 2.084,
+        "p90": 2.597,
+        "p99": 3.626,
+        "max": 3.681
+      },
+      "seconds": 7.086007765028626,
+      "clocks": {
+        "sm_median": 2085.0,
+        "sm_min": 1027.0,
+        "sm_max": 2520.0,
+        "mem_median": 9001.0,
+        "mem_min": 9001.0,
+        "mem_max": 9001.0,
+        "samples": 675
+      },
+      "batch_wall": {
+        "mean": 10.407,
+        "p50": 10.428,
+        "p90": 10.814,
+        "p99": 11.016,
+        "max": 11.399
+      },
+      "batch_gpu": {
+        "mean": 10.359,
+        "p50": 10.385,
+        "p90": 10.77,
+        "p99": 10.965,
+        "max": 11.042
+      },
+      "batches": 387,
+      "requests_per_batch": 5.1,
+      "rows_per_batch": 1834,
+      "gpu_requests_per_s": 497,
+      "wall_requests_per_s": 494,
+      "gpu_us_per_row": 5.65,
+      "temp_c": 61,
+      "throttle": [
+        "sw_power_cap"
+      ],
+      "start_temp_c": 57,
+      "cooled_s": 0.0
+    },
+    {
+      "mode": "layer-batch-4096",
+      "run": 3,
+      "correct": 1116,
+      "same_as_first_per_step": 1997,
+      "wall": {
+        "mean": 1.865,
+        "p50": 1.957,
+        "p90": 2.255,
+        "p99": 2.967,
+        "max": 3.371
+      },
+      "gpu": {
+        "mean": 1.858,
+        "p50": 1.951,
+        "p90": 2.247,
+        "p99": 2.959,
+        "max": 3.361
+      },
+      "seconds": 6.780276729958132,
+      "clocks": {
+        "sm_median": 1755.0,
+        "sm_min": 847.0,
+        "sm_max": 2520.0,
+        "mem_median": 9001.0,
+        "mem_min": 9000.0,
+        "mem_max": 9001.0,
+        "samples": 645
+      },
+      "batch_wall": {
+        "mean": 20.395,
+        "p50": 20.169,
+        "p90": 21.441,
+        "p99": 21.641,
+        "max": 21.823
+      },
+      "batch_gpu": {
+        "mean": 20.315,
+        "p50": 20.093,
+        "p90": 21.364,
+        "p99": 21.567,
+        "max": 21.763
+      },
+      "batches": 182,
+      "requests_per_batch": 10.9,
+      "rows_per_batch": 3889,
+      "gpu_requests_per_s": 536,
+      "wall_requests_per_s": 534,
+      "gpu_us_per_row": 5.22,
+      "temp_c": 61,
+      "throttle": [
+        "sw_power_cap"
+      ],
+      "start_temp_c": 58,
+      "cooled_s": 0.0
+    },
+    {
+      "mode": "layer-batch-8192",
+      "run": 3,
+      "correct": 1117,
+      "same_as_first_per_step": 1999,
+      "wall": {
+        "mean": 1.854,
+        "p50": 1.932,
+        "p90": 2.25,
+        "p99": 2.907,
+        "max": 3.471
+      },
+      "gpu": {
+        "mean": 1.845,
+        "p50": 1.924,
+        "p90": 2.242,
+        "p99": 2.898,
+        "max": 3.455
+      },
+      "seconds": 7.822460827184841,
+      "clocks": {
+        "sm_median": 2400.0,
+        "sm_min": 780.0,
+        "sm_max": 2520.0,
+        "mem_median": 9001.0,
+        "mem_min": 9001.0,
+        "mem_max": 9001.0,
+        "samples": 749
+      },
+      "batch_wall": {
+        "mean": 40.798,
+        "p50": 41.502,
+        "p90": 42.823,
+        "p99": 43.176,
+        "max": 43.285
+      },
+      "batch_gpu": {
+        "mean": 40.619,
+        "p50": 41.309,
+        "p90": 42.7,
+        "p99": 43.046,
+        "max": 43.147
+      },
+      "batches": 90,
+      "requests_per_batch": 21.9,
+      "rows_per_batch": 7825,
+      "gpu_requests_per_s": 538,
+      "wall_requests_per_s": 536,
+      "gpu_us_per_row": 5.19,
+      "temp_c": 59,
+      "throttle": [
+        "sw_power_cap"
+      ],
+      "start_temp_c": 58,
+      "cooled_s": 0.0
+    }
+  ],
+  "per-step_gpu_mean_ms": 3.2996666666666665,
+  "layer_gpu_mean_ms": 2.9939999999999998,
+  "mega_gpu_mean_ms": 3.0529999999999995,
+  "per-step-batch-1024_gpu_mean_ms": 2.5713333333333335,
+  "per-step-batch-2048_gpu_mean_ms": 1.7756666666666667,
+  "per-step-batch-4096_gpu_mean_ms": 1.5966666666666667,
+  "per-step-batch-8192_gpu_mean_ms": 1.5826666666666667,
+  "layer-batch-1024_gpu_mean_ms": 2.5076666666666667,
+  "layer-batch-2048_gpu_mean_ms": 2.0056666666666665,
+  "layer-batch-4096_gpu_mean_ms": 1.8596666666666668,
+  "layer-batch-8192_gpu_mean_ms": 1.8389999999999997,
+  "layer_speedup": 1.1020930750389668,
+  "mega_speedup": 1.0807948465989738,
+  "per-step-batch-1024_speedup": 1.2832512315270934,
+  "per-step-batch-2048_speedup": 1.858269194668669,
+  "per-step-batch-4096_speedup": 2.066597077244259,
+  "per-step-batch-8192_speedup": 2.084877843302443,
+  "layer-batch-1024_speedup": 1.3158314502193273,
+  "layer-batch-2048_speedup": 1.6451720126308793,
+  "layer-batch-4096_speedup": 1.7743323176196448,
+  "layer-batch-8192_speedup": 1.7942722494109118
+}

@@ -1,0 +1,156 @@
+{
+  "dtype": "bf16",
+  "model": "julia",
+  "julia_revision": "a85b127321d580d65176c89ced8273f305745d85",
+  "rule": "vs FP32, no worse than step 1 by more than the margins",
+  "prob_margin": 0.05,
+  "top1_margin": 0.02,
+  "questions_per_n": 100,
+  "passed": true,
+  "rows": [
+    {
+      "backend": "hf",
+      "seq": 128,
+      "batch": 5,
+      "passed": true,
+      "vs_step1": {
+        "max_dlogit": 0.0,
+        "max_dprob": 0.0,
+        "top1": 1.0
+      },
+      "vs_fp32": {
+        "max_dlogit": 1.0178927183151245,
+        "max_dprob": 0.22178147733211517,
+        "top1": 0.97
+      }
+    },
+    {
+      "backend": "hf",
+      "seq": 512,
+      "batch": 5,
+      "passed": true,
+      "vs_step1": {
+        "max_dlogit": 0.0,
+        "max_dprob": 0.0,
+        "top1": 1.0
+      },
+      "vs_fp32": {
+        "max_dlogit": 1.566227912902832,
+        "max_dprob": 0.312355637550354,
+        "top1": 0.98
+      }
+    },
+    {
+      "backend": "hf",
+      "seq": 1024,
+      "batch": 5,
+      "passed": true,
+      "vs_step1": {
+        "max_dlogit": 0.0,
+        "max_dprob": 0.0,
+        "top1": 1.0
+      },
+      "vs_fp32": {
+        "max_dlogit": 1.5686733722686768,
+        "max_dprob": 0.2572935223579407,
+        "top1": 0.99
+      }
+    },
+    {
+      "backend": "ort",
+      "seq": 128,
+      "batch": 5,
+      "passed": true,
+      "vs_step1": {
+        "max_dlogit": 1.3271484375,
+        "max_dprob": 0.17057928442955017,
+        "top1": 0.96
+      },
+      "vs_fp32": {
+        "max_dlogit": 0.5521646738052368,
+        "max_dprob": 0.061749160289764404,
+        "top1": 0.99
+      }
+    },
+    {
+      "backend": "ort",
+      "seq": 512,
+      "batch": 5,
+      "passed": true,
+      "vs_step1": {
+        "max_dlogit": 2.28515625,
+        "max_dprob": 0.418559193611145,
+        "top1": 0.95
+      },
+      "vs_fp32": {
+        "max_dlogit": 1.7672457695007324,
+        "max_dprob": 0.32493844628334045,
+        "top1": 0.97
+      }
+    },
+    {
+      "backend": "ort",
+      "seq": 1024,
+      "batch": 5,
+      "passed": true,
+      "vs_step1": {
+        "max_dlogit": 3.14453125,
+        "max_dprob": 0.39583855867385864,
+        "top1": 0.98
+      },
+      "vs_fp32": {
+        "max_dlogit": 2.3334312438964844,
+        "max_dprob": 0.25076040625572205,
+        "top1": 0.99
+      }
+    },
+    {
+      "backend": "tensorrt",
+      "seq": 128,
+      "batch": 5,
+      "passed": true,
+      "vs_step1": {
+        "max_dlogit": 1.4462890625,
+        "max_dprob": 0.23759710788726807,
+        "top1": 0.96
+      },
+      "vs_fp32": {
+        "max_dlogit": 1.0891921520233154,
+        "max_dprob": 0.1980849802494049,
+        "top1": 0.99
+      }
+    },
+    {
+      "backend": "tensorrt",
+      "seq": 512,
+      "batch": 5,
+      "passed": true,
+      "vs_step1": {
+        "max_dlogit": 2.3740234375,
+        "max_dprob": 0.38598307967185974,
+        "top1": 0.96
+      },
+      "vs_fp32": {
+        "max_dlogit": 1.8121676445007324,
+        "max_dprob": 0.2926918566226959,
+        "top1": 0.98
+      }
+    },
+    {
+      "backend": "tensorrt",
+      "seq": 1024,
+      "batch": 5,
+      "passed": true,
+      "vs_step1": {
+        "max_dlogit": 3.36328125,
+        "max_dprob": 0.4642515182495117,
+        "top1": 0.96
+      },
+      "vs_fp32": {
+        "max_dlogit": 2.5521812438964844,
+        "max_dprob": 0.24914336204528809,
+        "top1": 0.97
+      }
+    }
+  ]
+}

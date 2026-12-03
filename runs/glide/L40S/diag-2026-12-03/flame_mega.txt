@@ -1,0 +1,27 @@
+Fetching 25 files:   0%|          | 0/25 [00:00<?, ?it/s]Fetching 25 files: 100%|██████████| 25/25 [00:00<00:00, 2456.03it/s]
+gpu: NVIDIA L40S (sm_89), sm_89 kernels
+julia-cuda: GEMM table: 36 entries and 9 plans from /home/manas/.cache/julia-cuda/gemm-glide-NVIDIA-L40S-142sm-f21c2d8cf0d37709.txt
+USDT:2026-12-03 10:00:18 3653399:3653399 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-03 10:00:19 3653399:3653399 SyncActivityProfilerHandler.cpp:46] profiler_stop
+------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  
+                                Name    Self CPU %      Self CPU   CPU total %     CPU total  CPU time avg     Self CUDA   Self CUDA %    CUDA total  CUDA time avg    # of Calls  
+------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  
+                               model         0.00%       0.000us         0.00%       0.000us       0.000us     565.586ms        98.83%     565.586ms       2.262ms           250  
+                             readout         0.00%       0.000us         0.00%       0.000us       0.000us       5.945ms         1.04%       5.945ms      23.780us           250  
+    Memcpy DtoH (Device -> Pageable)         0.00%       0.000us         0.00%       0.000us       0.000us     436.405us         0.08%     436.405us       1.091us           400  
+    Memcpy HtoD (Pageable -> Device)         0.00%       0.000us         0.00%       0.000us       0.000us     337.155us         0.06%     337.155us       0.519us           650  
+                         aten::copy_        16.69%       2.139ms        45.94%       5.887ms       7.359us     279.290us         0.05%     279.290us       0.349us           800  
+                      cuLaunchKernel         6.23%     798.795us         6.23%     798.795us       3.195us       5.599us         0.00%       5.599us       0.022us           250  
+                          aten::full         2.46%     314.649us         6.87%     880.793us      17.616us       0.000us         0.00%       0.000us       0.000us            50  
+                         aten::empty         3.58%     458.567us         3.58%     458.567us       1.310us       0.000us         0.00%       0.000us       0.000us           350  
+                         aten::fill_         3.54%     453.103us         5.26%     674.383us       2.248us       0.000us         0.00%       0.000us       0.000us           300  
+                         aten::zeros         1.53%     195.615us         2.15%     275.507us       5.510us       0.000us         0.00%       0.000us       0.000us            50  
+                         aten::zero_         0.32%      40.543us         0.32%      40.543us       0.811us       0.000us         0.00%       0.000us       0.000us            50  
+                            aten::to         6.10%     781.515us        67.34%       8.630ms      12.328us       0.000us         0.00%     279.290us       0.399us           700  
+                    aten::lift_fresh         0.68%      87.043us         0.68%      87.043us       0.158us       0.000us         0.00%       0.000us       0.000us           550  
+                       aten::detach_         0.22%      28.565us         0.22%      28.565us       0.114us       0.000us         0.00%       0.000us       0.000us           250  
+                        aten::select         3.81%     487.848us         5.34%     684.298us       1.369us       0.000us         0.00%       0.000us       0.000us           500  
+------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  
+Self CPU time total: 12.815ms
+Self CUDA time total: 572.304ms
+

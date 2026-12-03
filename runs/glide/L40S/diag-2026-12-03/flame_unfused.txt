@@ -1,0 +1,27 @@
+Fetching 25 files:   0%|          | 0/25 [00:00<?, ?it/s]Fetching 25 files: 100%|██████████| 25/25 [00:00<00:00, 2888.56it/s]
+gpu: NVIDIA L40S (sm_89), sm_89 kernels
+julia-cuda: GEMM table: 36 entries and 9 plans from /home/manas/.cache/julia-cuda/gemm-glide-NVIDIA-L40S-142sm-f21c2d8cf0d37709.txt
+USDT:2026-12-03 09:59:45 3638740:3638740 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-03 09:59:46 3638740:3638740 SyncActivityProfilerHandler.cpp:46] profiler_stop
+------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  
+                                Name    Self CPU %      Self CPU   CPU total %     CPU total  CPU time avg     Self CUDA   Self CUDA %    CUDA total  CUDA time avg    # of Calls  
+------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  
+              gemm_128x128w8_lngeglu         0.00%       0.000us         0.00%       0.000us       0.000us     133.118ms        27.40%     133.118ms      23.771us          5600  
+                      gemm_64_lnrope         0.00%       0.000us         0.00%       0.000us       0.000us     108.493ms        22.33%     108.493ms      16.073us          6750  
+                    gemm_64_resstats         0.00%       0.000us         0.00%       0.000us       0.000us     106.117ms        21.84%     106.117ms      15.160us          7000  
+                    gemm_32_resstats         0.00%       0.000us         0.00%       0.000us       0.000us      56.994ms        11.73%      56.994ms       8.142us          7000  
+                           attention         0.00%       0.000us         0.00%       0.000us       0.000us      36.328ms         7.48%      36.328ms       5.190us          7000  
+                     gemm_64_lngeglu         0.00%       0.000us         0.00%       0.000us       0.000us      33.257ms         6.85%      33.257ms      23.755us          1400  
+                             readout         0.00%       0.000us         0.00%       0.000us       0.000us       5.759ms         1.19%       5.759ms      23.037us           250  
+                        gemm_64_rope         0.00%       0.000us         0.00%       0.000us       0.000us       3.869ms         0.80%       3.869ms      15.476us           250  
+                               embed         0.00%       0.000us         0.00%       0.000us       0.000us       1.044ms         0.21%       1.044ms       4.177us           250  
+    Memcpy DtoH (Device -> Pageable)         0.00%       0.000us         0.00%       0.000us       0.000us     434.686us         0.09%     434.686us       1.087us           400  
+    Memcpy HtoD (Pageable -> Device)         0.00%       0.000us         0.00%       0.000us       0.000us     410.752us         0.08%     410.752us       0.632us           650  
+                         aten::copy_         2.07%       2.925ms         5.38%       7.607ms       9.508us     277.537us         0.06%     277.537us       0.347us           800  
+                      cuLaunchKernel        83.00%     117.285ms        83.42%     117.890ms       3.321us     131.096us         0.03%     131.096us       0.004us         35500  
+                          aten::full         0.30%     417.622us         0.81%       1.150ms      22.993us       0.000us         0.00%       0.000us       0.000us            50  
+                         aten::empty         0.45%     631.151us         0.45%     631.151us       1.803us       0.000us         0.00%       0.000us       0.000us           350  
+------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  
+Self CPU time total: 141.314ms
+Self CUDA time total: 485.826ms
+

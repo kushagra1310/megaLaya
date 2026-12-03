@@ -39,7 +39,7 @@ if [[ $lock == 1 ]]; then
   fi
 fi
 
-uv sync || exit 1
+[[ -n "${NO_SYNC:-}" ]] || uv sync || exit 1   # NO_SYNC=1: keep the venv as is (e.g. another torch build)
 PY="$PWD/.venv/bin/python"   # the venv's interpreter directly (snap uv can exit 120 and hangs ncu)
 py=("$PY" -m)
 step() { echo; echo "== $*  ($(date +%H:%M:%S))"; }
