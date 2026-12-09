@@ -176,6 +176,19 @@
 
 #note[Julia-1 on the RTX 5000 Ada, one request, median GPU ms. Above 1× is faster.]
 
+== Why the megakernel isn't as fast as we expected
+
+#set text(size: 17pt)
+#[
+  #set list(spacing: 1.1em)
+- *Expected:* removing launches would be the big win, as in megakernels for LLM decoding.
+- *A launch is cheap:* about 2 µs per boundary, since queued launches overlap. 125 → 15 launches saves only about 0.1 ms at 128 tokens.
+- *Its replacement isn't free:* every phase still ends in a grid-wide barrier (about 1 µs), where all blocks wait for the slowest.
+- *One configuration for every phase:* shared memory and registers are split across phases, so GEMM tiles are smaller and registers spill (GLiDE: GEMMs 10–12% slower).
+- *Our workload is compute-bound:* from 512 tokens up the GPU is busy with math, so launch gaps are a small share. Decoding is the opposite: tiny memory-bound kernels.
+- *So it wins only where launches are expensive and kernels short:* 128 tokens, pre-Blackwell GPUs, up to 6% over the layer kernel.
+]
+
 == Megakernel vs layer kernel: it is only launch boundaries
 
 #grid(
